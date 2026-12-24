@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "paket": 20,
+  "tasks": {
+    "female": [
+      "001",
+      "003",
+      "043",
+      "044"
+    ],
+    "male": [
+      "002",
+      "003",
+      "043",
+      "044"
+    ]
+  },
+  "actors": {
+    "male": {
+      "actorId": "hero",
+      "label": "Hero (male)",
+      "clips": {
+        "idle": {
+          "file": "art/paket20/hero-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "walk": {
+          "file": "art/paket20/hero-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "run": {
+          "file": "art/paket20/hero-run.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 1,
+          "loop": true,
+          "nativeBaseline": 300,
+          "baselineShiftY": 6
+        },
+        "attack": {
+          "file": "art/paket20/hero-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "cast": {
+          "file": "art/paket20/hero-cast.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "hurt": {
+          "file": "art/paket20/hero-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "die": {
+          "file": "art/paket20/hero-die.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        }
+      }
+    },
+    "female": {
+      "actorId": "heroine",
+      "label": "Heroine (female)",
+      "clips": {
+        "idle": {
+          "file": "art/paket20/heroine-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "walk": {
+          "file": "art/paket20/heroine-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "run": {
+          "file": "art/paket20/heroine-run.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 1,
+          "loop": true,
+          "nativeBaseline": 298,
+          "baselineShiftY": 8
+        },
+        "attack": {
+          "file": "art/paket20/heroine-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "cast": {
+          "file": "art/paket20/heroine-cast.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "hurt": {
+          "file": "art/paket20/heroine-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        },
+        "die": {
+          "file": "art/paket20/heroine-die.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        }
+      }
+    }
+  },
+  "directions": 16,
+  "directionOrder": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "grid": "frames across columns, direction down rows (row 0 = S, row 15 = SSE)",
+  "cell": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    306
+  ],
+  "baseline": 306,
+  "scale": 0.16,
+  "baselineNote": "Shared ground line is row 306 (walk/idle/043). Run sheets keep their native bottom (heroine 298, hero 300); baselineShiftY = 306 - nativeBaseline is applied while drawing (source px; 8/6 px -> 1.28/0.96 display px at scale 0.16), the art is not repainted.",
+  "source": "Ivan paket20 tasks 001-003, 043, 044 (D:/downloads/_paket20-orig); keyed + compressed by tools/paket20-c1-build.mjs"
+}

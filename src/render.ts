@@ -3092,7 +3092,7 @@ export class Renderer {
         s.setHelmet(helmet16 ? null : helmetForm, helmetTint);
         const hasted = !!(mask & (1 << St.Haste));
         s.setReducedMotion(reducedMotion);
-        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint, hasted);
+        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint, hasted, isHero && sim.hero ? { running: sim.hero.running === true && !!sim.moving[i], female: sim.hero.female } : undefined);
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;
           if (ch[0]) ch[0].tint = 0xffffff;
