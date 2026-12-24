@@ -1,0 +1,164 @@
+{
+  "base": "http://localhost:5300/thornvael/",
+  "shots": [
+    {
+      "name": "paket18-c3-shop-closed-night",
+      "path": "docs/screenshots/paket18-c3-shop-closed-night.png",
+      "bridge": {
+        "clock": "21:00",
+        "phase": "night",
+        "daylight": 75
+      },
+      "clockDom": "21:00",
+      "dayOffset": 18750,
+      "tick": 20,
+      "townOpen": false,
+      "toast": "The shop is closed. It opens at dawn (07:00).",
+      "hp": 120,
+      "hpMax": 120,
+      "mana": 31,
+      "manaMax": 31,
+      "gold": 300,
+      "restButtonVisible": false,
+      "townPanelVisible": false,
+      "url": "http://localhost:5300/thornvael/?mission=market&campaign=town-thornwick&hero=warrior,m,medium&playtest=1&time=21",
+      "tap": {
+        "hit": true,
+        "centre": [
+          16,
+          9
+        ],
+        "door": [
+          15,
+          10
+        ],
+        "town": "Thornwick Market"
+      },
+      "closedToast": "The shop is closed. It opens at dawn (07:00).",
+      "errors": []
+    },
+    {
+      "name": "paket18-c3-shop-open-day",
+      "path": "docs/screenshots/paket18-c3-shop-open-day.png",
+      "bridge": {
+        "clock": "12:00",
+        "phase": "day",
+        "daylight": 255
+      },
+      "clockDom": "12:00",
+      "dayOffset": 7500,
+      "tick": 16,
+      "townOpen": true,
+      "toast": "Smithy, Tavern & Contracts: After clearing the ford, visit Thornwick to sell surplus loot to Master Hobb the smith, hire mercenaries in the tavern, and pick up side-quest contracts.",
+      "hp": 120,
+      "hpMax": 120,
+      "mana": 31,
+      "manaMax": 31,
+      "gold": 300,
+      "restButtonVisible": false,
+      "townPanelVisible": false,
+      "url": "http://localhost:5300/thornvael/?mission=market&campaign=town-thornwick&hero=warrior,m,medium&playtest=1&time=12",
+      "tap": {
+        "hit": true,
+        "centre": [
+          16,
+          9
+        ],
+        "door": [
+          15,
+          10
+        ],
+        "town": "Thornwick Market"
+      },
+      "errors": []
+    },
+    {
+      "name": "paket18-c3-tavern-rest-night",
+      "path": "docs/screenshots/paket18-c3-tavern-rest-night.png",
+      "bridge": {
+        "clock": "21:00",
+        "phase": "night",
+        "daylight": 75
+      },
+      "clockDom": "21:00",
+      "dayOffset": 18750,
+      "tick": 17,
+      "townOpen": true,
+      "toast": "Tip: your health is low. Drink a potion from the belt (keys 1-4) or pull back.",
+      "hp": 30,
+      "hpMax": 120,
+      "mana": 0,
+      "manaMax": 31,
+      "gold": 300,
+      "restButtonVisible": true,
+      "townPanelVisible": false,
+      "url": "http://localhost:5300/thornvael/?mission=market&campaign=town-thornwick&hero=warrior,m,medium&playtest=1&time=21",
+      "tap": {
+        "hit": true,
+        "centre": [
+          10,
+          9
+        ],
+        "door": [
+          9,
+          10
+        ],
+        "town": "Thornwick Market"
+      },
+      "before": {
+        "hp": 30,
+        "hpMax": 120,
+        "mana": 0,
+        "gold": 300
+      },
+      "errors": []
+    },
+    {
+      "name": "paket18-c3-after-rest-0600",
+      "path": "docs/screenshots/paket18-c3-after-rest-0600.png",
+      "bridge": {
+        "clock": "06:00",
+        "phase": "dawn",
+        "daylight": 140
+      },
+      "clockDom": "06:00",
+      "dayOffset": 29983,
+      "tick": 17,
+      "townOpen": true,
+      "toast": "You wake at dawn.",
+      "hp": 120,
+      "hpMax": 120,
+      "mana": 31,
+      "manaMax": 31,
+      "gold": 300,
+      "restButtonVisible": true,
+      "townPanelVisible": false,
+      "phase": "after-rest",
+      "errors": []
+    },
+    {
+      "name": "paket18-c3-after-rest-0600-town",
+      "path": "docs/screenshots/paket18-c3-after-rest-0600-town.png",
+      "bridge": {
+        "clock": "06:00",
+        "phase": "dawn",
+        "daylight": 140
+      },
+      "clockDom": "06:00",
+      "dayOffset": 29983,
+      "tick": 23,
+      "townOpen": false,
+      "toast": "You wake at dawn.",
+      "hp": 120,
+      "hpMax": 120,
+      "mana": 31,
+      "manaMax": 31,
+      "gold": 300,
+      "restButtonVisible": true,
+      "townPanelVisible": false,
+      "phase": "after-rest-town",
+      "errors": []
+    }
+  ],
+  "errors": []
+}
