@@ -1,0 +1,1233 @@
+{
+  "startedAt": "2026-12-24T17:12:58.491Z",
+  "scenes": {
+    "sera_healer": {
+      "id": "npc-sera-healer",
+      "hour": 9,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        38,
+        17
+      ],
+      "heroPos": [
+        38.5,
+        17.5
+      ],
+      "snapshot": {
+        "id": "npc-sera-healer",
+        "name": "Chief Healer Sera",
+        "x": 38.84,
+        "y": 14.5,
+        "tile": [
+          38,
+          14
+        ],
+        "phase": "morning",
+        "activity": "mix-poultices",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "field-oakhaven-surgeon",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        38.5,
+        13
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-sera-healer",
+        "name": "Chief Healer Sera",
+        "x": 38,
+        "y": 14,
+        "text": "npc.sera"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-sera-healer",
+          "name": "Chief Healer Sera",
+          "x": 38,
+          "y": 14,
+          "text": "npc.sera"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-sera-healer.png"
+    },
+    "oakhaven_surgeon": {
+      "id": "field-oakhaven-surgeon",
+      "hour": 9,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        38,
+        17
+      ],
+      "heroPos": [
+        38.5,
+        17.5
+      ],
+      "snapshot": {
+        "id": "field-oakhaven-surgeon",
+        "name": "Apothecary Linn",
+        "x": 38.16,
+        "y": 14.5,
+        "tile": [
+          38,
+          14
+        ],
+        "phase": "morning",
+        "activity": "grind-herbs",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "npc-sera-healer",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        38.5,
+        13
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-oakhaven-surgeon",
+        "name": "Apothecary Linn",
+        "x": 38,
+        "y": 13,
+        "text": "npc.oakhaven_surgeon"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-oakhaven-surgeon",
+          "name": "Apothecary Linn",
+          "x": 38,
+          "y": 13,
+          "text": "npc.oakhaven_surgeon"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-oakhaven-surgeon.png"
+    },
+    "pip_mudlark": {
+      "id": "npc-pip-mudlark",
+      "hour": 9,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        35,
+        38
+      ],
+      "heroPos": [
+        35.5,
+        38.5
+      ],
+      "snapshot": {
+        "id": "npc-pip-mudlark",
+        "name": "Mudlark Pip",
+        "x": 35.84,
+        "y": 35.5,
+        "tile": [
+          35,
+          35
+        ],
+        "phase": "morning",
+        "activity": "open-the-stall",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-salt-raker",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        35.5,
+        34
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-pip-mudlark",
+        "name": "Mudlark Pip",
+        "x": 35,
+        "y": 34,
+        "text": "npc.pip"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-pip-mudlark",
+          "name": "Mudlark Pip",
+          "x": 35,
+          "y": 34,
+          "text": "npc.pip"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-pip-mudlark.png"
+    },
+    "mara_captain": {
+      "id": "npc-mara-captain",
+      "hour": 9,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        14,
+        33
+      ],
+      "heroPos": [
+        14.5,
+        33.5
+      ],
+      "snapshot": {
+        "id": "npc-mara-captain",
+        "name": "Captain Mara",
+        "x": 14.16,
+        "y": 30.5,
+        "tile": [
+          14,
+          30
+        ],
+        "phase": "morning",
+        "activity": "oil-the-blades",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-rolf-gunner",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        14.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-mara-captain",
+        "name": "Captain Mara",
+        "x": 15,
+        "y": 30,
+        "text": "npc.mara"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-mara-captain",
+          "name": "Captain Mara",
+          "x": 15,
+          "y": 30,
+          "text": "npc.mara"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-mara-captain.png"
+    },
+    "rolf_gunner": {
+      "id": "npc-rolf-gunner",
+      "hour": 9,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        14,
+        33
+      ],
+      "heroPos": [
+        14.5,
+        33.5
+      ],
+      "snapshot": {
+        "id": "npc-rolf-gunner",
+        "name": "Gunner Rolf",
+        "x": 14.84,
+        "y": 30.5,
+        "tile": [
+          14,
+          30
+        ],
+        "phase": "morning",
+        "activity": "walk-the-wall",
+        "anim": "attack",
+        "moving": false,
+        "talkWith": "npc-mara-captain",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        14.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-rolf-gunner",
+        "name": "Gunner Rolf",
+        "x": 16,
+        "y": 12,
+        "text": "npc.rolf"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-rolf-gunner",
+          "name": "Gunner Rolf",
+          "x": 16,
+          "y": 12,
+          "text": "npc.rolf"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-rolf-gunner.png"
+    },
+    "tobb_sapper": {
+      "id": "npc-tobb-sapper",
+      "hour": 9,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        26,
+        19
+      ],
+      "heroPos": [
+        26.5,
+        19.5
+      ],
+      "snapshot": {
+        "id": "npc-tobb-sapper",
+        "name": "Sapper Tobb",
+        "x": 26.16,
+        "y": 16.5,
+        "tile": [
+          26,
+          16
+        ],
+        "phase": "morning",
+        "activity": "walk-the-wall",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-wellwright-maren",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        26.5,
+        15
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-tobb-sapper",
+        "name": "Sapper Tobb",
+        "x": 30,
+        "y": 30,
+        "text": "npc.tobb"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-tobb-sapper",
+          "name": "Sapper Tobb",
+          "x": 30,
+          "y": 30,
+          "text": "npc.tobb"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-tobb-sapper.png"
+    },
+    "aldric_bailiff": {
+      "id": "npc-aldric-bailiff",
+      "hour": 12,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        20,
+        16
+      ],
+      "heroPos": [
+        20.5,
+        16.5
+      ],
+      "snapshot": {
+        "id": "npc-aldric-bailiff",
+        "name": "Bailiff Aldric",
+        "x": 22.16,
+        "y": 13.5,
+        "tile": [
+          22,
+          13
+        ],
+        "phase": "midday",
+        "activity": "check-the-watch",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-elowen-scholar",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        22.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-aldric-bailiff",
+        "name": "Bailiff Aldric",
+        "x": 32,
+        "y": 13,
+        "text": "npc.aldric"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-aldric-bailiff",
+          "name": "Bailiff Aldric",
+          "x": 32,
+          "y": 13,
+          "text": "npc.aldric"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-aldric-bailiff.png"
+    },
+    "wellwright_maren": {
+      "id": "npc-wellwright-maren",
+      "hour": 12,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        26,
+        19
+      ],
+      "heroPos": [
+        26.5,
+        19.5
+      ],
+      "snapshot": {
+        "id": "npc-wellwright-maren",
+        "name": "Wellwright Maren",
+        "x": 26.5,
+        "y": 16.5,
+        "tile": [
+          26,
+          16
+        ],
+        "phase": "midday",
+        "activity": "greet-travellers",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        26.5,
+        15
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-wellwright-maren",
+        "name": "Wellwright Maren",
+        "x": 26,
+        "y": 16,
+        "text": "npc.wellwright"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-wellwright-maren",
+          "name": "Wellwright Maren",
+          "x": 26,
+          "y": 16,
+          "text": "npc.wellwright"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-wellwright-maren.png"
+    },
+    "venn_pilot": {
+      "id": "npc-venn-pilot",
+      "hour": 12,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        24,
+        30
+      ],
+      "heroPos": [
+        24.5,
+        30.5
+      ],
+      "snapshot": {
+        "id": "npc-venn-pilot",
+        "name": "Pilot Venn",
+        "x": 26.84,
+        "y": 33.5,
+        "tile": [
+          26,
+          33
+        ],
+        "phase": "midday",
+        "activity": "collate-notes",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-orin-artificer",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        26.5,
+        32
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-venn-pilot",
+        "name": "Pilot Venn",
+        "x": 26,
+        "y": 33,
+        "text": "npc.venn"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-venn-pilot",
+          "name": "Pilot Venn",
+          "x": 26,
+          "y": 33,
+          "text": "npc.venn"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-venn-pilot.png"
+    },
+    "orin_artificer": {
+      "id": "npc-orin-artificer",
+      "hour": 12,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        24,
+        30
+      ],
+      "heroPos": [
+        24.5,
+        30.5
+      ],
+      "snapshot": {
+        "id": "npc-orin-artificer",
+        "name": "Artificer Orin",
+        "x": 26.16,
+        "y": 33.5,
+        "tile": [
+          26,
+          33
+        ],
+        "phase": "midday",
+        "activity": "collate-notes",
+        "anim": "special",
+        "moving": false,
+        "talkWith": "npc-venn-pilot",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        26.5,
+        32
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-orin-artificer",
+        "name": "Artificer Orin",
+        "x": 26,
+        "y": 15,
+        "text": "npc.orin"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-orin-artificer",
+          "name": "Artificer Orin",
+          "x": 26,
+          "y": 15,
+          "text": "npc.orin"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-orin-artificer.png"
+    },
+    "kors_shipwright": {
+      "id": "npc-kors-shipwright",
+      "hour": 12,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        34,
+        24
+      ],
+      "heroPos": [
+        34.5,
+        24.5
+      ],
+      "snapshot": {
+        "id": "npc-kors-shipwright",
+        "name": "Iron-Wright Kors",
+        "x": 32.16,
+        "y": 27.5,
+        "tile": [
+          32,
+          27
+        ],
+        "phase": "midday",
+        "activity": "stoke-forge",
+        "anim": "attack",
+        "moving": false,
+        "talkWith": "npc-odo-shipwright",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        32.5,
+        26
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-kors-shipwright",
+        "name": "Iron-Wright Kors",
+        "x": 32,
+        "y": 26,
+        "text": "npc.kors"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-kors-shipwright",
+          "name": "Iron-Wright Kors",
+          "x": 32,
+          "y": 26,
+          "text": "npc.kors"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-kors-shipwright.png"
+    },
+    "odo_shipwright": {
+      "id": "npc-odo-shipwright",
+      "hour": 12,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        34,
+        24
+      ],
+      "heroPos": [
+        34.5,
+        24.5
+      ],
+      "snapshot": {
+        "id": "npc-odo-shipwright",
+        "name": "Shipwright Odo",
+        "x": 32.84,
+        "y": 27.5,
+        "tile": [
+          32,
+          27
+        ],
+        "phase": "midday",
+        "activity": "hammer-iron",
+        "anim": "attack",
+        "moving": false,
+        "talkWith": "npc-kors-shipwright",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        32.5,
+        26
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-odo-shipwright",
+        "name": "Shipwright Odo",
+        "x": 33,
+        "y": 27,
+        "text": "npc.odo"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-odo-shipwright",
+          "name": "Shipwright Odo",
+          "x": 33,
+          "y": 27,
+          "text": "npc.odo"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-odo-shipwright.png"
+    },
+    "elowen_scholar": {
+      "id": "npc-elowen-scholar",
+      "hour": 19,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        38,
+        18
+      ],
+      "heroPos": [
+        38.5,
+        18.5
+      ],
+      "snapshot": {
+        "id": "npc-elowen-scholar",
+        "name": "Ward-Scholar Elowen",
+        "x": 38.5,
+        "y": 15.5,
+        "tile": [
+          38,
+          15
+        ],
+        "phase": "evening",
+        "activity": "read-by-candlelight",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        370
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        38.5,
+        14.5
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-elowen-scholar",
+        "name": "Ward-Scholar Elowen",
+        "x": 22,
+        "y": 13,
+        "text": "npc.elowen"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-elowen-scholar",
+          "name": "Ward-Scholar Elowen",
+          "x": 22,
+          "y": 13,
+          "text": "npc.elowen"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-elowen-scholar.png"
+    },
+    "lyra_warden": {
+      "id": "npc-lyra-warden",
+      "hour": 15,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        32,
+        16
+      ],
+      "heroPos": [
+        32.5,
+        16.5
+      ],
+      "snapshot": {
+        "id": "npc-lyra-warden",
+        "name": "Gate Warden Lyra",
+        "x": 32.84,
+        "y": 13.5,
+        "tile": [
+          32,
+          13
+        ],
+        "phase": "afternoon",
+        "activity": "check-the-watch",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-corin-scout",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        32.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-lyra-warden",
+        "name": "Gate Warden Lyra",
+        "x": 32,
+        "y": 12,
+        "text": "npc.lyra"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-lyra-warden",
+          "name": "Gate Warden Lyra",
+          "x": 32,
+          "y": 12,
+          "text": "npc.lyra"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-lyra-warden.png"
+    },
+    "corin_scout": {
+      "id": "npc-corin-scout",
+      "hour": 15,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        32,
+        16
+      ],
+      "heroPos": [
+        32.5,
+        16.5
+      ],
+      "snapshot": {
+        "id": "npc-corin-scout",
+        "name": "Scout Corin",
+        "x": 32.16,
+        "y": 13.5,
+        "tile": [
+          32,
+          13
+        ],
+        "phase": "afternoon",
+        "activity": "check-the-watch",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-lyra-warden",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        32.5,
+        12
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-corin-scout",
+        "name": "Scout Corin",
+        "x": 33,
+        "y": 28,
+        "text": "npc.corin"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-corin-scout",
+          "name": "Scout Corin",
+          "x": 33,
+          "y": 28,
+          "text": "npc.corin"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-corin-scout.png"
+    },
+    "riverlock_keeper": {
+      "id": "field-riverlock-keeper",
+      "hour": 15,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        32,
+        33
+      ],
+      "heroPos": [
+        32.5,
+        33.5
+      ],
+      "snapshot": {
+        "id": "field-riverlock-keeper",
+        "name": "Lock-Keeper Orin",
+        "x": 30.16,
+        "y": 30.5,
+        "tile": [
+          30,
+          30
+        ],
+        "phase": "afternoon",
+        "activity": "sweep-the-steps",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "npc-tobb-sapper",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        30.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-riverlock-keeper",
+        "name": "Lock-Keeper Orin",
+        "x": 30,
+        "y": 29,
+        "text": "npc.riverlock"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-riverlock-keeper",
+          "name": "Lock-Keeper Orin",
+          "x": 30,
+          "y": 29,
+          "text": "npc.riverlock"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-riverlock-keeper.png"
+    },
+    "harbor_firewarden": {
+      "id": "field-harbor-firewarden",
+      "hour": 15,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        14,
+        33
+      ],
+      "heroPos": [
+        14.5,
+        33.5
+      ],
+      "snapshot": {
+        "id": "field-harbor-firewarden",
+        "name": "Fire-Warden Cole",
+        "x": 14.16,
+        "y": 30.5,
+        "tile": [
+          14,
+          30
+        ],
+        "phase": "afternoon",
+        "activity": "drill-with-the-levy",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-harbor-pilot",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        607,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        14.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-harbor-firewarden",
+        "name": "Fire-Warden Cole",
+        "x": 15,
+        "y": 29,
+        "text": "npc.harbor_firewarden"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-harbor-firewarden",
+          "name": "Fire-Warden Cole",
+          "x": 15,
+          "y": 29,
+          "text": "npc.harbor_firewarden"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-harbor-firewarden.png"
+    },
+    "harbor_pilot": {
+      "id": "field-harbor-pilot",
+      "hour": 15,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        14,
+        33
+      ],
+      "heroPos": [
+        14.5,
+        33.5
+      ],
+      "snapshot": {
+        "id": "field-harbor-pilot",
+        "name": "Pilot Maren",
+        "x": 14.84,
+        "y": 30.5,
+        "tile": [
+          14,
+          30
+        ],
+        "phase": "afternoon",
+        "activity": "check-the-instruments",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": "field-harbor-firewarden",
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        673,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        14.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-harbor-pilot",
+        "name": "Pilot Maren",
+        "x": 39,
+        "y": 15,
+        "text": "npc.harbor_pilot"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-harbor-pilot",
+          "name": "Pilot Maren",
+          "x": 39,
+          "y": 15,
+          "text": "npc.harbor_pilot"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-harbor-pilot.png"
+    },
+    "salt_corporal": {
+      "id": "field-salt-corporal",
+      "hour": 15,
+      "found": true,
+      "quiet": true,
+      "heroTile": [
+        14,
+        33
+      ],
+      "heroPos": [
+        14.5,
+        33.5
+      ],
+      "snapshot": {
+        "id": "field-salt-corporal",
+        "name": "Corporal Brenn",
+        "x": 14.5,
+        "y": 30.5,
+        "tile": [
+          14,
+          30
+        ],
+        "phase": "afternoon",
+        "activity": "check-the-watch",
+        "anim": "idle",
+        "moving": false,
+        "talkWith": null,
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        418
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        14.5,
+        29
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "field-salt-corporal",
+        "name": "Corporal Brenn",
+        "x": 13,
+        "y": 30,
+        "text": "npc.salt_corporal"
+      },
+      "recordAtTile": [
+        {
+          "id": "field-salt-corporal",
+          "name": "Corporal Brenn",
+          "x": 13,
+          "y": 30,
+          "text": "npc.salt_corporal"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-salt-corporal.png"
+    },
+    "toren_master": {
+      "id": "npc-toren-master",
+      "hour": 22,
+      "walkTransition": true,
+      "quiet": true,
+      "heroTile": [
+        17,
+        23
+      ],
+      "heroPos": [
+        17.5,
+        23.5
+      ],
+      "found": true,
+      "snapshot": {
+        "id": "npc-toren-master",
+        "name": "Master-at-Arms Toren",
+        "x": 17.5,
+        "y": 20.9,
+        "tile": [
+          17,
+          20
+        ],
+        "phase": "night",
+        "activity": "rest-by-the-hearth",
+        "anim": "walk",
+        "moving": true,
+        "talkWith": null,
+        "bubble": null,
+        "routine": true
+      },
+      "screenCoords": [
+        640,
+        360
+      ],
+      "onScreen": true,
+      "frameCenter": [
+        17.5,
+        20
+      ],
+      "zoom": 3,
+      "pxPerTile": 96,
+      "mapRecord": {
+        "id": "npc-toren-master",
+        "name": "Master-at-Arms Toren",
+        "x": 18,
+        "y": 27,
+        "text": "npc.toren"
+      },
+      "recordAtTile": [
+        {
+          "id": "npc-toren-master",
+          "name": "Master-at-Arms Toren",
+          "x": 18,
+          "y": 27,
+          "text": "npc.toren"
+        }
+      ],
+      "drawnBubbles": [],
+      "shot": "npc-spawn-oakhaven-toren-master.png"
+    }
+  },
+  "errors": {
+    "page": [],
+    "console": []
+  },
+  "shots": [
+    "npc-spawn-oakhaven-sera-healer.png",
+    "npc-spawn-oakhaven-oakhaven-surgeon.png",
+    "npc-spawn-oakhaven-pip-mudlark.png",
+    "npc-spawn-oakhaven-mara-captain.png",
+    "npc-spawn-oakhaven-rolf-gunner.png",
+    "npc-spawn-oakhaven-tobb-sapper.png",
+    "npc-spawn-oakhaven-aldric-bailiff.png",
+    "npc-spawn-oakhaven-wellwright-maren.png",
+    "npc-spawn-oakhaven-venn-pilot.png",
+    "npc-spawn-oakhaven-orin-artificer.png",
+    "npc-spawn-oakhaven-kors-shipwright.png",
+    "npc-spawn-oakhaven-odo-shipwright.png",
+    "npc-spawn-oakhaven-elowen-scholar.png",
+    "npc-spawn-oakhaven-lyra-warden.png",
+    "npc-spawn-oakhaven-corin-scout.png",
+    "npc-spawn-oakhaven-riverlock-keeper.png",
+    "npc-spawn-oakhaven-harbor-firewarden.png",
+    "npc-spawn-oakhaven-harbor-pilot.png",
+    "npc-spawn-oakhaven-salt-corporal.png",
+    "npc-spawn-oakhaven-toren-master.png"
+  ],
+  "finishedAt": "2026-12-24T17:17:20.448Z"
+}
