@@ -79,6 +79,9 @@ export const START_WEAPONS: readonly (readonly string[])[] = [
   ["Ash Shortbow", "Flint Stiletto"], // Archer
   ["Oak Staff", "Willow Wand"], // Necromancer
 ];
+/** Tier 1 starter gear worn by every new hero (all classes); both have painted layers on all 8 bodies. */
+export const START_ARMOR = "Padded Jerkin";
+export const START_BOOTS = "Sandals";
 /** A new hero always carries exactly this many healing and mana draughts, on every difficulty. */
 export const START_DRAUGHTS = 3;
 const BASE_ATTR: readonly (readonly number[])[] = [
@@ -706,13 +709,16 @@ export function startState(
     skillPoints: 0,
     skillCd: {},
   };
-  // New heroes start with a weapon only: no armour, 0 gold, and the same belt on every difficulty.
+  // New heroes start with a weapon + starter tunic + boots (tier 1, painted paperdoll layers on
+  // every body), 0 gold, and the same belt on every difficulty.
   const pool = START_WEAPONS[cls] ?? START_WEAPONS[0];
   const pick =
     pool.length > 1 && roll
       ? Math.max(0, Math.min(pool.length - 1, roll(pool.length)))
       : 0;
   h.eq[Slot.Weapon] = itemId(pool[pick]);
+  h.eq[Slot.Armor] = itemId(START_ARMOR);
+  h.eq[Slot.Boots] = itemId(START_BOOTS);
   h.inv.push({ item: itemId("Healing Draught"), n: START_DRAUGHTS });
   h.inv.push({ item: itemId("Mana Draught"), n: START_DRAUGHTS });
   return h;

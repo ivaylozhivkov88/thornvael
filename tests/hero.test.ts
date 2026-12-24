@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameMap } from '../src/map';
 import { Kind, M, MODN, POOLS } from '../src/sim/combat';
-import { INV_MAX, Why, addItem, createHero, derive, equipmentStamp, skillNeed, weightOf, capacityOf, START_WEAPONS, type EquipmentAction, type HeroCommand, type HeroState } from '../src/sim/hero';
+import { INV_MAX, Why, addItem, createHero, derive, equipmentStamp, skillNeed, weightOf, capacityOf, START_ARMOR, START_BOOTS, START_WEAPONS, type EquipmentAction, type HeroCommand, type HeroState } from '../src/sim/hero';
 import { Cls, ITEMS, Ik, LOOT_RULES, Slot, itemId, rollLoot } from '../src/sim/items';
 import { SPELLS } from '../src/sim/spelldata';
 import { FP, Sim, replay, type Command } from '../src/sim/sim';
@@ -94,7 +94,8 @@ describe('hero creation', () => {
         ['Healing Draught', 3],
         ['Mana Draught', 3],
       ]);
-      expect(sim.hero!.eq[Slot.Armor]).toBe(-1);
+      expect(sim.hero!.eq[Slot.Armor]).toBe(itemId(START_ARMOR));
+      expect(sim.hero!.eq[Slot.Boots]).toBe(itemId(START_BOOTS));
     }
   });
 });
@@ -125,7 +126,7 @@ describe('equipment', () => {
     const w = world(Cls.Warrior);
     give(w, 'Plate Armor');
     cmd(w, { type: 'hero', op: 'equip', item: itemId('Plate Armor') }); // needs Body 14, warrior has 8
-    expect(w.hero!.eq[Slot.Armor]).toBe(-1);
+    expect(w.hero!.eq[Slot.Armor]).toBe(itemId(START_ARMOR));
   });
   it('gear bonuses to attributes raise hit points', () => {
     const sim = world(Cls.Warrior);
@@ -445,15 +446,20 @@ describe('determinism', () => {
 });
 
 describe('starting kit', () => {
-  it('every class and sex starts with 0 gold, one weapon and 3+3 draughts', () => {
+  it('every class and sex starts with 0 gold, one weapon, starter tunic + boots and 3+3 draughts', () => {
     for (let cls = 0; cls < 4; cls++) {
       for (const female of [false, true]) {
         const sim = world(cls, 1, [], 5, female);
         const h = sim.hero!;
         expect(sim.cb.gold[0]).toBe(0);
-        expect(h.eq.filter((id) => id >= 0)).toHaveLength(1);
+        expect(h.eq.filter((id) => id >= 0)).toHaveLength(3);
         expect(h.eq[Slot.Weapon]).toBeGreaterThanOrEqual(0);
-        expect(h.eq[Slot.Armor]).toBe(-1);
+        expect(h.eq[Slot.Armor]).toBe(itemId(START_ARMOR));
+        expect(h.eq[Slot.Boots]).toBe(itemId(START_BOOTS));
+        expect(h.eq[Slot.Helm]).toBe(-1);
+        expect(h.eq[Slot.Shield]).toBe(-1);
+        expect(h.eq[Slot.Ring]).toBe(-1);
+        expect(h.eq[Slot.Amulet]).toBe(-1);
         expect(h.inv.map((s) => [ITEMS[s.item].name, s.n])).toEqual([
           ['Healing Draught', 3],
           ['Mana Draught', 3],

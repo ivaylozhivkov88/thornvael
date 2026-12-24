@@ -1,0 +1,250 @@
+{
+  "base": "http://localhost:5303/thornvael/",
+  "shots": [
+    {
+      "tag": "warrior",
+      "view": "shop",
+      "path": "docs/screenshots/paperdoll-a-shop-warrior.png",
+      "url": "http://localhost:5303/thornvael/?mission=market&campaign=town-thornwick&hero=warrior,m,medium&playtest=1&time=12",
+      "tap": {
+        "hit": true,
+        "centre": [
+          16,
+          9
+        ],
+        "town": "Thornwick Market"
+      },
+      "eq": [
+        92,
+        -1,
+        -1,
+        19,
+        25,
+        -1,
+        -1
+      ],
+      "hero": {
+        "cls": 0,
+        "female": false
+      },
+      "gold": 300,
+      "layers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/m/shoes-peasant--fit.png"
+        },
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant.png"
+        },
+        {
+          "slot": "0",
+          "src": "/thornvael/townart/doll-anchored/m/melee-spiked_club_v2--fit.png"
+        }
+      ],
+      "armorLayers": [
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant.png"
+        }
+      ],
+      "bootsLayers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/m/shoes-peasant--fit.png"
+        }
+      ],
+      "rootFound": true,
+      "names": [
+        "Spiked Cudgel",
+        null,
+        null,
+        "Padded Jerkin",
+        "Sandals",
+        null,
+        null
+      ],
+      "errors": []
+    },
+    {
+      "tag": "warrior",
+      "view": "inventory",
+      "path": "docs/screenshots/paperdoll-a-inventory-warrior.png",
+      "url": "http://localhost:5303/thornvael/?mission=market&campaign=town-thornwick&hero=warrior,m,medium&playtest=1&time=12",
+      "eq": [
+        92,
+        -1,
+        -1,
+        19,
+        25,
+        -1,
+        -1
+      ],
+      "hero": {
+        "cls": 0,
+        "female": false
+      },
+      "gold": 300,
+      "layers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/m/shoes-peasant--fit.png"
+        },
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant.png"
+        },
+        {
+          "slot": "0",
+          "src": "/thornvael/townart/doll-anchored/m/melee-spiked_club_v2--fit.png"
+        }
+      ],
+      "armorLayers": [
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/m/armor--leather-heavy--leg-shoes-peasant.png"
+        }
+      ],
+      "bootsLayers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/m/shoes-peasant--fit.png"
+        }
+      ],
+      "rootFound": true,
+      "names": [
+        "Spiked Cudgel",
+        null,
+        null,
+        "Padded Jerkin",
+        "Sandals",
+        null,
+        null
+      ],
+      "errors": []
+    },
+    {
+      "tag": "mage",
+      "view": "shop",
+      "path": "docs/screenshots/paperdoll-a-shop-mage.png",
+      "url": "http://localhost:5303/thornvael/?mission=market&campaign=town-thornwick&hero=mage,f,medium&playtest=1&time=12",
+      "tap": {
+        "hit": true,
+        "centre": [
+          16,
+          9
+        ],
+        "town": "Thornwick Market"
+      },
+      "eq": [
+        5,
+        -1,
+        -1,
+        19,
+        25,
+        -1,
+        -1
+      ],
+      "hero": {
+        "cls": 1,
+        "female": true
+      },
+      "gold": 300,
+      "layers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/f/shoes-peasant--fit.png"
+        },
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant.png"
+        },
+        {
+          "slot": "0",
+          "src": "/thornvael/townart/doll-anchored/f/staff-book.png--fit.png"
+        }
+      ],
+      "armorLayers": [
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant.png"
+        }
+      ],
+      "bootsLayers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/f/shoes-peasant--fit.png"
+        }
+      ],
+      "rootFound": true,
+      "names": [
+        "Oak Staff",
+        null,
+        null,
+        "Padded Jerkin",
+        "Sandals",
+        null,
+        null
+      ],
+      "errors": []
+    },
+    {
+      "tag": "mage",
+      "view": "inventory",
+      "path": "docs/screenshots/paperdoll-a-inventory-mage.png",
+      "url": "http://localhost:5303/thornvael/?mission=market&campaign=town-thornwick&hero=mage,f,medium&playtest=1&time=12",
+      "eq": [
+        5,
+        -1,
+        -1,
+        19,
+        25,
+        -1,
+        -1
+      ],
+      "hero": {
+        "cls": 1,
+        "female": true
+      },
+      "gold": 300,
+      "layers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/f/shoes-peasant--fit.png"
+        },
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant.png"
+        },
+        {
+          "slot": "0",
+          "src": "/thornvael/townart/doll-anchored/f/staff-book.png--fit.png"
+        }
+      ],
+      "armorLayers": [
+        {
+          "slot": "3",
+          "src": "/thornvael/townart/doll-anchored/f/armor--leather-heavy--leg-shoes-peasant.png"
+        }
+      ],
+      "bootsLayers": [
+        {
+          "slot": "4",
+          "src": "/thornvael/townart/doll-anchored/f/shoes-peasant--fit.png"
+        }
+      ],
+      "rootFound": true,
+      "names": [
+        "Oak Staff",
+        null,
+        null,
+        "Padded Jerkin",
+        "Sandals",
+        null,
+        null
+      ],
+      "errors": []
+    }
+  ],
+  "errors": []
+}
