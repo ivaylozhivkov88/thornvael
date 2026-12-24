@@ -38,8 +38,8 @@
 
 ## 5. CI / Deploy
 
-- Commit `8aede28a` (декодиране + provenance + manifest): CI/Deploy номерата се попълват след push.
-- Последен потвърден зелен чифт преди този push: **`f75f7a3f`** — CI `51456300624` success + Deploy `51456300833` success (00:44 Sofia 24.12).
+- **`ff72a9ad`** (2 комита: `8aede28a` декодиране + provenance + manifest, `ff72a9ad` доклад/статус/STATE/TASKS): **CI `51546911079` success + Deploy `51546910907` success** (24.12 ~11:20 Sofia).
+- Предишен зелен чифт: **`f75f7a3f`** — CI `51456300624` success + Deploy `51456300833` success (00:44 Sofia 24.12).
 
 ## 6. Несъответствия между блоковете (paket18-064 §3) — за решение от Ивайло, НЕ са решавани
 
