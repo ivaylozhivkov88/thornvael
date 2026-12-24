@@ -72383,6 +72383,198 @@
       "license": "own",
       "source": "Playwright Chrome headless production preview (tools/paket20-c1-live.mjs)",
       "note": "Paket 20 Claim 1 In-game live screenshot (production build, Chrome headless 1280x720, zoom 3): heroine-walk-w.png"
+    },
+    {
+      "path": "public/art/paket20/hero-armor-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero armor-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/hero-armor-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero armor-run layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/hero-sword-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero sword-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/hero-sword-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero sword-run layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/hero-sword-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero sword-attack layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/hero-shield-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero shield-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/hero-shield-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 hero shield-run layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-armor-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine armor-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-armor-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine armor-run layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-sword-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine sword-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-sword-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine sword-run layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-sword-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine sword-attack layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-shield-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine shield-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "public/art/paket20/heroine-shield-run.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c2-build.mjs",
+      "note": "Paket 20 heroine shield-run layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-attack-composite.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-attack-composite.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-attack.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-run-composite.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-run-composite.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-walk-composite.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-walk-composite.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-walk-e.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-walk-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-walk-n.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-walk-n.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-walk-s.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-walk-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-walk-se.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-walk-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-hero-walk-w.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): hero-walk-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-attack-composite.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-attack-composite.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-attack.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-run-composite.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-run-composite.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-walk-composite.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-composite.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-walk-e.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-walk-n.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-n.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-walk-s.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-walk-se.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c2-heroine-walk-w.png",
+      "license": "own",
+      "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
+      "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-w.png"
     }
   ],
   "townart/portrait-necromancer.png": {
