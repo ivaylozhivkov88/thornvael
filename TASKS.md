@@ -4,23 +4,23 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-24 22:20 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-24 23:05 Sofia (DeepSeek)
 
-За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `4b0688fb`** (Muse docs — решение на Ивайло); CI `51656931671` success, Deploy `51656931638` в ход. Зелени чифтове днес: `e0e6520f` (Claim 1 Voss; CI `51648670415` + Deploy `51648670367`), `63c3c379` (CI `51641941992` + Deploy `51641942163`), `1b0907b9` (CI `51633485865` + Deploy `51633485910`), `06a52e92`, `d18d5303`, `8f5a3e8d`, `436ad09e`, `4a6eef87`, `e0ad6ed8`, `82cedf5c`, `15fa6f6c`, `91fc6596`, `21b45758`, `46f0b9e4`, `c556c652`, `ff72a9ad`, `f75f7a3f`.
+За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `37ab071a`** (z-order fix + sync) — **ЗЕЛЕН**: CI `51662613909` + Deploy `51662613910`. Зелени чифтове днес: `37ab071a`, `e0e6520f` (Claim 1; CI `51648670415` + Deploy `51648670367`), `4b0688fb` (CI `51656931671` + Deploy `51656931638`), `63c3c379`, `1b0907b9`, `06a52e92`, `d18d5303`, `8f5a3e8d`, `436ad09e`, `4a6eef87`, `e0ad6ed8`, `82cedf5c`, `15fa6f6c`, `91fc6596`, `21b45758`, `46f0b9e4`, `c556c652`, `ff72a9ad`, `f75f7a3f`.
 
 | Задача | Собственик | Текущ статус |
 |---|---|---|
 | Paket 18 Claim 1–3 | DeepSeek | **DONE — ЗЕЛЕНИ** `46f0b9e4`, `21b45758`, `15fa6f6c` |
 | Paperdoll фикс вариант A | DeepSeek | **DONE — ЗЕЛЕНО** `82cedf5c` (CI `51588081143` + Deploy `51588081181`) |
 | Бойна плавност по еталон D2 | DeepSeek | **DONE — ЗЕЛЕНО** `4a6eef87` (CI `51602344076` + Deploy `51602344190`) |
-| NPC spawn пакет (37 NPC) | DeepSeek | **DONE — ЗЕЛЕН** (Thornwick `d18d5303`; Oakhaven `1b0907b9`; Highcrest `63c3c379`); 37/37, 0 BLOCKED; **решение на Ивайло 21:52: 15-те полеви остават в хъбовете** (затворено) |
-| Z-order поправка на NPC имената (одобрена от Ивайло 21:52) | DeepSeek | **DONE — качена, чака зелен чифт** (`65828c4e` върху `4b0688fb`): `src/render.ts` `setMarks` `addChildAt(layer, 2)` → `addChild(layer)` (+ коментар), нищо друго; guard `tests/zorder-marks-labels.test.ts` 2 теста; 11 обновени PNG-та (9 целеви + 2 контролни) — имената вече четливи; `docs/ZORDER-MARKS-LABELS.md`; `check:repo` 17065; biome lint 0 errors |
-| Paket 19 Claim 0 — SHA 219/219 + keying pipeline + таблица 140 листа | DeepSeek | **DONE — ЗЕЛЕН** `8f5a3e8d` (CI `51612768297` + Deploy `51612768316`) |
-| Paket 19 Claim 1 — Matriarch Voss пренормализация + в играта | DeepSeek | **DONE — ЗЕЛЕН** `e0e6520f` (CI `51648670415` + Deploy `51648670367`): базова линия 397, размах walk 44→0, attack 54→2, death 31→0, hurt 30→0; 4 alpha WebP < 3 MiB; `paket19-voss.ts` + `paket12-anim.ts` за `paket12-010`; guard; 6 in-game скрийншота; `docs/PAKET19-CLAIM1.md` |
-| Paket 19 Claim 2–5 (герой мъж+жена 001–008; босове 009–020; врагове+наемници 021–044; idle 048 + финален) | DeepSeek | **СЛЕДВАТ по реда** — Claim 2 е тежка задача; **дневен мек таван надхвърлен (3.15% > 2.95%)** → чака 00:05 Sofia 25.12 (автоматизация) или изрично „давай“ от Ивайло |
+| NPC spawn пакет (37 NPC) | DeepSeek | **DONE — ЗЕЛЕН**: Thornwick `d18d5303` (CI `51618628940` + Deploy `51618629079`); Oakhaven `1b0907b9` (CI `51633485865` + Deploy `51633485910`); Highcrest `63c3c379` (CI `51641941992` + Deploy `51641942163`); 37/37, 0 BLOCKED; решение на Ивайло 21:52: 15-те полеви остават в хъбовете |
+| Z-order поправка на NPC имената | DeepSeek | **DONE — ЗЕЛЕНА** `37ab071a` (CI `51662613909` + Deploy `51662613910`): `src/render.ts` `setMarks` само 1 ред (+ коментар); guard `tests/zorder-marks-labels.test.ts`; 11 обновени PNG-та (9 целеви + 2 контролни) — имената четливи; `docs/ZORDER-MARKS-LABELS.md` |
+| Paket 19 Claim 0 | DeepSeek | **DONE — ЗЕЛЕН** `8f5a3e8d` (CI `51612768297` + Deploy `51612768316`) |
+| Paket 19 Claim 1 — Matriarch Voss | DeepSeek | **DONE — ЗЕЛЕН** `e0e6520f` (CI `51648670415` + Deploy `51648670367`): базова линия 397, размах walk 44→0, attack 54→2, death 31→0, hurt 30→0; 4 alpha WebP < 3 MiB; `paket19-voss.ts` + `paket12-anim.ts` за `paket12-010`; guard; 6 in-game скрийншота; `docs/PAKET19-CLAIM1.md` |
+| Paket 19 Claim 2–5 (герой мъж+жена 001–008; босове 009–020; врагове+наемници 021–044; idle 048 + финален) | DeepSeek | **СЛЕДВАТ по реда** — Claim 2 е тежка задача; **дневен мек таван надхвърлен (3.19% > 2.95%)** → насрочена автоматизация **00:05 Sofia 25.12** или изрично „давай“ от Ивайло |
 | Paket 18 остатък / paket13 50–52/57–60 / paket15/16 / Q10/VEL / P0 блокери | — | чакат „да“/ред; играта НЕ е player-ready |
 
-Pill 22:14 Sofia 24.12: ден 3.15% от периода (мек таван 2.95% надхвърлен, твърд 4.4%); седмица 72.45%; период pill 69.88% + ~16.4% корекция ≈ реално ~86.3% (остатък ~13.7% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
+Pill 23:05 Sofia 24.12: ден 283.8M = 3.19% от периода (мек таван 2.95% надхвърлен, твърд 4.4%); седмица 72.61%; период pill 69.92% + ~16.4% корекция ≈ реално ~86.3% (остатък ~13.7% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
 
 ## Синхронизация с общата опашка — 2026-12-24 16:00 Sofia (DeepSeek)
 
