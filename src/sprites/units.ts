@@ -10,6 +10,7 @@ import {
   DIR16_GROUND_OFFSET,
   DIR4_SECTORS,
   dir4FrameForAttackAge,
+  dir4FrameForAttackTimeline,
   dir4FrameIndex,
   dir4SectorForDir16Sector,
   dir16SectorForSimDir,
@@ -876,7 +877,7 @@ export class UnitSprite extends Container {
         const rowIndex = Math.floor((((sector % 16) + 16) % 16) / 4) % 4;
         const dir4 = DIR4_SECTORS[rowIndex]!;
         const anim = baseEntry.def.anim ?? this.heroBodyAnim ?? 'walk';
-        const frameNo = heroBodyFrame(anim, pose?.age ?? 0, tick, haste);
+        const frameNo = heroBodyFrame(anim, pose?.age ?? 0, tick, haste, pose?.walkDist);
         const frameIndex = rowIndex * 4 + (frameNo - 1);
         const frame = baseAtlas.frame(frameIndex);
         const refMeta = baseAtlas.frame(rowIndex * 4).meta as Dir4FrameMeta;
@@ -915,7 +916,11 @@ export class UnitSprite extends Container {
         }
         this.hero16Frame = `${baseEntry.setId}/${baseEntry.sex}/${framePart}`;
       } else {
-        const attack4Frame = pose ? dir4FrameForAttackAge(pose.age) : 1;
+        const attack4Frame = pose
+          ? pose.attackPhase
+            ? dir4FrameForAttackTimeline(pose.age, pose.attackPhase)
+            : dir4FrameForAttackAge(pose.age)
+          : 1;
         const attackStack = this.hero16Layers.some((l) => l.def.slot === 'weapon-attack' || l.def.slot === 'weapon-attack-4dir');
         let frameLabel = '';
         let attackFrameLabel = '';

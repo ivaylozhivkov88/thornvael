@@ -33,10 +33,14 @@ export { renderVanguardAura, renderUnitAuras };
  * wait out the freeze.
  */
 export const HIT_STOP = {
-  /** Critical hit (render.ts attack hit + crit damage number): ~5 frames @60fps. */
+  /** Maximum crit frame at the upper end: 30-85 ms, never longer than 85 ms. */
   critMs: 85,
   /** Heavy non-crit flinch hit: ~3.3 frames @60fps. */
   heavyMs: 55,
+  /** Light/normal landed hit: ~2 frames @60fps. */
+  hitMs: 35,
+  /** Lethal blow (non-crit): crisp weight, still shorter than a crit. */
+  killMs: 70,
   /** Crit floater fallback when it is the only trigger (e.g. HUD floater). */
   critFloaterMs: 45,
   /** Boss death cinematic micro-freeze. */
@@ -47,11 +51,13 @@ export const HIT_STOP = {
   maxMs: 85,
 } as const;
 
-export type HitStopKind = 'crit' | 'heavy' | 'critFloater' | 'bossDeath';
+export type HitStopKind = 'hit' | 'heavy' | 'crit' | 'kill' | 'critFloater' | 'bossDeath';
 
 const HIT_STOP_RAW_MS: Readonly<Record<HitStopKind, number>> = {
-  crit: HIT_STOP.critMs,
+  hit: HIT_STOP.hitMs,
   heavy: HIT_STOP.heavyMs,
+  crit: HIT_STOP.critMs,
+  kill: HIT_STOP.killMs,
   critFloater: HIT_STOP.critFloaterMs,
   bossDeath: HIT_STOP.bossDeathMs,
 };

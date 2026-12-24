@@ -13,6 +13,11 @@
  * S, SSE, SE, ESE, E, ENE, NE, NNE, N, NNW, NW, WNW, W, WSW, SW, SSW.
  * On screen (+y down) sector `k` faces `90deg - k * 22.5deg` (0 = east).
  */
+import {
+  dir4AttackTimelineFrame,
+  walkFrameForDistance,
+  type AttackPhase,
+} from './combat-smoothness';
 
 export const DIR16_SECTORS = [
   's', 'sse', 'se', 'ese', 'e', 'ene', 'ne', 'nne',
@@ -72,6 +77,11 @@ export function dir4SectorForSimDir(dir: number): Dir4Sector {
 /** 4-frame attack swing progression: age 0-7 ticks -> frames 1 (windup), 2 (raise), 3 (strike), 4 (follow-through). */
 export function dir4FrameForAttackAge(age: number): Dir4Frame {
   return Math.min(4, 1 + Math.floor(Math.max(0, age) / 2)) as Dir4Frame;
+}
+
+/** Impact-aligned 4-dir attack timeline from CombatAnimation poses (windup -> strike 3 -> recovery). */
+export function dir4FrameForAttackTimeline(age: number, phase?: AttackPhase): Dir4Frame {
+  return dir4AttackTimelineFrame(age, phase);
 }
 
 export function dir4FrameIndex(sector: Dir4Sector, frame: Dir4Frame | number): number {
@@ -312,14 +322,23 @@ export function heroBodyAnimFor(clip: string, moving: boolean): HeroBodyAnim | n
 }
 
 /**
- * Frame 1..4 of a body animation. Walk loops on the sim tick (run/haste = faster cycle),
- * cast/hit/block advance on clip age, death holds frame 4 (no loop).
+ * Frame 1..4 of a body animation. Walk advances by distance travelled when the
+ * pose carries it (fixed-point tiles; cadence then follows real speed), with
+ * the legacy tick cadence as fallback. Cast/hit/block advance on clip age;
+ * death holds frame 4 (no loop).
  */
-export function heroBodyFrame(anim: HeroBodyAnim, age: number, tick: number, haste = false): Dir4Frame {
+export function heroBodyFrame(
+  anim: HeroBodyAnim,
+  age: number,
+  tick: number,
+  haste = false,
+  walkDistFP?: number,
+): Dir4Frame {
   const a = Math.max(0, age);
   const t = Math.max(0, tick);
   switch (anim) {
     case 'walk':
+      if (walkDistFP !== undefined) return (walkFrameForDistance(Math.max(0, walkDistFP), 4) + 1) as Dir4Frame;
       return ((Math.floor(t / (haste ? 2 : 3)) % 4) + 1) as Dir4Frame;
     case 'cast':
       return Math.min(4, 1 + Math.floor(a / 2)) as Dir4Frame;

@@ -1,0 +1,535 @@
+{
+  "label": "before",
+  "prefix": "combat-smooth-before",
+  "url": "http://127.0.0.1:5303",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "startedAt": "2026-12-24T13:09:33.938Z",
+  "shots": [
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-impact.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-hit-reaction.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-recovery.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-move-during-recovery.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-move-after-6-ticks.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-death.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-death-mid.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-corpse.png",
+    "D:\\ROM 2 clone\\_wt-combat\\docs\\screenshots\\combat-smooth-before-corpse-after-corp-expiry.png"
+  ],
+  "errors": [],
+  "arena": {
+    "target": 12,
+    "dist": 1.854642085585518,
+    "moving": 1,
+    "tick": 159,
+    "initialTarget": 12
+  },
+  "beforeHit": {
+    "pose": {
+      "clip": "stand",
+      "frame": 0,
+      "age": 9,
+      "finished": false,
+      "unresolved": false
+    },
+    "targetPose": {
+      "clip": "stand",
+      "frame": 0,
+      "age": 169,
+      "finished": false,
+      "unresolved": false
+    }
+  },
+  "targetOffsetBefore": {
+    "visible": true,
+    "dx": 0,
+    "dy": 0,
+    "screen": [
+      671,
+      393
+    ],
+    "tile": [
+      671,
+      399
+    ]
+  },
+  "impact": {
+    "tick": 179,
+    "cd": 18,
+    "moving": 0,
+    "pose": {
+      "clip": "attack",
+      "frame": 2,
+      "age": 0,
+      "finished": false,
+      "unresolved": false
+    },
+    "targetHp": 28,
+    "targetHpBefore": 45,
+    "targetPose": {
+      "clip": "hurt",
+      "frame": 0,
+      "age": 0,
+      "finished": false,
+      "unresolved": false
+    },
+    "offset": {
+      "visible": true,
+      "dx": 1,
+      "dy": 2,
+      "screen": [
+        664,
+        390
+      ],
+      "tile": [
+        663,
+        394
+      ]
+    },
+    "targetArt": {
+      "unit": "gnoll",
+      "frame": "gnoll/hurt/12/00",
+      "colors": [
+        16777215,
+        16777215,
+        16777215,
+        16777215
+      ],
+      "requestedClip": "hurt",
+      "resolvedClip": "hurt",
+      "fallback": false,
+      "finished": false,
+      "unresolved": false,
+      "sources": 1,
+      "source": 10,
+      "filters": false,
+      "outline": false,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 1,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": false,
+        "layers": [],
+        "sector": -1,
+        "sectorName": null,
+        "frame": "",
+        "source": 0
+      }
+    },
+    "hitStop": {
+      "nowFrozen": true,
+      "hit": null,
+      "heavy": 55,
+      "crit": 85,
+      "kill": null,
+      "bossDeath": 70
+    }
+  },
+  "recovery": {
+    "tick": 181,
+    "cd": 16,
+    "moving": 0,
+    "pose": {
+      "clip": "attack",
+      "frame": 3,
+      "age": 2,
+      "finished": false,
+      "unresolved": false
+    },
+    "targetHp": 28,
+    "targetHpBefore": 28,
+    "targetPose": {
+      "clip": "hurt",
+      "frame": 0,
+      "age": 2,
+      "finished": false,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "hero-warrior-mixamo",
+      "frame": "hero-warrior-mixamo/attack/15/03",
+      "colors": [
+        16777215,
+        2450411,
+        6452882,
+        16765501
+      ],
+      "requestedClip": "attack",
+      "resolvedClip": "attack",
+      "fallback": false,
+      "finished": false,
+      "unresolved": false,
+      "sources": 1,
+      "source": 7,
+      "filters": false,
+      "outline": true,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 0,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": true,
+        "layers": [
+          {
+            "slot": "weapon",
+            "set": "claymore@attack",
+            "sex": "male",
+            "piece": false,
+            "loaded": true,
+            "sector": 1
+          }
+        ],
+        "sector": 1,
+        "sectorName": "sse",
+        "frame": "claymore@attack/male/sse",
+        "source": 222
+      }
+    }
+  },
+  "traceCount": 12,
+  "moveDuringRecoveryStart": {
+    "tick": 182,
+    "cd": 15,
+    "moving": 1,
+    "pose": {
+      "clip": "attack",
+      "frame": 3,
+      "age": 3,
+      "finished": false,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "hero-warrior-mixamo",
+      "frame": "hero-warrior-mixamo/attack/13/03",
+      "colors": [
+        16777215,
+        2450411,
+        6452882,
+        16765501
+      ],
+      "requestedClip": "attack",
+      "resolvedClip": "attack",
+      "fallback": false,
+      "finished": false,
+      "unresolved": false,
+      "sources": 1,
+      "source": 7,
+      "filters": false,
+      "outline": true,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 0,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": true,
+        "layers": [
+          {
+            "slot": "weapon",
+            "set": "claymore@attack",
+            "sex": "male",
+            "piece": false,
+            "loaded": true,
+            "sector": 3
+          }
+        ],
+        "sector": 3,
+        "sectorName": "ese",
+        "frame": "claymore@attack/male/ese",
+        "source": 222
+      }
+    },
+    "movedTiles": 0.13096136417375165,
+    "start": [
+      24.21875,
+      33.71875
+    ],
+    "now": [
+      24.1796875,
+      33.59375
+    ]
+  },
+  "moveDuringRecoveryAfter": {
+    "tick": 188,
+    "cd": 9,
+    "moving": 1,
+    "pose": {
+      "clip": "walk",
+      "frame": 2,
+      "age": 6,
+      "finished": false,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "hero-warrior-mixamo",
+      "frame": "hero-warrior-mixamo/walk/11/02",
+      "colors": [
+        16777215,
+        2450411,
+        6452882,
+        16765501
+      ],
+      "requestedClip": "walk",
+      "resolvedClip": "walk",
+      "fallback": false,
+      "finished": false,
+      "unresolved": false,
+      "sources": 1,
+      "source": 7,
+      "filters": false,
+      "outline": true,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 0,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": false,
+        "layers": [
+          {
+            "slot": "body-anim",
+            "set": "male-walk-4dir",
+            "sex": "male",
+            "piece": false,
+            "loaded": true,
+            "sector": -1
+          },
+          {
+            "slot": "weapon",
+            "set": "body-weapon-sword",
+            "sex": "male",
+            "piece": true,
+            "loaded": true,
+            "sector": -1
+          },
+          {
+            "slot": "armor",
+            "set": "armor-16",
+            "sex": "male",
+            "piece": true,
+            "loaded": true,
+            "sector": -1
+          },
+          {
+            "slot": "boots",
+            "set": "boots-16",
+            "sex": "male",
+            "piece": true,
+            "loaded": true,
+            "sector": -1
+          }
+        ],
+        "sector": -1,
+        "sectorName": null,
+        "frame": "",
+        "source": 0
+      }
+    },
+    "movedTiles": 0.9190900731157965,
+    "now": [
+      23.9375,
+      32.84375
+    ]
+  },
+  "death": {
+    "tick": 220,
+    "targetHp": 0,
+    "targetCorp": 1499,
+    "pose": {
+      "clip": "die",
+      "frame": 0,
+      "age": 0,
+      "finished": false,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "gnoll",
+      "frame": "gnoll/stand/12/01",
+      "colors": [
+        16777215,
+        15821657,
+        11120569,
+        9419907
+      ],
+      "requestedClip": "stand",
+      "resolvedClip": "stand",
+      "fallback": false,
+      "finished": false,
+      "unresolved": false,
+      "sources": 1,
+      "source": 10,
+      "filters": false,
+      "outline": false,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 1,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": false,
+        "layers": [],
+        "sector": -1,
+        "sectorName": null,
+        "frame": "",
+        "source": 0
+      }
+    },
+    "offset": {
+      "visible": true,
+      "dx": 4,
+      "dy": 7,
+      "screen": [
+        655,
+        395
+      ],
+      "tile": [
+        651,
+        394
+      ]
+    }
+  },
+  "deathMid": {
+    "tick": 226,
+    "targetCorp": 1493,
+    "pose": {
+      "clip": "die",
+      "frame": 2,
+      "age": 6,
+      "finished": false,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "gnoll",
+      "frame": "gnoll/die/12/02",
+      "colors": [
+        16777215,
+        15821657,
+        11120569,
+        9419907
+      ],
+      "requestedClip": "die",
+      "resolvedClip": "die",
+      "fallback": false,
+      "finished": false,
+      "unresolved": false,
+      "sources": 1,
+      "source": 10,
+      "filters": false,
+      "outline": false,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 1,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": false,
+        "layers": [],
+        "sector": -1,
+        "sectorName": null,
+        "frame": "",
+        "source": 0
+      }
+    },
+    "screen": [
+      647,
+      379
+    ]
+  },
+  "corpse": {
+    "tick": 236,
+    "targetCorp": 1483,
+    "pose": {
+      "clip": "die",
+      "frame": 3,
+      "age": 16,
+      "finished": true,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "gnoll",
+      "frame": "gnoll/die/12/03",
+      "colors": [
+        16777215,
+        15821657,
+        11120569,
+        9419907
+      ],
+      "requestedClip": "die",
+      "resolvedClip": "die",
+      "fallback": false,
+      "finished": true,
+      "unresolved": false,
+      "sources": 1,
+      "source": 10,
+      "filters": false,
+      "outline": false,
+      "visible": true,
+      "weaponType": "sword",
+      "armorTier": 1,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": false,
+        "layers": [],
+        "sector": -1,
+        "sectorName": null,
+        "frame": "",
+        "source": 0
+      }
+    },
+    "screen": [
+      638,
+      373
+    ]
+  },
+  "corpseAfterExpiry": {
+    "tick": 237,
+    "targetCorp": 0,
+    "pose": {
+      "clip": "die",
+      "frame": 3,
+      "age": 17,
+      "finished": true,
+      "unresolved": false
+    },
+    "art": {
+      "unit": "gnoll",
+      "frame": "gnoll/die/12/03",
+      "colors": [
+        16777215,
+        15821657,
+        11120569,
+        9419907
+      ],
+      "requestedClip": "die",
+      "resolvedClip": "die",
+      "fallback": false,
+      "finished": true,
+      "unresolved": false,
+      "sources": 1,
+      "source": 10,
+      "filters": false,
+      "outline": false,
+      "visible": false,
+      "weaponType": "sword",
+      "armorTier": 1,
+      "heroicScale": 1,
+      "helmet": null,
+      "hero16": {
+        "active": false,
+        "layers": [],
+        "sector": -1,
+        "sectorName": null,
+        "frame": "",
+        "source": 0
+      }
+    },
+    "screen": null
+  },
+  "finishedAt": "2026-12-24T13:09:44.103Z"
+}

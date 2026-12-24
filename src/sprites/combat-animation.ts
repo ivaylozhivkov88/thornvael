@@ -1,5 +1,14 @@
 import type { Sim } from '../sim/sim';
 import { KNOWN_HI, SPELLS, maskHas } from '../sim/spelldata';
+import {
+  ATTACK_TIMELINE,
+  WALK_FRAME_DISTANCE_FP,
+  attackClipFrame,
+  attackClipPhase,
+  isWindupCooldown,
+  walkFrameForDistance,
+  type AttackPhase,
+} from './combat-smoothness';
 
 export type Clip = 'stand' | 'walk' | 'attack' | 'cast' | 'hurt' | 'block' | 'die';
 
@@ -11,13 +20,18 @@ export interface AnimationPose {
   finished: boolean;
   /** A recent cooldown edge could be a cast, but its source was not confirmed. */
   unresolved: boolean;
+  /** Attack sub-phase (render layer); absent for non-attack clips. */
+  attackPhase?: AttackPhase;
+  /** Distance walked this locomotion run, fixed-point tiles (256 = 1 tile). */
+  walkDist?: number;
 }
 
 const COUNTS: Record<Clip, number> = { stand: 4, walk: 8, attack: 4, cast: 4, hurt: 2, block: 4, die: 4 };
 const TICKS: Record<Clip, number> = { stand: 10, walk: 3, attack: 2, cast: 2, hurt: 3, block: 2, die: 3 };
 const NONE = -1;
 /** Attack frame 02 is the impact frame; it must show on the tick damage lands. */
-export const ATTACK_IMPACT_FRAME = 2;
+export const ATTACK_IMPACT_FRAME = ATTACK_TIMELINE.impactFrame;
+export { WALK_FRAME_DISTANCE_FP };
 
 /** Presentation only. Observe immediately after EVERY step, before Fx consumers clear
  * the list. Call clearedFx after clearing; call reset after an in-place load.
@@ -44,6 +58,8 @@ export class CombatAnimation {
   private deathAt = new Float64Array(0);
   private moving = new Uint8Array(0);
   private moveAt = new Float64Array(0);
+  /** Distance walked during the current moving run (fixed-point tiles). */
+  private walkDist = new Float64Array(0);
 
   constructor(sim: Sim) { this.reset(sim); }
 
@@ -55,7 +71,7 @@ export class CombatAnimation {
       this.action = new Uint8Array(n); this.edge = new Uint8Array(n);
       this.actionAt = new Float64Array(n); this.hurtAt = new Float64Array(n); this.blockAt = new Float64Array(n);
       this.deathAt = new Float64Array(n); this.moving = new Uint8Array(n);
-      this.moveAt = new Float64Array(n);
+      this.moveAt = new Float64Array(n); this.walkDist = new Float64Array(n);
     }
     this.sim = sim;
     this.hpRef = sim.cb.hp; this.cdRef = sim.cb.cd;
@@ -63,6 +79,7 @@ export class CombatAnimation {
     this.hp.set(sim.cb.hp); this.cd.set(sim.cb.cd);
     this.x.set(sim.x); this.y.set(sim.y);
     this.moving.set(sim.moving); this.moveAt.fill(sim.tick);
+    this.walkDist.fill(0);
     this.action.fill(0); this.edge.fill(0);
     this.actionAt.fill(NONE); this.hurtAt.fill(NONE); this.blockAt.fill(NONE); this.deathAt.fill(NONE);
     for (let i = 0; i < n; i++) {
@@ -121,6 +138,12 @@ export class CombatAnimation {
       if ((fx.x === this.x[i] && fx.y === this.y[i]) || (fx.x === sim.x[i] && fx.y === sim.y[i])) this.edge[i] = 2;
     }
     for (let i = 0; i < sim.count; i++) {
+      if (sim.moving[i]) {
+        if (!this.moving[i]) this.walkDist[i] = 0;
+        this.walkDist[i] = (this.walkDist[i] ?? 0) + Math.hypot(sim.x[i] - this.x[i], sim.y[i] - this.y[i]);
+      } else {
+        this.walkDist[i] = 0;
+      }
       if (cb.hp[i] <= 0) {
         if (this.hp[i] > 0) this.deathAt[i] = sim.tick;
         this.action[i] = 0; this.hurtAt[i] = NONE; this.blockAt[i] = NONE;
@@ -143,27 +166,54 @@ export class CombatAnimation {
    * rendering must use cb.corp and its existing corpse marker/visibility rules.
    */
   sample(sim: Sim, id: number, out: AnimationPose): void {
+    const cb = sim.cb;
     let clip: Clip = sim.moving[id] ? 'walk' : 'stand';
     let age = Math.max(0, sim.tick - this.moveAt[id]);
     const actionAge = sim.tick - this.actionAt[id];
     const unresolved = this.action[id] === 3 && actionAge >= 0 && actionAge < 8;
-    if (sim.cb.hp[id] <= 0) {
+    let windup = false;
+    if (cb.hp[id] <= 0) {
       clip = 'die'; age = Math.max(0, sim.tick - this.deathAt[id]);
-    } else if (this.action[id] > 0 && this.action[id] < 3 && actionAge >= 0 && actionAge < 8) {
+    } else if (this.action[id] > 0 && this.action[id] < 3 && actionAge >= 0 && actionAge < ATTACK_TIMELINE.clipTicks
+      && !(sim.moving[id] && this.action[id] === 1)) {
+      // A move order during attack/recovery is never delayed: locomotion wins.
       clip = this.action[id] === 2 ? 'cast' : 'attack'; age = actionAge;
     } else if (this.hurtAt[id] !== NONE && sim.tick - this.hurtAt[id] < 6) {
       clip = 'hurt'; age = Math.max(0, sim.tick - this.hurtAt[id]);
     } else if (this.blockAt[id] !== NONE && sim.tick - this.blockAt[id] < 8) {
       clip = 'block'; age = Math.max(0, sim.tick - this.blockAt[id]);
+    } else if (!sim.moving[id] && sim.combat && isWindupCooldown(cb.cd[id]) && cb.tgt[id] >= 0) {
+      // Pre-impact windup: raise the weapon during the last two cooldown ticks
+      // before the next blow, then the impact frame lands on the strike tick.
+      const t = cb.tgt[id]!;
+      if (t < sim.count && cb.hp[t] > 0 && !sim.hidden[t]) {
+        clip = 'attack';
+        windup = true;
+        age = -Math.max(1, Math.min(ATTACK_TIMELINE.windupTicks, cb.cd[id]));
+      }
     }
     const count = COUNTS[clip], tpf = TICKS[clip];
     out.clip = clip;
     out.age = age;
     out.finished = clip === 'die' && age >= count * tpf;
-    // Damage is applied on the same sim step that starts the clip, so the attack clip
-    // opens on frame 2 (impact) and then plays recovery, windup, apex while on cooldown.
-    const phase = clip === 'attack' ? ATTACK_IMPACT_FRAME : 0;
-    out.frame = clip === 'die' ? Math.min(count - 1, Math.floor(age / tpf)) : (Math.floor(age / tpf) + phase) % count;
     out.unresolved = unresolved;
+    out.attackPhase = undefined;
+    out.walkDist = undefined;
+    if (clip === 'attack') {
+      if (windup) {
+        out.attackPhase = 'windup';
+        out.frame = ATTACK_TIMELINE.windupTicks - Math.max(1, Math.min(ATTACK_TIMELINE.windupTicks, cb.cd[id]));
+      } else {
+        out.attackPhase = attackClipPhase(age);
+        out.frame = attackClipFrame(age);
+      }
+    } else if (clip === 'walk') {
+      out.walkDist = this.walkDist[id] ?? 0;
+      out.frame = walkFrameForDistance(out.walkDist, count);
+    } else if (clip === 'die') {
+      out.frame = Math.min(count - 1, Math.floor(age / tpf));
+    } else {
+      out.frame = Math.floor(age / tpf) % count;
+    }
   }
 }

@@ -4,7 +4,7 @@ import { Terrain, TILE, type GameMap } from './map';
 import type { AdventureObjectDef, WaypointDef } from './mapdoc';
 import { loadTerrainArt, prepareScenery } from './terrain';
 import { bootMark } from './boot-timeline';
-import { Kind } from './sim/combat';
+import { Kind, type Fx } from './sim/combat';
 import { SKILL_NAMES } from './sim/hero';
 import { FP, TICKS_PER_SECOND, type Sim } from './sim/sim';
 import { SPELLS, St } from './sim/spelldata';
@@ -76,6 +76,17 @@ export {
   isDungeonBiome,
 };
 import { CombatAnimation, type AnimationPose } from './sprites/combat-animation';
+import {
+  CORPSE_VISUAL,
+  HIT_REACTION,
+  HitReactionSystem,
+  MovementSmoother,
+  corpseVisualAlpha,
+  createHitReactionPose,
+  createSmoothPoint,
+  type HitReactionPose,
+  type SmoothPoint,
+} from './sprites/combat-smoothness';
 import { VfxSystem } from './vfx';
 import { CombatFeelSystem, HIT_STOP } from './feel';
 import { AestheticVfxSystem, detectBiomeFromMap, type BiomeWeatherType, type BiomeAct } from './aesthetic-vfx';
@@ -288,7 +299,6 @@ export const FAMILY_VISUALS: Readonly<Record<string, FamilyVisualDef>> = {
 /** Colours of the status pips drawn over a unit, indexed by status id. */
 export const STATUS_COLORS = [0xffe070, 0x70c8ff, 0xffffff, 0x6a8cff, 0x7cd14a, 0xff7a2a, 0x9a9a9a, 0xb070c0];
 export const QUALITY_NAMES = ['Low', 'Medium', 'High'] as const;
-const KICK_MS = 170;
 const TOPPLE_MS = 260;
 const DEAD_TINT = 0x6a5a55;
 
@@ -376,10 +386,14 @@ export class Renderer {
   private marksLayers: Container[] = [];
   private bursts: Burst[] = [];
   private baseTint: number[] = [];
-  private kickX: number[] = [];
-  private kickY: number[] = [];
-  private kickAt: number[] = [];
   private deathAt: (number | undefined)[] = [];
+  private corpseSince: (number | undefined)[] = [];
+  /** D2-style presentation state (never written back to Sim). */
+  private moveSmooth?: MovementSmoother;
+  private hitReactions?: HitReactionSystem;
+  private reducedMotion = false;
+  private readonly _moveScratch = createSmoothPoint();
+  private readonly _hitRxScratch: HitReactionPose = createHitReactionPose();
   private fogTick = 0;
   quality = 2;
   /** Q152: resolution cap and adaptive multiplier applied on top of the device DPR. */
@@ -1617,6 +1631,9 @@ export class Renderer {
     this.fog = fog;
     this.unitAngles = new Float32Array(sim.count);
     this.wasAlive = Array.from({ length: sim.count }, (_, i) => sim.cb.hp[i] > 0);
+    this.corpseSince = [];
+    this.moveSmooth?.reset();
+    this.hitReactions?.clear();
     this.prevUnitPx = new Float32Array(sim.count);
     this.prevUnitPy = new Float32Array(sim.count);
     this.prevUnitValid = new Uint8Array(sim.count);
@@ -2058,6 +2075,76 @@ export class Renderer {
     return this.aestheticVfx?.isEnabled() ?? true;
   }
 
+  /**
+   * Weight and reaction for one landed hit (render layer): short hit-stop
+   * (longer for heavy/crit/kill, zero under reduced motion via feel/trigger),
+   * directional visual knockback + flinch rotation on the struck unit.
+   */
+  private handleHitEvent(sim: Sim, e: Fx, now: number): void {
+    const cb = sim.cb;
+    let hitIdx = -1;
+    let srcIdx = -1;
+    for (let u = 0; u < sim.count; u++) {
+      const target = cb.tgt[u];
+      if (cb.hp[u] > 0 && target >= 0 && target < sim.count && sim.x[target] === e.x && sim.y[target] === e.y) {
+        srcIdx = u;
+        hitIdx = target;
+        break;
+      }
+    }
+    if (hitIdx < 0) {
+      // Spells/AoE do not always set tgt: fall back to the unit standing at the event point.
+      for (let u = 0; u < sim.count; u++) {
+        if (!sim.hidden[u] && sim.x[u] === e.x && sim.y[u] === e.y) { hitIdx = u; break; }
+      }
+    }
+    const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
+    const isCrit = e.v >= 18 || e.el > 0;
+    let dirX = 1;
+    let dirY = 0;
+    if (hitIdx >= 0) {
+      if (srcIdx >= 0) {
+        dirX = e.x - sim.x[srcIdx];
+        dirY = e.y - sim.y[srcIdx];
+      } else {
+        const d = (sim.dir[hitIdx] ?? 0) & 15;
+        dirX = DIR_COS[d] ?? 1;
+        dirY = DIR_SIN[d] ?? 0;
+      }
+      const len = Math.hypot(dirX, dirY);
+      if (len > 1e-4) { dirX /= len; dirY /= len; }
+      else { dirX = 1; dirY = 0; }
+    }
+    const killed = hitIdx >= 0 && cb.hp[hitIdx] <= 0;
+    const isFlinch = hitIdx >= 0 && (isCrit || e.v >= Math.ceil(cb.hpMax[hitIdx] / 12) || e.v >= 12);
+
+    if (hitIdx >= 0) {
+      const strength = isCrit
+        ? HIT_REACTION.critPx
+        : killed
+          ? HIT_REACTION.killPx
+          : isFlinch
+            ? HIT_REACTION.heavyPx
+            : HIT_REACTION.strengthPx;
+      const duration = isFlinch || killed ? HIT_REACTION.critDurationMs : HIT_REACTION.durationMs;
+      this.hitReactions?.trigger(hitIdx, dirX, dirY, strength, duration, now, this.reducedMotion);
+    }
+
+    if (isCrit) {
+      this.feel?.addTrauma(0.4);
+      this.feel?.triggerHitStop(HIT_STOP.critMs, now);
+    } else if (killed) {
+      this.feel?.addTrauma(0.32);
+      this.feel?.triggerHitStop(HIT_STOP.killMs, now);
+    } else if (isFlinch) {
+      this.feel?.addTrauma(0.24);
+      this.feel?.triggerHitStop(HIT_STOP.heavyMs, now);
+    } else {
+      if (isHero) this.feel?.addTrauma(0.2);
+      this.feel?.triggerHitStop(HIT_STOP.hitMs, now);
+    }
+  }
+
   private runFx(sim: Sim, now: number): void {
     const fx = sim.cb.fx;
     this.vfx?.observeFx(sim, now);
@@ -2075,6 +2162,7 @@ export class Renderer {
       const sy = wy * this.zoom - this.camY;
       if (sx < -20 || sy < -20 || sx > this.viewW + 20 || sy > this.viewH + 20) continue;
       if (e.type === 0) {
+        this.handleHitEvent(sim, e, now);
         const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
         const isCrit = e.v >= 18 || e.el > 0;
         const floaterColor = isHero ? 0xff4444 : isCrit ? 0xffd700 : 0xf5f5f5;
@@ -2110,7 +2198,6 @@ export class Renderer {
         const sy = wy * this.zoom - this.camY;
         if (sx < -20 || sy < -20 || sx > this.viewW + 20 || sy > this.viewH + 20) continue;
         if (e.type === 0) {
-          const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
           const isCrit = e.v >= 18 || e.el > 0;
           let dirX = 1;
           let dirY = 0;
@@ -2131,13 +2218,6 @@ export class Renderer {
           dirY /= len;
           const angle = Math.atan2(dirY, dirX);
           const isFlinch = hitIdx >= 0 && (isCrit || e.v >= Math.ceil(sim.cb.hpMax[hitIdx] / 12) || e.v >= 12);
-          if (hitIdx >= 0) {
-            const killed = sim.cb.hp[hitIdx] <= 0;
-            const amp = (isCrit ? 9 : isFlinch ? 6.5 : 2.8) * (killed ? 2.0 : 1.25);
-            this.kickX[hitIdx] = dirX * amp;
-            this.kickY[hitIdx] = dirY * amp * 0.6;
-            this.kickAt[hitIdx] = now;
-          }
 
           if (e.el === 0) {
             this.feel?.spawnBlood(wx, wy + 16, dirX, dirY, isCrit ? 14 : isFlinch ? 8 : 4);
@@ -2146,16 +2226,6 @@ export class Renderer {
             this.feel?.spawnSparks(wx, wy + 12, ELEM_COLOR[e.el], isCrit ? 16 : isFlinch ? 10 : 6, isCrit ? 130 : 85);
           }
           this.vfx?.spawnHitSpray(wx, wy + 12, dirX, dirY, e.el === 0, isCrit);
-
-          if (isCrit) {
-            this.feel?.addTrauma(0.4);
-            this.feel?.triggerHitStop(HIT_STOP.critMs, now);
-          } else if (isFlinch) {
-            this.feel?.addTrauma(0.24);
-            this.feel?.triggerHitStop(HIT_STOP.heavyMs, now);
-          } else if (isHero) {
-            this.feel?.addTrauma(0.2);
-          }
 
           const hitEv = this._hitEventScratch;
           hitEv.x = wx;
@@ -2294,6 +2364,9 @@ export class Renderer {
   }
   resetAnimation(sim: Sim): void {
     this.animation?.reset(sim);
+    this.moveSmooth?.reset();
+    this.hitReactions?.clear();
+    this.corpseSince = [];
   }
   animationPose(sim: Sim, id: number): AnimationPose {
     const out: AnimationPose = { clip: 'stand', frame: 0, age: 0, finished: false, unresolved: false };
@@ -2576,6 +2649,8 @@ export class Renderer {
     // motion flattens the rise) instead of only detecting them in its constructor.
     this.feel.setQuality(wantFxQuality);
     this.feel.setReducedMotion(reducedMotion);
+    this.reducedMotion = reducedMotion;
+    this.moveSmooth?.beginFrame(dtMs);
 
     this.runFx(sim, now);
     this.spellVfxLayer.update(now);
@@ -2801,7 +2876,8 @@ export class Renderer {
       if (!s) continue;
       const dead = cb.hp[i] <= 0;
 
-      if (this.wasAlive[i] && dead) {
+      const wasAlive = this.wasAlive[i] === true;
+      if (wasAlive && dead) {
         const famId = cb.family[i];
         const isBoss = famId ? !!bossSpriteDef(famId) || !!this.resolveBossAnimSlug(famId) : false;
         const isElite = (cb.bossMods[i]?.length ?? 0) > 0 || isBoss;
@@ -2809,10 +2885,15 @@ export class Renderer {
         this.feel?.spawnDeathGore(s.x, s.y, isElite, isUndead, famId, isBoss);
         this.fxEngine.deathFx.onUnitDeath(s.x, s.y, famId, isBoss);
       }
+      if (!dead) this.corpseSince[i] = undefined;
+      else if (this.corpseSince[i] === undefined) {
+        this.corpseSince[i] = wasAlive ? now : now - CORPSE_VISUAL.minDeathVisualMs;
+      }
       this.wasAlive[i] = !dead;
 
       const heroHasBodyDeath = dead && sim.hero?.id === i && cb.kind[i] === Kind.Hero;
-      if (sim.hidden[i] || (dead && (cb.corp[i] <= 0 || (s instanceof UnitSprite && !s.atlas.hasClip('die') && !heroHasBodyDeath)))) {
+      const hasDeathVisual = !(s instanceof UnitSprite) || s.atlas.hasClip('die') || heroHasBodyDeath;
+      if (sim.hidden[i] || (dead && !hasDeathVisual)) {
         s.visible = false;
         this.prevUnitValid[i] = 0;
         continue;
@@ -2826,6 +2907,11 @@ export class Renderer {
       else if (mask & (1 << St.Burn)) statusTint = 0xff7722;
       const effectiveStatusTint = isFlashing ? 0xffffff : statusTint;
 
+      const hitRx = this.hitReactions?.sampleInto(i, now, this.reducedMotion, this._hitRxScratch);
+      const hitDx = hitRx?.x ?? 0;
+      const hitDy = hitRx?.y ?? 0;
+      const hitRot = hitRx?.rotation ?? 0;
+
       if (s instanceof Sprite) {
         const want = dead ? DEAD_TINT : effectiveStatusTint > 0 ? effectiveStatusTint : this.baseTint[i];
         if (s.tint !== want) s.tint = want;
@@ -2833,20 +2919,24 @@ export class Renderer {
           const diedAt = (this.deathAt[i] ??= now);
           const t = Math.min(1, (now - diedAt) / TOPPLE_MS);
           const fall = 1 - (1 - t) * (1 - t);
-          s.rotation = (i & 1 ? 1 : -1) * (Math.PI / 2) * fall;
-        } else if (s.rotation !== 0 || this.deathAt[i] !== undefined) {
-          s.rotation = 0;
+          s.rotation = (i & 1 ? 1 : -1) * (Math.PI / 2) * fall + hitRot * 0.25;
+        } else if (s.rotation !== hitRot || this.deathAt[i] !== undefined) {
+          s.rotation = hitRot;
           this.deathAt[i] = undefined;
         }
+      } else {
+        s.rotation = dead ? hitRot * 0.25 : hitRot;
       }
-      s.x = Math.round((px[i] + (sim.x[i] - px[i]) * alpha) * k);
-      s.y = Math.round((py[i] + (sim.y[i] - py[i]) * alpha) * k);
-      const kickT = (now - (this.kickAt?.[i] ?? -1e9)) / KICK_MS;
-      if (kickT >= 0 && kickT < 1) {
-        const f = kickT < 0.2 ? kickT / 0.2 : 1 - (kickT - 0.2) / 0.8;
-        const ease = f * f * (3 - 2 * f);
-        s.x += Math.round(this.kickX[i] * ease);
-        s.y += Math.round(this.kickY[i] * ease);
+
+      const targetX = (px[i] + (sim.x[i] - px[i]) * alpha) * k;
+      const targetY = (py[i] + (sim.y[i] - py[i]) * alpha) * k;
+      if (this.moveSmooth) {
+        this.moveSmooth.sampleInto(i, targetX, targetY, !reducedMotion, this._moveScratch);
+        s.x = Math.round(this._moveScratch.x) + Math.round(hitDx);
+        s.y = Math.round(this._moveScratch.y) + Math.round(hitDy);
+      } else {
+        s.x = Math.round(targetX + hitDx);
+        s.y = Math.round(targetY + hitDy);
       }
       const sx = s.x * z - this.camX;
       const sy = s.y * z - this.camY;
@@ -2855,7 +2945,7 @@ export class Renderer {
       const tileY = Math.max(0, Math.min(this.map.h - 1, Math.floor(sim.y[i] / FP)));
       const tile = tileY * mw + tileX;
       s.visible = onScreen && (dead ? !!sim.explored[tile] : sim.team[i] === 0 || sim.visible[tile] === 1);
-      s.alpha = dead ? Math.min(1, cb.corp[i] / 200) : 1;
+      s.alpha = dead ? corpseVisualAlpha(cb.corp[i], now - (this.corpseSince[i] ?? now)) : 1;
 
       if (s.visible && !dead) {
         if (this.prevUnitValid[i] && sim.moving[i]) {
@@ -3174,6 +3264,11 @@ export class Renderer {
       prevUnitValid?: Uint8Array;
       pingState?: PingState;
       deathAt?: (number | undefined)[];
+      corpseSince?: (number | undefined)[];
+      moveSmooth?: MovementSmoother;
+      hitReactions?: HitReactionSystem;
+      _moveScratch?: SmoothPoint;
+      _hitRxScratch?: HitReactionPose;
       unitAngles?: Float32Array;
       wasAlive?: boolean[];
       heroGearGraphics?: Graphics;
@@ -3207,6 +3302,11 @@ export class Renderer {
     self.prevUnitValid ??= new Uint8Array(0);
     self.pingState ??= { lastPingX: Number.NaN, lastPingY: Number.NaN, lastPingAge: 2 };
     self.deathAt ??= [];
+    self.corpseSince ??= [];
+    self.moveSmooth ??= new MovementSmoother();
+    self.hitReactions ??= new HitReactionSystem();
+    self._moveScratch ??= createSmoothPoint();
+    self._hitRxScratch ??= createHitReactionPose();
     self.unitAngles ??= new Float32Array(0);
     self.wasAlive ??= [];
     self.heroGearGraphics ??= new Graphics();
