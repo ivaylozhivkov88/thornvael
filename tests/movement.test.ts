@@ -224,11 +224,27 @@ describe('fog and day', () => {
     };
     expect(count(0)).toBeGreaterThan(count(Math.floor(DAY_TICKS * 0.7)));
   });
-  it('daylight goes from full day to night and back', () => {
-    expect(dayLight(0)).toBe(255);
+  it('daylight goes from morning to night and back on the 20-minute curve', () => {
+    // tick 0 = 06:00 (dawn keyframe 140), noon = 255, 0.7 day = 22:48 (night 75)
+    expect(dayLight(0)).toBe(140);
+    expect(dayLight(DAY_TICKS / 4)).toBe(255); // 12:00
     expect(dayLight(Math.floor(DAY_TICKS * 0.7))).toBe(75);
     expect(dayLight(Math.floor(DAY_TICKS * 0.55))).toBeLessThan(255);
     expect(dayLight(Math.floor(DAY_TICKS * 0.55))).toBeGreaterThan(75);
-    expect(dayLight(DAY_TICKS)).toBe(255);
+    expect(dayLight(DAY_TICKS)).toBe(140);
+  });
+  it('vision radius steps 8 / 7 / 6 across day, dusk and night instead of jumping 8 to 6', () => {
+    const count = (offset: number): number => {
+      const s = new Sim(field(40, 40), 1, [0], { dayOffset: offset });
+      s.place(0, 20, 20);
+      s.step();
+      return s.visible.reduce((a, b) => a + b, 0);
+    };
+    const at = (hour: number): number => Math.round((((hour - 6) % 24 + 24) % 24) * (DAY_TICKS / 24));
+    const noon = count(at(12));
+    const dusk = count(at(19));
+    const night = count(at(23));
+    expect(noon).toBeGreaterThan(dusk);
+    expect(dusk).toBeGreaterThan(night);
   });
 });

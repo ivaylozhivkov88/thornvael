@@ -149,7 +149,7 @@ import {
   stepAutoNavigate,
   type SquadStance,
 } from "./sim/tactics";
-import { DAY_TICKS, clockText } from "./sim/daynight";
+import { clockText, dayPhase, dayTimeOffset } from "./sim/daynight";
 import { HeroUi } from "./heroui";
 import { staminaMax } from "./sim/mechanics";
 import { jsonUnique } from "./sim/affixes";
@@ -599,21 +599,6 @@ const missionSeed =
   (campaign && crec ? townSeed(1, crec.progress.townVisits) : 1);
 const map = loadedMission ? loadedMission.map : generateMap(7);
 let missionAi: MonsterAi | null = null;
-function dayTimeOffset(raw: string | null): number {
-  if (!raw) return 0;
-  const key = raw.toLowerCase();
-  if (key === "night") return Math.floor(DAY_TICKS * 0.7);
-  const named: Record<string, number> = {
-    dawn: 5.5,
-    morning: 9,
-    midday: 12,
-    afternoon: 15,
-    evening: 19.5,
-  };
-  const hour = named[key] ?? (Number.isFinite(Number(raw)) ? Number(raw) : NaN);
-  if (!Number.isFinite(hour) || hour < 0 || hour >= 24) return 0;
-  return Math.round((((hour - 6) % 24 + 24) % 24) * (DAY_TICKS / 24));
-}
 const dayOffset = dayTimeOffset(params.get("time"));
 let scenario: Scenario | null = null;
 let sim: Sim;
@@ -8135,6 +8120,10 @@ void renderer
       unitScreen: (i: number) => renderer.unitScreen(i),
       unitArt: (i: number) => renderer.unitArt(i),
       paket12Loaded: () => renderer.paket12Loaded(),
+      dayNight: () => {
+        const t = sim.tick + sim.dayOffset;
+        return { clock: clockText(t), phase: dayPhase(t), daylight: sim.daylight };
+      },
       npcRoutines: () =>
         sim.towns.flatMap((t, ti) =>
           townNpcRoutineSnapshot(ti, t, map, renderer.getAmbientTimeSec(), sim.dayOffset),

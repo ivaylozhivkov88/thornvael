@@ -338,9 +338,11 @@ describe('Phase 5 — routine runtime evaluation', () => {
     const idxB = folk.findIndex((f) => f.descriptor.id === 'npc-marta-alchemist');
     expect(idxA).toBeGreaterThanOrEqual(0);
     expect(idxB).toBeGreaterThanOrEqual(0);
-    // midday: 12:00 → tick 2250 → sec 90; walk from morning stops finishes well before 90+...
+    // midday: 11:00–14:00 on the 20-minute day (5h–8h after 06:00 → 250–400 s at 25 ticks/s)
+    const middayStart = (5 * DAY_TICKS) / 24 / 25;
+    const middayEnd = (8 * DAY_TICKS) / 24 / 25;
     let found = false;
-    for (let t = 90; t <= 135; t += 0.25) {
+    for (let t = middayStart; t <= middayEnd; t += 0.25) {
       const a = evaluateTownNpcRoutine(plans[idxA]!, t);
       const b = evaluateTownNpcRoutine(plans[idxB]!, t);
       if (a.phase !== 'midday' || b.phase !== 'midday') continue;

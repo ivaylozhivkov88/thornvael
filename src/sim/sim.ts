@@ -1,6 +1,6 @@
 import { PropKind, isBlockedAt, type GameMap } from '../map';
 import type { ShrineDef } from '../mapdoc';
-import { dayLight } from './daynight';
+import { dayLight, visionRadiusAt } from './daynight';
 import type { BossPhaseController, BossTickEvent } from './ai/boss-phases';
 import type { EliteDirector, EliteTickEvent } from './ai/elite-director';
 import type { WorldEventsDirector } from './ai/shrines-events';
@@ -1346,7 +1346,7 @@ export class Sim {
     const { w, h } = map;
     visible.fill(0);
     const stamp = this.fogVersion + 1;
-    const r = this.daylight > 120 ? VISION_DAY : VISION_NIGHT;
+    const r = visionRadiusAt(this.daylight);
     const hp = this.cb.hp;
     const team = this.team;
     for (let i = 0; i < this.count; i++) {
