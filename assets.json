@@ -71699,6 +71699,24 @@
       "license": "own",
       "source": "DeepSeek paket19 claim0 QA (originals D:\\\\downloads\\\\_paket19-orig)",
       "note": "Claim 0 keying QA: 6x closeups of paket19-021-briar-hound-walk torso/spines/claws on checkerboard background"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-marlow-reeve.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick fix live evidence, production build Chrome 1280x720: npc-spawn-thornwick-marlow-reeve"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-edda-miller.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick fix live evidence, production build Chrome 1280x720: npc-spawn-thornwick-edda-miller"
+    },
+    {
+      "path": "docs/screenshots/npc-spawn-thornwick-vaelen-arcanist.png",
+      "license": "own",
+      "source": "Playwright live capture (tools/npc-spawn-thornwick-live.mjs)",
+      "note": "NPC spawn Thornwick fix live evidence, production build Chrome 1280x720: npc-spawn-thornwick-vaelen-arcanist"
     }
   ],
   "townart/portrait-necromancer.png": {
