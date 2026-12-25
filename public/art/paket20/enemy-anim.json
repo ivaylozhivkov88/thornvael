@@ -1,0 +1,1056 @@
+{
+  "version": 1,
+  "paket": 20,
+  "tasks": [
+    "010",
+    "011",
+    "012",
+    "013",
+    "014",
+    "015",
+    "016",
+    "017",
+    "018",
+    "019",
+    "025",
+    "026",
+    "027",
+    "028"
+  ],
+  "families": {
+    "briar-hound": {
+      "family": "briar-hound",
+      "unit": "paket20-enemy-briar-hound",
+      "label": "Briar Hound",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 244,
+      "pivot": [
+        128,
+        245
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-briar-hound-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "010",
+          "directionOrder": "ccw",
+          "nativeBaseline": 244,
+          "nativeMin": 242,
+          "nativeMax": 244,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            245
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-briar-hound-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "025",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 237,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-briar-hound-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "025",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-briar-hound-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "025",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "thorn-boar": {
+      "family": "thorn-boar",
+      "unit": "paket20-enemy-thorn-boar",
+      "label": "Thorn Boar",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 244,
+      "pivot": [
+        128,
+        245
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-thorn-boar-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "010",
+          "directionOrder": "ccw",
+          "nativeBaseline": 244,
+          "nativeMin": 243,
+          "nativeMax": 244,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            245
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-thorn-boar-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "025",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-thorn-boar-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "025",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-thorn-boar-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "025",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "gnoll": {
+      "family": "gnoll",
+      "unit": "paket20-enemy-gnoll",
+      "label": "Gnoll",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 244,
+      "pivot": [
+        128,
+        245
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-gnoll-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "011",
+          "directionOrder": "ccw",
+          "nativeBaseline": 244,
+          "nativeMin": 242,
+          "nativeMax": 244,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            245
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-gnoll-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "026",
+          "directionOrder": "cw",
+          "nativeBaseline": 247,
+          "nativeMin": 246,
+          "nativeMax": 247,
+          "baselineShiftY": -3,
+          "pivot": [
+            128,
+            248
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-gnoll-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "026",
+          "directionOrder": "cw",
+          "nativeBaseline": 247,
+          "nativeMin": 246,
+          "nativeMax": 247,
+          "baselineShiftY": -3,
+          "pivot": [
+            128,
+            248
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-gnoll-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "026",
+          "directionOrder": "cw",
+          "nativeBaseline": 247,
+          "nativeMin": 245,
+          "nativeMax": 247,
+          "baselineShiftY": -3,
+          "pivot": [
+            128,
+            248
+          ]
+        }
+      }
+    },
+    "imp": {
+      "family": "imp",
+      "unit": "paket20-enemy-imp",
+      "label": "Imp",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 236,
+      "pivot": [
+        128,
+        237
+      ],
+      "flying": true,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-imp-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "011",
+          "directionOrder": "ccw",
+          "nativeBaseline": 236,
+          "nativeMin": 222,
+          "nativeMax": 236,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            237
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-imp-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "026",
+          "directionOrder": "cw",
+          "nativeBaseline": 247,
+          "nativeMin": 246,
+          "nativeMax": 247,
+          "baselineShiftY": -11,
+          "pivot": [
+            128,
+            248
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-imp-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "026",
+          "directionOrder": "cw",
+          "nativeBaseline": 247,
+          "nativeMin": 246,
+          "nativeMax": 247,
+          "baselineShiftY": -11,
+          "pivot": [
+            128,
+            248
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-imp-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "026",
+          "directionOrder": "cw",
+          "nativeBaseline": 247,
+          "nativeMin": 245,
+          "nativeMax": 247,
+          "baselineShiftY": -11,
+          "pivot": [
+            128,
+            248
+          ]
+        }
+      }
+    },
+    "skeleton": {
+      "family": "skeleton",
+      "unit": "paket20-enemy-skeleton",
+      "label": "Skeleton",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 244,
+      "pivot": [
+        128,
+        245
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-skeleton-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "012",
+          "directionOrder": "ccw",
+          "nativeBaseline": 244,
+          "nativeMin": 242,
+          "nativeMax": 244,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            245
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-skeleton-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "027",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-skeleton-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "027",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 238,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-skeleton-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "027",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "zombie": {
+      "family": "zombie",
+      "unit": "paket20-enemy-zombie",
+      "label": "Zombie",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 244,
+      "pivot": [
+        128,
+        245
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-zombie-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "012",
+          "directionOrder": "ccw",
+          "nativeBaseline": 244,
+          "nativeMin": 243,
+          "nativeMax": 244,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            245
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-zombie-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "027",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-zombie-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "027",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-zombie-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "027",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 5,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "cinderling": {
+      "family": "cinderling",
+      "unit": "paket20-enemy-cinderling",
+      "label": "Cinderling",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": true,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-cinderling-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "013",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 230,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-cinderling-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "028",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-cinderling-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "028",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-cinderling-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "028",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "spore-matron": {
+      "family": "spore-matron",
+      "unit": "paket20-enemy-spore-matron",
+      "label": "Spore Matron",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-spore-matron-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "013",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-spore-matron-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "028",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-spore-matron-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "028",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-spore-matron-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "028",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "claw-viper": {
+      "family": "claw-viper",
+      "unit": "paket20-enemy-claw-viper",
+      "label": "Claw Viper",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-claw-viper-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "014",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "gloom-stag": {
+      "family": "gloom-stag",
+      "unit": "paket20-enemy-gloom-stag",
+      "label": "Gloom Stag",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-gloom-stag-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "014",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "fallen-shaman": {
+      "family": "fallen-shaman",
+      "unit": "paket20-enemy-fallen-shaman",
+      "label": "Fallen Shaman",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-fallen-shaman-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "015",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "quill-fiend": {
+      "family": "quill-fiend",
+      "unit": "paket20-enemy-quill-fiend",
+      "label": "Quill Fiend",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-quill-fiend-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "015",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "pale-burrower": {
+      "family": "pale-burrower",
+      "unit": "paket20-enemy-pale-burrower",
+      "label": "Pale Burrower",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-pale-burrower-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "016",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "rootbound": {
+      "family": "rootbound",
+      "unit": "paket20-enemy-rootbound",
+      "label": "Rootbound",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-rootbound-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "016",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "husk-knight": {
+      "family": "husk-knight",
+      "unit": "paket20-enemy-husk-knight",
+      "label": "Husk Knight",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-husk-knight-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "017",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "mire-wisp": {
+      "family": "mire-wisp",
+      "unit": "paket20-enemy-mire-wisp",
+      "label": "Mire Wisp",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": true,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-mire-wisp-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "017",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 230,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    }
+  },
+  "directions": 16,
+  "directionOrder": {
+    "ccw": [
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW",
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE"
+    ],
+    "cw": [
+      "S",
+      "SSE",
+      "SE",
+      "ESE",
+      "E",
+      "ENE",
+      "NE",
+      "NNE",
+      "N",
+      "NNW",
+      "NW",
+      "WNW",
+      "W",
+      "WSW",
+      "SW",
+      "SSW"
+    ]
+  },
+  "grid": "frames across columns, direction down rows; walk rows are ccw (row 0 = S, row 15 = SSE), attack/death/hurt rows are cw (row 0 = S, row 15 = SSW = DIR16 sector index)",
+  "baselineNote": "Art is never shifted. Each clip keeps its native foot row (nativeBaseline); the runtime anchors each clip at nativeBaseline + 1 so its feet sit on the shared ground point. baselineShiftY = baseline - nativeBaseline is the programmatic shift relative to the family target ground row (walk native baseline). Flying walk sheets (imp, cinderling, mire-wisp) keep their designed vertical bob: nativeBaseline is the ground line (lowest rest frame) and the other frames hover above it.",
+  "source": "Ivan paket20 tasks 010-019 (16 enemy walk + 4 merc walk) + 025-028 (8 enemy attack/death/hurt); keyed and compressed by tools/paket20-c4-build.mjs"
+}

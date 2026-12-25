@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "paket": 20,
+  "tasks": [
+    "018",
+    "019"
+  ],
+  "mercs": {
+    "bram-tolliver": {
+      "actorId": "bram-tolliver",
+      "name": "Bram Tolliver",
+      "unit": "paket12-021",
+      "mercId": "merc-thornwick-levyman",
+      "className": "Warrior",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/merc-bram-tolliver-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "018",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "sella-marrow": {
+      "actorId": "sella-marrow",
+      "name": "Sella Marrow",
+      "unit": "paket12-022",
+      "mercId": "merc-parish-sexton",
+      "className": "Necromancer",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/merc-sella-marrow-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "018",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "odo-fenwick": {
+      "actorId": "odo-fenwick",
+      "name": "Odo Fenwick",
+      "unit": "paket12-023",
+      "mercId": "merc-alder-poacher",
+      "className": "Archer",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/merc-odo-fenwick-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "019",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "marta-quill": {
+      "actorId": "marta-quill",
+      "name": "Marta Quill",
+      "unit": "paket12-024",
+      "mercId": "merc-hedge-leech",
+      "className": "Mage",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/merc-marta-quill-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "019",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    }
+  },
+  "directions": 16,
+  "directionOrder": {
+    "ccw": [
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW",
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE"
+    ]
+  },
+  "grid": "frames across columns, direction down rows; walk rows are ccw (row 0 = S, row 15 = SSE)",
+  "baselineNote": "Art is never shifted. The walk clip keeps its native foot row (nativeBaseline 239); the runtime anchors it at nativeBaseline + 1. Other clips (attack/hit/death/special) stay on the paket12 anim.json sheets for the same unit.",
+  "source": "Ivan paket20 tasks 018-019 (Bram Tolliver, Sella Marrow, Odo Fenwick, Marta Quill walk); keyed and compressed by tools/paket20-c4-build.mjs"
+}
