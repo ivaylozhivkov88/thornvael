@@ -72575,6 +72575,270 @@
       "license": "own",
       "source": "tools/paket20-c2-build.mjs / tools/paket20-c2-live.mjs (production build Chrome headless 1280x720 zoom 3)",
       "note": "Paket 20 Claim 2 evidence (BLOCKED layer registration): heroine-walk-w.png"
+    },
+    {
+      "path": "public/art/paket20/boss-ashkarath-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-ashkarath-walk 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-gorrathul-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-gorrathul-attack 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-gorrathul-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-gorrathul-death 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-gorrathul-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-gorrathul-hurt 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-gorrathul-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-gorrathul-walk 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-morvessa-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-morvessa-walk 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-velen-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-velen-walk 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-vesperion-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-vesperion-walk 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-voss-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-voss-attack 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-voss-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-voss-death 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-voss-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-voss-hurt 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "public/art/paket20/boss-voss-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c3-build.mjs",
+      "note": "Paket 20 boss-voss-walk 16-dir multi-frame boss alpha sheet (< 3 MiB, alpha lossless, 0 pink; baseline shifts in boss-anim.json; Claim 3)"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-ashkarath-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): ashkarath-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-ashkarath-e.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): ashkarath-e.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-ashkarath-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): ashkarath-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-ashkarath-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): ashkarath-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-ashkarath-wsw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): ashkarath-wsw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-gorrathul-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): gorrathul-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-gorrathul-se.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): gorrathul-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-gorrathul-sse.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): gorrathul-sse.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-gorrathul-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): gorrathul-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-morvessa-nnw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): morvessa-nnw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-morvessa-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): morvessa-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-morvessa-wsw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): morvessa-wsw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): velen-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-s.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): velen-s.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-se.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): velen-se.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-sse.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): velen-sse.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-sw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): velen-sw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): velen-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-velen-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): velen-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-S2S3-before-after.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): vesperion-S2S3-before-after.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-ene.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): vesperion-ene.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-ese.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): vesperion-ese.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-ne.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): vesperion-ne.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-nnw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): vesperion-nnw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-sw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): vesperion-sw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): vesperion-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-voss-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): voss-attack.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-voss-nw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): voss-nw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-voss-ssw.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): voss-ssw.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-voss-vs-paket19.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): voss-vs-paket19.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-voss-w.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 Claim 3 evidence (in-game screenshot or QA comparison): voss-w.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-voss-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
+      "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): voss-walk.gif"
     }
   ],
   "townart/portrait-necromancer.png": {
