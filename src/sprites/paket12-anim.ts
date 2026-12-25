@@ -39,9 +39,12 @@ import {
   enemyRowForSector,
   paket20EnemyActorByUnit,
   paket20MercActorByUnit,
+  paket20NpcActorByUnit,
   type Paket20EnemyActor,
   type Paket20EnemyClipName,
   type Paket20MercActor,
+  type Paket20NpcActor,
+  type Paket20NpcClipName,
 } from './paket20-enemy';
 import { EnemyAnimSprite, type EnemyAnimAtlas } from './enemy-anim';
 
@@ -472,6 +475,89 @@ async function loadPaket20MercClips(
 }
 
 /**
+ * Paket20 Redmarsh NPCs (Claim 5, task 031): Hale, Tull, Zahra get new 16-dir cw
+ * idle (4 frames) + walk (8 frames) sheets, while keeping any existing anim.json
+ * action clips (e.g. paket12-079 Hale attack) in the same atlas.
+ * Returns null when any paket20 sheet cannot be decoded -> caller falls back to anim.json.
+ */
+async function loadPaket20NpcClips(
+  unit: string,
+  actor: Paket20NpcActor,
+  meta: Paket12UnitMeta,
+  base: string,
+  decode: (url: string, meta: Paket12ClipMeta, timeoutMs: number) => Promise<Texture>,
+  timeoutMs: number,
+): Promise<Map<Paket12ClipName, Paket12ClipFrames> | null> {
+  const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
+  const [cw, ch] = actor.cell;
+  try {
+    for (const clip of PAKET12_CLIP_NAMES) {
+      const npcClip: Paket20NpcClipName | undefined = clip === 'walk' || clip === 'idle' ? clip : undefined;
+      const p20 = npcClip ? actor.clips[npcClip] : undefined;
+      if (p20 && npcClip) {
+        const cm: Paket12ClipMeta = {
+          file: p20.file,
+          sheet: [p20.cols * cw, p20.rows * ch],
+          cell: [cw, ch],
+          pivot: [p20.pivot[0], p20.pivot[1]],
+          baseline: p20.nativeBaseline,
+          cols: p20.cols,
+          rows: p20.rows,
+        };
+        const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
+        const texW = Math.round(tex.width);
+        const texH = Math.round(tex.height);
+        if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
+          tex.destroy(true);
+          throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
+        }
+        const frames: Texture[] = [];
+        for (let s = 0; s < 16; s++) {
+          const row = enemyRowForSector(p20.directionOrder, s);
+          for (let f = 0; f < p20.cols; f++) {
+            frames.push(
+              new Texture({
+                source: tex.source,
+                frame: new Rectangle(f * cw, row * ch, cw, ch),
+              }),
+            );
+          }
+        }
+        const anim: BossFrameRule = { clip: npcClip, frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
+        clips.set(clip, { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
+        continue;
+      }
+      const om = meta.clips[clip];
+      if (!om) continue;
+      const otex = await decode(`${base}${om.file}`, om, timeoutMs);
+      const ocw = om.cell[0];
+      const och = om.cell[1];
+      const oframes: Texture[] = [];
+      for (let s = 0; s < 16; s++) {
+        const col = s % om.cols;
+        const row = Math.floor(s / om.cols);
+        oframes.push(
+          new Texture({
+            source: otex.source,
+            frame: new Rectangle(col * ocw, row * och, ocw, och),
+          }),
+        );
+      }
+      clips.set(clip, { meta: om, base: otex, frames: oframes });
+    }
+    if (!clips.has('walk') || !clips.has('idle')) throw new Error('manifest missing walk/idle clip');
+    return clips;
+  } catch (err) {
+    console.warn(`[paket20] ${unit} npc sheets unavailable, using anim.json fallback:`, err);
+    for (const c of clips.values()) {
+      for (const f of c.frames) f.destroy(false);
+      c.base.destroy(true);
+    }
+    return null;
+  }
+}
+
+/**
  * Paket19 multi-frame Voss sheets (walk 8 / attack 4 / hurt 2 / death 4 frames x 16 dirs).
  * Returns null when any of the four sheets cannot be decoded, so the caller falls back to
  * the old paket13/paket12 clips from anim.json.
@@ -543,6 +629,7 @@ export function loadPaket12Atlas(
   const decode = paket12SheetDecoder ?? defaultSheetDecoder();
   const boss20 = paket20BossActorByUnit(unit);
   const merc20 = paket20MercActorByUnit(unit);
+  const npc20 = paket20NpcActorByUnit(unit);
   const promise = (async () => {
     // Paket20 Claim 4: 16 Act 1 enemy families use the new 16-dir sheets (walk for all 16,
     // attack/death/hurt for 8); families without action sheets keep only walk here and the
@@ -556,6 +643,11 @@ export function loadPaket12Atlas(
     // Paket20 Claim 4: the 4 mercenaries with a new walk sheet keep their anim.json action clips.
     if (merc20) {
       const clips20 = await loadPaket20MercClips(unit, merc20, meta, base, decode, timeoutMs);
+      if (clips20) return new Paket12Atlas(unit, clips20);
+    }
+    // Paket20 Claim 5: Redmarsh NPCs (hale, tull, zahra) keep any existing anim.json action clips.
+    if (npc20) {
+      const clips20 = await loadPaket20NpcClips(unit, npc20, meta, base, decode, timeoutMs);
       if (clips20) return new Paket12Atlas(unit, clips20);
     }
     // Paket20 Claim 3: six bosses use the new multi-frame 16-dir sheets (walk for all six,
@@ -951,10 +1043,11 @@ export class Paket12TownPool {
     }
     this.used++;
     // Routine activity clips: attack -> 'attack', special -> 'cast' (maps to special/attack in resolvePaket12Clip).
+    // When the atlas has neither special nor attack, leave pose undefined so the NPC plays its idle loop.
     const pose =
-      !moving && opts?.clip === 'attack'
+      !moving && opts?.clip === 'attack' && (atlas.hasClip('attack') || atlas.hasClip('special'))
         ? ({ clip: 'attack' } as unknown as AnimationPose)
-        : !moving && opts?.clip === 'special'
+        : !moving && opts?.clip === 'special' && (atlas.hasClip('special') || atlas.hasClip('attack'))
           ? ({ clip: 'cast' } as unknown as AnimationPose)
           : undefined;
     s.update(Math.round(tickSec * 25), moving, dir16, pose, {});

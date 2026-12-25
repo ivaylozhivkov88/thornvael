@@ -43,6 +43,7 @@ const FULL_FAMILIES = ['briar-hound', 'thorn-boar', 'gnoll', 'imp', 'skeleton', 
 const WALK_ONLY_FAMILIES = [
   'claw-viper', 'gloom-stag', 'fallen-shaman', 'quill-fiend', 'pale-burrower', 'rootbound', 'husk-knight', 'mire-wisp',
 ];
+const CLAIM4_FAMILIES = new Set([...FULL_FAMILIES, ...WALK_ONLY_FAMILIES]);
 const FLYING = ['imp', 'cinderling', 'mire-wisp'];
 /** Families that also have paket6 2-dir enemy art (action fallback for walk-only families). */
 const PAKET6_FAMILIES = [
@@ -149,6 +150,7 @@ function sheetBottoms(d: Decoded, cell: number, cols: number): number[][] {
 function allEnemyClips(): Array<{ family: string; clip: string; clipMeta: Paket20EnemyClipManifest }> {
   const out: Array<{ family: string; clip: string; clipMeta: Paket20EnemyClipManifest }> = [];
   for (const [family, actor] of Object.entries(PAKET20_ENEMY_ANIM.families)) {
+    if (!CLAIM4_FAMILIES.has(family)) continue;
     for (const clip of Object.keys(actor.clips)) {
       out.push({ family, clip, clipMeta: actor.clips[clip as keyof typeof actor.clips]! });
     }
@@ -184,8 +186,11 @@ describe('paket20 Claim 4 — enemy + mercenary manifests and files', () => {
     expect(PAKET20_ENEMY_ANIM.directionOrder.cw).toEqual([
       'S', 'SSE', 'SE', 'ESE', 'E', 'ENE', 'NE', 'NNE', 'N', 'NNW', 'NW', 'WNW', 'W', 'WSW', 'SW', 'SSW',
     ]);
-    expect(Object.keys(PAKET20_ENEMY_ANIM.families).sort()).toEqual([...FULL_FAMILIES, ...WALK_ONLY_FAMILIES].sort());
-    for (const [family, actor] of Object.entries(PAKET20_ENEMY_ANIM.families)) {
+    expect(Object.keys(PAKET20_ENEMY_ANIM.families)).toEqual(
+      expect.arrayContaining([...FULL_FAMILIES, ...WALK_ONLY_FAMILIES]),
+    );
+    for (const family of CLAIM4_FAMILIES) {
+      const actor = PAKET20_ENEMY_ANIM.families[family]!;
       expect(actor.family, family).toBe(family);
       expect(actor.unit, family).toBe(`paket20-enemy-${family}`);
       expect(paket20EnemyActorByFamily(family), family).toBe(actor);
@@ -270,7 +275,7 @@ describe('paket20 Claim 4 — enemy + mercenary manifests and files', () => {
     // Manifests on disk are valid JSON and match the imported ones.
     const enemyOnDisk = JSON.parse(readFileSync(pub('art/paket20/enemy-anim.json'), 'utf8')) as typeof PAKET20_ENEMY_ANIM;
     const mercOnDisk = JSON.parse(readFileSync(pub('art/paket20/merc-anim.json'), 'utf8')) as typeof PAKET20_MERC_ANIM;
-    expect(Object.keys(enemyOnDisk.families).length).toBe(16);
+    expect(Object.keys(enemyOnDisk.families).length).toBeGreaterThanOrEqual(16);
     expect(Object.keys(mercOnDisk.mercs).length).toBe(4);
   });
 
@@ -379,7 +384,8 @@ describe('paket20 Claim 4 — enemy + mercenary manifests and files', () => {
       }
     }
     // Same target baseline across all clips of one family; flying walk anchors on the ground line.
-    for (const [family, actor] of Object.entries(PAKET20_ENEMY_ANIM.families)) {
+    for (const family of CLAIM4_FAMILIES) {
+      const actor = PAKET20_ENEMY_ANIM.families[family]!;
       for (const clip of Object.keys(actor.clips)) {
         const c = actor.clips[clip as keyof typeof actor.clips]!;
         expect(c.nativeBaseline + c.baselineShiftY, `${family}/${clip}`).toBe(actor.baseline);

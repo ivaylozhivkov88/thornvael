@@ -82,7 +82,7 @@ export function bossSheetSize(actor: Paket20BossActor, clip: Paket20BossClipMani
 }
 
 export interface BossFrameRule {
-  clip: Paket20BossClipName;
+  clip: Paket20BossClipName | 'idle';
   frames: number;
   ticksPerFrame: number;
   loop: boolean;
@@ -91,7 +91,7 @@ export interface BossFrameRule {
 /**
  * Frame index inside a clip. `age` is ticks since the clip began (pose.age when the sim
  * confirms the clip, otherwise the sprite's own clock); `clock` is the sprite's smooth
- * animation clock (sub-tick interpolated) used for the looping walk cycle and for
+ * animation clock (sub-tick interpolated) used for the looping walk/idle cycles and for
  * unconfirmed poses. Mirrors vossFrameIndex, driven by the clip manifest instead of a
  * fixed table.
  */
@@ -99,6 +99,11 @@ export function bossFrameIndex(rule: BossFrameRule, moving: boolean, age: number
   const frames = Math.max(1, rule.frames);
   if (rule.clip === 'walk') {
     if (!moving) return 0;
+    const f = Math.floor(Math.max(0, clock) / rule.ticksPerFrame);
+    return ((f % frames) + frames) % frames;
+  }
+  if (rule.clip === 'idle') {
+    if (moving) return 0;
     const f = Math.floor(Math.max(0, clock) / rule.ticksPerFrame);
     return ((f % frames) + frames) % frames;
   }

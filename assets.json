@@ -73117,6 +73117,90 @@
       "note": "Paket 20 merc-sella-marrow-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
     },
     {
+      "path": "public/art/paket20/enemy-glasswing-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 029) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-glasswing-attack 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-glasswing-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 029) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-glasswing-death 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-glasswing-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 029) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-glasswing-hurt 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-glasswing-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 029) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-glasswing-walk 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-salt-crab-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 030) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-salt-crab-attack 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-salt-crab-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 030) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-salt-crab-death 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-salt-crab-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 030) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-salt-crab-hurt 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/enemy-salt-crab-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 030) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 enemy-salt-crab-walk 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/npc-hale-idle.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 031) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 npc-hale-idle (field-warden-hale / paket12-079) 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/npc-hale-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 031) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 npc-hale-walk (field-warden-hale / paket12-079) 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/npc-tull-idle.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 031) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 npc-tull-idle (npc-tull-water-seller / paket12-051) 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/npc-tull-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 031) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 npc-tull-walk (npc-tull-water-seller / paket12-051) 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/npc-zahra-idle.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 031) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 npc-zahra-idle (npc-zahra-scholar / paket12-050) 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
+      "path": "public/art/paket20/npc-zahra-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, task 031) via tools/paket19-keying.mjs + tools/paket20-c5-build.mjs",
+      "note": "Paket 20 npc-zahra-walk (npc-zahra-scholar / paket12-050) 16-dir cw multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; native baseline 239; Claim 5)"
+    },
+    {
       "path": "docs/screenshots/paket20-c4-enemy-briar-hound-walk.gif",
       "license": "own",
       "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",

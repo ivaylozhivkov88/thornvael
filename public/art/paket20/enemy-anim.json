@@ -15,7 +15,9 @@
     "025",
     "026",
     "027",
-    "028"
+    "028",
+    "029",
+    "030"
   ],
   "families": {
     "briar-hound": {
@@ -1009,6 +1011,184 @@
           ]
         }
       }
+    },
+    "glasswing": {
+      "family": "glasswing",
+      "unit": "paket20-enemy-glasswing",
+      "label": "Glasswing",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-glasswing-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "029",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-glasswing-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "029",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-glasswing-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "029",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-glasswing-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "029",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "salt-crab": {
+      "family": "salt-crab",
+      "unit": "paket20-enemy-salt-crab",
+      "label": "Salt Crab",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "flying": false,
+      "clips": {
+        "walk": {
+          "file": "art/paket20/enemy-salt-crab-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "030",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/enemy-salt-crab-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "030",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "death": {
+          "file": "art/paket20/enemy-salt-crab-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "030",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/enemy-salt-crab-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "030",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
     }
   },
   "directions": 16,
@@ -1050,7 +1230,7 @@
       "SSW"
     ]
   },
-  "grid": "frames across columns, direction down rows; walk rows are ccw (row 0 = S, row 15 = SSE), attack/death/hurt rows are cw (row 0 = S, row 15 = SSW = DIR16 sector index)",
+  "grid": "frames across columns, direction down rows; Claim 4 walk rows (010-017) are ccw (row 0 = S, row 15 = SSE), Claim 4 attack/death/hurt (025-028) and Claim 5 (029-030) rows are cw (row 0 = S, row 15 = SSW = DIR16 sector index)",
   "baselineNote": "Art is never shifted. Each clip keeps its native foot row (nativeBaseline); the runtime anchors each clip at nativeBaseline + 1 so its feet sit on the shared ground point. baselineShiftY = baseline - nativeBaseline is the programmatic shift relative to the family target ground row (walk native baseline). Flying walk sheets (imp, cinderling, mire-wisp) keep their designed vertical bob: nativeBaseline is the ground line (lowest rest frame) and the other frames hover above it.",
-  "source": "Ivan paket20 tasks 010-019 (16 enemy walk + 4 merc walk) + 025-028 (8 enemy attack/death/hurt); keyed and compressed by tools/paket20-c4-build.mjs"
+  "source": "Ivan paket20 tasks 010-019 (16 enemy walk + 4 merc walk) + 025-028 (8 enemy attack/death/hurt) + 029-030 (glasswing, salt-crab full sets); keyed and compressed by tools/paket20-c4-build.mjs + tools/paket20-c5-build.mjs"
 }

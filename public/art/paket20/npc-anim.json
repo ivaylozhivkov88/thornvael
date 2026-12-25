@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "paket": 20,
+  "tasks": [
+    "031"
+  ],
+  "npcs": {
+    "hale": {
+      "actorId": "hale",
+      "name": "Warden Hale",
+      "unit": "paket12-079",
+      "npcId": "field-warden-hale",
+      "townId": "town-redmarsh",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "idle": {
+          "file": "art/paket20/npc-hale-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "031",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "walk": {
+          "file": "art/paket20/npc-hale-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "031",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "tull": {
+      "actorId": "tull",
+      "name": "Cask-Master Tull",
+      "unit": "paket12-051",
+      "npcId": "npc-tull-water-seller",
+      "townId": "town-redmarsh",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "idle": {
+          "file": "art/paket20/npc-tull-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "031",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "walk": {
+          "file": "art/paket20/npc-tull-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "031",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    },
+    "zahra": {
+      "actorId": "zahra",
+      "name": "Chronicler Zahra",
+      "unit": "paket12-050",
+      "npcId": "npc-zahra-scholar",
+      "townId": "town-redmarsh",
+      "cell": [
+        256,
+        256
+      ],
+      "baseline": 239,
+      "pivot": [
+        128,
+        240
+      ],
+      "clips": {
+        "idle": {
+          "file": "art/paket20/npc-zahra-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "031",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "walk": {
+          "file": "art/paket20/npc-zahra-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "031",
+          "directionOrder": "cw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        }
+      }
+    }
+  },
+  "directions": 16,
+  "directionOrder": {
+    "cw": [
+      "S",
+      "SSE",
+      "SE",
+      "ESE",
+      "E",
+      "ENE",
+      "NE",
+      "NNE",
+      "N",
+      "NNW",
+      "NW",
+      "WNW",
+      "W",
+      "WSW",
+      "SW",
+      "SSW"
+    ]
+  },
+  "grid": "frames across columns, direction down rows; both idle and walk rows are cw (row 0 = S, row 15 = SSW = DIR16 sector index)",
+  "baselineNote": "Art is never shifted. Each clip keeps its native foot row (nativeBaseline); the runtime anchors each clip at nativeBaseline + 1 so its feet sit on the shared ground point. baselineShiftY = baseline - nativeBaseline is the programmatic shift relative to the actor target ground row (walk native baseline). Other clips (e.g. attack on paket12-079 Hale) stay on the paket12/13 anim.json sheets for the same unit.",
+  "source": "Ivan paket20 task 031 (Redmarsh NPCs: Warden Hale, Cask-Master Tull, Chronicler Zahra idle + walk); keyed and compressed by tools/paket20-c5-build.mjs"
+}
