@@ -95,15 +95,27 @@ Probe: `tools/paket20-c3-live.mjs` срещу `npx vite preview --port 5321 --st
 
 Probe-ът ползва само съществуващия debug bridge (`__game.step(1)` на пауза, `__game.unitArt(i)`, `__game.paket12Loaded()`, `__game.posTiles(i)`, `__game.sim.place`, `__game.centerOn`) — без нови debug hooks и без промяна в sim логиката; всички единици са с вдигнат hp, за да не излиза mission-complete панел по средата. Секторът в името на PNG-а е реалният `art.sector`, който спрайтът играе в момента на снимката (0=S, 1=SSE, … 15=SSW), и е различен за двете посоки на всеки бос.
 
+### 6.1 Дозамерване след Claim 3 (25.12 ~06:15–07:00, branch `feat/paket20-c3-fix`, БЕЗ push)
+
+Какво беше коригирано в `tools/paket20-c3-live.mjs` (само probe-ът; `src/**`, sim логиката и арт файловете — нищо):
+- Нови аргументи `--only=<key,...>` (подмножество босове) и `--parts=walk,attack,gif` (по подразбиране и трите); `--report=<file>`.
+- **Zoom 3:** probe-ът завърта реалния mouse wheel (`page.mouse.wheel(0,-240)`) до `__game.zoom() === 3` (след затваряне на intro панел, който иначе поглъща wheel-а); при `m11` първоначално zoom беше 1 → всички нови кадри са при zoom 3.
+- **Attack кадър:** причината да не се хващаше досега: Morvessa/Vesperion/Ashkarath са `hexer_caster` в enemy бота (`src/sim/bot.ts`), който на planning tick (`tick % 10 === 3`) издава `order: retreat` на кастъра, ако героят е < 3.5 плочки — с герой на 2 плочки босът безкрайно се оттегля/връща и не стига до удар. Probe-ът вече: `queue({type:'order',order:'hold',ids:[0]})` за героя (през съществуващия debug bridge `queue`), на нормалните ticks държи героя на съседен тайл (до боса), а точно на planning tick го мести на ~5 плочки (в обхвата на cast 3.5–7.5, извън kite радиуса), за да не получава retreat заповед; така босът или замахва (windup/impact/attack pose), или каства. Никакви нови hooks в играта — само `sim.place`, `__game.order/queue`, `__game.step`, `__game.animation`, `__game.unitArt`, `setCameraFollow`, `centerOn`.
+  - Резултат: **Morvessa** — `paket20-c3-morvessa-attack.png` (pose=attack windup, tick 44, `resolvedClip=attack`, legacy `paket12-001-attack`, sector 0, zoom 3, камерата центрирана на боса → цялата фигура в кадъра). **Vesperion** — `paket20-c3-vesperion-attack.png` (pose=attack impact, tick 93, `resolvedClip=attack`, legacy `paket12-003-attack`, sector 1, zoom 3, пълен бос). И двете са старите single-frame `attack` листове (пакет 20 дава само walk за тези два боса) — позата е реалната `attack` поза от `CombatAnimation`, не idle/walk. (При кастване Morvessa минава през `cast` → legacy `special` лист; при този run уловихме windup `attack`.)
+  - За attack PNG камерата се заключва на боса (`setCameraFollow(false)` + `centerOn(bx, by-0.35)`) и след това се връща на героя за GIF-а.
+- **GIF:** камерата е заключена на боса (`centerOn(bx, by-0.45)`), кадър 800×600 около екрана на боса; записват се само 16 **последователни** ticks с `pose=walk` и `resolvedClip=walk` (при спиране поредицата се рестартира и героят се премества на следващ кандидат-тайл ~2/~5 плочки, за да продължи босът да ходи); палитра/дитер се свалят автоматично (v1 128 цвята bayer → v2 96 → v3 64 none → v4 48 none), докато GIF-ът падне под 2.9 MiB (лимитът на `check-repo` е 3 MiB).
+- **Проверки:** `node --check tools/paket20-c3-live.mjs` → 0; `npx @biomejs/biome@2.6.8 lint --reporter=summary` → **0 errors** (542 warnings / 133 infos, repo-wide; `tools/paket20-c3-live.mjs` 0 warnings); `node tools/check-repo.mjs` → FAIL **само** за provenance на 2-те нови PNG (`paket20-c3-morvessa-attack.png`, `paket20-c3-vesperion-attack.png`) — `assets.json`/manifest НЕ са пипани; live probe срещу `vite preview --port 5331`: **0 page errors, 0 console errors**, preview процесът е спрян.
+- `docs/screenshots/paket20-c3-{morvessa,vesperion}-attack.png` (нови), `paket20-c3-{velen,gorrathul,ashkarath,vesperion}-walk.gif` (презаписани; `morvessa` и `voss` GIF-овете не са пипани). Новите 2 PNG искат provenance редове в `assets.json` от основната сесия.
+
 ### PNG (1280×720, `docs/screenshots/paket20-c3-*.png`)
 
 | Бос | Посоки (файлове) | Attack/action кадър | Какво се вижда |
 |---|---|---|---|
-| Morvessa | `-morvessa-nnw.png`, `-morvessa-wsw.png` | **не е уловен** (0 attack кадър в probe-а; старият `single-frame` attack клип е в атласа, но probe-ът не го хвана в 140 ticks) | Новият walk лист (клетка 384) в игра, едър план (zoom 3): фигурата (бяла плитка, тъмно палто) е видима; в m11 излиза mission-панел по сценарий, probe-ът го затваря със Space преди снимката (в кадър остава само субтитър на Garrick долу) |
+| Morvessa | `-morvessa-nnw.png`, `-morvessa-wsw.png` | `-morvessa-attack.png` | Нов walk лист в игра; attack кадър уловен в реалния build: `pose=attack` windup (age -2, tick 44), `resolvedClip=attack` (старият single-frame `paket12-001-attack` лист, sector 0 S), zoom 3, камерата центрирана на боса — фигурата (бяла плитка, тъмно палто, изнесена ръка) е цяла в кадъра; долу остава субтитърът на Garrick (не закрива боса) |
 | Velen | `-velen-s.png`, `-velen-sw.png`, `-velen-se.png`, `-velen-sse.png`, `-velen-w.png` | `-velen-attack.png` | Нов walk (щит + боздуган), едър план; attack е старият single-frame клип |
 | Voss | `-voss-ssw.png`, `-voss-nw.png`, `-voss-w.png` | `-voss-attack.png` | Нов walk (8 крака, корем) и нов attack (вдигане/удар с малко VFX), 0 розов контур |
 | Gorrathul | `-gorrathul-se.png`, `-gorrathul-sse.png` | `-gorrathul-attack.png` | Нов walk и нов attack (вила вдигната, преди AoE VFX), видим |
-| Vesperion | `-vesperion-sw.png`, `-vesperion-nnw.png`, `-vesperion-ese.png`, `-vesperion-ene.png`, `-vesperion-ne.png` | **не е уловен** (cast/attack поза не се появи в 120–140 ticks на пауза; старият `special` клип е в атласа) | Нов walk без дублирания фрагмент, едър план, чист contour |
+| Vesperion | `-vesperion-sw.png`, `-vesperion-nnw.png`, `-vesperion-ese.png`, `-vesperion-ene.png`, `-vesperion-ne.png` | `-vesperion-attack.png` | Нов walk без дублирания фрагмент; attack кадър уловен в реалния build: `pose=attack` impact (age 0, tick 93), `resolvedClip=attack` (старият single-frame `paket12-003-attack` лист, sector 1 SSE), zoom 3, камерата центрирана на боса — шапка, палто и изтеглена сабя са цяли в кадъра (25! dmg + miss VFX долу при героя) |
 | Ashkarath | `-ashkarath-e.png`, `-ashkarath-wsw.png`, `-ashkarath-w.png` | `-ashkarath-attack.png` | Нов walk; attack е старият single-frame клип (с огнен VFX в кадър) |
 | Voss vs пакет 19 | `paket20-c3-voss-vs-paket19.png` | | S кадри 1–4: горе пакет 19, долу пакет 20 (чист contour, по-стабилен мащаб) |
 | Vesperion S2/S3 | `paket20-c3-vesperion-S2S3-before-after.png` | | преди/след изчистването |
@@ -112,7 +124,11 @@ Probe-ът ползва само съществуващия debug bridge (`__gam
 
 ### GIF (16 кадъра, 12 fps, `docs/screenshots/paket20-c3-<boss>-walk.gif`)
 
-`paket20-c3-morvessa-walk.gif`, `-velen-walk.gif`, `-voss-walk.gif`, `-gorrathul-walk.gif`, `-vesperion-walk.gif`, `-ashkarath-walk.gif` — по 8–16 кадъра от реалното ходене в игра (ffmpeg palettegen/paletteuse). **Честно:** GIF-овете са правени на няколко итерации на probe-а; `morvessa` (2:47), `voss` (2:51) и `vesperion` (2:42) са с чиста рамка/пълен бос в кадъра; при `velen` (2:43), `gorrathul` (2:40) и `ashkarath` (2:50) рамката е по-тясна/отрязана отгоре (камерата следва героя, не боса) — ходенето се вижда, но за по-чисти GIF-ове за Иван/основната сесия: `tools/paket20-c3-live.mjs` да се пусне срещу preview за `--only=<boss>` (сървърът беше спрян точно на 02:51, затова част от GIF-ите не са презаписани с широката рамка).
+`paket20-c3-morvessa-walk.gif`, `-velen-walk.gif`, `-voss-walk.gif`, `-gorrathul-walk.gif`, `-vesperion-walk.gif`, `-ashkarath-walk.gif` — от реалното ходене в игра (ffmpeg palettegen/paletteuse). **Дозамерени на 25.12 ~06:15–07:00 (branch `feat/paket20-c3-fix`, виж §6.1):**
+- `morvessa` (8 кадъра, 880×660) и `voss` (9 кадъра, 880×660) — **не са пипани** (оригиналните файлове от Claim 3; пълен бос в кадър).
+- `velen`, `gorrathul`, `ashkarath` — **презаснети с широка рамка 800×600, 16 последователни walk ticks** (по 1 пълен 8-кадров цикъл, 2 ticks/кадър): камерата е заключена на боса (`setCameraFollow(false)` + `centerOn(bx, by-0.45)`), героят е на Hold и се премества на съседен тайл (~2 или ~5 плочки) само когато босът спре в обсег, за да продължи да марширува; броят кадри е 16 последователни (при спиране поредицата се нулира). Пълният бос (глава/оръжия/крака, клетка 396 px при zoom 3) е в кадъра и при тримата — прегледано на контактни листове (4 кадъра на бос).
+- `vesperion` — също презаснет 800×600/16 кадъра (старата тясна рамка 420×440 не хващаше боса в кадър); пълен бос, центриран, чист contour.
+- Размери: `velen` 3 011 868 B (v1: 128 цвята, bayer), `gorrathul` 2 895 011 B (v2: 96 цвята, bayer5), `ashkarath` 2 918 199 B (v2), `vesperion` 2 561 011 B (v1) — всички < 3 MB (лимитът на `check-repo`); `morvessa` 1 732 663 B и `voss` 1 581 153 B без промяна.
 
 ## 7. Guard тест `tests/paket20-claim3-bosses.test.ts` (10 теста) и проверки
 
@@ -150,8 +166,8 @@ Probe-ът ползва само съществуващия debug bridge (`__gam
 Нови (public, за provenance в `assets.json`):
 - `public/art/paket20/boss-anim.json` (manifest)
 - `public/art/paket20/boss-{morvessa,velen,vesperion,ashkarath}-walk.webp`, `boss-{gorrathul,voss}-walk.webp`, `boss-{gorrathul,voss}-{attack,death,hurt}.webp` (12)
-- `docs/screenshots/paket20-c3-*.png` (всички реални PNG от probe-а + `paket20-c3-voss-vs-paket19.png`, `paket20-c3-vesperion-S2S3-before-after.png`)
-- `docs/screenshots/paket20-c3-{morvessa,velen,voss,gorrathul,vesperion,ashkarath}-walk.gif` (6)
+- `docs/screenshots/paket20-c3-*.png` (всички реални PNG от probe-а + `paket20-c3-voss-vs-paket19.png`, `paket20-c3-vesperion-S2S3-before-after.png`; от §6.1 са нови `paket20-c3-morvessa-attack.png` и `paket20-c3-vesperion-attack.png`)
+- `docs/screenshots/paket20-c3-{morvessa,velen,voss,gorrathul,vesperion,ashkarath}-walk.gif` (6; от §6.1 презаписани velen/gorrathul/ashkarath/vesperion)
 - `docs/PAKET20-CLAIM3.md`
 - `src/sprites/paket20-boss.ts`
 - `tests/paket20-claim3-bosses.test.ts`
