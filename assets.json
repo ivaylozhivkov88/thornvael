@@ -72851,6 +72851,372 @@
       "license": "own",
       "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs)",
       "note": "Paket 20 Claim 3 in-game attack evidence (legacy single-frame attack clip, boss full frame): vesperion-attack"
+    },
+    {
+      "path": "public/art/paket20/enemy-briar-hound-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-briar-hound-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-briar-hound-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-briar-hound-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-briar-hound-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-briar-hound-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-briar-hound-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-briar-hound-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-cinderling-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-cinderling-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-cinderling-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-cinderling-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-cinderling-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-cinderling-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-cinderling-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-cinderling-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-claw-viper-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-claw-viper-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-fallen-shaman-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-fallen-shaman-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-gloom-stag-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-gloom-stag-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-gnoll-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-gnoll-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-gnoll-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-gnoll-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-gnoll-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-gnoll-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-gnoll-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-gnoll-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-husk-knight-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-husk-knight-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-imp-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-imp-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-imp-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-imp-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-imp-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-imp-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-imp-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-imp-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-mire-wisp-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-mire-wisp-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-pale-burrower-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-pale-burrower-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-quill-fiend-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-quill-fiend-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-rootbound-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-rootbound-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-skeleton-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-skeleton-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-skeleton-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-skeleton-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-skeleton-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-skeleton-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-skeleton-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-skeleton-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-spore-matron-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-spore-matron-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-spore-matron-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-spore-matron-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-spore-matron-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-spore-matron-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-spore-matron-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-spore-matron-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-thorn-boar-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-thorn-boar-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-thorn-boar-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-thorn-boar-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-thorn-boar-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-thorn-boar-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-thorn-boar-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-thorn-boar-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-zombie-attack.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-zombie-attack 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-zombie-death.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-zombie-death 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-zombie-hurt.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-zombie-hurt 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/enemy-zombie-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 enemy-zombie-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/merc-bram-tolliver-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 merc-bram-tolliver-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/merc-marta-quill-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 merc-marta-quill-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/merc-odo-fenwick-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 merc-odo-fenwick-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "public/art/paket20/merc-sella-marrow-walk.webp",
+      "license": "own",
+      "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c4-build.mjs",
+      "note": "Paket 20 merc-sella-marrow-walk 16-dir multi-frame alpha sheet (q92, alpha lossless, 0 pink, < 3 MiB; baseline shifts/bob in manifest; Claim 4)"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-briar-hound-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game motion capture (walk): enemy-briar-hound-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-briar-hound-walk.webm",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game motion capture (walk): enemy-briar-hound-walk.webm"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-briar-hound.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-briar-hound.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-cinderling.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-cinderling.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-gloom-stag.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-gloom-stag.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-gnoll.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-gnoll.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-imp.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-imp.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-mire-wisp.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-mire-wisp.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-quill-fiend.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-quill-fiend.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-rootbound.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-rootbound.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-enemy-skeleton.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): enemy-skeleton.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-merc-bram-tolliver-walk.gif",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game motion capture (walk): merc-bram-tolliver-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-merc-bram-tolliver-walk.webm",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game motion capture (walk): merc-bram-tolliver-walk.webm"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-merc-bram-tolliver.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): merc-bram-tolliver.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-merc-marta-quill.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): merc-marta-quill.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-merc-odo-fenwick.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): merc-odo-fenwick.png"
+    },
+    {
+      "path": "docs/screenshots/paket20-c4-merc-sella-marrow.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c4-live.mjs)",
+      "note": "Paket 20 Claim 4 In-game live screenshot (production build, Chrome headless 1280x720, quality=high): merc-sella-marrow.png"
     }
   ],
   "townart/portrait-necromancer.png": {
