@@ -285,14 +285,15 @@ describe('paket19 Claim 1 — Matriarch Voss manifest and files', () => {
   });
 });
 
-describe('paket19 Claim 1 — loader integration and paket13 fallback', () => {
+describe('loader integration: paket20 bosses -> paket19 Voss fallback -> paket13/paket12 fallback', () => {
   afterEach(() => {
     setPaket12SheetDecoder(null);
     releasePaket12Atlas('paket12-010');
     releasePaket12Atlas('paket12-001');
+    releasePaket12Atlas('paket12-017');
   });
 
-  it('loads Voss from the paket19 sheets and maps DIR16 sectors to paket-19 rows', async () => {
+  it('loads Voss from the paket20 boss sheets first and maps DIR16 sectors to paket-20 rows', async () => {
     const requested: string[] = [];
     setPaket12SheetDecoder(async (url, meta) => {
       requested.push(url);
@@ -302,7 +303,7 @@ describe('paket19 Claim 1 — loader integration and paket13 fallback', () => {
     const atlas = await loadPaket12Atlas('paket12-010');
     expect(atlas).not.toBeNull();
     expect(requested.map((u) => u.split('/').pop())).toEqual([
-      'voss-walk.webp', 'voss-attack.webp', 'voss-hurt.webp', 'voss-death.webp',
+      'boss-voss-walk.webp', 'boss-voss-attack.webp', 'boss-voss-hurt.webp', 'boss-voss-death.webp',
     ]);
     expect(atlas!.frameCount('walk')).toBe(8);
     expect(atlas!.frameCount('attack')).toBe(4);
@@ -310,26 +311,46 @@ describe('paket19 Claim 1 — loader integration and paket13 fallback', () => {
     expect(atlas!.frameCount('death')).toBe(4);
     expect(atlas!.hasClip('idle')).toBe(false);
     expect(atlas!.hasClip('special')).toBe(false);
-    // E sector (DIR16 index 4) -> paket-19 row 12; frame 3 column 3.
+    // E sector (DIR16 index 4) -> paket-20 row 12; frame 3 column 3.
     const f = atlas!.frame('walk', 4, 3)!;
-    expect(f.meta.file).toBe('art/paket19/voss-walk.webp');
-    expect(f.meta.pivot).toEqual([200, 398]);
+    expect(f.meta.file).toBe('art/paket20/boss-voss-walk.webp');
+    // Native foot row 372 -> anchored at 373 (baseline shift 19 is relative to the 037 ground row 391).
+    expect(f.meta.pivot).toEqual([200, 373]);
     expect(f.texture.frame.x).toBe(3 * 400);
     expect(f.texture.frame.y).toBe(12 * 400);
+    expect(atlas!.frame('attack', 0, 1)!.meta.pivot).toEqual([200, 392]);
     expect(getLoadedPaket12Atlas('paket12-010')).toBe(atlas);
   });
 
-  it('falls back to the old paket13/paket12 clips when a paket19 sheet is missing', async () => {
+  it('falls back to the paket19 Voss sheets when a paket20 sheet is missing', async () => {
     const requested: string[] = [];
     setPaket12SheetDecoder(async (url, meta) => {
       requested.push(url);
-      if (url.includes('art/paket19/')) throw new Error('404 missing voss sheet');
+      if (url.includes('art/paket20/')) throw new Error('404 missing paket20 sheet');
       return new Texture(new TextureSource({ width: meta.sheet[0], height: meta.sheet[1] }));
     });
     const atlas = await loadPaket12Atlas('paket12-010');
     expect(atlas).not.toBeNull();
-    // First Voss sheet failed -> immediately falls back to the anim.json clips.
-    expect(requested[0]).toContain('art/paket19/voss-walk.webp');
+    expect(requested[0]).toContain('art/paket20/boss-voss-walk.webp');
+    const voss19 = requested.filter((u) => u.includes('art/paket19/')).map((u) => u.split('/').pop());
+    expect(voss19).toEqual(['voss-walk.webp', 'voss-attack.webp', 'voss-hurt.webp', 'voss-death.webp']);
+    expect(atlas!.frameCount('walk')).toBe(8);
+    expect(atlas!.frame('walk', 4, 3)!.meta.file).toBe('art/paket19/voss-walk.webp');
+    expect(atlas!.frame('walk', 4, 3)!.meta.pivot).toEqual([200, 398]);
+  });
+
+  it('falls back to the old paket13/paket12 clips when both paket20 and paket19 sheets are missing', async () => {
+    const requested: string[] = [];
+    setPaket12SheetDecoder(async (url, meta) => {
+      requested.push(url);
+      if (url.includes('art/paket20/') || url.includes('art/paket19/')) throw new Error('404 missing boss sheet');
+      return new Texture(new TextureSource({ width: meta.sheet[0], height: meta.sheet[1] }));
+    });
+    const atlas = await loadPaket12Atlas('paket12-010');
+    expect(atlas).not.toBeNull();
+    // Paket20 failed, then paket19 failed -> immediately falls back to the anim.json clips.
+    expect(requested[0]).toContain('art/paket20/boss-voss-walk.webp');
+    expect(requested.some((u) => u.includes('art/paket19/voss-walk.webp'))).toBe(true);
     expect(requested.some((u) => u.includes('art/paket13/paket13-007-walk.webp'))).toBe(true);
     expect(requested.some((u) => u.includes('art/paket13/paket13-007-attack.webp'))).toBe(true);
     expect(requested.some((u) => u.includes('art/paket13/paket13-008-death.webp'))).toBe(true);
@@ -339,15 +360,16 @@ describe('paket19 Claim 1 — loader integration and paket13 fallback', () => {
     expect(atlas!.frame('death', 0)!.meta.file).toBe('art/paket13/paket13-008-death.webp');
   });
 
-  it('keeps non-Voss units on the plain anim.json sheets', async () => {
+  it('keeps non-boss units on the plain anim.json sheets', async () => {
     const requested: string[] = [];
     setPaket12SheetDecoder(async (url, meta) => {
       requested.push(url);
       return new Texture(new TextureSource({ width: meta.sheet[0], height: meta.sheet[1] }));
     });
-    const atlas = await loadPaket12Atlas('paket12-001');
+    const atlas = await loadPaket12Atlas('paket12-017');
     expect(atlas).not.toBeNull();
     expect(requested.some((u) => u.includes('art/paket19/'))).toBe(false);
+    expect(requested.some((u) => u.includes('art/paket20/'))).toBe(false);
     expect(atlas!.frameCount('walk')).toBe(1);
   });
 

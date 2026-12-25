@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "paket": 20,
+  "tasks": [
+    "004",
+    "005",
+    "006",
+    "007",
+    "008",
+    "009",
+    "037"
+  ],
+  "actors": {
+    "morvessa": {
+      "unit": "paket12-001",
+      "actorId": "morvessa",
+      "label": "Morvessa, the Silk Widow",
+      "cell": [
+        384,
+        384
+      ],
+      "baseline": 368,
+      "pivot": [
+        192,
+        369
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/boss-morvessa-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "004",
+          "nativeBaseline": 368,
+          "baselineShiftY": 0,
+          "pivot": [
+            192,
+            369
+          ]
+        }
+      }
+    },
+    "velen": {
+      "unit": "paket12-005",
+      "actorId": "velen",
+      "label": "Velen",
+      "cell": [
+        384,
+        384
+      ],
+      "baseline": 360,
+      "pivot": [
+        192,
+        361
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/boss-velen-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "005",
+          "nativeBaseline": 360,
+          "baselineShiftY": 0,
+          "pivot": [
+            192,
+            361
+          ]
+        }
+      }
+    },
+    "matriarch-voss": {
+      "unit": "paket12-010",
+      "actorId": "matriarch-voss",
+      "label": "Matriarch Voss",
+      "cell": [
+        400,
+        400
+      ],
+      "baseline": 391,
+      "pivot": [
+        200,
+        392
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/boss-voss-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "006",
+          "nativeBaseline": 372,
+          "baselineShiftY": 19,
+          "pivot": [
+            200,
+            373
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/boss-voss-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "037",
+          "nativeBaseline": 391,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            392
+          ]
+        },
+        "death": {
+          "file": "art/paket20/boss-voss-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "037",
+          "nativeBaseline": 391,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            392
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/boss-voss-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "037",
+          "nativeBaseline": 391,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            392
+          ]
+        }
+      }
+    },
+    "gorrathul": {
+      "unit": "paket12-002",
+      "actorId": "gorrathul",
+      "label": "Gorrathul, the Sand Glutton",
+      "cell": [
+        400,
+        400
+      ],
+      "baseline": 391,
+      "pivot": [
+        200,
+        392
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/boss-gorrathul-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "007",
+          "nativeBaseline": 388,
+          "baselineShiftY": 3,
+          "pivot": [
+            200,
+            389
+          ]
+        },
+        "attack": {
+          "file": "art/paket20/boss-gorrathul-attack.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "037",
+          "nativeBaseline": 391,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            392
+          ]
+        },
+        "death": {
+          "file": "art/paket20/boss-gorrathul-death.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 3,
+          "loop": false,
+          "task": "037",
+          "nativeBaseline": 391,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            392
+          ]
+        },
+        "hit": {
+          "file": "art/paket20/boss-gorrathul-hurt.webp",
+          "cols": 2,
+          "rows": 16,
+          "frames": 2,
+          "ticksPerFrame": 2,
+          "loop": false,
+          "task": "037",
+          "nativeBaseline": 391,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            392
+          ]
+        }
+      }
+    },
+    "vesperion": {
+      "unit": "paket12-003",
+      "actorId": "vesperion",
+      "label": "Vesperion, the Hollow Choir",
+      "cell": [
+        384,
+        384
+      ],
+      "baseline": 372,
+      "pivot": [
+        192,
+        373
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/boss-vesperion-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "008",
+          "nativeBaseline": 372,
+          "baselineShiftY": 0,
+          "pivot": [
+            192,
+            373
+          ]
+        }
+      }
+    },
+    "ashkarath": {
+      "unit": "paket12-004",
+      "actorId": "ashkarath",
+      "label": "Ashkarath, the Cinder King",
+      "cell": [
+        400,
+        400
+      ],
+      "baseline": 388,
+      "pivot": [
+        200,
+        389
+      ],
+      "clips": {
+        "walk": {
+          "file": "art/paket20/boss-ashkarath-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "task": "009",
+          "nativeBaseline": 388,
+          "baselineShiftY": 0,
+          "pivot": [
+            200,
+            389
+          ]
+        }
+      }
+    }
+  },
+  "directions": 16,
+  "directionOrder": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "grid": "frames across columns, direction down rows (row 0 = S, row 15 = SSE)",
+  "baselineNote": "Art is never shifted. Each clip keeps its native foot row (nativeBaseline); the runtime anchors each clip at nativeBaseline + 1, so its feet sit on the shared ground point. baselineShiftY = baseline - nativeBaseline is the programmatic shift relative to the actor target ground row (Voss/Gorrathul target 391 = 037 corrections; walk is drawn 19 / 3 source px lower relative to that shared frame).",
+  "source": "Ivan paket20 tasks 004-009 (walk) + 037 (Voss/Gorrathul attack/death/hurt); keyed, Vesperion S2/S3 sliver removed and compressed by tools/paket20-c3-build.mjs"
+}

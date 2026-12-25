@@ -27,6 +27,14 @@ import {
   vossRowForSector,
   vossSheetSize,
 } from './paket19-voss';
+import {
+  bossFrameIndex,
+  bossRowForSector,
+  paket20BossActorByUnit,
+  type BossFrameRule,
+  type Paket20BossActor,
+  type Paket20BossClipName,
+} from './paket20-boss';
 
 export const PAKET12_CLIP_NAMES = ['walk', 'idle', 'attack', 'hit', 'death', 'special'] as const;
 export type Paket12ClipName = (typeof PAKET12_CLIP_NAMES)[number];
@@ -113,6 +121,8 @@ export interface Paket12ClipFrames {
   frames: Texture[];
   /** Frames per direction; 1 (default) = static cell per direction. */
   frameCount?: number;
+  /** Timing/loop rule for paket20 boss multi-frame clips (paket19 Voss clips omit it). */
+  anim?: BossFrameRule;
 }
 
 export class Paket12Atlas {
@@ -141,6 +151,11 @@ export class Paket12Atlas {
   /** Frames per direction of a clip (1 = static cell per direction). */
   frameCount(clip: Paket12ClipName): number {
     return this.clips.get(clip)?.frameCount ?? 1;
+  }
+
+  /** Paket20 timing/loop rule of a multi-frame clip (undefined for legacy / paket19 clips). */
+  animRule(clip: Paket12ClipName): BossFrameRule | undefined {
+    return this.clips.get(clip)?.anim;
   }
 
   /** Texture for one 16-dir cell of a clip. Sector = DIR16_SECTORS index (0=S .. 15=SSW). */
@@ -212,6 +227,100 @@ function defaultSheetDecoder(): (url: string, meta: Paket12ClipMeta, timeoutMs: 
 }
 
 /**
+ * Paket20 boss sheets (walk 8 frames + attack 4 / hurt 2 / death 4 for Voss & Gorrathul).
+ * Bosses whose paket20 package only ships a new walk sheet keep their existing anim.json
+ * clips (attack/hit/death/special) in the same atlas, so nothing regresses for them.
+ * Returns null when any expected sheet cannot be decoded -> caller falls back to the
+ * paket19 Voss sheets (Voss only) and then to the anim.json clips.
+ */
+async function loadPaket20BossClips(
+  unit: string,
+  actor: Paket20BossActor,
+  meta: Paket12UnitMeta,
+  base: string,
+  decode: (url: string, meta: Paket12ClipMeta, timeoutMs: number) => Promise<Texture>,
+  timeoutMs: number,
+): Promise<Map<Paket12ClipName, Paket12ClipFrames> | null> {
+  const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
+  const [cw, ch] = actor.cell;
+  try {
+    for (const clip of PAKET12_CLIP_NAMES) {
+      const bossClip: Paket20BossClipName | undefined =
+        clip === 'walk' || clip === 'attack' || clip === 'hit' || clip === 'death' ? clip : undefined;
+      const p20 = bossClip ? actor.clips[bossClip] : undefined;
+      if (p20 && bossClip) {
+        const cm: Paket12ClipMeta = {
+          file: p20.file,
+          sheet: [p20.cols * cw, p20.rows * ch],
+          cell: [cw, ch],
+          pivot: [p20.pivot[0], p20.pivot[1]],
+          baseline: p20.nativeBaseline,
+          cols: p20.cols,
+          rows: p20.rows,
+        };
+        const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
+        const texW = Math.round(tex.width);
+        const texH = Math.round(tex.height);
+        if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
+          tex.destroy(true);
+          throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
+        }
+        const frames: Texture[] = [];
+        for (let s = 0; s < 16; s++) {
+          const row = bossRowForSector(s);
+          for (let f = 0; f < p20.cols; f++) {
+            frames.push(
+              new Texture({
+                source: tex.source,
+                frame: new Rectangle(f * cw, row * ch, cw, ch),
+              }),
+            );
+          }
+        }
+        const anim: BossFrameRule = { clip: bossClip, frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
+        clips.set(clip, { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
+        continue;
+      }
+      // Walk-only bosses (Morvessa/Velen/Vesperion/Ashkarath) keep their existing anim.json
+      // attack/hit/death/special sheets; full paket20 sets (Voss/Gorrathul: walk+attack+
+      // death+hit) replace the whole atlas like the paket19 Voss sheets did.
+      if (actor.clips.attack) continue;
+      const om = meta.clips[clip];
+      if (!om) continue;
+      const tex = await decode(`${base}${om.file}`, om, timeoutMs);
+      const texW = Math.round(tex.width);
+      const texH = Math.round(tex.height);
+      const ocw = om.cell[0];
+      const och = om.cell[1];
+      if (texW !== om.sheet[0] || texH !== om.sheet[1]) {
+        console.warn(`[paket12] ${unit}/${clip}: sheet ${texW}x${texH} != manifest ${om.sheet[0]}x${om.sheet[1]}`);
+      }
+      const frames: Texture[] = [];
+      for (let s = 0; s < 16; s++) {
+        const col = s % om.cols;
+        const row = Math.floor(s / om.cols);
+        frames.push(
+          new Texture({
+            source: tex.source,
+            frame: new Rectangle(col * ocw, row * och, ocw, och),
+          }),
+        );
+      }
+      clips.set(clip, { meta: om, base: tex, frames });
+    }
+    if (!clips.has('walk')) throw new Error('manifest has no walk clip');
+    return clips;
+  } catch (err) {
+    console.warn(`[paket20] ${unit} boss sheets unavailable, falling back:`, err);
+    for (const c of clips.values()) {
+      for (const f of c.frames) f.destroy(false);
+      c.base.destroy(true);
+    }
+    return null;
+  }
+}
+
+/**
  * Paket19 multi-frame Voss sheets (walk 8 / attack 4 / hurt 2 / death 4 frames x 16 dirs).
  * Returns null when any of the four sheets cannot be decoded, so the caller falls back to
  * the old paket13/paket12 clips from anim.json.
@@ -280,9 +389,17 @@ export function loadPaket12Atlas(
   if (!meta) return Promise.resolve(null);
   const base = import.meta.env?.BASE_URL ?? '/';
   const decode = paket12SheetDecoder ?? defaultSheetDecoder();
+  const boss20 = paket20BossActorByUnit(unit);
   const promise = (async () => {
-    // Paket19 Claim 1: Matriarch Voss uses the new multi-frame 16-dir sheets when present;
-    // any missing/failed sheet falls back to the old anim.json clips below.
+    // Paket20 Claim 3: six bosses use the new multi-frame 16-dir sheets (walk for all six,
+    // attack/death/hurt for Voss & Gorrathul; other clips stay from anim.json when merged).
+    if (boss20) {
+      const clips20 = await loadPaket20BossClips(unit, boss20, meta, base, decode, timeoutMs);
+      if (clips20) return new Paket12Atlas(unit, clips20);
+    }
+    // Paket19 Claim 1 (fallback for Voss when paket20 is missing): Matriarch Voss uses the
+    // paket19 multi-frame sheets when present; any missing/failed sheet falls back to the
+    // old anim.json clips below.
     if (unit === PAKET19_VOSS_UNIT) {
       const vossClips = await loadPaket19VossClips(unit, base, decode, timeoutMs);
       if (vossClips) return new Paket12Atlas(unit, vossClips);
@@ -423,7 +540,7 @@ export class Paket12AnimSprite extends Container {
   private animFrame = 0;
   private lastTick = -1;
   private tickAnchorNow = -1;
-  private readonly baseScale: number;
+  private baseScale: number;
   private specialUntilTick = -1;
   private currentTint = 0xffffff;
 
@@ -448,6 +565,10 @@ export class Paket12AnimSprite extends Container {
   private setPlacement(meta: Paket12ClipMeta): void {
     this.sprite.anchor.set(meta.pivot[0] / meta.cell[0], meta.pivot[1] / meta.cell[1]);
     this.flash.anchor.copyFrom(this.sprite.anchor);
+    // Uniform per-clip scale: one display box (displayCellPx) regardless of the sheet's
+    // native cell size, so mixed atlases (paket20 384/400 walk + legacy 400/512 clips)
+    // keep every clip at the same visual figure height.
+    this.baseScale = this.displayCellPx / meta.cell[0];
   }
 
   /** Hold the `special` pose for `ticks` sim ticks (boss roar / phase-change callout). */
@@ -495,7 +616,10 @@ export class Paket12AnimSprite extends Container {
     const fc = this.atlas.frameCount(sel.clip);
     let animFrame = 0;
     if (fc > 1) {
-      animFrame = vossFrameIndex(sel.clip as 'walk' | 'attack' | 'hit' | 'death', moving, (pose?.age ?? 0) + frac, clock, pose?.clip);
+      const rule = this.atlas.animRule(sel.clip);
+      animFrame = rule
+        ? bossFrameIndex(rule, moving, (pose?.age ?? 0) + frac, clock, pose?.clip)
+        : vossFrameIndex(sel.clip as 'walk' | 'attack' | 'hit' | 'death', moving, (pose?.age ?? 0) + frac, clock, pose?.clip);
     }
     this.animFrame = animFrame;
     const key = fc > 1 ? `${sel.clip}/${sector}#${animFrame}` : `${sel.clip}/${sector}`;
