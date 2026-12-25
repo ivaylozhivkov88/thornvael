@@ -21,6 +21,9 @@
 ## Open Blockers Carried Forward
 1. **Claim 2 (`020–024`):** Hero layers await re-registration to Claim 1 body (Ivaylo decision).
 2. **Claim 3 (`008/009`):** `Ashkarath` & `Vesperion` closure-jump direction regen awaits Ivan.
-3. **Claim 4 (`044`):** 4 mercenary idle sheets unwired.
-4. **Claim 5 (`032–036`):** Act 2 props/items/terrain sheets remain unstaged until mapping choices (notably `036` 45° diamond tiles vs 32×32 orthogonal grid).
+3. **Claim 6 (`044` merc idle) — WIRED:** All 4 mercenary idle sheets (`bram-tolliver`, `sella-marrow`, `odo-fenwick`, `marta-quill`) keyed (`#FF00FF`, lossless alpha) into `public/art/paket20/merc-*-idle.webp`, wired into `public/art/paket20/merc-anim.json`, `src/sprites/paket20-enemy.ts`, and `src/sprites/paket12-anim.ts` (`loadPaket20MercClips`).
+4. **Claim 5 (`032–036`) — PROPS/ITEMS STAGED, `036` TERRAIN MISMATCH DOCUMENTED:**
+   - Keyed (`#FF00FF`, lossless alpha, `< 3 MiB` each) and staged into `public/art/paket20/`: `redmarsh-props.webp` (`032`), `ironheart-road-props.webp` (`033`), `ironheart-props.webp` (`034`), and `act2-items.webp` (`035`), with provenance in `assets.json`.
+   - `Redmarsh Scale Hauberk` (`uniq2-caravan-scale` in `src/data/act2/uniques.json`) icon extracted from `035` cell 11 (dark overlapping scale armor with leather trim) into `public/itemicons/redmarsh-scale-hauberk.png` and registered in `src/own-item-icons.json` + `assets.json`.
+   - **`paket20-036-act2-terrain.webp` (NOT WIRED — 45° diamond mismatch):** Flat tiles in `036` (cells 1–8 salt flats / rust-red salt pans, 13–16 Bracken Basin) are 45°-rotated diamond squares (1:1 diagonal), whereas `src/terrain.ts` (`public/terrain/terrain.json`) renders an orthogonal **32×32 axis-aligned tile grid** with cardinal edge feathering. Cells 9–12 (red granite walls) are angled 3/4 blocks incompatible with orthogonal tile seams. Do **NOT** warp or distort `036` onto `src/terrain.ts`; keep unstaged in `D:\downloads\_paket20-orig\` unless regenerated on an orthogonal 32×32 grid.
 5. **Paket 21–23:** Staged in `D:\downloads\_paket2{1,2,3}-orig` (**282/282 SHA-256 MATCH**). Tier 2 & Tier 3 designs are **NOT** wired into the game until Ivaylo says `"да"` from contact sheets.

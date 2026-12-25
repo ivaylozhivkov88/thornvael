@@ -1,6 +1,6 @@
 /**
  * Paket 20 Claim 4 & Claim 5 — Act 1/2 enemy 16-dir sheets (tasks 010-017, 025-028, 029-030),
- * the 4 mercenary walk sheets (tasks 018-019), and the 3 Redmarsh NPC idle+walk sheets (task 031).
+ * the 4 mercenary walk + idle sheets (tasks 018-019, 044), and the 3 Redmarsh NPC idle+walk sheets (task 031).
  *
  * Pure data + frame selection (no pixi import, so paket12-anim.ts can use it without a cycle).
  * Sheets in public/art/paket20/{enemy,merc,npc}-*.webp are already keyed RGBA WebP.
@@ -22,6 +22,7 @@ import npcRaw from '../../public/art/paket20/npc-anim.json' with { type: 'json' 
 export type Paket20EnemyClipName = 'walk' | 'attack' | 'hit' | 'death';
 export type Paket20EnemyClipKey = 'walk' | 'attack' | 'death' | 'hurt';
 export type Paket20NpcClipName = 'idle' | 'walk';
+export type Paket20MercClipName = 'idle' | 'walk';
 export type Paket20DirectionOrder = 'ccw' | 'cw';
 
 export interface Paket20EnemyClipManifest {
@@ -72,7 +73,7 @@ export interface Paket20MercActor {
   cell: [number, number];
   baseline: number;
   pivot: [number, number];
-  clips: { walk: Paket20EnemyClipManifest };
+  clips: Partial<Record<Paket20MercClipName, Paket20EnemyClipManifest>> & { walk: Paket20EnemyClipManifest };
 }
 
 export interface Paket20MercAnimManifest {

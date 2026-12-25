@@ -43,9 +43,12 @@ import {
   type Paket20EnemyActor,
   type Paket20EnemyClipName,
   type Paket20MercActor,
+  type Paket20MercClipName,
   type Paket20NpcActor,
   type Paket20NpcClipName,
 } from './paket20-enemy';
+import bossClosureRaw from '../../public/art/paket21/boss-closure.json' with { type: 'json' };
+import bossSpecialRaw from '../../public/art/paket21/boss-special.json' with { type: 'json' };
 import { EnemyAnimSprite, type EnemyAnimAtlas } from './enemy-anim';
 
 export const PAKET12_CLIP_NAMES = ['walk', 'idle', 'attack', 'hit', 'death', 'special'] as const;
@@ -135,6 +138,8 @@ export interface Paket12ClipFrames {
   frameCount?: number;
   /** Timing/loop rule for paket20 boss multi-frame clips (paket19 Voss clips omit it). */
   anim?: BossFrameRule;
+  /** Optional extra row-patch base textures (e.g. paket21 boss closure fixes) destroyed with the clip. */
+  extraBases?: Texture[];
 }
 
 export class Paket12Atlas {
@@ -185,6 +190,7 @@ export class Paket12Atlas {
     for (const c of this.clips.values()) {
       for (const f of c.frames) f.destroy(false);
       c.base.destroy(true);
+      if (c.extraBases) for (const eb of c.extraBases) eb.destroy(true);
     }
     this.clips.clear();
   }
@@ -207,6 +213,39 @@ export let paket12SheetDecoder: ((url: string, meta: Paket12ClipMeta, timeoutMs:
 export function setPaket12SheetDecoder(fn: typeof paket12SheetDecoder): void {
   paket12SheetDecoder = fn;
 }
+
+/** Test seam: allow tests with a mocked sheet decoder to also exercise Paket 21 closure/special patches. */
+export let paket21BossExtrasEnabled = false;
+export function setPaket21BossExtrasEnabled(on: boolean): void {
+  paket21BossExtrasEnabled = on;
+}
+
+interface BossClosureEntry {
+  actorId: string;
+  baseFile: string;
+  cell: [number, number];
+  cols: number;
+  rows: Record<string, { file: string; task: string; nativeBaseline: number; minMarginPx: number }>;
+}
+interface BossSpecialEntry {
+  actorId: string;
+  file: string;
+  task: string;
+  cell: [number, number];
+  cols: number;
+  rows: number;
+  frames: number;
+  ticksPerFrame: number;
+  loop: boolean;
+  nativeBaseline: number;
+  baselineShiftY: number;
+  pivot: [number, number];
+}
+const PAKET21_BOSS_CLOSURE = bossClosureRaw as unknown as { actors: Record<string, BossClosureEntry> };
+const PAKET21_BOSS_SPECIAL = bossSpecialRaw as unknown as { actors: Record<string, BossSpecialEntry> };
+const BOSS_SECTOR_LABELS = [
+  'S', 'SSE', 'SE', 'ESE', 'E', 'ENE', 'NE', 'NNE', 'N', 'NNW', 'NW', 'WNW', 'W', 'WSW', 'SW', 'SSW',
+] as const;
 
 function defaultSheetDecoder(): (url: string, meta: Paket12ClipMeta, timeoutMs: number) => Promise<Texture> {
   return async (url, meta, timeoutMs) => {
@@ -290,8 +329,83 @@ async function loadPaket20BossClips(
           }
         }
         const anim: BossFrameRule = { clip: bossClip, frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
-        clips.set(clip, { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
+        const extraBases: Texture[] = [];
+        // Paket 21 closure row patches for Ashkarath (6 rows) and Vesperion (5 rows).
+        const usePaket21Extras = paket12SheetDecoder === null || paket21BossExtrasEnabled;
+        const closureEntry = usePaket21Extras && bossClip === 'walk' ? PAKET21_BOSS_CLOSURE.actors[unit] : undefined;
+        if (closureEntry) {
+          for (let s = 0; s < 16; s++) {
+            const label = BOSS_SECTOR_LABELS[s]!;
+            const rowPatch = closureEntry.rows[label];
+            if (!rowPatch) continue;
+            try {
+              const rowMeta: Paket12ClipMeta = {
+                file: rowPatch.file,
+                sheet: [p20.cols * cw, ch],
+                cell: [cw, ch],
+                pivot: [cw / 2, rowPatch.nativeBaseline + 1],
+                baseline: rowPatch.nativeBaseline,
+                cols: p20.cols,
+                rows: 1,
+              };
+              const rowTex = await decode(`${base}${rowPatch.file}`, rowMeta, timeoutMs);
+              if (Math.round(rowTex.width) === rowMeta.sheet[0] && Math.round(rowTex.height) === rowMeta.sheet[1]) {
+                extraBases.push(rowTex);
+                for (let f = 0; f < p20.cols; f++) {
+                  frames[s * p20.cols + f]!.destroy(false);
+                  frames[s * p20.cols + f] = new Texture({
+                    source: rowTex.source,
+                    frame: new Rectangle(f * cw, 0, cw, ch),
+                  });
+                }
+              } else {
+                rowTex.destroy(true);
+              }
+            } catch (err) {
+              console.warn(`[paket21] ${unit}/${label} closure patch skipped:`, err);
+            }
+          }
+        }
+        clips.set(clip, { meta: cm, base: tex, frames, frameCount: p20.cols, anim, extraBases });
         continue;
+      }
+      // Paket 21 special/roar sheets for Voss & Gorrathul (loaded in browser or when enabled in tests).
+      const usePaket21Extras = paket12SheetDecoder === null || paket21BossExtrasEnabled;
+      const specialEntry = usePaket21Extras && clip === 'special' ? PAKET21_BOSS_SPECIAL.actors[unit] : undefined;
+      if (specialEntry) {
+        try {
+          const sm: Paket12ClipMeta = {
+            file: specialEntry.file,
+            sheet: [specialEntry.cols * specialEntry.cell[0], specialEntry.rows * specialEntry.cell[1]],
+            cell: [specialEntry.cell[0], specialEntry.cell[1]],
+            pivot: [specialEntry.pivot[0], specialEntry.pivot[1]],
+            baseline: specialEntry.nativeBaseline,
+            cols: specialEntry.cols,
+            rows: specialEntry.rows,
+          };
+          const stex = await decode(`${base}${sm.file}`, sm, timeoutMs);
+          if (Math.round(stex.width) === sm.sheet[0] && Math.round(stex.height) === sm.sheet[1]) {
+            const sframes: Texture[] = [];
+            const [scw, sch] = sm.cell;
+            for (let s = 0; s < 16; s++) {
+              const row = bossRowForSector(s);
+              for (let f = 0; f < sm.cols; f++) {
+                sframes.push(new Texture({ source: stex.source, frame: new Rectangle(f * scw, row * sch, scw, sch) }));
+              }
+            }
+            const sanim: BossFrameRule = {
+              clip: 'special',
+              frames: specialEntry.frames,
+              ticksPerFrame: specialEntry.ticksPerFrame,
+              loop: specialEntry.loop,
+            };
+            clips.set('special', { meta: sm, base: stex, frames: sframes, frameCount: sm.cols, anim: sanim });
+            continue;
+          }
+          stex.destroy(true);
+        } catch (err) {
+          console.warn(`[paket21] ${unit} special sheet skipped:`, err);
+        }
       }
       // Walk-only bosses (Morvessa/Velen/Vesperion/Ashkarath) keep their existing anim.json
       // attack/hit/death/special sheets; full paket20 sets (Voss/Gorrathul: walk+attack+
@@ -397,9 +511,10 @@ async function loadPaket20EnemyClips(
 }
 
 /**
- * Paket20 mercenary walk (Claim 4, tasks 018-019): the 4 mercenaries with a new 8-frame
- * 16-dir walk keep their existing anim.json attack/hit/death/special clips in the same atlas.
- * Returns null when the walk sheet cannot be decoded -> caller falls back to anim.json.
+ * Paket20 mercenary sheets (Claim 4 walk 018-019 + Claim 6 idle 044): the 4 mercenaries get
+ * 8-frame 16-dir walk + 4-frame 16-dir idle (both ccw), while keeping their existing anim.json
+ * attack/hit/death/special clips in the same atlas.
+ * Returns null when any paket20 sheet cannot be decoded -> caller falls back to anim.json.
  */
 async function loadPaket20MercClips(
   unit: string,
@@ -412,39 +527,42 @@ async function loadPaket20MercClips(
   const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
   const [cw, ch] = actor.cell;
   try {
-    const p20 = actor.clips.walk;
-    const cm: Paket12ClipMeta = {
-      file: p20.file,
-      sheet: [p20.cols * cw, p20.rows * ch],
-      cell: [cw, ch],
-      pivot: [p20.pivot[0], p20.pivot[1]],
-      baseline: p20.nativeBaseline,
-      cols: p20.cols,
-      rows: p20.rows,
-    };
-    const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
-    const texW = Math.round(tex.width);
-    const texH = Math.round(tex.height);
-    if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
-      tex.destroy(true);
-      throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
-    }
-    const frames: Texture[] = [];
-    for (let s = 0; s < 16; s++) {
-      const row = enemyRowForSector(p20.directionOrder, s);
-      for (let f = 0; f < p20.cols; f++) {
-        frames.push(
-          new Texture({
-            source: tex.source,
-            frame: new Rectangle(f * cw, row * ch, cw, ch),
-          }),
-        );
-      }
-    }
-    const anim: BossFrameRule = { clip: 'walk', frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
-    clips.set('walk', { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
     for (const clip of PAKET12_CLIP_NAMES) {
-      if (clip === 'walk') continue;
+      const mercClip: Paket20MercClipName | undefined = clip === 'walk' || clip === 'idle' ? clip : undefined;
+      const p20 = mercClip ? actor.clips[mercClip] : undefined;
+      if (p20 && mercClip) {
+        const cm: Paket12ClipMeta = {
+          file: p20.file,
+          sheet: [p20.cols * cw, p20.rows * ch],
+          cell: [cw, ch],
+          pivot: [p20.pivot[0], p20.pivot[1]],
+          baseline: p20.nativeBaseline,
+          cols: p20.cols,
+          rows: p20.rows,
+        };
+        const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
+        const texW = Math.round(tex.width);
+        const texH = Math.round(tex.height);
+        if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
+          tex.destroy(true);
+          throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
+        }
+        const frames: Texture[] = [];
+        for (let s = 0; s < 16; s++) {
+          const row = enemyRowForSector(p20.directionOrder, s);
+          for (let f = 0; f < p20.cols; f++) {
+            frames.push(
+              new Texture({
+                source: tex.source,
+                frame: new Rectangle(f * cw, row * ch, cw, ch),
+              }),
+            );
+          }
+        }
+        const anim: BossFrameRule = { clip: mercClip, frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
+        clips.set(clip, { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
+        continue;
+      }
       const om = meta.clips[clip];
       if (!om) continue;
       const otex = await decode(`${base}${om.file}`, om, timeoutMs);
@@ -463,9 +581,10 @@ async function loadPaket20MercClips(
       }
       clips.set(clip, { meta: om, base: otex, frames: oframes });
     }
+    if (!clips.has('walk')) throw new Error('manifest has no walk clip');
     return clips;
   } catch (err) {
-    console.warn(`[paket20] ${unit} merc walk unavailable, using anim.json fallback:`, err);
+    console.warn(`[paket20] ${unit} merc sheets unavailable, using anim.json fallback:`, err);
     for (const c of clips.values()) {
       for (const f of c.frames) f.destroy(false);
       c.base.destroy(true);

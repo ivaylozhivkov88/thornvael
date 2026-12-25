@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "paket": 21,
+  "tasks": [
+    "014",
+    "015",
+    "016",
+    "017",
+    "018",
+    "019",
+    "020",
+    "021",
+    "022",
+    "023",
+    "024"
+  ],
+  "actors": {
+    "paket12-004": {
+      "actorId": "ashkarath",
+      "baseFile": "art/paket20/boss-ashkarath-walk.webp",
+      "cell": [
+        400,
+        400
+      ],
+      "cols": 8,
+      "rows": {
+        "WNW": {
+          "file": "art/paket21/boss-ashkarath-walk-wnw.webp",
+          "task": "p21-014",
+          "nativeBaseline": 387,
+          "minMarginPx": 12
+        },
+        "NW": {
+          "file": "art/paket21/boss-ashkarath-walk-nw.webp",
+          "task": "p21-015",
+          "nativeBaseline": 387,
+          "minMarginPx": 12
+        },
+        "NNW": {
+          "file": "art/paket21/boss-ashkarath-walk-nnw.webp",
+          "task": "p21-016",
+          "nativeBaseline": 387,
+          "minMarginPx": 12
+        },
+        "N": {
+          "file": "art/paket21/boss-ashkarath-walk-n.webp",
+          "task": "p21-017",
+          "nativeBaseline": 387,
+          "minMarginPx": 12
+        },
+        "NNE": {
+          "file": "art/paket21/boss-ashkarath-walk-nne.webp",
+          "task": "p21-018",
+          "nativeBaseline": 387,
+          "minMarginPx": 12
+        },
+        "E": {
+          "file": "art/paket21/boss-ashkarath-walk-e.webp",
+          "task": "p21-019",
+          "nativeBaseline": 387,
+          "minMarginPx": 12
+        }
+      }
+    },
+    "paket12-003": {
+      "actorId": "vesperion",
+      "baseFile": "art/paket20/boss-vesperion-walk.webp",
+      "cell": [
+        384,
+        384
+      ],
+      "cols": 8,
+      "rows": {
+        "SSW": {
+          "file": "art/paket21/boss-vesperion-walk-ssw.webp",
+          "task": "p21-020",
+          "nativeBaseline": 372,
+          "minMarginPx": 11
+        },
+        "SW": {
+          "file": "art/paket21/boss-vesperion-walk-sw.webp",
+          "task": "p21-021",
+          "nativeBaseline": 372,
+          "minMarginPx": 11
+        },
+        "NNW": {
+          "file": "art/paket21/boss-vesperion-walk-nnw.webp",
+          "task": "p21-022",
+          "nativeBaseline": 372,
+          "minMarginPx": 11
+        },
+        "N": {
+          "file": "art/paket21/boss-vesperion-walk-n.webp",
+          "task": "p21-023",
+          "nativeBaseline": 372,
+          "minMarginPx": 11
+        },
+        "NNE": {
+          "file": "art/paket21/boss-vesperion-walk-nne.webp",
+          "task": "p21-024",
+          "nativeBaseline": 372,
+          "minMarginPx": 11
+        }
+      }
+    }
+  }
+}

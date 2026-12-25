@@ -61,7 +61,8 @@ import { mercContent } from './missioncontent';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { classifyHeroWeaponKind, heroBodyAnimFor, resolveHeroBodyLayers, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
-import { adaptHeroBodyLayers, resolveHeroGearLayers } from './sprites/hero-gear16';
+import { adaptHeroBodyLayers, isFocusOffhandName, resolveHeroGearLayers } from './sprites/hero-gear16';
+import { isSpearWeapon } from './sprites/paket21-hero-layers';
 import { preloadHeroBodySets } from './sprites/dir16-atlas';
 import { loadAllExtraAtlases, type ExtraAtlases } from './sprites/extra-atlases';
 import { DEFAULT_ATLAS_CONCURRENCY, DEFAULT_LOAD_TIMEOUT_MS, runWithPool } from './sprites/load-pool';
@@ -3154,7 +3155,30 @@ export class Renderer {
         s.setHelmet(helmet16 ? null : helmetForm, helmetTint);
         const hasted = !!(mask & (1 << St.Haste));
         s.setReducedMotion(reducedMotion);
-        s.update(sim.tick, !!sim.moving[i], smoothDir, sim.team[i], armorTier, sim.cb.tier[i] || 1, stone, this.pose, effectiveStatusTint, isHero, weaponVisual, armourItemTint, hasted, isHero && sim.hero ? { running: sim.hero.running === true && !!sim.moving[i], female: sim.hero.female } : undefined);
+        s.update(
+          sim.tick,
+          !!sim.moving[i],
+          smoothDir,
+          sim.team[i],
+          armorTier,
+          sim.cb.tier[i] || 1,
+          stone,
+          this.pose,
+          effectiveStatusTint,
+          isHero,
+          weaponVisual,
+          armourItemTint,
+          hasted,
+          isHero && sim.hero
+            ? {
+                running: sim.hero.running === true && !!sim.moving[i],
+                female: sim.hero.female,
+                hasArmor: !!armorDef,
+                hasShield: !!shieldDef && !isFocusOffhandName(shieldDef.name),
+                weaponKind: isSpearWeapon(weaponDef) ? 'spear' : (hero16Kind ?? 'sword'),
+              }
+            : undefined,
+        );
         if (!stone && effectiveStatusTint === 0) {
           const ch = s.layers;
           if (ch[0]) ch[0].tint = 0xffffff;

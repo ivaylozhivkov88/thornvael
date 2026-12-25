@@ -16,6 +16,7 @@ import {
 } from '../src/sprites/paket12-anim';
 import {
   PAKET20_ENEMY_ANIM,
+  PAKET20_MERC_ANIM,
   PAKET20_NPC_ANIM,
   enemyRowForSector,
   enemySheetSize,
@@ -410,5 +411,92 @@ describe('paket20 Claim 5 — loader, fallback chain and NPC/enemy sprite wiring
     const zahra = (await loadPaket12Atlas('paket12-050'))!;
     expect(zahra.frameCount('idle')).toBe(1);
     expect(zahra.frame('idle', 0)!.meta.file).toBe('art/paket12/paket12-050-idle.webp');
+  });
+});
+
+describe('paket20 Claim 5 (032-036 props/items) + Claim 6 (044 merc idle)', () => {
+  it('wires 044 merc idle (4 frames, ccw, baseline 239) into merc-anim.json and ships clean alpha sheets', async () => {
+    expect(PAKET20_MERC_ANIM.tasks).toEqual(expect.arrayContaining(['018', '019', '044']));
+    for (const actorId of ['bram-tolliver', 'sella-marrow', 'odo-fenwick', 'marta-quill'] as const) {
+      const m = PAKET20_MERC_ANIM.mercs[actorId]!;
+      const idle = m.clips.idle!;
+      expect(idle, `${actorId} idle`).toBeDefined();
+      expect(idle.file).toBe(`art/paket20/merc-${actorId}-idle.webp`);
+      expect(idle.cols).toBe(4);
+      expect(idle.rows).toBe(16);
+      expect(idle.frames).toBe(4);
+      expect(idle.ticksPerFrame).toBe(4);
+      expect(idle.loop).toBe(true);
+      expect(idle.task).toBe('044');
+      expect(idle.directionOrder).toBe('ccw');
+      expect(idle.nativeBaseline).toBe(239);
+      expect(idle.baselineShiftY).toBe(0);
+      expect(idle.pivot).toEqual([128, 240]);
+
+      const path = pub(idle.file);
+      expect(existsSync(path), path).toBe(true);
+      expect(statSync(path).size, `${actorId}/idle size`).toBeLessThan(MAX_BIN);
+      const d = await decode(idle.file);
+      expect(d.width).toBe(1024);
+      expect(d.height).toBe(4096);
+      expect(d.hasAlpha).toBe(true);
+      expect(d.alphaZeroPct).toBeGreaterThan(0.5);
+      expect(d.pink).toBe(0);
+      expect(d.strongPink).toBe(0);
+      expect(d.maxPink).toBeLessThan(0.35);
+      for (let r = 0; r < 16; r++) {
+        for (let c = 0; c < 4; c++) {
+          const s = cellStats(d, 256, r, c);
+          expect(s.bottom, `${actorId}/idle ${r},${c}`).toBe(239);
+          expect(s.minMargin, `${actorId}/idle ${r},${c} margin`).toBeGreaterThanOrEqual(8);
+        }
+      }
+    }
+  }, 60000);
+
+  it('ships keyed 032-035 props/items sheets (< 3 MiB, alpha WebP, 0 pink, 16/16 cells) and documents 036 terrain mismatch', async () => {
+    const sheets = [
+      'art/paket20/redmarsh-props.webp',
+      'art/paket20/ironheart-road-props.webp',
+      'art/paket20/ironheart-props.webp',
+      'art/paket20/act2-items.webp',
+    ];
+    for (const file of sheets) {
+      const path = pub(file);
+      expect(existsSync(path), path).toBe(true);
+      expect(statSync(path).size, `${file} size`).toBeLessThan(MAX_BIN);
+      const d = await decode(file);
+      expect(d.width, file).toBe(2048);
+      expect(d.height, file).toBe(2048);
+      expect(d.hasAlpha, `${file} alpha`).toBe(true);
+      expect(d.alphaZeroPct, `${file} transparent`).toBeGreaterThan(0.5);
+      expect(d.pink, `${file} pink`).toBe(0);
+      expect(d.strongPink, `${file} strong pink`).toBe(0);
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const s = cellStats(d, 512, r, c);
+          expect(s.bottom, `${file} cell ${r},${c} empty`).toBeGreaterThanOrEqual(0);
+          expect(s.minMargin, `${file} cell ${r},${c} margin`).toBeGreaterThanOrEqual(8);
+        }
+      }
+    }
+
+    const doc = readFileSync(resolve(ROOT, 'docs/PAKET20-CLAIM6.md'), 'utf8');
+    expect(doc).toContain('paket20-036-act2-terrain.webp');
+    expect(doc).toContain('45°');
+    expect(doc).toContain('32×32');
+  }, 60000);
+
+  it('wires Redmarsh Scale Hauberk (uniq2-caravan-scale) icon from 035 into public/itemicons/', async () => {
+    const own = JSON.parse(readFileSync(resolve(ROOT, 'src/own-item-icons.json'), 'utf8')) as string[];
+    expect(own).toContain('redmarsh-scale-hauberk');
+    const iconPath = pub('itemicons/redmarsh-scale-hauberk.png');
+    expect(existsSync(iconPath)).toBe(true);
+    const d = await decode('itemicons/redmarsh-scale-hauberk.png');
+    expect(d.width).toBe(128);
+    expect(d.height).toBe(128);
+    expect(d.hasAlpha).toBe(true);
+    expect(d.pink).toBe(0);
+    expect(d.strongPink).toBe(0);
   });
 });

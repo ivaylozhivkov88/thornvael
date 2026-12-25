@@ -29,6 +29,14 @@ import {
   paket20FrameIndex,
   type Paket20HeroClipName,
 } from './paket20-hero';
+import { Paket21HeroLayersAtlas } from './paket21-hero-layers-atlas';
+import {
+  layerDisplayPlacement,
+  layerZOrderForSector,
+  selectHeroLayerSlots,
+  type HeroLayerClipName,
+  type HeroLayerSlot,
+} from './paket21-hero-layers';
 
 export const UNIT_ART = ['hero', 'hero-warrior', 'hero-warrior-mixamo', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
   'briar-hound', 'thorn-boar', 'flintback', 'mire-wisp', 'cinder-shaman', 'quill-fiend', 'necromancer'] as const;
@@ -662,6 +670,9 @@ export class UnitSprite extends Container {
     (entry) => Dir16Atlas.load(entry.def, entry.sex, entry.piece);
   /** Test seam for the paket 20 hero / heroine multi-frame sheets (default: public/art/paket20/). */
   static paket20Loader: (sex: Dir16Sex) => Promise<Paket20HeroAtlas | null> = (sex) => Paket20HeroAtlas.load(sex);
+  /** Test seam for the paket 21 + 22 Tier 1 hero / heroine overlay layers. */
+  static paket21LayersLoader: (sex: Dir16Sex) => Promise<Paket21HeroLayersAtlas | null> = (sex) =>
+    Paket21HeroLayersAtlas.load(sex);
   // Paket 20 Claim 1: multi-frame 16-dir hero sheets replace the hero16 stack when loaded.
   private paket20Atlas: Paket20HeroAtlas | null = null;
   private paket20Requested: Dir16Sex | null = null;
@@ -673,6 +684,12 @@ export class UnitSprite extends Container {
   private paket20AnimFrame = 0;
   private paket20LastTick = -1;
   private paket20TickAnchorNow = -1;
+  // Paket 21 + 22 Tier 1 overlay layers (armor, sword, spear, shield) on top of/behind paket20Sprite.
+  private paket21LayersAtlas: Paket21HeroLayersAtlas | null = null;
+  private paket21LayersRequested: Dir16Sex | null = null;
+  private readonly paket21LayerSprites = new Map<HeroLayerSlot, Sprite>();
+  private readonly paket21LayerFrames = new Map<HeroLayerSlot, string>();
+  private paket21ActiveSlots: HeroLayerSlot[] = [];
   // SPR2: base scale captured on first update (set by the renderer at spawn),
   // breathing phase desynced per instance so a crowd does not pulse in unison.
   private baseScaleX = 0;
@@ -812,7 +829,7 @@ export class UnitSprite extends Container {
     weaponType: HeroWeaponVisual = 'sword',
     armourItemTint = 0,
     haste = false,
-    heroOpts?: { running?: boolean; female?: boolean },
+    heroOpts?: { running?: boolean; female?: boolean; hasArmor?: boolean; hasShield?: boolean; weaponKind?: string },
   ): void {
     this.weaponType = weaponType;
     this.armorTier = armour;
@@ -831,6 +848,15 @@ export class UnitSprite extends Container {
           if (atlas && this.paket20Requested === targetSex) this.paket20Atlas = atlas;
         })
         .catch(() => { /* keep the hero16/legacy fallback */ });
+    }
+    if (isHeroUnit && heroSex && !this.paket21LayersAtlas && this.paket21LayersRequested !== heroSex) {
+      this.paket21LayersRequested = heroSex;
+      const targetSex = heroSex;
+      void UnitSprite.paket21LayersLoader(targetSex)
+        .then((atlas) => {
+          if (atlas && this.paket21LayersRequested === targetSex) this.paket21LayersAtlas = atlas;
+        })
+        .catch(() => { /* keep base body without Tier 1 overlays */ });
     }
 
     // SPR4: request the outline filter once for hero/boss units. The import
@@ -1038,6 +1064,59 @@ export class UnitSprite extends Container {
       this.paket20Clip = clipName;
       this.paket20Sector = sector;
       this.paket20AnimFrame = animFrame;
+
+      // Paket 21 + 22 Tier 1 overlay layers (armor, sword, spear, shield) aligned to the body.
+      const layersAtlas = this.paket21LayersAtlas;
+      if (layersAtlas && (clipName === 'walk' || clipName === 'run' || clipName === 'attack')) {
+        const layerClipName = clipName as HeroLayerClipName;
+        const wanted = selectHeroLayerSlots({
+          clip: clipName,
+          hasArmor: heroOpts?.hasArmor ?? false,
+          hasShield: heroOpts?.hasShield ?? false,
+          weaponKind: heroOpts?.weaponKind ?? weaponType,
+        });
+        const { back, front } = layerZOrderForSector(sector, wanted);
+        const activeSet = new Set<HeroLayerSlot>([...back, ...front]);
+        const ordered: HeroLayerSlot[] = [...back, ...front];
+        for (const [slot, ls] of this.paket21LayerSprites) {
+          if (!activeSet.has(slot)) ls.visible = false;
+        }
+        const renderLayerSlot = (slot: HeroLayerSlot, targetIdx: number) => {
+          const lc = layersAtlas.clip(slot, layerClipName);
+          if (!lc) return;
+          let ls = this.paket21LayerSprites.get(slot);
+          if (!ls) {
+            ls = new Sprite();
+            ls.anchor.set(0, 0);
+            ls.visible = false;
+            this.paket21LayerSprites.set(slot, ls);
+          }
+          if (ls.parent !== this) this.addChildAt(ls, Math.min(targetIdx, this.children.length));
+          else if (this.getChildIndex(ls) !== targetIdx) this.setChildIndex(ls, Math.min(targetIdx, this.children.length - 1));
+          const lKey = `${layersAtlas.sex}/${slot}/${layerClipName}/${sector}#${animFrame}`;
+          if (lKey !== this.paket21LayerFrames.get(slot)) {
+            const ltex = layersAtlas.frame(slot, layerClipName, sector, animFrame);
+            if (ltex) ls.texture = ltex;
+            this.paket21LayerFrames.set(slot, lKey);
+          }
+          const lPlace = layerDisplayPlacement(lc);
+          ls.position.set(lPlace.x, lPlace.y);
+          ls.scale.set(lPlace.scale, lPlace.scale);
+          if (ls.tint !== pTint) ls.tint = pTint;
+          ls.visible = true;
+        };
+        // Position back layers behind paket20Sprite, then paket20Sprite, then front layers.
+        let cursor = 0;
+        for (const slot of back) renderLayerSlot(slot, cursor++);
+        if (this.getChildIndex(pFrame) !== cursor) this.setChildIndex(pFrame, cursor);
+        cursor++;
+        for (const slot of front) renderLayerSlot(slot, cursor++);
+        this.paket21ActiveSlots = ordered;
+      } else {
+        for (const ls of this.paket21LayerSprites.values()) ls.visible = false;
+        this.paket21ActiveSlots = [];
+      }
+
       // The old hero16 stack and the legacy atlas body stay hidden while paket 20 is active.
       this.hero16Active = false;
       if (this.hero16Root) this.hero16Root.visible = false;
@@ -1048,6 +1127,8 @@ export class UnitSprite extends Container {
       this.paket20Clip = null;
       this.paket20Sector = -1;
       if (this.paket20Sprite) this.paket20Sprite.visible = false;
+      for (const ls of this.paket21LayerSprites.values()) ls.visible = false;
+      this.paket21ActiveSlots = [];
     }
 
     // SPR3: additive hit-flash silhouette. Triggered when the hurt clip starts
@@ -1152,6 +1233,10 @@ export class UnitSprite extends Container {
     this.hero16Layers = [];
     this.paket20Sprite = null;
     this.paket20Atlas = null;
+    this.paket21LayerSprites.clear();
+    this.paket21LayerFrames.clear();
+    this.paket21LayersAtlas = null;
+    this.paket21ActiveSlots = [];
     super.destroy(options);
   }
 
@@ -1184,6 +1269,7 @@ export class UnitSprite extends Container {
         sector: this.paket20Sector,
         animFrame: this.paket20AnimFrame,
         frameCount: this.paket20Clip && this.paket20Atlas ? this.paket20Atlas.frameCount(this.paket20Clip) : 0,
+        layers: this.paket21ActiveSlots,
       },
     };
   }

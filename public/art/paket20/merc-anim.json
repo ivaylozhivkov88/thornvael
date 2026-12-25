@@ -3,7 +3,8 @@
   "paket": 20,
   "tasks": [
     "018",
-    "019"
+    "019",
+    "044"
   ],
   "mercs": {
     "bram-tolliver": {
@@ -30,6 +31,24 @@
           "ticksPerFrame": 2,
           "loop": true,
           "task": "018",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "idle": {
+          "file": "art/paket20/merc-bram-tolliver-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "044",
           "directionOrder": "ccw",
           "nativeBaseline": 239,
           "nativeMin": 239,
@@ -75,6 +94,24 @@
             128,
             240
           ]
+        },
+        "idle": {
+          "file": "art/paket20/merc-sella-marrow-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "044",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
         }
       }
     },
@@ -102,6 +139,24 @@
           "ticksPerFrame": 2,
           "loop": true,
           "task": "019",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
+        },
+        "idle": {
+          "file": "art/paket20/merc-odo-fenwick-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "044",
           "directionOrder": "ccw",
           "nativeBaseline": 239,
           "nativeMin": 239,
@@ -147,6 +202,24 @@
             128,
             240
           ]
+        },
+        "idle": {
+          "file": "art/paket20/merc-marta-quill-idle.webp",
+          "cols": 4,
+          "rows": 16,
+          "frames": 4,
+          "ticksPerFrame": 4,
+          "loop": true,
+          "task": "044",
+          "directionOrder": "ccw",
+          "nativeBaseline": 239,
+          "nativeMin": 239,
+          "nativeMax": 239,
+          "baselineShiftY": 0,
+          "pivot": [
+            128,
+            240
+          ]
         }
       }
     }
@@ -172,7 +245,7 @@
       "SSE"
     ]
   },
-  "grid": "frames across columns, direction down rows; walk rows are ccw (row 0 = S, row 15 = SSE)",
-  "baselineNote": "Art is never shifted. The walk clip keeps its native foot row (nativeBaseline 239); the runtime anchors it at nativeBaseline + 1. Other clips (attack/hit/death/special) stay on the paket12 anim.json sheets for the same unit.",
-  "source": "Ivan paket20 tasks 018-019 (Bram Tolliver, Sella Marrow, Odo Fenwick, Marta Quill walk); keyed and compressed by tools/paket20-c4-build.mjs"
+  "grid": "frames across columns, direction down rows; both idle and walk rows are ccw (row 0 = S, row 15 = SSE)",
+  "baselineNote": "Art is never shifted. Idle (044) and walk (018-019) keep their native foot row (nativeBaseline 239); the runtime anchors each clip at nativeBaseline + 1. Other clips (attack/hit/death/special) stay on the paket12 anim.json sheets for the same unit.",
+  "source": "Ivan paket20 tasks 018-019 (walk) + 044 (idle) for Bram Tolliver, Sella Marrow, Odo Fenwick, Marta Quill; keyed and compressed by tools/paket20-c4-build.mjs + tools/paket20-c5c6-build.mjs"
 }

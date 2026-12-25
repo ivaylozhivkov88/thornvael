@@ -111,3 +111,16 @@
   - Скрийншот доказателство: `final_step_238.png`, `step_92.png`, `step_102_shot_3.png`, `step_104_shot_2.png`, `step_106_shot_2.png`, `step_155_shot_1..4.png`, `step_183_shot_1..4.png`.
 - **Блокажи (непипани):** слоеве 020–023 (чакат пре-генериране), `Ashkarath`/`Vesperion` closure скокове (чакат Иван), Тиър 2/3 дизайн (НЕ в играта преди „да“ от Ивайло).
 - **Следва по ред:** Paket 20 Claim 6 (критици + финален, 38–42, 45–49) → Пакети 21+22+23 (`298→300`, копието, tint жезъл, ковачница/wiki като за играчи) → Playtest план. *(Без твърдение „готово за играча“.)*
+
+### Paket 20 C5 (032–036) + 044 merc idle + Paket 21+22+23 — завършени 2026-12-25
+- **Claim 5 (`032–035`) + Claim 6 (`044` merc idle):**
+  - 4 `044` merc idle листа (`bram-tolliver`, `sella-marrow`, `odo-fenwick`, `marta-quill`) в `public/art/paket20/` + `merc-anim.json` + `src/sprites/paket12-anim.ts` + `src/sprites/paket20-enemy.ts`.
+  - 4 `032–035` props/items листа в `public/art/paket20/` (`pink=0/0`, `< 0.61 MiB`). `036` остава документиран в `docs/PAKET20-CLAIM6.md` (45°-diamond несъответствие спрямо 32×32 мрежата).
+  - `public/itemicons/redmarsh-scale-hauberk.png` (`128×128`) + `src/own-item-icons.json` (34/34 иконки тестове PASS).
+- **Пакети 21 + 22 + 23 (60 `.webp` + 5 `.json` манифеста, всички `pink=0`, `overflow=0`, `< 3 MiB`):**
+  - Tier 1 hero/heroine layers (`paket21` walk/attack + `paket22` run/spear): женско run тяло **`298 → 300 (+2 px)`**, женски комплект `0 px`, копието без скъсяване (`minMargin 2–5 px`).
+  - `Ashkarath` (6 реда) & `Vesperion` (5 реда) walk closure пачове (`paket21-014..024`) + `Voss`/`Gorrathul` `special` (`025–026`).
+  - 14 базови иконки (`paket22`) + поправеният `staff/wand` (`paket23-022`) + 12 Forge UI елемента (`paket23-010..016`) + rarity tints.
+  - Player-facing wiki чернови в `docs/WIKI-DRAFT-*.md` (НЕ публикувани в standalone `wiki.html`).
+  - **Тиър 2 (`paket22-015..020`) и Тиър 3 (`paket23-001..009`) СТРИКТНО извън играта** — чакат „да“ от Ивайло от контактните листове.
+  - Проверки: `typecheck` **PASS**, `check:repo` **PASS (17,402 files)**, `paket21-23-guard` **13/13 PASS**, regression **65/65 PASS**.

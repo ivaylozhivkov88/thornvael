@@ -1,6 +1,23 @@
 import { CLS_MAGE, Ik, ITEMS, getItemDef, ItemDef, Slot } from './sim/items';
 import { hasOwnItemIcon, iconForItemDef, NON_GEAR_ICON_FALLBACK } from './codex';
 import badItemIcons from './data/bad-itemicons.json';
+import {
+  PAKET23_RARITY_TINTS,
+  glowAssetForUpgradeLevel,
+  paket22IconPathForItem,
+  paket23ForgeAssetPath,
+  paket23RarityTintHex,
+  starsAssetForUpgradeLevel,
+} from './sprites/paket22-icons';
+
+export {
+  PAKET23_RARITY_TINTS,
+  glowAssetForUpgradeLevel,
+  paket22IconPathForItem,
+  paket23ForgeAssetPath,
+  paket23RarityTintHex,
+  starsAssetForUpgradeLevel,
+};
 
 const BAD_ICONS = new Set<string>(badItemIcons);
 import { SPELLS } from './sim/spelldata';

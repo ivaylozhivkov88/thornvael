@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "paket": 21,
+  "tasks": [
+    "025",
+    "026"
+  ],
+  "actors": {
+    "paket12-010": {
+      "actorId": "matriarch-voss",
+      "file": "art/paket21/boss-voss-special.webp",
+      "task": "p21-025",
+      "cell": [
+        400,
+        400
+      ],
+      "cols": 4,
+      "rows": 16,
+      "frames": 4,
+      "ticksPerFrame": 3,
+      "loop": false,
+      "directionOrder": [
+        "S",
+        "SSW",
+        "SW",
+        "WSW",
+        "W",
+        "WNW",
+        "NW",
+        "NNW",
+        "N",
+        "NNE",
+        "NE",
+        "ENE",
+        "E",
+        "ESE",
+        "SE",
+        "SSE"
+      ],
+      "nativeBaseline": 391,
+      "baselineShiftY": 0,
+      "pivot": [
+        200,
+        392
+      ]
+    },
+    "paket12-002": {
+      "actorId": "gorrathul",
+      "file": "art/paket21/boss-gorrathul-special.webp",
+      "task": "p21-026",
+      "cell": [
+        400,
+        400
+      ],
+      "cols": 4,
+      "rows": 16,
+      "frames": 4,
+      "ticksPerFrame": 3,
+      "loop": false,
+      "directionOrder": [
+        "S",
+        "SSW",
+        "SW",
+        "WSW",
+        "W",
+        "WNW",
+        "NW",
+        "NNW",
+        "N",
+        "NNE",
+        "NE",
+        "ENE",
+        "E",
+        "ESE",
+        "SE",
+        "SSE"
+      ],
+      "nativeBaseline": 391,
+      "baselineShiftY": 0,
+      "pivot": [
+        200,
+        392
+      ]
+    }
+  }
+}

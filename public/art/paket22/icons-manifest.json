@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "pakets": [
+    22,
+    23
+  ],
+  "staffSource": "paket23-022-staff-icon.webp (fixed Epic/Magic wand tint)",
+  "excludedOldStaff": "paket22-025-staff-icon.webp",
+  "rarities": {
+    "magic": {
+      "label": "Magic",
+      "colour": "blue",
+      "hex": "#7FA8FF"
+    },
+    "rare": {
+      "label": "Rare",
+      "colour": "golden",
+      "hex": "#FFE27A"
+    },
+    "epic": {
+      "label": "Epic",
+      "colour": "purple",
+      "hex": "#C07FFF"
+    },
+    "legendary": {
+      "label": "Legendary",
+      "colour": "orange",
+      "hex": "#FF9A3C"
+    },
+    "unique": {
+      "label": "Unique",
+      "colour": "green",
+      "hex": "#7CFF8A",
+      "sharedWith": "set"
+    },
+    "set": {
+      "label": "Set",
+      "colour": "green",
+      "hex": "#7CFF8A",
+      "sharedWith": "unique"
+    }
+  },
+  "icons": {
+    "sword": {
+      "file": "art/paket22/icons/sword.webp",
+      "task": "p22-021",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "axe": {
+      "file": "art/paket22/icons/axe.webp",
+      "task": "p22-022",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "mace": {
+      "file": "art/paket22/icons/mace.webp",
+      "task": "p22-023",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "bow": {
+      "file": "art/paket22/icons/bow.webp",
+      "task": "p22-024",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "staff": {
+      "file": "art/paket23/icons/staff.webp",
+      "task": "p23-022",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "dagger": {
+      "file": "art/paket22/icons/dagger.webp",
+      "task": "p22-026",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 82
+    },
+    "spear": {
+      "file": "art/paket22/icons/spear.webp",
+      "task": "p22-027",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 44
+    },
+    "shield": {
+      "file": "art/paket22/icons/shield.webp",
+      "task": "p22-028",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 110
+    },
+    "helmet": {
+      "file": "art/paket22/icons/helmet.webp",
+      "task": "p22-029",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 95
+    },
+    "armor": {
+      "file": "art/paket22/icons/armor.webp",
+      "task": "p22-030",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 81
+    },
+    "boots": {
+      "file": "art/paket22/icons/boots.webp",
+      "task": "p22-031",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 32
+    },
+    "gloves": {
+      "file": "art/paket22/icons/gloves.webp",
+      "task": "p22-032",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 32
+    },
+    "belt": {
+      "file": "art/paket22/icons/belt.webp",
+      "task": "p22-033",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 32
+    },
+    "amulet": {
+      "file": "art/paket22/icons/amulet.webp",
+      "task": "p22-034",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 32
+    },
+    "ring": {
+      "file": "art/paket22/icons/ring.webp",
+      "task": "p22-034",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 32
+    }
+  }
+}

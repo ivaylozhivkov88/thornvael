@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "paket": 23,
+  "tasks": [
+    "010",
+    "011",
+    "012",
+    "013",
+    "014",
+    "015",
+    "016",
+    "022"
+  ],
+  "excludedTiers": [
+    "tier3"
+  ],
+  "assets": {
+    "plus10Glow": {
+      "file": "art/paket23/forge/plus10-glow.webp",
+      "task": "p23-010",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 33
+    },
+    "stars1": {
+      "file": "art/paket23/forge/stars-1.webp",
+      "task": "p23-011",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 87
+    },
+    "stars2": {
+      "file": "art/paket23/forge/stars-2.webp",
+      "task": "p23-011",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 66
+    },
+    "stars3": {
+      "file": "art/paket23/forge/stars-3.webp",
+      "task": "p23-011",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 33
+    },
+    "wardActive": {
+      "file": "art/paket23/forge/ward-active.webp",
+      "task": "p23-012",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 38
+    },
+    "wardInactive": {
+      "file": "art/paket23/forge/ward-inactive.webp",
+      "task": "p23-012",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 38
+    },
+    "hammerSuccess": {
+      "file": "art/paket23/forge/hammer-success.webp",
+      "task": "p23-013",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 37
+    },
+    "hammerFailure": {
+      "file": "art/paket23/forge/hammer-failure.webp",
+      "task": "p23-013",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 37
+    },
+    "uiFrame": {
+      "file": "art/paket23/forge/blacksmith-ui-frame.webp",
+      "task": "p23-014",
+      "size": [
+        1024,
+        576
+      ],
+      "minMarginPx": 24
+    },
+    "anvilIcon": {
+      "file": "art/paket23/forge/anvil-icon.webp",
+      "task": "p23-015",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "hammerIcon": {
+      "file": "art/paket23/forge/hammer-icon.webp",
+      "task": "p23-015",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    },
+    "goldCoinsIcon": {
+      "file": "art/paket23/forge/gold-coins-icon.webp",
+      "task": "p23-016",
+      "size": [
+        512,
+        512
+      ],
+      "minMarginPx": 36
+    }
+  }
+}

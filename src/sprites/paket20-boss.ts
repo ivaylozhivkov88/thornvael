@@ -82,7 +82,7 @@ export function bossSheetSize(actor: Paket20BossActor, clip: Paket20BossClipMani
 }
 
 export interface BossFrameRule {
-  clip: Paket20BossClipName | 'idle';
+  clip: Paket20BossClipName | 'idle' | 'special';
   frames: number;
   ticksPerFrame: number;
   loop: boolean;
@@ -108,7 +108,13 @@ export function bossFrameIndex(rule: BossFrameRule, moving: boolean, age: number
     return ((f % frames) + frames) % frames;
   }
   const confirmed =
-    rule.clip === 'attack' ? poseClip === 'attack' : rule.clip === 'hit' ? poseClip === 'hurt' : poseClip === 'die';
+    rule.clip === 'attack'
+      ? poseClip === 'attack'
+      : rule.clip === 'hit'
+        ? poseClip === 'hurt'
+        : rule.clip === 'special'
+          ? poseClip === 'special' || poseClip === 'cast'
+          : poseClip === 'die';
   const t = confirmed ? Math.max(0, age) : Math.max(0, clock);
   const f = Math.floor(t / rule.ticksPerFrame);
   return rule.loop ? ((f % frames) + frames) % frames : Math.min(frames - 1, f);

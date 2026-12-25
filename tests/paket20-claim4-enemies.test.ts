@@ -502,7 +502,7 @@ describe('paket20 Claim 4 — loader, fallback chain and sprite wiring', () => {
     expect(viper.hasClip('death')).toBe(false);
   });
 
-  it('loads the paket20 merc walk and merges the existing anim.json action clips', async () => {
+  it('loads the paket20 merc walk+idle and merges the existing anim.json action clips', async () => {
     const requested: string[] = [];
     setPaket12SheetDecoder(async (url, meta) => {
       requested.push(url);
@@ -511,12 +511,26 @@ describe('paket20 Claim 4 — loader, fallback chain and sprite wiring', () => {
     const bram = (await loadPaket12Atlas('paket12-021'))!;
     expect(bram).not.toBeNull();
     expect(requested[0]).toContain('art/paket20/merc-bram-tolliver-walk.webp');
+    expect(requested[1]).toContain('art/paket20/merc-bram-tolliver-idle.webp');
     expect(bram.frameCount('walk')).toBe(8);
     expect(bram.animRule('walk')).toEqual({ clip: 'walk', frames: 8, ticksPerFrame: 2, loop: true });
+    expect(bram.frameCount('idle')).toBe(4);
+    expect(bram.animRule('idle')).toEqual({ clip: 'idle', frames: 4, ticksPerFrame: 4, loop: true });
     const wf = bram.frame('walk', 4, 3)!;
     expect(wf.texture.frame.x).toBe(3 * 256);
     expect(wf.texture.frame.y).toBe(12 * 256);
     expect(wf.meta.pivot).toEqual([128, 240]);
+    const idf = bram.frame('idle', 4, 2)!;
+    expect(idf.meta.file).toBe('art/paket20/merc-bram-tolliver-idle.webp');
+    expect(idf.texture.frame.x).toBe(2 * 256);
+    expect(idf.texture.frame.y).toBe(12 * 256);
+    expect(idf.meta.pivot).toEqual([128, 240]);
+    // Standing merc animates through the 4-frame idle loop.
+    const sprite = new Paket12AnimSprite(bram, 62);
+    sprite.update(0, false, 0, pose('stand', 0) as never, {});
+    expect(sprite.inspect()).toMatchObject({ resolvedClip: 'idle', frameCount: 4, sector: 4, animFrame: 0 });
+    sprite.update(8, false, 0, pose('stand', 0) as never, {});
+    expect(sprite.inspect().animFrame).toBeGreaterThanOrEqual(2);
     // Legacy action clips stay single-frame 4x4 cells from anim.json.
     expect(bram.frameCount('attack')).toBe(1);
     expect(bram.frame('attack', 0)!.meta.file).toBe('art/paket12/paket12-021-attack.webp');
