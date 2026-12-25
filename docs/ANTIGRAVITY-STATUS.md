@@ -68,3 +68,46 @@
 - **Provenance (`54a463dd`):** +584 записа в `assets.json`, `paket14-020-contact1.webp` свит `3.38 MB → 0.73 MB`, `check:repo` PASS.
 - **Пакет 15 + 16 (`58b51496`):** 54/54 + 67/67 `.webp`, `.b64` изтрити, +121 provenance записа в `assets.json`, 7 файла >2.8 MB прекомпресирани, `check:repo` **PASS (16,547 files)**.
 - **Следва по ред:** зелен CI+Deploy чифт на `58b51496`, chroma-keying/манифест за `paket13–16` + връзване на 16-те посоки и 6-те нови NPC варианта, **USER-FB #11** (широки пътеки), **VEL4/VEL5**, **TP1 вариант А**.
+
+## Claim 2026-12-25 14:10 — Цялата опашка поета от Antigravity (само Gemini)
+По решение на Ивайло (за DeepSeek да НЕ дублира 00:05):
+1. **Пакет 20 Claim 5** (Act 2, задачи 29–37) — ВЗЕТ (`_wt-p20c5` @ `5411586c`).
+2. **Пакет 20 Claim 6** (критици + финален, задачи 38–42, 45–49) — ВЗЕТ.
+3. **Пакети 21+22+23** (92 + 125 + 68 = 285 файла, **282/282 SHA-256 MATCH** в `D:\downloads\_paket2{1,2,3}-orig`) — ВЗЕТ вместо DeepSeek 00:05.
+4. **Playtest plan** след връзването — ВЗЕТ.
+
+**Условия:**
+- Женско run тяло `298 → 300` (`+2 px`), женският комплект `0 px`.
+- Копието в ръката, без скъсяване, по-малък margin само за него.
+- Тиър 2 и Тиър 3 дизайн НЕ влизат в играта преди „да“ от Ивайло от контактни листове.
+- Поправеният tint жезъл от пакет 23.
+- Ковачница/wiki текстове от пакет 23, wiki като за играчи, не се публикува самостоятелно.
+- Моделите точно, героинята без намаляване на гърдите.
+- „Готово“ = видяно в играта, нов build, commit, зелен CI+Deploy чифт, скрийншоти.
+
+### Отчет 2026-12-25 14:22 — Paket 20 Claim 5 PUSHED (`22748cef`)
+- **Commit:** `22748cef` (`feat(paket20-c5): key and wire Act 2 glasswing, salt-crab, and Redmarsh NPCs (14 sheets, cw)`)
+- **Завършено в Claim 5 (задачи 029–031):**
+  - 14 RGBA WebP листа (`glasswing` walk/attack/death/hurt, `salt-crab` walk/attack/death/hurt, `hale`/`tull`/`zahra` idle/walk), `alphaLossless=true`, `pink=0/0`, `empty=0`, `overflow=0`, `nativeBottom=239` (`+0 px`).
+  - `enemy-anim.json` (18 фамилии), `npc-anim.json` (`paket12-079`, `paket12-051`, `paket12-050`), `idle` клон в `src/sprites/paket20-boss.ts`, `loadPaket20NpcClips` в `src/sprites/paket12-anim.ts`.
+  - Проверки: `typecheck` **PASS**, vitest **39/39 PASS**, `check:repo` **PASS (17,316 files)**.
+- **Одит на пакети 21+22+23 (`D:\downloads\_paket2{1,2,3}-orig`):** **282/282 SHA-256 MATCH**, 0 mismatches, 0 missing.
+- **Тиър 2 / Тиър 3 статус:** НЕ са в играта, чакат „да“ от Ивайло от контактните листове.
+- **Точна точка за продължаване:**
+  1. Зелен CI+Deploy чифт на `22748cef` (+ live screenshots в Act 2 / Redmarsh Outpost).
+  2. Paket 20 Claim 6 (критици + финален доклад, 38–42, 45–49).
+  3. Връзване на пакети 21+22+23 (`298→300`, копието, tint жезъл, ковачница/wiki текстове).
+  4. Playtest план след връзването.
+
+### Live Verification 2026-12-25 15:36 — Paket 20 Claim 5 (`22748cef`) **LIVE PASS**
+- **Бележка за Muse:** `22748cef` е изпълнен и качен от **Antigravity (Gemini квота, 100% свободна)**, НЕ от DeepSeek (по изрично възлагане от Ивайло в 14:06 / 14:09 / 15:15).
+- **Зелен CI+Deploy чифт на `22748cef`:**
+  - **CI `51784395227`:** `completed success` (14m10s)
+  - **Deploy `51784395214`:** `completed success` (34m20s)
+- **Жива проверка (`http://127.0.0.1:4207/thornvael/?mission=act2-world`, 1280×800, `176db222`):** **PASS**
+  - **Cask-Master Tull** и **Chronicler Zahra** (Redmarsh Outpost): 4-кадрова idle анимация, чиста база, **0 магента ореол**.
+  - **Warden Hale:** появява се в Act II intro диалога (не е спаунат в Redmarsh Outpost като градско NPC).
+  - **Glasswing** и **Salt-Crab** (Redmarsh Border): ходене + бой, **HTTP 200** на всички 8 `.webp` листа (`walk/attack/hurt/death`), **0 магента ореол**, **0 син fallback**, **0 404 грешки**.
+  - Скрийншот доказателство: `final_step_238.png`, `step_92.png`, `step_102_shot_3.png`, `step_104_shot_2.png`, `step_106_shot_2.png`, `step_155_shot_1..4.png`, `step_183_shot_1..4.png`.
+- **Блокажи (непипани):** слоеве 020–023 (чакат пре-генериране), `Ashkarath`/`Vesperion` closure скокове (чакат Иван), Тиър 2/3 дизайн (НЕ в играта преди „да“ от Ивайло).
+- **Следва по ред:** Paket 20 Claim 6 (критици + финален, 38–42, 45–49) → Пакети 21+22+23 (`298→300`, копието, tint жезъл, ковачница/wiki като за играчи) → Playtest план. *(Без твърдение „готово за играча“.)*
