@@ -35,6 +35,15 @@ import {
   type Paket20BossActor,
   type Paket20BossClipName,
 } from './paket20-boss';
+import {
+  enemyRowForSector,
+  paket20EnemyActorByUnit,
+  paket20MercActorByUnit,
+  type Paket20EnemyActor,
+  type Paket20EnemyClipName,
+  type Paket20MercActor,
+} from './paket20-enemy';
+import { EnemyAnimSprite, type EnemyAnimAtlas } from './enemy-anim';
 
 export const PAKET12_CLIP_NAMES = ['walk', 'idle', 'attack', 'hit', 'death', 'special'] as const;
 export type Paket12ClipName = (typeof PAKET12_CLIP_NAMES)[number];
@@ -321,6 +330,148 @@ async function loadPaket20BossClips(
 }
 
 /**
+ * Paket20 enemy sheets (Claim 4): 16 Act 1 families get a new 8-frame 16-dir walk; 8 of them
+ * also get 16-dir attack (4) / death (4) / hurt (2). Families without paket20 action sheets
+ * keep only `walk` here and fall back to the paket6 2-dir EnemyAnimSprite for actions.
+ * Returns null when any expected sheet cannot be decoded -> caller falls back to paket6/legacy.
+ */
+async function loadPaket20EnemyClips(
+  unit: string,
+  actor: Paket20EnemyActor,
+  base: string,
+  decode: (url: string, meta: Paket12ClipMeta, timeoutMs: number) => Promise<Texture>,
+  timeoutMs: number,
+): Promise<Map<Paket12ClipName, Paket12ClipFrames> | null> {
+  const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
+  const [cw, ch] = actor.cell;
+  try {
+    for (const clip of PAKET12_CLIP_NAMES) {
+      const enemyClip: Paket20EnemyClipName | undefined =
+        clip === 'walk' || clip === 'attack' || clip === 'hit' || clip === 'death' ? clip : undefined;
+      const p20 = enemyClip ? actor.clips[enemyClip] : undefined;
+      if (!p20 || !enemyClip) continue;
+      const cm: Paket12ClipMeta = {
+        file: p20.file,
+        sheet: [p20.cols * cw, p20.rows * ch],
+        cell: [cw, ch],
+        pivot: [p20.pivot[0], p20.pivot[1]],
+        baseline: p20.nativeBaseline,
+        cols: p20.cols,
+        rows: p20.rows,
+      };
+      const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
+      const texW = Math.round(tex.width);
+      const texH = Math.round(tex.height);
+      if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
+        tex.destroy(true);
+        throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
+      }
+      const frames: Texture[] = [];
+      for (let s = 0; s < 16; s++) {
+        const row = enemyRowForSector(p20.directionOrder, s);
+        for (let f = 0; f < p20.cols; f++) {
+          frames.push(
+            new Texture({
+              source: tex.source,
+              frame: new Rectangle(f * cw, row * ch, cw, ch),
+            }),
+          );
+        }
+      }
+      const anim: BossFrameRule = { clip: enemyClip, frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
+      clips.set(clip, { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
+    }
+    if (!clips.has('walk')) throw new Error('manifest has no walk clip');
+    return clips;
+  } catch (err) {
+    console.warn(`[paket20] ${unit} enemy sheets unavailable, falling back:`, err);
+    for (const c of clips.values()) {
+      for (const f of c.frames) f.destroy(false);
+      c.base.destroy(true);
+    }
+    return null;
+  }
+}
+
+/**
+ * Paket20 mercenary walk (Claim 4, tasks 018-019): the 4 mercenaries with a new 8-frame
+ * 16-dir walk keep their existing anim.json attack/hit/death/special clips in the same atlas.
+ * Returns null when the walk sheet cannot be decoded -> caller falls back to anim.json.
+ */
+async function loadPaket20MercClips(
+  unit: string,
+  actor: Paket20MercActor,
+  meta: Paket12UnitMeta,
+  base: string,
+  decode: (url: string, meta: Paket12ClipMeta, timeoutMs: number) => Promise<Texture>,
+  timeoutMs: number,
+): Promise<Map<Paket12ClipName, Paket12ClipFrames> | null> {
+  const clips = new Map<Paket12ClipName, Paket12ClipFrames>();
+  const [cw, ch] = actor.cell;
+  try {
+    const p20 = actor.clips.walk;
+    const cm: Paket12ClipMeta = {
+      file: p20.file,
+      sheet: [p20.cols * cw, p20.rows * ch],
+      cell: [cw, ch],
+      pivot: [p20.pivot[0], p20.pivot[1]],
+      baseline: p20.nativeBaseline,
+      cols: p20.cols,
+      rows: p20.rows,
+    };
+    const tex = await decode(`${base}${cm.file}`, cm, timeoutMs);
+    const texW = Math.round(tex.width);
+    const texH = Math.round(tex.height);
+    if (texW !== cm.sheet[0] || texH !== cm.sheet[1]) {
+      tex.destroy(true);
+      throw new Error(`sheet ${texW}x${texH} != manifest ${cm.sheet[0]}x${cm.sheet[1]}`);
+    }
+    const frames: Texture[] = [];
+    for (let s = 0; s < 16; s++) {
+      const row = enemyRowForSector(p20.directionOrder, s);
+      for (let f = 0; f < p20.cols; f++) {
+        frames.push(
+          new Texture({
+            source: tex.source,
+            frame: new Rectangle(f * cw, row * ch, cw, ch),
+          }),
+        );
+      }
+    }
+    const anim: BossFrameRule = { clip: 'walk', frames: p20.frames, ticksPerFrame: p20.ticksPerFrame, loop: p20.loop };
+    clips.set('walk', { meta: cm, base: tex, frames, frameCount: p20.cols, anim });
+    for (const clip of PAKET12_CLIP_NAMES) {
+      if (clip === 'walk') continue;
+      const om = meta.clips[clip];
+      if (!om) continue;
+      const otex = await decode(`${base}${om.file}`, om, timeoutMs);
+      const ocw = om.cell[0];
+      const och = om.cell[1];
+      const oframes: Texture[] = [];
+      for (let s = 0; s < 16; s++) {
+        const col = s % om.cols;
+        const row = Math.floor(s / om.cols);
+        oframes.push(
+          new Texture({
+            source: otex.source,
+            frame: new Rectangle(col * ocw, row * och, ocw, och),
+          }),
+        );
+      }
+      clips.set(clip, { meta: om, base: otex, frames: oframes });
+    }
+    return clips;
+  } catch (err) {
+    console.warn(`[paket20] ${unit} merc walk unavailable, using anim.json fallback:`, err);
+    for (const c of clips.values()) {
+      for (const f of c.frames) f.destroy(false);
+      c.base.destroy(true);
+    }
+    return null;
+  }
+}
+
+/**
  * Paket19 multi-frame Voss sheets (walk 8 / attack 4 / hurt 2 / death 4 frames x 16 dirs).
  * Returns null when any of the four sheets cannot be decoded, so the caller falls back to
  * the old paket13/paket12 clips from anim.json.
@@ -386,11 +537,27 @@ export function loadPaket12Atlas(
   const pending = atlasPending.get(unit);
   if (pending) return pending;
   const meta = paket12UnitMeta(unit);
-  if (!meta) return Promise.resolve(null);
+  const enemy20 = paket20EnemyActorByUnit(unit);
+  if (!meta && !enemy20) return Promise.resolve(null);
   const base = import.meta.env?.BASE_URL ?? '/';
   const decode = paket12SheetDecoder ?? defaultSheetDecoder();
   const boss20 = paket20BossActorByUnit(unit);
+  const merc20 = paket20MercActorByUnit(unit);
   const promise = (async () => {
+    // Paket20 Claim 4: 16 Act 1 enemy families use the new 16-dir sheets (walk for all 16,
+    // attack/death/hurt for 8); families without action sheets keep only walk here and the
+    // sprite falls back to the paket6 2-dir EnemyAnimSprite for actions. Any decode failure
+    // returns null so the renderer falls back to paket6/legacy.
+    if (enemy20) {
+      const clips20 = await loadPaket20EnemyClips(unit, enemy20, base, decode, timeoutMs);
+      return clips20 ? new Paket12Atlas(unit, clips20) : null;
+    }
+    if (!meta) return null;
+    // Paket20 Claim 4: the 4 mercenaries with a new walk sheet keep their anim.json action clips.
+    if (merc20) {
+      const clips20 = await loadPaket20MercClips(unit, merc20, meta, base, decode, timeoutMs);
+      if (clips20) return new Paket12Atlas(unit, clips20);
+    }
     // Paket20 Claim 3: six bosses use the new multi-frame 16-dir sheets (walk for all six,
     // attack/death/hurt for Voss & Gorrathul; other clips stay from anim.json when merged).
     if (boss20) {
@@ -543,9 +710,19 @@ export class Paket12AnimSprite extends Container {
   private baseScale: number;
   private specialUntilTick = -1;
   private currentTint = 0xffffff;
+  /** Optional paket6 2-dir fallback for action clips missing from a walk-only paket20 enemy atlas. */
+  private legacyProvider: (() => EnemyAnimAtlas | undefined) | null = null;
+  private legacyRoot: Container | null = null;
+  private legacyEnemy: EnemyAnimSprite | null = null;
+  private usingLegacy = false;
 
-  constructor(readonly atlas: Paket12Atlas, readonly displayCellPx: number) {
+  constructor(
+    readonly atlas: Paket12Atlas,
+    readonly displayCellPx: number,
+    legacyProvider?: () => EnemyAnimAtlas | undefined,
+  ) {
     super();
+    this.legacyProvider = legacyProvider ?? null;
     this.baseScale = displayCellPx / atlas.cell[0];
     this.sprite.anchor.set(atlas.pivot[0] / atlas.cell[0], atlas.pivot[1] / atlas.cell[1]);
     this.flash.anchor.copyFrom(this.sprite.anchor);
@@ -560,6 +737,11 @@ export class Paket12AnimSprite extends Container {
       this.flash.texture = first.texture;
     }
     this.scale.set(this.baseScale, this.baseScale);
+  }
+
+  /** Attach (or replace) the paket6 fallback provider used for action clips missing in the atlas. */
+  setLegacyEnemyProvider(provider: (() => EnemyAnimAtlas | undefined) | null): void {
+    this.legacyProvider = provider;
   }
 
   private setPlacement(meta: Paket12ClipMeta): void {
@@ -594,6 +776,62 @@ export class Paket12AnimSprite extends Container {
     const sector = dir16SectorForSimDir(dir);
     const special = this.specialUntilTick >= 0 && tick <= this.specialUntilTick;
     if (this.specialUntilTick >= 0 && !special) this.specialUntilTick = -1;
+    // Walk-only paket20 enemy atlases (no attack/hit/death/special): action poses delegate to
+    // the paket6 2-dir EnemyAnimSprite when its atlas is available; walk/idle stay 16-dir.
+    const legacyAtlas = this.legacyProvider?.();
+    const requested = special ? 'special' : pose?.clip ?? (moving ? 'walk' : 'stand');
+    const actionRequested =
+      special || requested === 'attack' || requested === 'cast' || requested === 'hurt' || requested === 'die' || requested === 'block';
+    const atlasServesAction = special
+      ? this.atlas.hasClip('special')
+      : requested === 'attack' || requested === 'block'
+        ? this.atlas.hasClip('attack') || this.atlas.hasClip('special')
+        : requested === 'cast'
+          ? this.atlas.hasClip('special') || this.atlas.hasClip('attack')
+          : requested === 'hurt'
+            ? this.atlas.hasClip('hit') || this.atlas.hasClip('attack')
+            : requested === 'die'
+              ? this.atlas.hasClip('death') || this.atlas.hasClip('hit')
+              : true;
+    if (legacyAtlas && actionRequested && !atlasServesAction) {
+      if (!this.legacyRoot || !this.legacyEnemy || this.legacyEnemy.atlas !== legacyAtlas) {
+        if (this.legacyRoot) {
+          this.removeChild(this.legacyRoot);
+          this.legacyRoot.destroy({ children: true });
+        }
+        this.legacyRoot = new Container();
+        this.legacyEnemy = new EnemyAnimSprite(legacyAtlas);
+        this.legacyRoot.addChild(this.legacyEnemy);
+        this.addChild(this.legacyRoot);
+      }
+      this.usingLegacy = true;
+      this.legacyRoot.visible = true;
+      this.legacyRoot.scale.set(1 / this.baseScale, 1 / this.baseScale);
+      this.legacyEnemy.update(tick, moving, dir, pose, opts.statusTint ?? 0, opts.stone ?? false);
+      this.requestedClip = requested;
+      this.resolvedClip =
+        requested === 'attack' || requested === 'block'
+          ? 'attack'
+          : requested === 'cast'
+            ? 'special'
+            : requested === 'hurt'
+              ? 'hit'
+              : requested === 'die'
+                ? 'death'
+                : 'walk';
+      this.fallback = false;
+      this.animFrame = 0;
+      this.frameKey = `legacy:${this.legacyEnemy.inspect().frame}`;
+      this.sector = sector;
+      this.sprite.visible = false;
+      this.flash.visible = false;
+      this.scale.set(this.baseScale, this.baseScale);
+      this.prevClip = this.resolvedClip;
+      return;
+    }
+    this.usingLegacy = false;
+    if (this.legacyRoot) this.legacyRoot.visible = false;
+    this.sprite.visible = true;
     const sel = resolvePaket12Clip(
       (c) => this.atlas.hasClip(c),
       pose,
@@ -665,10 +903,11 @@ export class Paket12AnimSprite extends Container {
       frame: this.frameKey,
       sector: this.sector,
       animFrame: this.animFrame,
-      frameCount: this.atlas.frameCount(this.resolvedClip),
+      frameCount: this.usingLegacy ? 1 : this.atlas.frameCount(this.resolvedClip),
       requestedClip: this.requestedClip,
       resolvedClip: this.resolvedClip,
       fallback: this.fallback,
+      legacy: this.usingLegacy,
       baseScale: this.baseScale,
       displayCellPx: this.displayCellPx,
       color: this.currentTint,

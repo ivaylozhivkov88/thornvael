@@ -45,7 +45,19 @@ import {
   loadedPaket12Units,
   PAKET12_DISPLAY_PX,
 } from './sprites/paket12-anim';
-import { paket12ActorForSimUnit, paket12ActorForNpcId, type Paket12ActorDef } from './data/paket12-actors';
+import {
+  paket12ActorForSimUnit,
+  paket12ActorForNpcId,
+  paket12MercByMercId,
+  type Paket12ActorDef,
+} from './data/paket12-actors';
+import {
+  paket20EnemyActorByFamily,
+  paket20EnemyNeedsLegacy,
+  paket20MercActorByUnit,
+} from './sprites/paket20-enemy';
+import { partyMercIds } from './party';
+import { mercContent } from './missioncontent';
 import { getSuperUniqueById } from './sim/super-uniques';
 import { HelmetAtlas, helmetFormForItem } from './sprites/helmets';
 import { classifyHeroWeaponKind, heroBodyAnimFor, resolveHeroBodyLayers, resolveHeroLayers, type HeroWeaponKind } from './sprites/hero16';
@@ -733,6 +745,11 @@ export class Renderer {
     // Families with paket-6 animation art use EnemyAnimSprite instead of the legacy atlas.
     if (resolvedFam && !this.baselineArtOnly && enemyFamilyArt(resolvedFam)) return undefined;
     if (resolvedFam && FAMILY_ART[resolvedFam]) return FAMILY_ART[resolvedFam];
+    // Paket20 Claim 4: mercenaries drawn by the 16-dir paket12/paket20 atlas skip the legacy core atlas.
+    if (sim.team[i] === 0 && kind !== Kind.Hero) {
+      const p12 = this.resolvePaket12Actor(sim, i);
+      if (p12 && p12.kind === 'merc') return undefined;
+    }
     if (kind === Kind.Hero) return this.resolveHeroArtId(sim);
     if (kind === Kind.Archer) return 'archer';
     if (kind === Kind.Golem) return 'golem';
@@ -1075,12 +1092,48 @@ export class Renderer {
     return EXTENDED_FAMILY_ART[resolved];
   }
 
-  /** Phase 3: resolve a sim unit to its 16-dir paket12 actor (bosses + bog-leech/cultist-warden). */
+  /**
+   * Phase 3 + Paket20 Claim 4: resolve a sim unit to its 16-dir paket12/paket20 actor:
+   * bosses, bog-leech/cultist-warden, the 16 Act 1 families with paket20 sheets, and the
+   * team-0 mercenaries whose content mercenary has a paket20 walk sheet.
+   */
   private resolvePaket12Actor(sim: Sim, i: number): Paket12ActorDef | undefined {
     if (this.baselineArtOnly) return undefined;
+    const rawFam = sim.cb.family[i];
+    const resolvedFam = rawFam ? (getSuperUniqueById(rawFam)?.family ?? rawFam) : '';
+    if (resolvedFam) {
+      const boss = bossSpriteDef(resolvedFam);
+      const enemy20 = !boss ? paket20EnemyActorByFamily(resolvedFam) : undefined;
+      if (enemy20) {
+        // Decode failure -> undefined so the paket6 2-dir / legacy fallback takes over.
+        if (this.failedPaket12.has(enemy20.unit)) return undefined;
+        return { unit: enemy20.unit, kind: 'enemy', id: enemy20.family, name: enemy20.label };
+      }
+    }
     const kind = sim.cb.kind[i] === Kind.Hero ? 'other' : 'boss-or-enemy';
-    const actor = paket12ActorForSimUnit(sim.cb.family[i], sim.cb.bossMods[i], kind);
-    return actor && actor.kind !== 'merc' ? actor : undefined;
+    const actor = paket12ActorForSimUnit(rawFam, sim.cb.bossMods[i], kind);
+    if (actor && actor.kind !== 'merc') return actor;
+    if (sim.team[i] === 0 && sim.cb.kind[i] !== Kind.Hero) {
+      const k = sim.cb.kind[i];
+      const hint = k === Kind.Archer ? 'archer' : k === Kind.Mage ? 'mage' : k === Kind.Warrior ? 'warrior' : null;
+      if (hint) {
+        const content = mercContent(i, hint);
+        const merc = content ? paket12MercByMercId(content.id) : undefined;
+        if (merc && paket20MercActorByUnit(merc.unit) && partyMercIds(sim).includes(i)) {
+          if (this.failedPaket12.has(merc.unit)) return undefined;
+          return { unit: merc.unit, kind: 'merc', id: merc.mercId, name: merc.name };
+        }
+      }
+    }
+    return undefined;
+  }
+
+  /** Paket6 2-dir fallback provider for walk-only paket20 enemy families (actions stay paket6). */
+  private legacyEnemyProviderFor(actor: Paket12ActorDef): (() => EnemyAnimAtlas | undefined) | undefined {
+    const e20 = paket20EnemyActorByFamily(actor.id);
+    if (!e20 || !paket20EnemyNeedsLegacy(e20)) return undefined;
+    const family = e20.family;
+    return () => this.enemyAnimAtlases.get(family);
   }
 
   private loadPaket12Atlas(unit: string): Promise<Paket12Atlas | null> {
@@ -1121,6 +1174,10 @@ export class Renderer {
   private resolveEnemyAnimFamily(famId: string | undefined): string | undefined {
     if (!famId) return undefined;
     const resolved = getSuperUniqueById(famId)?.family ?? famId;
+    // Families with a full paket20 set (walk + attack/death/hurt) use the 16-dir atlas only;
+    // walk-only families keep the paket6 atlas for their action fallback clips.
+    const e20 = paket20EnemyActorByFamily(resolved);
+    if (e20 && !paket20EnemyNeedsLegacy(e20) && !this.failedPaket12.has(e20.unit)) return undefined;
     return enemyFamilyArt(resolved) ? resolved : undefined;
   }
 
@@ -1372,7 +1429,12 @@ export class Renderer {
     const p12Actor = this.resolvePaket12Actor(sim, i);
     if (p12Actor) {
       const p12Atlas = getLoadedPaket12Atlas(p12Actor.unit);
-      if (p12Atlas) return { sprite: new Paket12AnimSprite(p12Atlas, PAKET12_DISPLAY_PX[p12Actor.kind]), baseTint: 0xffffff };
+      if (p12Atlas) {
+        return {
+          sprite: new Paket12AnimSprite(p12Atlas, PAKET12_DISPLAY_PX[p12Actor.kind], this.legacyEnemyProviderFor(p12Actor)),
+          baseTint: 0xffffff,
+        };
+      }
     }
     const boss = resolvedFam ? bossSpriteDef(resolvedFam) : undefined;
     const bossSlug = !p12Actor && !boss && rawFam ? this.resolveBossAnimSlug(rawFam) : undefined;
