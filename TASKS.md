@@ -4,9 +4,9 @@
 Правило: **максимум 1 задача „В ход“ на агент.** Няма паралелни недовършени неща.
 Роли по разпределението от 2026-12-18: DeepSeek (Kokoro, `GENERATE-MYSELF.md`, икони) · Ember (CB7, после CB1/CB2) · Codex (CX4–CX6) · Ивайло (одобрение и посока). За claims ползвайте `docs/AGENT-QUEUE.md`.
 
-## Синхронизация с общата опашка — 2026-12-25 07:05 Sofia (DeepSeek)
+## Синхронизация с общата опашка — 2026-12-25 13:25 Sofia (DeepSeek)
 
-За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **HEAD `origin/main`: `d8870d44`** (Пакет 20 Claim 3 + sync) — **ЗЕЛЕН**: CI `51697717343` + Deploy `51697717365`. Преди него `706113b1` (Claim 2; CI `51689343799` + Deploy `51689343861`), `7808b0d2` (Claim 1; CI `51684616599` + Deploy `51684616561`), `6e58b619` (Claim 0; CI `51679368858` + Deploy `51679368769`).
+За текущи claims и статуси водещ е `docs/AGENT-QUEUE.md`. **Бюджетни правила на Ивайло (25.12, заключени до 04.01.2027):** ~1,4%/ден; тежка работа само в cheap прозорци (без пик 03:00–06:00 и 08:00–12:00 Sofia); задачите се записват и се изпълняват по ред; след Claim 4 само малки дозирани задачи с изричен час/прозорец; всеки доклад с ден %, седмица %, период %, остатък до reset-а. **HEAD `origin/main`: `a3d270f9`** — **ЗЕЛЕН**: CI `51729111356` + Deploy `51729111177`.
 
 | Задача | Собственик | Текущ статус |
 |---|---|---|
@@ -14,12 +14,13 @@
 | **Пакет 20** Claim 0 — SHA 251/251 + качествен одит | DeepSeek | **DONE — ЗЕЛЕН** чрез `6e58b619` (CI `51679368858` + Deploy `51679368769`) |
 | **Пакет 20** Claim 1 — герой + героиня (1–3, 43–44) | DeepSeek | **DONE — ЗЕЛЕН** `7808b0d2` (CI `51684616599` + Deploy `51684616561`) |
 | **Пакет 20** Claim 2 — слоеве броня/меч/щит (20–24) | DeepSeek | **BLOCKED (честно) — ЗЕЛЕН** `706113b1` (CI `51689343799` + Deploy `51689343861`); engine не пипан, слоевете НЕ са в играта; **иска пре-генериране на 020–023 регистрирано към новото тяло (за Ивайло)** |
-| **Пакет 20** Claim 3 — босове (4–9, 37) | DeepSeek | **DONE — ЗЕЛЕН** `d8870d44` (CI `51697717343` + Deploy `51697717365`): 6 боса вкарани (Voss нов по-добър от пакет 19; Vesperion S2/S3 изчистени; baseline shifts); **BLOCKED за Иван:** Ashkarath (6) и Vesperion (5) closure посоки |
-| **Пакет 20** Claim 3 остатъци (attack кадри Morvessa/Vesperion + широки GIF рамки) | DeepSeek | **DONE — качени, чакат зелен чифт** (`9e7a1606` + `ca185b85` + provenance `14f81ebb` върху `d8870d44`): `paket20-c3-{morvessa,vesperion}-attack.png` (реална attack поза, legacy single-frame клипове), probe `tools/paket20-c3-live.mjs` подобрен (`--only`/`--parts`/`--report`, hexer_caster retreat fix, zoom 3, заключена камера), презаснети GIF-ове `paket20-c3-{velen,gorrathul,ashkarath,vesperion}-walk.gif` (пълен бос, 800×600, 12 fps); `check:repo` 17231; tsc 0; biome 0 errors; `docs/PAKET20-CLAIM3.md` §6/§6.1/§9 |
-| **Пакет 20** Claim 4–6 (врагове+наемници 10–19, 25–28; Act 2 29–37; критици+финален 38–42, 45–49) | DeepSeek | **СЛЕДВАТ по реда** — пик 08:00–12:00 Sofia без тежка работа; **Claim 4 — автоматизация 12:05 Sofia** |
+| **Пакет 20** Claim 3 — босове (4–9, 37) + остатъци | DeepSeek | **DONE — ЗЕЛЕН** `d8870d44` (CI `51697717343` + Deploy `51697717365`) + `a3d270f9` (CI `51729111356` + Deploy `51729111177`); **BLOCKED за Иван:** Ashkarath (6) и Vesperion (5) closure посоки |
+| **Пакет 20** Claim 4 — врагове + наемници (10–19, 25–28) | DeepSeek | **DONE — качен, чака зелен чифт** (`4c885e59` + `2e2a1c89` + `341c19c8` + provenance `165f83fb` върху `a3d270f9`): 44 WebP q92 alpha lossless (0 розови, 0 overflow, < 3 MiB; 32.09 MiB) + `enemy-anim.json`/`merc-anim.json` — 16 врага walk, 24 врага attack/death/hurt (8 фамилии), 4 наемника walk; baseline shifts (briar-hound/thorn-boar/skeleton/zombie +5, gnoll −3, imp −11) и bob запазен (imp 222–236; cinderling/mire-wisp 230–239 цикъл 0/5/9/5); нов `paket20-enemy.ts` + `paket12-anim.ts` loaders + `render.ts` резолвване (fallback paket20 → paket6/legacy); 9 enemy PNG + 4 merc PNG + 2 GIF + 2 WebM; guard 10/10, локално 44/44; `check:repo` 17299; tsc 0/0; biome 0 errors; `docs/PAKET20-CLAIM4.md`; бележки: gnoll/imp/skeleton/zombie/husk-knight липсват в карти (probe reskin), imp death/hurt −11 → трупът не пада, само 4 наемника 16-dir |
+| **Пакет 21+22+23** (свалени: 92 + 125 + 68 файла в `D:\downloads\_paket2{1,2,3}-orig`; prompt `deepseek-wire-paket21-22-23-prompt.md`) | DeepSeek | **СЛЕДВАЩА по ред, дозирано по дни** — старт автоматизация **00:05 Sofia 26.12** (verify/SHA + одит + keying/манифест → после връзване); условия: женско run тяло 298 → +2 px към 300; копие в ръката без скъсяване; тиър 2/3 дизайн НЕ в играта преди „да“ от Ивайло; tint жезъл — поправеният от 23; wiki текстове — при следваща актуализация, без публикуване |
+| **Пакет 20** Claim 5 (Act 2, 29–37) → Claim 6 (критици+финален 38–42, 45–49) | DeepSeek | **СЛЕДВАТ по реда** (след 21+22+23 или според графика); playtest план накрая |
 | Paket 18 остатък / paket13 50–52/57–60 / paket15/16 / Q10/VEL / P0 блокери | — | чакат „да“/ред; играта НЕ е player-ready |
 
-Pill 06:05 Sofia 25.12: ден 101.2M = 1.14% от периода (мек таван 2.95%); седмица 77.90%; период pill 71.14% + ~16.4% корекция ≈ реално ~87.5% (остатък ~12.5% до 04.01.2027). Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
+Pill 13:19 Sofia 25.12: ден 177.9M = 2.00% от периода; седмица 81.65%; период pill 72.00% + ~16.4% корекция ≈ реално ~88.4% (остатък ~11.6% до 04.01.2027). Днес над 1,4%/ден заради одобрения Claim 4 → утре 26.12 по-лек ден. Пикове 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; последователна опашка; Antigravity на пауза; Codex OUT; Muse owns visuals.
 
 ## Синхронизация с общата опашка — 2026-12-24 16:00 Sofia (DeepSeek)
 
