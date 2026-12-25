@@ -72839,6 +72839,18 @@
       "license": "own",
       "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs) / tools/paket20-c3-build.mjs",
       "note": "Paket 20 Claim 3 In-game walk GIF (production build, Chrome headless): voss-walk.gif"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-morvessa-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs)",
+      "note": "Paket 20 Claim 3 in-game attack evidence (legacy single-frame attack clip, boss full frame): morvessa-attack"
+    },
+    {
+      "path": "docs/screenshots/paket20-c3-vesperion-attack.png",
+      "license": "own",
+      "source": "Playwright Chrome headless production preview (tools/paket20-c3-live.mjs)",
+      "note": "Paket 20 Claim 3 in-game attack evidence (legacy single-frame attack clip, boss full frame): vesperion-attack"
     }
   ],
   "townart/portrait-necromancer.png": {
