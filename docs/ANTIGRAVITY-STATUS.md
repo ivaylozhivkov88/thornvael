@@ -124,3 +124,19 @@
   - Player-facing wiki чернови в `docs/WIKI-DRAFT-*.md` (НЕ публикувани в standalone `wiki.html`).
   - **Тиър 2 (`paket22-015..020`) и Тиър 3 (`paket23-001..009`) СТРИКТНО извън играта** — чакат „да“ от Ивайло от контактните листове.
   - Проверки: `typecheck` **PASS**, `check:repo` **PASS (17,402 files)**, `paket21-23-guard` **13/13 PASS**, regression **65/65 PASS**.
+
+## Playtest Report 2026-12-26 — HEAD `0727371d` (НЕ е „готово за играча“)
+- **CI/Deploy при старта (`0727371d`):**
+  - **CI `51853889207`:** `in_progress`
+  - **Deploy `51853889314`:** `pending`
+  - **Червен Deploy `51844302426` (`0d4f34d5`):** `86/87 PASS`, **1 FAIL**: `e2e/savebackup.spec.ts:126:1` (`actual campaign save capture → New Game B → load A restores A and exits its town safely`), `Test timeout of 150000ms exceeded` на ред `140` (`await page.waitForFunction(() => window.__game);` на `/thornvael/?mission=thornwick-market&campaign=town-thornwick`). Без код/арт фиксове без „да“ от Ивайло.
+- **Скрийншоти в репото (16 PNG):** `docs/screenshots/playtest-2026-12-26/` (`step_580..step_677`).
+- **Конзола / Мрежа:** `0` console errors, `0` WebGL errors, `0` HTTP 404. (Само `net::ERR_ABORTED` на прекъснати аудио стриймове.)
+- **Какво е видяно в играта:**
+  - **Heroine (Female Archer) standing + Paperdoll:** PASS (`Alder Vanguard's Sallet/Striders 2/3` + `Ash Shortbow`). **BUG:** при ходене спрайтът става монохромно сив с тънък жълт/циан контур.
+  - **Tavern Mercenary (`Henric Voss`):** рендерира реален брониран спрайт (не синьо fallback рицарче). **BUG:** `Regroup`/follow AI изостава; има статични циан fallback пионки до сергия/ковачница.
+  - **Shop (`Master Hobb` Act 1, `Quartermaster Bram` Act 2):** `Trade` бутонът работи, иконките зареждат без 404. **BUG:** хоризонтален скрол в `Shelf · Buy`, `Ring of Grace of Grace`, `Glowing Ash Shortbow` с икона на меч, `Redmarsh Scale Hauberk` не се падна при 3/3 rerolls, клик върху ковачницата не отваря Forge UI.
+  - **Act 1 Combat (`Thornwick Outskirts`):** PASS (`Briar Hound` + `Briar Matron` + `Ford Ledger` → следващ куест `The Whispering Willows & Marshes`). **BUG:** в Mouse режим клик върху враг придърпва в melee; `"Autosave failed"` toast; сурови slugs (`outskirts-kiln-row`, `quill-fie...`, `hobb smith`, `entry act 1 2`).
+  - **Act 2 (`Redmarsh Outpost` / `Redmarsh Border`):** `Cask-Master Tull`, `Chronicler Zahra` (idle) и `Glasswing` (бой) — PASS. **BLOCKED/BUG:** `Salt Crab` не се спауна при пълен N/S/E/W обход; `Clear Redmarsh Border` заседна на `0/2 Objectives` след убит `Cinderling` и вдигнат `Ember Charm`; директен старт `?mission=act2-world` спауна Archer с `Flint Stiletto` и `0 Gold`; `W` не отваря Waypoints в Act 2; `M` понякога скрива картата.
+- **Тиър 2 / Тиър 3 статус:** НЕ са в играта, чакат „да“ от Ивайло.
+- **Следваща стъпка:** при „да“ от Ивайло — (1) фикс на `e2e/savebackup.spec.ts:126:1` timeout; (2) сив walking спрайт на героинята; (3) Act 2 `Clear Redmarsh Border` `0/2` + `Salt Crab` spawn; (4) merc follow/Regroup.

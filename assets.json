@@ -73715,6 +73715,102 @@
       "license": "own",
       "source": "User-supplied generated item artwork",
       "note": "Original green-screen source supplied on 2026-12-03; processed output is public/itemicons/tvitem-wormwood-filter-cowl.png."
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_580_shot_1_act2_tull_idle.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_580_shot_2_act2_bram_trade_dialog.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_584_shot_1_act2_zahra_idle.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_592_shot_2_act1_heroine_walking.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_594_shot_1_act1_heroine_standing_clean.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_605.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_607_shot_1_act1_thornwick_shop.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_617_shot_1_act1_combat_bow_range_1.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_617_shot_3_act1_combat_kite_3.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_619_shot_1_act1_combat_bow_kite_4.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_631_shot_1_act1_merc_idle_plaza.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_631_shot_2_act1_merc_walk_plaza.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_669_shot_1_act2_shop_icons.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_677.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_677_shot_1_act2_glasswing_combat.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
+    },
+    {
+      "path": "docs/screenshots/playtest-2026-12-26/step_677_shot_2_act2_glasswing_combat_2.png",
+      "license": "own",
+      "source": "Antigravity live playtest 2026-12-26 (0727371d)",
+      "note": "Live in-game browser screenshot for post-Paket 23 playtest"
     }
   ],
   "townart/portrait-necromancer.png": {
