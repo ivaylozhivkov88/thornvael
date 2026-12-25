@@ -99,12 +99,12 @@ Probe-ът ползва само съществуващия debug bridge (`__gam
 
 | Бос | Посоки (файлове) | Attack/action кадър | Какво се вижда |
 |---|---|---|---|
-| Morvessa | `-morvessa-sse.png`, `-morvessa-s.png` (+ `-se.png`) | `-morvessa-attack.png` | Новият walk лист (клетка 384) в игра: фигурата е видима, посоките съвпадат със сектора; attack кадърът е старият single-frame attack клип, защото пакетът не дава нов |
-| Velen | `-velen-s.png`, `-velen-sse.png` (+ `-sw.png`) | `-velen-attack.png` | Нов walk (щит + боздуган), видим; attack е старият клип |
-| Voss | `-voss-s.png`, `-voss-nw.png` (+ `-ssw.png`) | `-voss-attack.png` | Нов walk (8 крака, корем) и нов attack (вдигане/удар), 0 розов контур |
-| Gorrathul | `-gorrathul-se.png`, `-gorrathul-ese.png` (+ `-s.png`) | `-gorrathul-attack.png` | Нов walk и нов attack (замах с вилата, преди AoE VFX), видим |
-| Vesperion | `-vesperion-sse.png`, `-vesperion-nne.png` (+ `-s.png`) | `-vesperion-attack.png` | Нов walk без дублирания фрагмент; attack е special/cast кадър (стар клип) |
-| Ashkarath | `-ashkarath-e.png`, `-ashkarath-wsw.png` (+ `-w.png`) | `-ashkarath-attack.png` | Нов walk; attack е старият клип |
+| Morvessa | `-morvessa-nnw.png`, `-morvessa-wsw.png` | **не е уловен** (0 attack кадър в probe-а; старият `single-frame` attack клип е в атласа, но probe-ът не го хвана в 140 ticks) | Новият walk лист (клетка 384) в игра, едър план (zoom 3): фигурата (бяла плитка, тъмно палто) е видима; в m11 излиза mission-панел по сценарий, probe-ът го затваря със Space преди снимката (в кадър остава само субтитър на Garrick долу) |
+| Velen | `-velen-s.png`, `-velen-sw.png`, `-velen-se.png`, `-velen-sse.png`, `-velen-w.png` | `-velen-attack.png` | Нов walk (щит + боздуган), едър план; attack е старият single-frame клип |
+| Voss | `-voss-ssw.png`, `-voss-nw.png`, `-voss-w.png` | `-voss-attack.png` | Нов walk (8 крака, корем) и нов attack (вдигане/удар с малко VFX), 0 розов контур |
+| Gorrathul | `-gorrathul-se.png`, `-gorrathul-sse.png` | `-gorrathul-attack.png` | Нов walk и нов attack (вила вдигната, преди AoE VFX), видим |
+| Vesperion | `-vesperion-sw.png`, `-vesperion-nnw.png`, `-vesperion-ese.png`, `-vesperion-ene.png`, `-vesperion-ne.png` | **не е уловен** (cast/attack поза не се появи в 120–140 ticks на пауза; старият `special` клип е в атласа) | Нов walk без дублирания фрагмент, едър план, чист contour |
+| Ashkarath | `-ashkarath-e.png`, `-ashkarath-wsw.png`, `-ashkarath-w.png` | `-ashkarath-attack.png` | Нов walk; attack е старият single-frame клип (с огнен VFX в кадър) |
 | Voss vs пакет 19 | `paket20-c3-voss-vs-paket19.png` | | S кадри 1–4: горе пакет 19, долу пакет 20 (чист contour, по-стабилен мащаб) |
 | Vesperion S2/S3 | `paket20-c3-vesperion-S2S3-before-after.png` | | преди/след изчистването |
 
@@ -112,7 +112,7 @@ Probe-ът ползва само съществуващия debug bridge (`__gam
 
 ### GIF (16 кадъра, 12 fps, `docs/screenshots/paket20-c3-<boss>-walk.gif`)
 
-`paket20-c3-morvessa-walk.gif`, `-velen-walk.gif`, `-voss-walk.gif`, `-gorrathul-walk.gif`, `-vesperion-walk.gif`, `-ashkarath-walk.gif` — по 16 кадъра от реалното ходене в игра (клип 440×380 около центъра на екрана, ffmpeg palettegen/paletteuse). Прегледани покадрово (ffmpeg → PNG кадър 6): босът е видим в кадъра, краката/крайниците се менят между кадрите; при Vesperion фрагментът вляво не се появява.
+`paket20-c3-morvessa-walk.gif`, `-velen-walk.gif`, `-voss-walk.gif`, `-gorrathul-walk.gif`, `-vesperion-walk.gif`, `-ashkarath-walk.gif` — по 8–16 кадъра от реалното ходене в игра (ffmpeg palettegen/paletteuse). **Честно:** GIF-овете са правени на няколко итерации на probe-а; `morvessa` (2:47), `voss` (2:51) и `vesperion` (2:42) са с чиста рамка/пълен бос в кадъра; при `velen` (2:43), `gorrathul` (2:40) и `ashkarath` (2:50) рамката е по-тясна/отрязана отгоре (камерата следва героя, не боса) — ходенето се вижда, но за по-чисти GIF-ове за Иван/основната сесия: `tools/paket20-c3-live.mjs` да се пусне срещу preview за `--only=<boss>` (сървърът беше спрян точно на 02:51, затова част от GIF-ите не са презаписани с широката рамка).
 
 ## 7. Guard тест `tests/paket20-claim3-bosses.test.ts` (10 теста) и проверки
 
