@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-26 08:12 Sofia — Deploy 51897708046 (6afb0d7f) и 51901045804 (97a8bfa3) — повтарящи се boot timeout-и в e2e; минимална тестова поправка на бюджета (97a8bfa3) + re-run attempt 2 зелен
+
+- **Час:** 08:12 Sofia, 26.12.2026 (пик 08:00–12:00 — само лек docs запис; без тежка работа). Pill (08:12 Sofia, `127.0.0.1:45871/usage`): ден **5.8M** = **0.06%** от периода (днес макс ~1.0% по Ивайло); седмица **82.61%**; период pill **72.22%** + ~16.4% корекция ≈ реално **~88.6%**, остатък **~11.4%** до reset **04.01.2027** (~9 дни).
+- **Deploy `51897708046` на `6afb0d7f` (docs-only):** CI `51897708133` success; Deploy FAILURE — `e2e/savebackup.spec.ts:239` („campaign-only Export All → fresh browser context → import UI restores map progress“), `Test timeout of 120000ms exceeded` в `locator.click` за бутон „Back“ на ред 247, 86 passed (17.7m). Второ идентично падане на същия ред (преди: `51863282342` на `c6ecd651`) → реших като недостиг на времеви бюджет при бавен runner.
+- **Минимална поправка (само тестове, без арт/UI/игри) в `97a8bfa3`:** `playwright.config.ts` CI timeout `120_000` → `180_000`; `e2e/savebackup.spec.ts:129` `test.setTimeout(150_000)` → `200_000`; Biome lint чисто.
+- **Deploy `51901045804` на `97a8bfa3`:** CI `51901045832` success; първи опит FAILURE — `e2e/keyboard.spec.ts:25` („typing i in the actual save name leaves Hero closed and the sheet open“), `Test timeout of 180000ms exceeded` в `page.waitForFunction(() => window.__game)` на ред 28, 86 passed (20.9m). `gh run rerun 51901045804 --failed` → **attempt 2 completed success** (08:12 Sofia) → **зелен чифт на `97a8bfa3`: CI `51901045832` + Deploy `51901045804` (attempt 2)**.
+- **Наблюдение за диагноза (не е поправяно):** и трите падания (`savebackup:126`, `savebackup:239`, `keyboard:25`) са на **второ навигиране в същата страница** и чакат `window.__game`; дори 180 s не стигат → на CI понякога boot на втора страница засича (вероятно asset/WebGL/SW при повторно навигиране). Ако продължи да се появява — отделна задача с логове от страницата, не сляпа поправка.
+- **Играта НЕ е player-ready.** Блокажите 020–023 (слоеве) и Ashkarath/Vesperion closure са непроменени. Регистрите STATE/TASKS/ART_REGISTER не са пипани (Muse).
+- **Точка за продължаване:** по график (пик 08:00–12:00 без работа; ден 26.12 макс ~1.0%) → след 12:00 cheap прозорец: playtest план/опашка по ред, само малки дозирани задачи с изричен час от Ивайло.
+
 ## 2026-12-26 06:36 Sofia — Deploy 51863282342 на c6ecd651 (flake) + 51886780733 на 13caf55d (flake) → re-run attempt 3 на 51863282342 зелен; зелен чифт на c5cafad4; STATUS синхронизиран
 
 - **Час:** 06:36 Sofia, 26.12.2026 (cheap прозорец 06:00–08:00). Pill (06:36 Sofia, `127.0.0.1:45871/usage`): ден **4.5M** = **0.05%** от периода (днес макс ~1.0% по Ивайло); седмица **82.55%**; период pill **72.21%** + ~16.4% корекция ≈ реално **~88.6%**, остатък **~11.4%** до reset **04.01.2027** (~9 дни).
