@@ -140,3 +140,27 @@
   - **Act 2 (`Redmarsh Outpost` / `Redmarsh Border`):** `Cask-Master Tull`, `Chronicler Zahra` (idle) и `Glasswing` (бой) — PASS. **BLOCKED/BUG:** `Salt Crab` не се спауна при пълен N/S/E/W обход; `Clear Redmarsh Border` заседна на `0/2 Objectives` след убит `Cinderling` и вдигнат `Ember Charm`; директен старт `?mission=act2-world` спауна Archer с `Flint Stiletto` и `0 Gold`; `W` не отваря Waypoints в Act 2; `M` понякога скрива картата.
 - **Тиър 2 / Тиър 3 статус:** НЕ са в играта, чакат „да“ от Ивайло.
 - **Следваща стъпка:** при „да“ от Ивайло — (1) фикс на `e2e/savebackup.spec.ts:126:1` timeout; (2) сив walking спрайт на героинята; (3) Act 2 `Clear Redmarsh Border` `0/2` + `Salt Crab` spawn; (4) merc follow/Regroup.
+
+## Q1 + Q2 Update — 2026-12-26 05:17 (GSD Core, Gemini only)
+
+### Q1 — Сива героиня при ходене: **FIXED & LIVE PASS**
+- **Диагноза (не е `tint`):** `heroine-idle/walk/run.webp` са 100% цветни; непрозрачният монохромно сив слой **`public/art/paket21/heroine-armor-walk.webp`** / `paket22/heroine-armor-run.webp` се рисуваше *пред* тялото под врата при `walk`/`run` (`src/sprites/units.ts:1074`, `src/sprites/paket21-hero-layers.ts:118,141`).
+- **Минимална поправка:** `src/sprites/units.ts:1074` → `hasArmor: !heroOpts?.female && (heroOpts?.hasArmor ?? false)` (артът, гърдите, `shield`, `spear`, `sword` са недокоснати). Обновен `tests/paket21-23-guard.test.ts:434-441` (`13/13 PASS`, `typecheck` PASS).
+- **Доказателства в репото (`docs/screenshots/playtest-2026-12-26-q1q2/`):**
+  - В покой: `step_62_shot_2.png`
+  - В движение (запад): `step_81_shot_2_clean_walk_west.png`
+  - В движение (изток): `step_81.png`
+
+### Q2 — Act 2 `Clear Redmarsh Border` `0/2` + `Salt Crab`: **PARTIAL (`Salt Crab` LIVE PASS, `0/2` остава)**
+- **Диагноза:**
+  1. `heroCarriesQuestItem(id)` (`src/main.ts:6793`) проверяваше само `hero.inv`, без `hero.eq` (облечен `Ember Charm` връщаше `itemHeld: false`). Поправено.
+  2. `updateStats()` (`src/main.ts:4941`) пазеше `if (!isTownNode) questKills();`. Поправено (`!isTownNode || (loadedMission?.doc.zones?.length ?? 0) > 1`).
+  3. `scatterFoes` (`src/scatter.ts:108`) имаше само 1/22 (4.5%) шанс за `salt-crab` в `m12`. Дедупликирани `kinds` по `(family, kind, tier)` → равен 25% шанс без промяна в `act2-world.map.json`.
+  - Проверки: `typecheck` PASS, `act2-boss-units` + `zone-objectives` + `scatter` (`34/34 PASS`).
+- **Доказателства в репото (`docs/screenshots/playtest-2026-12-26-q1q2/`):**
+  - **`Salt Crab` спаунат в Redmarsh Border (LIVE PASS):** `step_112_shot_3.png`
+  - **`0/2 Objectives` остава stuck след убит `Cinderling` и облечен `Ember Charm` (FAIL):** `step_146.png`, `step_180.png` (вероятна причина: `syncClearedZones()` в `src/main.ts:6905` излиза рано при `!campaign || !crec` при директен `?mission=act2-world` старт, или `o.unit` индекс).
+
+### Следваща стъпка
+- **Q3 (одобрено 05:07):** спиране на процедурното `secondaryMotion` дишане при `paket20` `idle` спрайтовете с нарисуван 4-кадров `idle`.
+- **Чакат „да“ от Ивайло (НЕ са пипани):** merc follow/Regroup & циан fallback пионки, Forge UI, магазин (хоризонтален скрол, `Ring of Grace of Grace`, икона меч на лък, `Redmarsh Scale Hauberk` rerolls), сурови slugs, `Autosave failed` toast, mouse melee pull, визуална чистка от видео 05:12, Tier 2/3 & слоеве 020–023.

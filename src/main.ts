@@ -4938,7 +4938,7 @@ function updateStats(): void {
       achKills(lastFoes - aliveFoes);
       triggerTutorial("enemy_killed");
     }
-    if (!isTownNode) questKills();
+    if (!isTownNode || (loadedMission?.doc.zones?.length ?? 0) > 1) questKills();
     if (!isTownNode) achTrack(sim.count, sim.team, sim.cb.hp, sim.cb.family);
     if (!isTownNode)
       sqTrack(
@@ -6792,7 +6792,11 @@ function objectiveItemId(objective: ZoneObjective): number {
 
 function heroCarriesQuestItem(id: number): boolean {
   const hero = sim.hero;
-  return Boolean(hero && id >= 0 && hero.inv.some((s) => s.item === id));
+  return Boolean(
+    hero &&
+      id >= 0 &&
+      (hero.inv.some((s) => s.item === id) || hero.eq.includes(id)),
+  );
 }
 
 /** Whether a bag on the ground already holds this item (spawn exactly once). */

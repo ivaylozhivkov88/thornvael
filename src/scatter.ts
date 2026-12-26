@@ -105,7 +105,14 @@ export function scatterFoes(doc: MapDoc, sessionSeed: number, difficulty: number
       if (at) members.forEach((u, i) => ([u.x, u.y] = at[i]));
     }
 
-    const kinds = foes.filter((u) => !u.vip && !u.bossMods?.length);
+    const seenKind = new Set<string>();
+    const kinds = foes.filter((u) => {
+      if (u.vip || u.bossMods?.length) return false;
+      const key = `${u.family ?? ''}|${u.kind}|${u.tier ?? ''}`;
+      if (seenKind.has(key)) return false;
+      seenKind.add(key);
+      return true;
+    });
     if (!kinds.length) continue;
     let left = Math.floor(want * scale);
     const added: Unit[] = [];
