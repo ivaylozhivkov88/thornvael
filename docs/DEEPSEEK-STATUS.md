@@ -2,6 +2,16 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2026-12-26 06:36 Sofia — Deploy 51863282342 на c6ecd651 (flake) + 51886780733 на 13caf55d (flake) → re-run attempt 3 на 51863282342 зелен; зелен чифт на c5cafad4; STATUS синхронизиран
+
+- **Час:** 06:36 Sofia, 26.12.2026 (cheap прозорец 06:00–08:00). Pill (06:36 Sofia, `127.0.0.1:45871/usage`): ден **4.5M** = **0.05%** от периода (днес макс ~1.0% по Ивайло); седмица **82.55%**; период pill **72.21%** + ~16.4% корекция ≈ реално **~88.6%**, остатък **~11.4%** до reset **04.01.2027** (~9 дни).
+- **Червен Deploy `51863282342` на `c6ecd651` — диагноза (flаke/timeout, не е код):** CI `51863282307` success; Deploy job `e2e` FAILURE. Точен падащ тест: `e2e/savebackup.spec.ts:239` — „campaign-only Export All → fresh browser context → import UI restores map progress“; `Test timeout of 120000ms exceeded` в `getByRole('button', { name: 'Back', exact: true }).click()` на ред 247 (след `page.reload()`); останалите **86 passed (17.4m)**. `c6ecd651` е docs-only (playtest скрийншоти + `ANTIGRAVITY-STATUS.md`), родителят `70514b37` е със зелен Deploy `51857218785` → timeout при boot на страницата, не реален провал.
+- **Re-run на `51863282342`:** `--failed` attempt 2 → **cancelled** (не е резултат; в опашката бяха нови run-ове); `--failed` повторно не се позволява за cancelled run („cannot be retried“) → пълен `gh run rerun 51863282342` → **attempt 3 completed success** (06:36 Sofia).
+- **Допълнителен червен Deploy `51886780733` на `13caf55d` (Muse docs върху `c6ecd651`):** job `e2e` FAILURE, `Test timeout of 120000ms exceeded` в `page.waitForFunction` на `e2e/keyboard.spec.ts:28`, 86 passed (25.7m) — същият клас flake.
+- **Зелен чифт на новия HEAD `c5cafad4`** (fix(q1,q2) от Antigravity, наследник на `13caf55d`/`c6ecd651`): CI `51889242569` success + Deploy `51889242547` success — покрива и двата документални commit-а. Поправки в код/арт не са правени (flakes; разрешението на Ивайло не е използвано).
+- **Играта НЕ е player-ready.** Блокажите 020–023 (слоеве) и Ashkarath/Vesperion closure са непроменени. Регистрите STATE/TASKS/ART_REGISTER не са пипани (поддържат се от Muse).
+- **Точка за продължаване:** зелен чифт на този docs commit → по график (ден 26.12 макс ~1.0%, cheap прозорци извън 03:00–06:00 и 08:00–12:00 Sofia) → playtest план/опашка по ред, само малки дозирани задачи с изричен час от Ивайло.
+
 ## 2026-12-26 00:30 Sofia — Червен Deploy 51844302426 на 0d4f34d5 диагностициран (timeout в savebackup e2e, не е код) → re-run пуснат; STATUS синхронизиран; 00:05 автоматизация изтрита; играта НЕ е player-ready
 
 - **Час:** 00:30 Sofia, 26.12.2026 (cheap прозорец, преди пик 03:00–06:00). Pill (00:25 Sofia, `127.0.0.1:45871/usage`): ден **2.4M** = **0.03%** от периода (днес 26.12 лек ден, максимум ~1.0% по Ивайло); седмица **82.45%**; период pill **72.18%** + ~16.4% корекция ≈ реално **~88.6%**, остатък **~11.4%** до reset **04.01.2027** (~9 дни).
