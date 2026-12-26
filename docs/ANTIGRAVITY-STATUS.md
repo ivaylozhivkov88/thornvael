@@ -164,3 +164,17 @@
 ### Следваща стъпка
 - **Q3 (одобрено 05:07):** спиране на процедурното `secondaryMotion` дишане при `paket20` `idle` спрайтовете с нарисуван 4-кадров `idle`.
 - **Чакат „да“ от Ивайло (НЕ са пипани):** merc follow/Regroup & циан fallback пионки, Forge UI, магазин (хоризонтален скрол, `Ring of Grace of Grace`, икона меч на лък, `Redmarsh Scale Hauberk` rerolls), сурови slugs, `Autosave failed` toast, mouse melee pull, визуална чистка от видео 05:12, Tier 2/3 & слоеве 020–023.
+
+## Claim Q3 — 2026-12-26 10:42 Sofia — **IN PROGRESS**
+- **Задача:** Спри процедурното `secondaryMotion` дишане при `paket20` `idle` спрайтовете с нарисуван 4-кадров `idle` (одобрено от Ивайло 26.12 05:07).
+- **Диагноза:** `src/sprites/units.ts:1220-1225` прилагаше `secondaryMotion(pose, tick, moving, this.motionPhase)` (`scaleX ±0.6%`, `scaleY ±1.5%`) дори когато `this.paket20Active && this.paket20Clip === 'idle' && !moving`.
+- **Минимална поправка:** `hasPaintedIdle = this.paket20Active && this.paket20Clip === 'idle' && !moving` в `src/sprites/units.ts:1220` → `this.scale.set(this.baseScaleX, this.baseScaleY)`.
+
+### Q3 + Q2b Final — 2026-12-26 11:26 Sofia — **DONE & LIVE PASS**
+- **Q3 (`src/sprites/units.ts:1220`):** `hasPaintedIdle = this.paket20Active && this.paket20Clip === 'idle' && !moving` → без процедурно `secondaryMotion` дишане при нарисуван 4-кадров `paket20` `idle`.
+  - Проверки: `typecheck` **PASS**, `spr2-secondary-motion` + `paket17-polish-gates` + `paket20-claim1-hero` (**24/24 PASS**).
+  - Скрийншоти в репото (`docs/screenshots/playtest-2026-12-26-q3q2b/`): `step_29_shot_1_shot_q3_idle_1.png`, `step_29_shot_2_shot_q3_idle_2.png` (спокоен герой в покой, 600 ms разлика).
+- **Q2b (`src/main.ts:6907,6936`):** махнат преждевременният `!campaign || !crec` return в `syncClearedZones()` (оставен само преди `completeClearedZones(...)`).
+  - Живо доказателство (`?mission=act2-world&hero=archer,f,easy`): **`Zone cleared: Redmarsh Border`** тостът се изстреля (`step_158.png`), `Ember Charm` беше вдигнат и облечен, и активният куест премина към **`Clear Twin Passes: Slay the rootbound Twinguard and take the Stone Charm`** (`step_164_shot_1_shot_q2b_cleared.png`).
+  - *(Забележка: `0/2 Objectives` в `[Q] Quests` вече показва 2-та нови `IN PROGRESS` обекта на следващата зона `Twin Passes`, а не на `Redmarsh Border`.)*
+- **Опашката от одобрени задачи (`Q1`, `Q2a`, `Q2b`, `Q3`) е изчерпана.** Всички останали точки (merc follow/Regroup, циан fallback пионки, Forge UI, магазин, сурови slugs, визуална чистка от видео 05:12, Tier 2/3 & слоеве 020–023) **чакат „да“ от Ивайло** — `WAITING`, не се пипат.

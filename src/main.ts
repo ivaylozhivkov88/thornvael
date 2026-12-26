@@ -6906,7 +6906,7 @@ let exitArmAt: { x: number; y: number } | null = null;
 /** Records every zone cleared since the last look, so the hub shows real progress instead of only m01. */
 function syncClearedZones(): void {
   const doc = loadedMission?.doc;
-  if (!campaign || !crec || !doc?.zones?.length || outcome) return;
+  if (!doc?.zones?.length || outcome) return;
   const cleared = clearedZoneIds(doc.zones, worldFoes(), zoneObjectiveStates());
   // A loaded save starts with its already-cleared zones; only announce what falls during this run.
   if (!zoneSeeded) {
@@ -6933,6 +6933,7 @@ function syncClearedZones(): void {
       telemetry.event("zone_clear", { zone: id, detail: name });
     }
   }
+  if (!campaign || !crec) return;
   const nodes = clearedWorldNodes(cleared);
   if (nodes.length === 0) return;
   const res = completeClearedZones(campaign, crec.progress, nodes);
