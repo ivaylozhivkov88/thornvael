@@ -178,3 +178,8 @@
   - Живо доказателство (`?mission=act2-world&hero=archer,f,easy`): **`Zone cleared: Redmarsh Border`** тостът се изстреля (`step_158.png`), `Ember Charm` беше вдигнат и облечен, и активният куест премина към **`Clear Twin Passes: Slay the rootbound Twinguard and take the Stone Charm`** (`step_164_shot_1_shot_q2b_cleared.png`).
   - *(Забележка: `0/2 Objectives` в `[Q] Quests` вече показва 2-та нови `IN PROGRESS` обекта на следващата зона `Twin Passes`, а не на `Redmarsh Border`.)*
 - **Опашката от одобрени задачи (`Q1`, `Q2a`, `Q2b`, `Q3`) е изчерпана.** Всички останали точки (merc follow/Regroup, циан fallback пионки, Forge UI, магазин, сурови slugs, визуална чистка от видео 05:12, Tier 2/3 & слоеве 020–023) **чакат „да“ от Ивайло** — `WAITING`, не се пипат.
+
+## Claim Q4 — 2026-12-27 16:28 Sofia — **IN PROGRESS**
+- **Задача:** Махни плаващите числа в боя (hit-flash, shake, particles, audio остават).
+- **Диагноза:** `src/render.ts:2228-2246` вика `this.feel.addDamageFloater(...)` за `e.type === 0` (бойни щети) и `e.type === 7` (`+v` лечение).
+- **Минимална поправка:** премахнати `addDamageFloater` извикванията за `e.type === 0` и `e.type === 7` в `src/render.ts:2228-2236` (`handleHitEvent` остава непокътнат).

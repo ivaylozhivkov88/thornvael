@@ -2227,23 +2227,12 @@ export class Renderer {
       if (sx < -20 || sy < -20 || sx > this.viewW + 20 || sy > this.viewH + 20) continue;
       if (e.type === 0) {
         this.handleHitEvent(sim, e, now);
-        const isHero = sim.team[0] === 0 && e.x === sim.x[0] && e.y === sim.y[0];
-        const isCrit = e.v >= 18 || e.el > 0;
-        const floaterColor = isHero ? 0xff4444 : isCrit ? 0xffd700 : 0xf5f5f5;
-        this.feel.addDamageFloater(
-          formatDamageFloater(e.v, isCrit),
-          wx,
-          wy,
-          floaterColor,
-          isCrit,
-          isHero,
-          now,
-          HIT_SCHOOL_BY_ELEMENT[e.el],
-        );
       } else if (e.type === 1) this.feel.addDamageFloater('miss', wx, wy, 0xbbbbbb, false, false, now);
       else if (e.type === 3) this.feel.addDamageFloater(`+${e.v} gold`, wx, wy, 0xffd84a, false, false, now);
       else if (e.type === 4) this.feel.addDamageFloater('no mana', wx, wy, 0x6a8cff, false, false, now);
-      else if (e.type === 7 && e.v > 0) this.feel.addDamageFloater(`+${e.v}`, wx, wy, BUFF_COLOR, false, false, now);
+      else if (e.type === 7 && e.v > 0) {
+        // Q4: floating combat numbers disabled (hit-flash, shake, particles and audio remain).
+      }
       else if (e.type === 8 && e.v < 16) this.feel.addDamageFloater(S.statuses[e.v], wx, wy, STATUS_COLORS[e.v], false, false, now);
       else if (e.type === 11) this.feel.addDamageFloater('blocked', wx, wy, 0x70c8ff, false, false, now);
       else if (e.type === 6) {

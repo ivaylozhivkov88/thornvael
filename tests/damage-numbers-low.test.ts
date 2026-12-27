@@ -41,12 +41,11 @@ function makeCase(quality: number, fx: Array<Record<string, number>>) {
   return { renderer, hooks, sim };
 }
 
-describe('damage numbers keep rendering on Low quality', () => {
-  it('creates the damage floater even when quality is 0', () => {
+describe('Q4: floating combat damage numbers are disabled', () => {
+  it('creates no damage floater when quality is 0', () => {
     const { renderer, hooks, sim } = makeCase(0, [{ type: 0, x: TX * FP + 4, y: TY * FP, v: 12, el: 0 }]);
     hooks.runFx(sim, 1000);
-    expect(renderer.feel.createdFloaterCount).toBe(1);
-    expect(renderer.feel.inspectFloaters()[0].text).toBe('12');
+    expect(renderer.feel.createdFloaterCount).toBe(0);
   });
 
   it('creates text labels (miss, gold, blocked) on Low quality too', () => {
@@ -60,9 +59,9 @@ describe('damage numbers keep rendering on Low quality', () => {
     expect(texts).toEqual(expect.arrayContaining(['miss', '+25 gold', 'blocked']));
   });
 
-  it('still creates damage numbers on High quality', () => {
+  it('creates no damage floater on High quality either', () => {
     const { renderer, hooks, sim } = makeCase(2, [{ type: 0, x: TX * FP + 4, y: TY * FP, v: 7, el: 0 }]);
     hooks.runFx(sim, 1000);
-    expect(renderer.feel.createdFloaterCount).toBe(1);
+    expect(renderer.feel.createdFloaterCount).toBe(0);
   });
 });
