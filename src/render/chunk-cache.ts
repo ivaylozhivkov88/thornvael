@@ -1,7 +1,115 @@
 import { Container, Sprite, Texture } from 'pixi.js';
-import { TILE, type GameMap } from '../map';
+import { TILE, type GameMap, type MapObject } from '../map';
 import { paintTerrainChunk, type SceneryPlacement } from '../terrain';
 import { DEFAULT_MOBILE_VRAM_BUDGET, defaultVramBudgetBytes, estimateTextureBytes, type LruVramManager } from './vram-manager';
+
+export const STATIC_PROP_CHUNK_SIZE = 32;
+
+export interface StaticPropBatchItem {
+  readonly x: number;
+  readonly y: number;
+  readonly dynamic?: boolean;
+}
+
+export interface StaticPropChunkBatch<T extends StaticPropBatchItem = StaticPropBatchItem> {
+  readonly cx: number;
+  readonly cy: number;
+  readonly key: string;
+  readonly items: T[];
+  readonly cacheAsTexture: boolean;
+}
+
+export interface StaticBatchSummary<T extends StaticPropBatchItem = StaticPropBatchItem> {
+  readonly chunkSize: number;
+  readonly totalItems: number;
+  readonly batchCount: number;
+  readonly batches: StaticPropChunkBatch<T>[];
+  readonly byKey: Map<string, StaticPropChunkBatch<T>>;
+  readonly cacheAsTexture: boolean;
+}
+
+/**
+ * Group static world props/objects into spatial chunk batches (default 32x32 tiles)
+ * so per-frame culling and static container caching operate per chunk instead of per item.
+ */
+export function groupStaticPropsByChunk<T extends StaticPropBatchItem>(
+  items: readonly T[],
+  chunkSize = STATIC_PROP_CHUNK_SIZE,
+): StaticBatchSummary<T> {
+  const chunk = Number.isFinite(chunkSize) && chunkSize > 0 ? Math.floor(chunkSize) : STATIC_PROP_CHUNK_SIZE;
+  const byKey = new Map<string, StaticPropChunkBatch<T>>();
+  const batches: StaticPropChunkBatch<T>[] = [];
+  let totalItems = 0;
+
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    if (!item || item.dynamic === true) continue;
+    if (!Number.isFinite(item.x) || !Number.isFinite(item.y)) continue;
+    const cx = Math.floor(item.x / chunk);
+    const cy = Math.floor(item.y / chunk);
+    const key = `${cx},${cy}`;
+    let batch = byKey.get(key);
+    if (!batch) {
+      batch = { cx, cy, key, items: [], cacheAsTexture: true };
+      byKey.set(key, batch);
+      batches.push(batch);
+    }
+    batch.items.push(item);
+    totalItems++;
+  }
+
+  return {
+    chunkSize: chunk,
+    totalItems,
+    batchCount: batches.length,
+    batches,
+    byKey,
+    cacheAsTexture: batches.length > 0,
+  };
+}
+
+type CacheableContainer = Container & {
+  cacheAsTexture?: (val: boolean) => void;
+  updateCacheTexture?: () => void;
+  isCachedAsTexture?: boolean;
+};
+
+/**
+ * Guarded PixiJS v8 `cacheAsTexture` toggle that tolerates destroyed containers,
+ * headless test mocks, and WebGL context loss/restore.
+ */
+export function setContainerCacheAsTexture(
+  container: Container | null | undefined,
+  enabled: boolean,
+): boolean {
+  if (!container || container.destroyed) return false;
+  const maybe = container as CacheableContainer;
+  if (typeof maybe.cacheAsTexture !== 'function') return false;
+  try {
+    if (enabled) {
+      if (!maybe.isCachedAsTexture) maybe.cacheAsTexture(true);
+      else maybe.updateCacheTexture?.();
+      return true;
+    }
+    if (maybe.isCachedAsTexture) maybe.cacheAsTexture(false);
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/** Refresh a cached container's backing texture after WebGL context restoration. */
+export function invalidateCachedContainer(container: Container | null | undefined): boolean {
+  if (!container || container.destroyed) return false;
+  const maybe = container as CacheableContainer;
+  if (!maybe.isCachedAsTexture) return false;
+  try {
+    maybe.updateCacheTexture?.();
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export interface ChunkCoord {
   cx: number;
@@ -81,6 +189,7 @@ export class TerrainChunkCache {
   private nextSlotId = 0;
   private readonly chunkPool: BakedChunk[] = [];
   private readonly chunkMap = new Map<string, BakedChunk>();
+  private staticBatches?: StaticBatchSummary<MapObject>;
 
   constructor(maxChunks?: number) {
     this.maxChunks = maxChunks ?? (defaultVramBudgetBytes() <= DEFAULT_MOBILE_VRAM_BUDGET ? 12 : 24);
@@ -91,7 +200,32 @@ export class TerrainChunkCache {
     this.scenery = scenery;
     this.vram = vram;
     this.chunk = chunkSizeForMap(map.w, map.h);
+    this.staticBatches = groupStaticPropsByChunk(map.objects, this.chunk);
     this.chunks.cullable = false;
+  }
+
+  getBatchStats(): {
+    chunkSize: number;
+    activeChunks: number;
+    pooledChunks: number;
+    staticPropBatches: number;
+    cacheAsTexture: boolean;
+  } {
+    let activeChunks = 0;
+    for (const p of this.chunkPool) {
+      if (p.sprite.visible) activeChunks++;
+    }
+    return {
+      chunkSize: this.chunk,
+      activeChunks,
+      pooledChunks: this.chunkPool.length,
+      staticPropBatches: this.staticBatches?.batchCount ?? 0,
+      cacheAsTexture: Boolean(this.chunks.isCachedAsTexture || this.staticBatches?.cacheAsTexture),
+    };
+  }
+
+  invalidateCache(): void {
+    invalidateCachedContainer(this.chunks);
   }
 
   update(
@@ -196,6 +330,7 @@ export class TerrainChunkCache {
   }
 
   destroy(): void {
+    setContainerCacheAsTexture(this.chunks, false);
     for (const p of this.chunkPool) {
       p.canvas.width = 0;
       p.canvas.height = 0;

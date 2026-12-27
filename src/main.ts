@@ -7586,8 +7586,8 @@ function frame(): void {
       adaptiveState,
       adaptiveSampleScratch,
       activePreset === "high" || activePreset === "ultra"
-        ? { minScale: 0.85, minEffectQuality: 1 }
-        : undefined,
+        ? { mode: graphicsMode, minScale: 0.85, minEffectQuality: 1 }
+        : { mode: graphicsMode },
     );
     adaptiveState = stepped.state;
     if (

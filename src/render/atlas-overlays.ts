@@ -1,5 +1,6 @@
 import { Container, Sprite, Text, type Texture } from 'pixi.js';
 import { PropKind, TILE, type GameMap } from '../map';
+import { invalidateCachedContainer, setContainerCacheAsTexture } from './chunk-cache';
 import type { AdventureObjectDef, WaypointDef } from '../mapdoc';
 import type { ExtraAtlases, PackedAtlas } from '../sprites/extra-atlases';
 import { bossSpriteDef, UnitSprite, type UnitAtlas } from '../sprites/units';
@@ -121,6 +122,10 @@ class SpritePool {
     this.used = 0;
   }
 
+  get count(): number {
+    return this.used;
+  }
+
   acquire(
     atlas: PackedAtlas,
     key: string,
@@ -217,6 +222,7 @@ export class AtlasOverlayPass {
   private bubbleUsed = 0;
   private townArt: TownArtPack | null = null;
   private townArtStarted = false;
+  private staticTownKey = '';
 
   constructor() {
     this.groundLayer.eventMode = 'none';
@@ -288,12 +294,9 @@ export class AtlasOverlayPass {
 
   render(p: AtlasOverlayRenderParams): void {
     this.telegraphPool.beginFrame();
-    this.cityPool.beginFrame();
     this.propPool.beginFrame();
     this.envPool.beginFrame();
     this.npcPool.beginFrame();
-    this.groundTilePool.beginFrame();
-    this.marketPool.beginFrame();
     this.folk.beginFrame();
     this.p12Folk.beginFrame();
     this.projPool.beginFrame();
@@ -308,6 +311,7 @@ export class AtlasOverlayPass {
 
     const { sim, map, atlases, sprites, quality, reducedMotion, biomeName, vt } = p;
     if (!atlases) {
+      this.resetStaticTownPools();
       this.endAll();
       return;
     }
@@ -423,12 +427,19 @@ export class AtlasOverlayPass {
     if (sim.towns?.length) {
       const npcTimeSec = p.ambientTimeSec ?? sim.tick / 25;
       const npcAnimTick = animate ? Math.floor(npcTimeSec * 25) : 0;
+      const nextStaticKey = `${minTx},${maxTx},${minTy},${maxTy}:${sim.fogVersion}:${this.townArt ? 1 : 0}:${atlases.cityBuildings ? 1 : 0}:${sim.towns.length}`;
+      const rebuildStaticTown = nextStaticKey !== this.staticTownKey;
+      if (rebuildStaticTown) {
+        this.groundTilePool.beginFrame();
+        this.cityPool.beginFrame();
+        this.marketPool.beginFrame();
+      }
       for (let ti = 0; ti < sim.towns.length; ti++) {
         const town = sim.towns[ti]!;
         const cityKey = resolveCityKey(town.def.name ?? '', biomeName);
         const faction = resolveCityFaction(cityKey);
         const townArt = this.townArt;
-        const anchors = townArt
+        const anchors = rebuildStaticTown && townArt
           ? townMarketAnchor(
               (town.def.npcs ?? []).map((npc) => ({ x: npc.x, y: npc.y })),
               town.centre as ReadonlyArray<readonly [number, number] | null | undefined>,
@@ -436,7 +447,7 @@ export class AtlasOverlayPass {
           : null;
         // Look addendum 6: cobbled market plaza + painted market props around the town's
         // NPC square (only on explored, walkable, in-view tiles; no gameplay collision added).
-        if (townArt && anchors) {
+        if (rebuildStaticTown && townArt && anchors) {
           const rx = 10.5;
           const ry = 7.5;
           const tx0 = Math.max(0, Math.floor(anchors.x - rx));
@@ -495,7 +506,7 @@ export class AtlasOverlayPass {
           const bx = c[0] * TILE;
           const by = c[1] * TILE;
 
-          if (atlases.cityBuildings) {
+          if (rebuildStaticTown && atlases.cityBuildings) {
             const roleKey = CITY_ROLES[role % CITY_ROLES.length]!;
             this.cityPool.acquire(atlases.cityBuildings, `${cityKey}/${roleKey}`, bx, by + 18, {
               scaleX: CITY_BUILDING_SCALE,
@@ -611,6 +622,18 @@ export class AtlasOverlayPass {
         }
         this.p12Folk.endFrame();
       }
+      if (rebuildStaticTown) {
+        this.groundTilePool.endFrame();
+        this.cityPool.endFrame();
+        this.marketPool.endFrame();
+        const safeBounds = maxTx - minTx <= 64 && maxTy - minTy <= 64;
+        setContainerCacheAsTexture(this.groundTilePool.container, safeBounds && this.groundTilePool.count >= 2);
+        setContainerCacheAsTexture(this.cityPool.container, safeBounds && this.cityPool.count >= 2);
+        setContainerCacheAsTexture(this.marketPool.container, safeBounds && this.marketPool.count >= 2);
+        this.staticTownKey = nextStaticKey;
+      }
+    } else if (this.staticTownKey !== '') {
+      this.resetStaticTownPools();
     }
 
     // 4. Shrines, Adventure Objects, Waypoints, Dungeons (props-wave2 & env-anims)
@@ -754,14 +777,31 @@ export class AtlasOverlayPass {
     this.endAll();
   }
 
+  invalidateStaticCaches(): void {
+    this.staticTownKey = '';
+    invalidateCachedContainer(this.groundTilePool.container);
+    invalidateCachedContainer(this.cityPool.container);
+    invalidateCachedContainer(this.marketPool.container);
+  }
+
+  private resetStaticTownPools(): void {
+    this.staticTownKey = '';
+    this.groundTilePool.beginFrame();
+    this.cityPool.beginFrame();
+    this.marketPool.beginFrame();
+    this.groundTilePool.endFrame();
+    this.cityPool.endFrame();
+    this.marketPool.endFrame();
+    setContainerCacheAsTexture(this.groundTilePool.container, false);
+    setContainerCacheAsTexture(this.cityPool.container, false);
+    setContainerCacheAsTexture(this.marketPool.container, false);
+  }
+
   private endAll(): void {
     this.telegraphPool.endFrame();
-    this.cityPool.endFrame();
     this.propPool.endFrame();
     this.envPool.endFrame();
     this.npcPool.endFrame();
-    this.groundTilePool.endFrame();
-    this.marketPool.endFrame();
     this.folk.endFrame();
     this.endBubbles();
     this.projPool.endFrame();
@@ -769,6 +809,9 @@ export class AtlasOverlayPass {
   }
 
   destroy(): void {
+    setContainerCacheAsTexture(this.groundTilePool.container, false);
+    setContainerCacheAsTexture(this.cityPool.container, false);
+    setContainerCacheAsTexture(this.marketPool.container, false);
     this.groundLayer.destroy({ children: true });
     this.overlayLayer.destroy({ children: true });
   }

@@ -273,6 +273,14 @@ export interface AdaptiveThresholds {
   scaleStep: number;
 }
 
+export const MIN_TARGET_FPS = 30;
+export const CRITICAL_FRAME_MS = 1000 / MIN_TARGET_FPS;
+export const AUTO_MIN_SCALE = 0.6;
+
+export function isBelowMinFps(avgMs: number): boolean {
+  return Number.isFinite(avgMs) && avgMs > CRITICAL_FRAME_MS;
+}
+
 const THRESHOLDS_CACHE = new Map<number, AdaptiveThresholds>();
 
 export function adaptiveThresholds(refreshHz: number): AdaptiveThresholds {
@@ -319,6 +327,8 @@ export interface AdaptiveStepResult {
 }
 
 export interface AdaptiveStepOptions {
+  /** Operating mode ('auto' allows dropping to the 0.60x floor below 30 fps unless minScale overrides it). */
+  mode?: GraphicsMode;
   /** When false, adaptive tuning is locked (manual preset) and never downscales. */
   adaptive?: boolean;
   /** Optional minimum resolution scale floor override (e.g. 0.85 for High/Ultra). */
@@ -351,16 +361,23 @@ export function stepAdaptiveQuality(
   if (!Number.isFinite(sample.avgMs) || sample.avgMs <= 0) return { state, change: null };
 
   const cfg = GRAPHICS_PRESETS[state.preset];
-  const minScale = Math.max(cfg.minScale, options?.minScale ?? cfg.minScale);
+  const belowMinFps = isBelowMinFps(sample.avgMs);
+  const allowAutoFloor =
+    options?.minScale === undefined &&
+    belowMinFps &&
+    (options?.mode === 'auto' || state.preset === 'low' || state.preset === 'medium');
+  const baseMinScale = allowAutoFloor ? AUTO_MIN_SCALE : cfg.minScale;
+  const minScale = Math.max(baseMinScale, options?.minScale ?? baseMinScale);
   const minEffectQuality = Math.max(0, Math.min(cfg.effectQuality, options?.minEffectQuality ?? 0)) as 0 | 1 | 2;
   const t = adaptiveThresholds(sample.refreshHz);
-  const slow = sample.avgMs > t.lowMs || sample.p95Ms > t.lowMs * 1.6;
-  const fast = sample.avgMs < t.recoverMs && sample.p95Ms < t.recoverMs * 1.6;
+  const slow = belowMinFps || sample.avgMs > t.lowMs || sample.p95Ms > t.lowMs * 1.6;
+  const fast = !belowMinFps && sample.avgMs < t.recoverMs && sample.p95Ms < t.recoverMs * 1.6;
+  const effectiveSlowMs = belowMinFps ? Math.min(t.slowMs, 1500) : t.slowMs;
   const cooled = sample.now - state.lastChangeAt >= t.cooldownMs;
 
   if (slow) {
     const slowSince = state.slowSince ?? sample.now;
-    if (sample.now - slowSince < t.slowMs || !cooled) {
+    if (sample.now - slowSince < effectiveSlowMs || !cooled) {
       return { state: { ...state, slowSince, fastSince: null }, change: null };
     }
     // 1) spend resolution scale first, 2) then drop one effect tier.

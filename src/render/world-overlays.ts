@@ -1,7 +1,8 @@
 import { type Graphics, type Sprite } from 'pixi.js';
 import { type FxEngine, type SpellGroundDecal } from '../fx';
 import { beamAlphaAt } from '../fx/loot-drop';
-import { ObjectKind, PropKind, Terrain, TILE, type GameMap } from '../map';
+import { ObjectKind, PropKind, Terrain, TILE, type GameMap, type MapObject } from '../map';
+import { chunkSizeForMap, groupStaticPropsByChunk, type StaticBatchSummary } from './chunk-cache';
 import { type OverheadNameplateLayer } from '../nameplate';
 import { getItemDef } from '../sim/items';
 import { FP, type Sim } from '../sim/sim';
@@ -253,6 +254,31 @@ export function renderLootAndShrines(
   }
 }
 
+type IndexedMapObject = MapObject & { readonly oIdx: number };
+
+const OBJECT_CHUNK_CACHE = new WeakMap<
+  GameMap,
+  { len: number; chunkSize: number; summary: StaticBatchSummary<IndexedMapObject> }
+>();
+
+function getMapObjectBatches(map: GameMap): StaticBatchSummary<IndexedMapObject> {
+  const chunkSize = chunkSizeForMap(map.w, map.h);
+  const cached = OBJECT_CHUNK_CACHE.get(map);
+  if (cached && cached.len === map.objects.length && cached.chunkSize === chunkSize) {
+    return cached.summary;
+  }
+  const indexed: IndexedMapObject[] = [];
+  for (let oIdx = 0; oIdx < map.objects.length; oIdx++) {
+    const obj = map.objects[oIdx];
+    if (!obj || obj.kind === ObjectKind.House) continue;
+    indexed.push({ ...obj, oIdx });
+  }
+  // Keep references to the live MapObject entries via a lightweight lookup by oIdx when reading `destroyed`.
+  const summary = groupStaticPropsByChunk(indexed, chunkSize);
+  OBJECT_CHUNK_CACHE.set(map, { len: map.objects.length, chunkSize, summary });
+  return summary;
+}
+
 export function renderDestructiblePropsAndHeroTorch(
   r: Graphics,
   sim: Sim,
@@ -265,56 +291,70 @@ export function renderDestructiblePropsAndHeroTorch(
 ): void {
   const mw = map.w;
   const k = TILE / FP;
-  for (let oIdx = 0; oIdx < map.objects.length; oIdx++) {
-    const obj = map.objects[oIdx];
-    if (obj.kind === ObjectKind.House) continue;
-    if (obj.x < minTx || obj.x > maxTx || obj.y < minTy || obj.y > maxTy) continue;
-    const ox = (obj.x + 0.5) * TILE;
-    const oy = (obj.y + 0.5) * TILE;
-    if (!sim.explored[obj.y * mw + obj.x]) continue;
+  const batches = getMapObjectBatches(map);
+  const cs = batches.chunkSize;
+  const cMinX = Math.floor(minTx / cs);
+  const cMaxX = Math.floor(maxTx / cs);
+  const cMinY = Math.floor(minTy / cs);
+  const cMaxY = Math.floor(maxTy / cs);
 
-    if (obj.kind === PropKind.Barrel) {
-      if (obj.destroyed) {
-        r.ellipse(ox, oy + 2, 7, 3.5).fill({ color: 0x3d200e, alpha: 0.65 });
-        r.moveTo(ox - 5, oy).lineTo(ox + 4, oy + 3).stroke({ color: 0x784824, width: 1.5 });
-        r.moveTo(ox - 3, oy + 3).lineTo(ox + 5, oy - 1).stroke({ color: 0x5a3418, width: 1.5 });
-        r.circle(ox - 2, oy + 1, 1).fill(0x3a3a3a);
-      } else {
-        r.ellipse(ox, oy + 3, 7, 3).fill({ color: 0x000000, alpha: 0.45 });
-        r.roundRect(ox - 6, oy - 11, 12, 13, 2).fill(0x784824).stroke({ color: 0x3d200e, width: 1.2 });
-        r.rect(ox - 6, oy - 8, 12, 1.8).fill(0x404448);
-        r.rect(ox - 6, oy - 2, 12, 1.8).fill(0x404448);
-        r.ellipse(ox, oy - 11, 5, 2).fill(0x945a2e).stroke({ color: 0x3d200e, width: 0.8 });
-        drawGlint(r, ox - 2, oy - 10, sim.tick, oIdx + 200);
+  for (let cy = cMinY; cy <= cMaxY; cy++) {
+    for (let cx = cMinX; cx <= cMaxX; cx++) {
+      const batch = batches.byKey.get(`${cx},${cy}`);
+      if (!batch) continue;
+      for (let i = 0; i < batch.items.length; i++) {
+        const oIdx = batch.items[i]!.oIdx;
+        const obj = map.objects[oIdx];
+        if (!obj || obj.kind === ObjectKind.House) continue;
+        if (obj.x < minTx || obj.x > maxTx || obj.y < minTy || obj.y > maxTy) continue;
+        const ox = (obj.x + 0.5) * TILE;
+        const oy = (obj.y + 0.5) * TILE;
+        if (!sim.explored[obj.y * mw + obj.x]) continue;
+
+        if (obj.kind === PropKind.Barrel) {
+          if (obj.destroyed) {
+            r.ellipse(ox, oy + 2, 7, 3.5).fill({ color: 0x3d200e, alpha: 0.65 });
+            r.moveTo(ox - 5, oy).lineTo(ox + 4, oy + 3).stroke({ color: 0x784824, width: 1.5 });
+            r.moveTo(ox - 3, oy + 3).lineTo(ox + 5, oy - 1).stroke({ color: 0x5a3418, width: 1.5 });
+            r.circle(ox - 2, oy + 1, 1).fill(0x3a3a3a);
+          } else {
+            r.ellipse(ox, oy + 3, 7, 3).fill({ color: 0x000000, alpha: 0.45 });
+            r.roundRect(ox - 6, oy - 11, 12, 13, 2).fill(0x784824).stroke({ color: 0x3d200e, width: 1.2 });
+            r.rect(ox - 6, oy - 8, 12, 1.8).fill(0x404448);
+            r.rect(ox - 6, oy - 2, 12, 1.8).fill(0x404448);
+            r.ellipse(ox, oy - 11, 5, 2).fill(0x945a2e).stroke({ color: 0x3d200e, width: 0.8 });
+            drawGlint(r, ox - 2, oy - 10, sim.tick, oIdx + 200);
+          }
+        } else if (obj.kind === PropKind.Urn) {
+          if (obj.destroyed) {
+            r.ellipse(ox, oy + 2, 6, 3).fill({ color: 0x4a1e10, alpha: 0.65 });
+            r.moveTo(ox - 4, oy).lineTo(ox - 1, oy + 2).lineTo(ox - 3, oy + 4).closePath().fill(0xb55a30);
+            r.moveTo(ox + 2, oy - 1).lineTo(ox + 5, oy + 1).lineTo(ox + 2, oy + 3).closePath().fill(0x9e4822);
+          } else {
+            r.ellipse(ox, oy + 3, 5, 2.5).fill({ color: 0x000000, alpha: 0.45 });
+            r.ellipse(ox, oy - 5, 5.5, 6.5).fill(0xb55a30).stroke({ color: 0x5a2410, width: 1.2 });
+            r.rect(ox - 2.5, oy - 12, 5, 3.5).fill(0xc86838);
+            r.ellipse(ox, oy - 12, 3.5, 1.5).fill(0xe07844).stroke({ color: 0x5a2410, width: 0.8 });
+            r.rect(ox - 5, oy - 6, 10, 1.5).fill(0x3880a8);
+            drawGlint(r, ox, oy - 8, sim.tick, oIdx + 200);
+          }
+        } else if (obj.kind === PropKind.Sarcophagus) {
+          if (obj.destroyed) {
+            r.ellipse(ox, oy + 3, 10, 5).fill({ color: 0x000000, alpha: 0.45 });
+            r.roundRect(ox - 9, oy - 12, 18, 14, 2).fill(0x383a3d).stroke({ color: 0x1a1c1e, width: 1.4 });
+            r.moveTo(ox - 6, oy - 10).lineTo(ox, oy - 4).lineTo(ox + 6, oy - 7).stroke({ color: 0x141517, width: 1.5 });
+          } else {
+            r.ellipse(ox, oy + 4, 11, 5).fill({ color: 0x000000, alpha: 0.5 });
+            r.roundRect(ox - 9, oy - 14, 18, 16, 2.5).fill(0x565b60).stroke({ color: 0x24282c, width: 1.4 });
+            r.roundRect(ox - 7, oy - 13, 14, 14, 1.5).fill(0x6e747a).stroke({ color: 0x383c40, width: 0.8 });
+            r.moveTo(ox, oy - 12).lineTo(ox, oy - 2).stroke({ color: 0xc49a3c, width: 1.8 });
+            r.moveTo(ox - 4, oy - 9).lineTo(ox + 4, oy - 9).stroke({ color: 0xc49a3c, width: 1.8 });
+            drawGlint(r, ox + 1, oy - 9, sim.tick, oIdx + 200);
+          }
+        } else {
+          drawGlint(r, ox, oy - 10, sim.tick, oIdx + 200);
+        }
       }
-    } else if (obj.kind === PropKind.Urn) {
-      if (obj.destroyed) {
-        r.ellipse(ox, oy + 2, 6, 3).fill({ color: 0x4a1e10, alpha: 0.65 });
-        r.moveTo(ox - 4, oy).lineTo(ox - 1, oy + 2).lineTo(ox - 3, oy + 4).closePath().fill(0xb55a30);
-        r.moveTo(ox + 2, oy - 1).lineTo(ox + 5, oy + 1).lineTo(ox + 2, oy + 3).closePath().fill(0x9e4822);
-      } else {
-        r.ellipse(ox, oy + 3, 5, 2.5).fill({ color: 0x000000, alpha: 0.45 });
-        r.ellipse(ox, oy - 5, 5.5, 6.5).fill(0xb55a30).stroke({ color: 0x5a2410, width: 1.2 });
-        r.rect(ox - 2.5, oy - 12, 5, 3.5).fill(0xc86838);
-        r.ellipse(ox, oy - 12, 3.5, 1.5).fill(0xe07844).stroke({ color: 0x5a2410, width: 0.8 });
-        r.rect(ox - 5, oy - 6, 10, 1.5).fill(0x3880a8);
-        drawGlint(r, ox, oy - 8, sim.tick, oIdx + 200);
-      }
-    } else if (obj.kind === PropKind.Sarcophagus) {
-      if (obj.destroyed) {
-        r.ellipse(ox, oy + 3, 10, 5).fill({ color: 0x000000, alpha: 0.45 });
-        r.roundRect(ox - 9, oy - 12, 18, 14, 2).fill(0x383a3d).stroke({ color: 0x1a1c1e, width: 1.4 });
-        r.moveTo(ox - 6, oy - 10).lineTo(ox, oy - 4).lineTo(ox + 6, oy - 7).stroke({ color: 0x141517, width: 1.5 });
-      } else {
-        r.ellipse(ox, oy + 4, 11, 5).fill({ color: 0x000000, alpha: 0.5 });
-        r.roundRect(ox - 9, oy - 14, 18, 16, 2.5).fill(0x565b60).stroke({ color: 0x24282c, width: 1.4 });
-        r.roundRect(ox - 7, oy - 13, 14, 14, 1.5).fill(0x6e747a).stroke({ color: 0x383c40, width: 0.8 });
-        r.moveTo(ox, oy - 12).lineTo(ox, oy - 2).stroke({ color: 0xc49a3c, width: 1.8 });
-        r.moveTo(ox - 4, oy - 9).lineTo(ox + 4, oy - 9).stroke({ color: 0xc49a3c, width: 1.8 });
-        drawGlint(r, ox + 1, oy - 9, sim.tick, oIdx + 200);
-      }
-    } else {
-      drawGlint(r, ox, oy - 10, sim.tick, oIdx + 200);
     }
   }
 

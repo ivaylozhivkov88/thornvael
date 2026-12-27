@@ -606,6 +606,8 @@ export class Renderer {
     }
     this.vfx?.reloadTextures?.();
     this._lightingPass?.reloadTextures?.();
+    this._chunkCache?.invalidateCache?.();
+    this._atlasOverlay?.invalidateStaticCaches?.();
     for (const child of this.ensureChunkCache().chunks.children) {
       const sprite = child as Sprite;
       sprite.texture?.source?.update();
