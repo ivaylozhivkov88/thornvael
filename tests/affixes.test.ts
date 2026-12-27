@@ -87,6 +87,27 @@ describe('magic affixes model (prefix / suffix pools)', () => {
     }
   });
 
+  it('does not append a duplicate suffix when the base item already ends with it', () => {
+    const ringOfGrace: ItemDef = {
+      ...dummySword(),
+      name: 'Ring of Grace',
+      slot: Slot.Ring,
+      tier: 3,
+    };
+    const greatRingOfGrace: ItemDef = {
+      ...ringOfGrace,
+      name: 'Great Ring of Grace',
+    };
+    const ofGrace = MAGIC_SUFFIXES.find((s) => s.name === 'of Grace')!;
+    const ofProtection = MAGIC_SUFFIXES.find((s) => s.name === 'of Protection')!;
+    const glowing = MAGIC_PREFIXES.find((p) => p.name === 'Glowing')!;
+
+    expect(applyAffixes(ringOfGrace, null, ofGrace).name).toBe('Ring of Grace');
+    expect(applyAffixes(greatRingOfGrace, null, ofGrace).name).toBe('Great Ring of Grace');
+    expect(applyAffixes(ringOfGrace, glowing, ofGrace).name).toBe('Glowing Ring of Grace');
+    expect(applyAffixes(ringOfGrace, null, ofProtection).name).toBe('Ring of Grace of Protection');
+  });
+
   // 43, not 48: the five gloves artifacts (Cinder-Weaver's Wraps, Brawler's Ironknuckles,
   // Spellslinger's Silk Cuffs, Grips of the Zephyr Archer, Gauntlets of the Stone Colossus)
   // were removed with the gloves slot in 0e50cb0.

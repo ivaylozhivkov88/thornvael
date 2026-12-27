@@ -928,11 +928,15 @@ body .sheet.codex-sheet .codex-bestiary-badge {
   /* Whole shelf visible at 1366x768: 28 slots in 4 columns x 7 compact rows (no inner scroll). */
   .sheet.town--shop .stock-panel {
     padding: 6px 6px 5px;
+    min-width: 0;
+    overflow: hidden;
   }
   .sheet.town--shop .grid.shelf {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
     align-content: start;
+    min-width: 0;
+    width: 100%;
   }
   .sheet.town--shop .grid.shelf .cell {
     min-height: 50px;

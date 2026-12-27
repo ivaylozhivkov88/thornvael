@@ -142,6 +142,23 @@ describe('Q150: item <-> icon audit guards', () => {
     }
   });
 
+  it('resolves affixed bows (Glowing Ash Shortbow, Longbow, Warbow, etc.) to bow icons rather than swords', () => {
+    const baseBow = getItemDef(itemId('Ash Shortbow'))!;
+    expect(baseBow).toBeDefined();
+    for (const affixedName of [
+      'Glowing Ash Shortbow',
+      'Fiery Fen-Reed Longbow',
+      'Breezy Ash-Spire Warbow',
+      'Glimmering Alder-Limb Flatbow',
+      'Keen Cliff-Gale Selfbow',
+      'Cruel Windpiercer Greatbow',
+    ]) {
+      const icon = iconForItemDef({ ...baseBow, name: affixedName });
+      expect(icon, affixedName).toMatch(/^itemicons\/(bow-|tvitem-waxed-fen-yew-bow|sh-bow)/);
+      expect(icon, affixedName).not.toMatch(/sword|broadsword|claymore|flamberge/);
+    }
+  });
+
   it('wires the missing-art uniques to their base item type instead of a ring/amulet', () => {
     const catalog = getGrailCatalog();
     const byName = new Map(catalog.map((e) => [e.name, e.icon]));

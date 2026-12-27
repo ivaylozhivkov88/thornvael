@@ -439,4 +439,16 @@ describe('campaign barracks', () => {
     sim.town.barracks = 20;
     expect(mercPrice(sim, 1000)).toBe(Math.floor((base * 80) / 100));
   });
+
+  it('never generates duplicate "of X of X" suffixes on shop shelves', () => {
+    const { sim } = game(909, 2, 2);
+    for (let r = 0; r < 120; r++) {
+      rollStock(sim, 0);
+      for (const id of sim.town.stock[0]) {
+        if (id < 0) continue;
+        const name = getItemDef(id)?.name ?? '';
+        expect(name).not.toMatch(/\b(of [a-z ]+)\s+\1$/i);
+      }
+    }
+  });
 });

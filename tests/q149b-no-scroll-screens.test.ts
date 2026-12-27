@@ -208,7 +208,13 @@ describe('Q149b: phone / landscape hero sheets (Stats | Inventory tabs)', () => 
 
   it('avoids vertical scrolling on desktop 720p/1080p for Skills, Stats, and Inventory', () => {
     const styleCss = read('src/style.css');
+    const townCss = read('src/townstyle.css');
     expect(css).toMatch(/@media \(min-width: 821px\) and \(min-height: 700px\)[\s\S]*?\.q149-skills-panel \.q149-branches\s*\{\s*overflow-y:\s*hidden;/);
     expect(styleCss).toMatch(/@media \(min-width: 1181px\) and \(min-height: 700px\)[\s\S]*?body #char-sheet\.sheet > #char-sheet-body,\s*body #sheet\.sheet > #sheet-body\s*\{\s*overflow-y:\s*hidden;/);
+    // Shop Shelf · Buy scroll-box suppresses horizontal scrollbars and keeps grid/cells constrained.
+    expect(townCss).toMatch(/\.sheet\.town--shop \.scroll-box\s*\{[^}]*min-width:\s*0;[^}]*overflow-x:\s*hidden;/);
+    expect(townCss).toMatch(/\.sheet\.town--shop \.scroll-wrap\s*\{[^}]*min-width:\s*0;/);
+    expect(townCss).toMatch(/\.sheet:is\(\.town--shop,\s*\.town--tavern\)\s*\.grid\s*\{[^}]*min-width:\s*0;/);
+    expect(css).toMatch(/\.sheet\.town--shop \.grid\.shelf\s*\{[^}]*min-width:\s*0;\s*width:\s*100%;/);
   });
 });

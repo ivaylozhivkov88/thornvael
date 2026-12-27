@@ -187,7 +187,7 @@ function generatedIconForItemDef(def: ItemDef): string {
       if (/crossbow|arbalest|\bprod\b|latchet|gastraphetes/.test(lower)) return sh('crossbow');
       // Word-bounded "pike" so "Spiked Cudgel" is not mistaken for a pike/spear.
       if (/\b(spear|spears|lance|lances|pike|pikes)\b/.test(lower)) return sh('spear');
-      if (/\b(bow|bows|bough)\b/.test(lower)) return sh('bow');
+      if (/\b(?:short|long|war|flat|self|great)?bows?\b|\bbough\b/.test(lower)) return sh('bow');
       if (/axe|hatchet|cleaver|seax|francisca|halberd|voulge|decapitator/.test(lower)) return sh('axe');
       if (/hammer|maul|sledge/.test(lower)) return sh('hammer');
       if (/mace|cudgel|club|bludgeon|truncheon|pernach|morningstar|morning star|pillar|\bbec\b|flail/.test(lower)) return sh('mace');

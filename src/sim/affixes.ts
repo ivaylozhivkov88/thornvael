@@ -131,9 +131,17 @@ export function applyAffixes(base: ItemDef, prefix?: MagicAffix | null, suffix?:
   if (!prefix && !suffix) return base;
   if (base.kind !== Ik.Gear) return base;
 
-  const pre = prefix ? `${prefix.name} ` : '';
-  const suf = suffix ? ` ${suffix.name}` : '';
-  const name = `${pre}${base.name}${suf}`;
+  const preText = prefix?.name ?? '';
+  const pre = preText && !base.name.toLowerCase().startsWith(`${preText.toLowerCase()} `) ? `${preText} ` : '';
+  const nameWithPrefix = `${pre}${base.name}`;
+  const sufText = suffix?.name ?? '';
+  const sufWithOf = sufText && !sufText.toLowerCase().startsWith('of ') ? `of ${sufText}` : sufText;
+  const hasSuffixAlready =
+    !!sufText &&
+    (nameWithPrefix.toLowerCase().endsWith(sufText.toLowerCase()) ||
+      nameWithPrefix.toLowerCase().endsWith(sufWithOf.toLowerCase()));
+  const suf = sufText && !hasSuffixAlready ? ` ${sufText}` : '';
+  const name = `${nameWithPrefix}${suf}`;
 
   const res: [number, number, number, number, number] = [
     base.res[0] + (prefix?.res?.[0] ?? 0) + (suffix?.res?.[0] ?? 0),

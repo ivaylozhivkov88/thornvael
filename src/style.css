@@ -714,12 +714,13 @@ body.town-open
 .town .grid {
   display: grid;
   gap: 4px;
+  min-width: 0;
 }
 .town .grid.shelf {
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .town .grid.pack {
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 .town .cell {
   min-height: 48px;

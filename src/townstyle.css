@@ -136,7 +136,7 @@
 .sheet.town--shop .trade-details { grid-area: details; }
 .sheet.town--shop .trade-tray { grid-area: tray; padding: 6px; border: 2px groove var(--town-brass); border-radius: 3px; background: linear-gradient(110deg, #191713d9, #302c22e8 52%, #191713e8); display: grid; gap: 6px; align-content: start; }
 .sheet.town--shop .tray-sides .tray-side { max-height: 150px; overflow-y: auto; }
-.sheet:is(.town--shop, .town--tavern) .grid { gap: 6px; }
+.sheet:is(.town--shop, .town--tavern) .grid { gap: 6px; min-width: 0; width: 100%; }
 .sheet.town--shop .grid.shelf { grid-template-columns: repeat(2, minmax(44px, 1fr)); }
 .sheet.town--shop .grid.pack { grid-template-columns: repeat(5, minmax(44px, 1fr)); }
 .sheet.town--shop .grid .cell {
@@ -149,7 +149,7 @@
   min-width: 44px;
   min-height: 72px;
   padding: 5px 4px;
-  overflow: visible;
+  overflow: hidden;
   background: radial-gradient(ellipse at 50% 40%, #47382a, #171412 85%);
   border: 2px ridge #8e7855;
   border-radius: 2px;
@@ -168,7 +168,7 @@
   pointer-events: none;
   filter: drop-shadow(0 2px 2px #000b);
 }
-.sheet.town--shop .cell .item-name { width: 100%; overflow-wrap: anywhere; }
+.sheet.town--shop .cell .item-name { width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .sheet.town--shop .cell small {
   position: absolute;
   top: 2px;
@@ -2339,8 +2339,8 @@
 }
 
 /* Scrollable shop lists (no pages) and the barter tray */
-.sheet.town--shop .scroll-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; align-items: start; }
-.sheet.town--shop .scroll-box { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+.sheet.town--shop .scroll-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; align-items: start; min-width: 0; width: 100%; }
+.sheet.town--shop .scroll-box { max-height: 330px; min-width: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
 .sheet.town--shop .pack-panel .scroll-box { max-height: 190px; }
 .sheet.town--shop .scroll-btns { display: grid; gap: 6px; align-content: start; }
 .sheet.town--shop .scroll-btn { min-width: 44px; min-height: 44px; padding: 0; }
