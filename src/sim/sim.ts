@@ -22,6 +22,16 @@ import { applyGroupFormation, type FormationScratch } from './formation';
 import { FlatSpatialHash } from './spatial-hash';
 import { hashSuperUniques } from './super-uniques';
 import {
+  applyTraitorChoice,
+  cloneTraitorMercState,
+  createTraitorMercState,
+  hasTraitorMercProgress,
+  hashTraitorMercState,
+  stepTraitorMercSim,
+  type ReckoningChoice,
+  type TraitorMercState,
+} from './traitor-merc';
+import {
   UNIT_BODY_RADIUS,
   computeUnitMasses,
   prepareSteeringDirections,
@@ -83,6 +93,7 @@ export type Command =
   | { type: 'interact_object'; x: number; y: number }
   | { type: 'face'; id: number; dir?: number; stop?: boolean; swing?: boolean }
   | { type: 'reward'; gold: number; xp: number; items?: string[] } // quest payment to the player
+  | { type: 'traitor_choice'; choice: ReckoningChoice } // Q7: spare or hand over the traitor merc
   | HeroCommand
   | TownCommand;
 export interface LoggedCommand {
@@ -129,6 +140,8 @@ export interface Snapshot {
   destroyedProps?: number[];
   visitedAdv?: number[];
   ngPlusTier?: number;
+  act?: number;
+  traitorMerc?: TraitorMercState;
   directors?: {
     elites: ReturnType<EliteDirector['snapshot']>;
     events: ReturnType<WorldEventsDirector['snapshot']>;
@@ -155,6 +168,8 @@ export interface SimOptions {
   bossMods?: readonly (readonly string[])[];
   /** Active New Game+ tier (0 = standard, 1+ = NG+ scaling). */
   ngPlusTier?: number;
+  /** Campaign act (1..4). Defaults to 1. */
+  act?: number;
 }
 
 // Tile offsets around a point, nearest first, used to find the closest valid tile.
@@ -203,6 +218,8 @@ export class Sim {
   dayOffset: number;
   readonly combat: boolean;
   ngPlusTier: number;
+  act: number;
+  traitorMerc: TraitorMercState;
   /**
    * Loot diagnostics (E4): unique drops and exact-pool fallbacks observed this session.
    * Deliberately NOT in snapshot/hash — pure telemetry, resets with the Sim instance.
@@ -407,6 +424,8 @@ export class Sim {
     this.seenStamp = new Uint32Array(n);
     this.combat = opts.combat ?? false;
     this.ngPlusTier = Math.max(0, Math.floor(opts.ngPlusTier ?? 0));
+    this.act = Math.max(1, Math.floor(opts.act ?? 1));
+    this.traitorMerc = createTraitorMercState(seed, this.act);
     this.cb = new CombatState(n, opts.kinds ?? Array(n).fill(0), this.team, opts.hpMul ?? 1, opts.tiers, opts.families, opts.bossMods);
     if (this.ngPlusTier > 0) {
       const hpScale = 1 + 0.35 * this.ngPlusTier;
@@ -428,6 +447,8 @@ export class Sim {
       else if (name.includes('oakhaven')) resolvedAct = 3;
       else if (name.includes('highcrest')) resolvedAct = 4;
     }
+    this.act = resolvedAct;
+    if (this.tick === 0) this.traitorMerc.act = resolvedAct;
     this.town = newTownState(defs.length, resolvedAct);
   }
 
@@ -616,6 +637,7 @@ export class Sim {
     for (let i = 0; i < this.count; i++) if (this.moving[i]) this.progress(i);
     if (this.tick === 1 || this.tick % 5 === 0) this.updateFog();
     if (this.towns.length) checkQuests(this);
+    if (this.combat && this.act === 1) stepTraitorMercSim(this);
     if (this.shrines.length) this.stepShrines();
     if (this.combat && this.tick % 25 === 0) this.stepBossAuras();
     if (this.combat && this.directors && !this.directors.townOnly) this.stepDirectors();
@@ -788,6 +810,7 @@ export class Sim {
       townCommand(this, cmd);
       this.gridDirty = true;
     } else if (cmd.type === 'reward') this.applyReward(cmd);
+    else if (cmd.type === 'traitor_choice') applyTraitorChoice(this, cmd.choice);
     else this.applyOrder(cmd);
   }
 
@@ -1454,6 +1477,8 @@ export class Sim {
       this.directors.skirmishMode?.hashInto(mix);
     }
     if (this.ngPlusTier > 0) mix(0x4e470000 + this.ngPlusTier);
+    mix(this.act);
+    hashTraitorMercState(this.traitorMerc, mix);
     return h >>> 0;
   }
 
@@ -1496,6 +1521,8 @@ export class Sim {
       ...(destroyedProps.length ? { destroyedProps } : {}),
       ...(visitedAdv.length ? { visitedAdv } : {}),
       ...(this.ngPlusTier > 0 ? { ngPlusTier: this.ngPlusTier } : {}),
+      ...(this.act !== 1 ? { act: this.act } : {}),
+      ...(hasTraitorMercProgress(this.traitorMerc) ? { traitorMerc: cloneTraitorMercState(this.traitorMerc) } : {}),
       ...(this.shrines.length ? { shrineCd: this.shrineCd.slice() } : {}),
       ...(this.directors
         ? {
@@ -1514,6 +1541,8 @@ export class Sim {
   restore(s: Snapshot): void {
     this.tick = s.tick;
     this.ngPlusTier = Math.max(0, Math.floor(s.ngPlusTier ?? 0));
+    this.act = Math.max(1, Math.floor(s.act ?? 1));
+    this.traitorMerc = s.traitorMerc ? cloneTraitorMercState(s.traitorMerc) : createTraitorMercState(this.mapSeed, this.act);
     this.rng.state = s.rng;
     this.lootRng.state = (s.lootRng ?? (s.rng ^ LOOT_RNG_SALT)) >>> 0 || 1;
     this.cosmeticRng.state = (s.cosmeticRng ?? (s.rng ^ COSMETIC_RNG_SALT)) >>> 0 || 1;

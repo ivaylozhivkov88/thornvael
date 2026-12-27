@@ -26,6 +26,7 @@ import { computeHighGroundBonus } from './tactics';
 import { SHIELD_BASH_SID, unitCanUseShield } from './shield-rule';
 import { checkAndConsumeMercAutoPotion, createMercenaryRecord, registerMercenaryKill, warlordMercBonuses } from './mercs';
 import { getSuperUniqueForUnit } from './super-uniques';
+import { onAct1EnemySlain } from './traitor-merc';
 
 export function hashStr(mix: (v: number) => void, s: string): void {
   mix(s.length);
@@ -1023,6 +1024,7 @@ function die(sim: Sim, t: number, elem = 0, depth = 0, src = -1): void {
     }
   }
   if (sim.team[t] !== 0) {
+    onAct1EnemySlain(sim, t);
     if (src >= 0 && src < sim.count && sim.team[src] === 0 && (sim.hero === null || src !== sim.hero.id) && sim.town) {
       sim.town.mercenaries = sim.town.mercenaries ?? [];
       let mercRec = sim.town.mercenaries.find((m) => m.unitId === src);

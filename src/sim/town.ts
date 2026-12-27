@@ -12,6 +12,7 @@ import { Rng } from './rng';
 import { isSetItem, ALL_SET_ITEMS } from './sets';
 import { SUPER_UNIQUES } from './super-uniques';
 import { createMercenaryRecord, templeResurrectionCost, type MercenaryRecord } from './mercs';
+import { registerHiredMerc } from './traitor-merc';
 import { createSkillTreeState, respecSkills } from '../skills/engine';
 import type { SkillClass } from '../skills/types';
 import type { Sim } from './sim';
@@ -907,6 +908,7 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       if (!st.mercenaries.some((rec) => rec.unitId === u)) {
         st.mercenaries.push(createMercenaryRecord(`merc-${u}`, DEFS[sim.cb.kind[u]]?.name ?? 'Mercenary', sim.cb.kind[u], u, fee));
       }
+      registerHiredMerc(sim.traitorMerc, u, DEFS[sim.cb.kind[u]]?.name ?? 'Mercenary');
       followHero(sim, u);
       sim.cb.recount(sim.team);
       emit(sim, Tfx.Hired, u, 0);

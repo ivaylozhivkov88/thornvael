@@ -225,6 +225,7 @@ export function createMission(
     families: scenario.families,
     bossMods: scenario.bossMods,
     ngPlusTier,
+    act: options?.act ?? 1,
   });
   placeScenario(sim, scenario);
   sim.settle();
