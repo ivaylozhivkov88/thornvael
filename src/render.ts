@@ -144,14 +144,6 @@ import {
 
 export { MAX_ZOOM, MIN_ZOOM, type RenderBossTelegraph };
 
-const DMG_STR_CAP = 1000;
-const DMG_STR: readonly string[] = Array.from({ length: DMG_STR_CAP }, (_, i) => String(i));
-const DMG_CRIT_STR: readonly string[] = Array.from({ length: DMG_STR_CAP }, (_, i) => `${i}!`);
-function formatDamageFloater(v: number, isCrit: boolean): string {
-  if (v >= 0 && v < DMG_STR_CAP && (v | 0) === v) return isCrit ? DMG_CRIT_STR[v] : DMG_STR[v];
-  return isCrit ? `${v}!` : String(v);
-}
-
 interface DustPuffSlot {
   x: number;
   y: number;
@@ -232,17 +224,6 @@ const DIR_COS = Array.from({ length: 16 }, (_, k) => Math.cos((k * Math.PI) / 8)
 const DIR_SIN = Array.from({ length: 16 }, (_, k) => Math.sin((k * Math.PI) / 8));
 const TEAM_TINT = [0x7ab8ff, 0xff6a5a];
 const HERO_TINT = 0xffd86a;
-/**
- * Damage kinds on a hit event (`el`) mapped to the school palette the floating
- * number and its ground decal share: 1 fire, 2 water, 3 air, 4 earth, 5 astral.
- */
-const HIT_SCHOOL_BY_ELEMENT: Readonly<Record<number, SpellSchool | undefined>> = {
-  1: 'fire',
-  2: 'frost',
-  3: 'air',
-  4: 'earth',
-  5: 'arcane',
-};
 /** Tint and size per unit kind; monsters are told apart by colour and size until the art pipeline arrives. */
 const KIND_LOOK: Record<number, { tint?: number; scale: number }> = {
   // Hero, mercenaries, townsfolk and humanoid foes share ~52-57 px on-screen height.
