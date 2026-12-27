@@ -25,7 +25,6 @@ import {
   applyTraitorChoice,
   cloneTraitorMercState,
   createTraitorMercState,
-  hasTraitorMercProgress,
   hashTraitorMercState,
   stepTraitorMercSim,
   type ReckoningChoice,
@@ -1522,7 +1521,7 @@ export class Sim {
       ...(visitedAdv.length ? { visitedAdv } : {}),
       ...(this.ngPlusTier > 0 ? { ngPlusTier: this.ngPlusTier } : {}),
       ...(this.act !== 1 ? { act: this.act } : {}),
-      ...(hasTraitorMercProgress(this.traitorMerc) ? { traitorMerc: cloneTraitorMercState(this.traitorMerc) } : {}),
+      traitorMerc: cloneTraitorMercState(this.traitorMerc),
       ...(this.shrines.length ? { shrineCd: this.shrineCd.slice() } : {}),
       ...(this.directors
         ? {
