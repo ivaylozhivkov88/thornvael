@@ -108,7 +108,7 @@ import { AtmosphereLayers } from './atmosphere-layers';
 import { GrassLayer } from './grass-layer';
 import { WaterLayer } from './water-layer';
 import { UnitShadowsLayer } from './unit-shadows';
-import { FxEngine, type HitEventInput, type ShakeVector, type SpellSchool, type WeatherKind } from './fx';
+import { FxEngine, type HitEventInput, type ShakeVector, type WeatherKind } from './fx';
 import { MAX_ZOOM, MIN_ZOOM, RenderCameraController } from './render/camera-controller';
 import { TerrainChunkCache } from './render/chunk-cache';
 import { LightingPass, SHRINE_COLORS, type LightingPassRenderParams } from './render/lighting-pass';
