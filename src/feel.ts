@@ -294,6 +294,11 @@ export class CombatFeelSystem {
     return resolveHitStopMs(kind, { quality: this.quality, reducedMotion: this.reducedMotion });
   }
 
+  /** Live ground splatter count (test/diagnostics). */
+  get splatterCount(): number {
+    return this.splatters.length;
+  }
+
   /** Live numbers on screen (test/diagnostics). */
   get activeFloaterCount(): number {
     return this.floaters.length;
@@ -344,28 +349,64 @@ export class CombatFeelSystem {
     return !this.reducedMotion && now < this.freezeUntil;
   }
 
-  /** Spawn directional blood splatters on physical hit. */
-  spawnBlood(x: number, y: number, dirX = 0, dirY = 0, count = 5): void {
+  /** Spawn directional fading ground splatters scaled by weapon type, hit power and enemy material. */
+  spawnBlood(
+    x: number,
+    y: number,
+    dirX = 0,
+    dirY = 0,
+    count = 5,
+    opts?: {
+      weapon?: 'slash' | 'pierce' | 'blunt' | 'magic';
+      power?: number;
+      material?: 'blood' | 'ichor' | 'bone' | 'ectoplasm' | 'ash';
+    },
+  ): void {
+    const material = opts?.material ?? 'blood';
+    const weapon = opts?.weapon ?? 'slash';
+    const power = Math.max(0.6, Math.min(2, opts?.power ?? 1));
+    const n = Math.max(1, Math.min(18, Math.round(count * power)));
     if (this.splatters.length > 120) {
-      this.splatters.splice(0, count);
+      this.splatters.splice(0, n);
     }
-    const bloodColors = [0x700a0a, 0x8a1010, 0x540606, 0x9b1616];
-    for (let i = 0; i < count; i++) {
-      const spread = (Math.random() - 0.5) * 1.4;
-      const dist = 6 + Math.random() * 24;
+    const palettes: Record<string, readonly number[]> = {
+      blood: [0x700a0a, 0x8a1010, 0x540606, 0x9b1616],
+      ichor: [0x3d5c24, 0x4f7530, 0x2a4218, 0x628c38],
+      bone: [0xc4baa0, 0x9e947c, 0xd8d0b8, 0x7c7462],
+      ectoplasm: [0x3a6f8f, 0x4c8fb0, 0x2a516a, 0x6cb4d4],
+      ash: [0x3a3634, 0x524c48, 0x282524, 0x6e6660],
+    };
+    const colors = palettes[material] ?? palettes.blood;
+    const spreadArc = weapon === 'pierce' ? 0.5 : weapon === 'magic' ? Math.PI * 2 : weapon === 'blunt' ? 2.2 : 1.4;
+    const baseRadius = weapon === 'blunt' ? 3.2 : weapon === 'pierce' ? 1.6 : 2.0;
+    const baseDist = weapon === 'pierce' ? 10 : weapon === 'blunt' ? 4 : 6;
+    const maxDist = weapon === 'pierce' ? 32 : weapon === 'blunt' ? 16 : 24;
+    for (let i = 0; i < n; i++) {
+      const spread = (Math.random() - 0.5) * spreadArc;
+      const dist = baseDist + Math.random() * maxDist * power;
       const angle = Math.atan2(dirY, dirX) + spread;
       const sx = x + Math.cos(angle) * dist + (Math.random() - 0.5) * 8;
       const sy = y + Math.sin(angle) * dist + (Math.random() - 0.5) * 8;
-      const color = bloodColors[Math.floor(Math.random() * bloodColors.length)];
+      const color = colors[Math.floor(Math.random() * colors.length)];
       this.splatters.push({
         x: sx,
         y: sy,
-        r: 2 + Math.random() * 3.5,
+        r: (baseRadius + Math.random() * 3.5) * Math.sqrt(power),
         color,
         alpha: 0.85,
-        decayRate: 0.00015 + Math.random() * 0.0001, // persists for ~10 seconds
+        decayRate: 0.00015 + Math.random() * 0.0001, // persists for ~10 seconds then fades
       });
     }
+  }
+
+  /** Map an enemy family id to its ground decal material. */
+  static materialForFamily(family: string): 'blood' | 'ichor' | 'bone' | 'ectoplasm' | 'ash' {
+    const f = family.toLowerCase();
+    if (/skeleton|bone|skull|lich/.test(f)) return 'bone';
+    if (/ghost|wisp|spirit|wraith|specter|shade|glasswing/.test(f)) return 'ectoplasm';
+    if (/cinder|ash|ember|fire|flame|golem|stone/.test(f)) return 'ash';
+    if (/slime|bog|leech|crab|beetle|spider|crawler|ooze|mire|briar/.test(f)) return 'ichor';
+    return 'blood';
   }
 
   /** Spawn elemental or weapon sparks. */
