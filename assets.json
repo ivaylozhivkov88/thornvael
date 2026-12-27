@@ -73871,6 +73871,31 @@
       "license": "own",
       "source": "Antigravity Q3/Q2b live verification 2026-12-26",
       "note": "Live screenshot proof for Q3 calm paket20 idle and Q2b Redmarsh Border clear"
+    },
+    {
+      "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-1.png",
+      "license": "own",
+      "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
+    },
+    {
+      "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-2.png",
+      "license": "own",
+      "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
+    },
+    {
+      "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-faded-10s.png",
+      "license": "own",
+      "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
+    },
+    {
+      "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-faded-22s.png",
+      "license": "own",
+      "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
+    },
+    {
+      "path": "docs/screenshots/q17-live-2026-12-27/q17-shop.png",
+      "license": "own",
+      "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
     }
   ],
   "townart/portrait-necromancer.png": {
