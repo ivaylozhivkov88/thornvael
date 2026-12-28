@@ -9,7 +9,7 @@
 //
 // Usage:
 //   node tools/optimize-webp-folder.mjs --dir public/art/paket20 [--quality 82] [--effort 5] [--concurrency 4] [--recursive] [--dry-run]
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { keyPixels } from './paket19-keying.mjs';
