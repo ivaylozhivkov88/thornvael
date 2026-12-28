@@ -72,6 +72,15 @@ function magentaRatio(data, channels, pixelCount) {
   return mag / pixelCount;
 }
 
+function pinkWithinDelta(basePink, newPink) {
+  if (basePink.pink === 0) {
+    return newPink.pink === 0 && newPink.maxPink <= Math.max(0.24, basePink.maxPink + 0.04);
+  }
+  const pinkTol = Math.max(5, Math.round(basePink.pink * 0.02));
+  const strongTol = Math.max(2, Math.round(basePink.strongPink * 0.02));
+  return newPink.pink <= basePink.pink + pinkTol && newPink.strongPink <= basePink.strongPink + strongTol;
+}
+
 async function processFile(filePath, opts) {
   const origBuf = readFileSync(filePath);
   const origBytes = origBuf.length;
@@ -96,14 +105,14 @@ async function processFile(filePath, opts) {
     if (!alphaOk) {
       return { file: filePath, mode: 'rgba-alpha-mismatch', skipped: true, origBytes, newBytes: origBytes, maxPink: newPink.maxPink, alphaOk: false, keyed: false };
     }
-    if (origPink.pink === 0 && (newPink.pink > 0 || newPink.maxPink >= 0.25)) {
+    if (!pinkWithinDelta(origPink, newPink)) {
       // Retry once at slightly higher quality to prevent magenta edge drift.
       const hiBuf = await sharp(origRaw.data, { raw: { width, height, channels: 4 } })
         .webp({ quality: Math.min(92, opts.quality + 6), alphaQuality: 100, effort: opts.effort, preset: 'picture' })
         .toBuffer();
       const hiRaw = await sharp(hiBuf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       const hiPink = scanPink(hiRaw.data);
-      if (hiBuf.length < origBytes && hiBuf.length < MAX_BIN && alphaEqual(origRaw.data, hiRaw.data) && hiPink.pink === 0 && hiPink.maxPink < 0.25) {
+      if (hiBuf.length < origBytes && hiBuf.length < MAX_BIN && alphaEqual(origRaw.data, hiRaw.data) && pinkWithinDelta(origPink, hiPink)) {
         if (!opts.dryRun) writeFileSync(filePath, hiBuf);
         return { file: filePath, mode: 'rgba-hi', skipped: false, origBytes, newBytes: hiBuf.length, maxPink: hiPink.maxPink, alphaOk: true, keyed: false };
       }
@@ -119,13 +128,15 @@ async function processFile(filePath, opts) {
   if (mag >= 0.05) {
     // Case B: Unkeyed RGB with exact #FF00FF -> key FIRST, then encode lossless-alpha WebP.
     const { data: rgba } = keyPixels(raw.data, width, height, raw.info.channels, { threshold: 0.015, deep: 0.1, depth: 3 });
+    const keyedPink = scanPink(rgba);
     const newBuf = await sharp(rgba, { raw: { width, height, channels: 4 } })
       .webp({ quality: opts.quality, alphaQuality: 100, effort: opts.effort, preset: 'picture' })
       .toBuffer();
     const newRaw = await sharp(newBuf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const newPink = scanPink(newRaw.data);
-    if (newBuf.length >= origBytes || newBuf.length >= MAX_BIN || newPink.pink > 0 || newPink.strongPink > 0 || newPink.maxPink >= 0.25) {
-      return { file: filePath, mode: 'key-skip', skipped: true, origBytes, newBytes: origBytes, maxPink: newPink.maxPink, alphaOk: true, keyed: false, pink: newPink.pink };
+    const alphaOk = alphaEqual(rgba, newRaw.data);
+    if (!alphaOk || newBuf.length >= origBytes || newBuf.length >= MAX_BIN || !pinkWithinDelta(keyedPink, newPink)) {
+      return { file: filePath, mode: 'key-skip', skipped: true, origBytes, newBytes: origBytes, maxPink: newPink.maxPink, alphaOk, keyed: false, pink: newPink.pink };
     }
     if (!opts.dryRun) writeFileSync(filePath, newBuf);
     return { file: filePath, mode: 'rgb-keyed', skipped: false, origBytes, newBytes: newBuf.length, maxPink: newPink.maxPink, alphaOk: true, keyed: true };

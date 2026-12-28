@@ -73971,6 +73971,16 @@
       "path": "docs/screenshots/webp-pilot-paket20-2026-12-28/after-outskirts.png",
       "license": "own",
       "source": "WebP optimization pilot (public/art/paket20) live BEFORE/AFTER screenshot (2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-full-2026-12-28/webp-full-town.png",
+      "license": "own",
+      "source": "WebP full-batch optimization live verification (-290.23 MiB, 2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-full-2026-12-28/webp-full-outskirts.png",
+      "license": "own",
+      "source": "WebP full-batch optimization live verification (-290.23 MiB, 2026-12-28)"
     }
   ],
   "townart/portrait-necromancer.png": {
