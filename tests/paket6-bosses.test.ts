@@ -36,8 +36,18 @@ import { BOSS_ART, BOSS_SPRITE_DEFS } from '../src/sprites/units';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const art = (rel: string) => resolve(ROOT, 'public', rel);
-const pngSize = (path: string): [number, number] => {
+const imageSize = (path: string): [number, number] => {
   const b = readFileSync(path);
+  if (b.subarray(0, 4).toString('ascii') === 'RIFF' && b.subarray(8, 12).toString('ascii') === 'WEBP') {
+    const chunk = b.subarray(12, 16).toString('ascii');
+    if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (chunk === 'VP8L') {
+      const bits = b.readUInt32LE(21);
+      return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+    }
+    if (chunk === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    throw new Error(`Unsupported WebP chunk ${chunk} in ${path}`);
+  }
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 };
 const audio = (rel: string) => resolve(ROOT, 'public', rel);
@@ -128,8 +138,8 @@ describe('paket 6 bosses - manifest and art wiring (Slice C)', () => {
       // Bosses are imposing (1.6x-2.25x enemy base cell) but not absurd.
       expect(artDef.scale).toBeGreaterThanOrEqual(1.6);
       expect(artDef.scale).toBeLessThanOrEqual(2.25);
-      expect(artDef.frames.idle).toMatch(/bosses-idle\/bosses-idle-\d\d\.png$/);
-      expect(artDef.frames.walk).toMatch(/bosses-walk\/bosses-walk-\d\d\.png$/);
+      expect(artDef.frames.idle).toMatch(/bosses-idle\/bosses-idle-\d\d\.webp$/);
+      expect(artDef.frames.walk).toMatch(/bosses-walk\/bosses-walk-\d\d\.webp$/);
       expect(artDef.frames.attack).toHaveLength(2);
       expect(artDef.frames.attack[0]).toMatch(/bosses-attack-windup\//);
       expect(artDef.frames.attack[1]).toMatch(/bosses-attack-impact\//);
@@ -140,8 +150,8 @@ describe('paket 6 bosses - manifest and art wiring (Slice C)', () => {
       for (const rel of uniqueBossFramePaths(artDef)) {
         const p = art(rel);
         expect(existsSync(p), `${slug}: ${rel} exists`).toBe(true);
-        expect(rel).toMatch(new RegExp(`-${String(artDef.cell).padStart(2, '0')}\\.png$`));
-        expect(pngSize(p), `${slug}: ${rel} is 400x400`).toEqual([400, 400]);
+        expect(rel).toMatch(new RegExp(`-${String(artDef.cell).padStart(2, '0')}\\.webp$`));
+        expect(imageSize(p), `${slug}: ${rel} is 400x400`).toEqual([400, 400]);
         expect(statSync(p).size).toBeGreaterThan(300);
         const entry = assets.find((a) => a.path === `public/${rel}`);
         expect(entry, `${rel} assets.json entry`).toBeDefined();
@@ -161,7 +171,7 @@ describe('paket 6 bosses - manifest and art wiring (Slice C)', () => {
       expect(files.length, `${stem} has 16 cells`).toBe(16);
       pngCount += files.length;
       for (let n = 1; n <= 16; n++) {
-        const rel = `art/paket6/sheets/${stem}/${stem}-${String(n).padStart(2, '0')}.png`;
+        const rel = `art/paket6/sheets/${stem}/${stem}-${String(n).padStart(2, '0')}.webp`;
         expect(existsSync(art(rel)), `${rel} exists`).toBe(true);
         expect(assets.find((a) => a.path === `public/${rel}`), `${rel} provenance`).toBeDefined();
       }
@@ -174,13 +184,13 @@ describe('paket 6 bosses - manifest and art wiring (Slice C)', () => {
     // Cells 13..16 carry no boss and are never referenced by any wired frame.
     const wired = new Set<string>();
     for (const slug of SLUGS) for (const rel of uniqueBossFramePaths(bossAnimArt(slug)!)) wired.add(rel);
-    expect([...wired].some((r) => /-(13|14|15|16)\.png$/.test(r))).toBe(false);
+    expect([...wired].some((r) => /-(13|14|15|16)\.(png|webp)$/.test(r))).toBe(false);
     expect(BOSS_ANIM.missingCells.length).toBe(28);
     expect(BOSS_ANIM.missingCells.every((m) => m.cell > 12)).toBe(true);
     // The empty R4 cells are transparent PNGs (not invisible sprites wired anywhere).
     for (const stem of ['bosses-idle', 'bosses-walk', 'bosses-phase2', 'bosses-death', 'bosses-attack-impact']) {
       for (const n of [13, 14, 15, 16]) {
-        const rel = `art/paket6/sheets/${stem}/${stem}-${String(n).padStart(2, '0')}.png`;
+        const rel = `art/paket6/sheets/${stem}/${stem}-${String(n).padStart(2, '0')}.webp`;
         expect(wired.has(rel)).toBe(false);
       }
     }
@@ -315,13 +325,13 @@ describe('paket 6 bosses - manifest and art wiring (Slice C)', () => {
       files.push(info.frameRel);
     }
     expect(files.map((f) => f.split('/').pop())).toEqual([
-      'bosses-idle-09.png',
-      'bosses-walk-09.png',
-      'bosses-attack-windup-09.png',
-      'bosses-attack-impact-09.png',
-      'bosses-phase2-09.png',
-      'bosses-idle-09.png',
-      'bosses-death-09.png',
+      'bosses-idle-09.webp',
+      'bosses-walk-09.webp',
+      'bosses-attack-windup-09.webp',
+      'bosses-attack-impact-09.webp',
+      'bosses-phase2-09.webp',
+      'bosses-idle-09.webp',
+      'bosses-death-09.webp',
     ]);
     expect(sprite.inspect().facing).toBe(1);
     sprite.update(8, false, 8, pose('stand', 0), false);

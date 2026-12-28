@@ -1,6 +1,6 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-28 23:56 Sofia
+Updated: 2026-12-28 23:58 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
@@ -30,9 +30,10 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 | `public/art/loading-screens` | 5 (5/0) | 2.95 MiB | 1.02 MiB | **1.93 MiB (65.3%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
 | `public/art/logo` | 4 (4/0) | 1.17 MiB | 0.34 MiB | **0.84 MiB (71.4%)** | `q=82`, `0` alphaMismatch | DONE (`8c602f7a`) |
 | `public/art/sprites/*` (42 hero16 16-dir & 4-dir sets) | 1184 (1184/0) | 148.58 MiB | 16.84 MiB | **131.74 MiB (88.7%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch, 32/32 Vitest PASS | DONE (`a1d91147`) |
-| `public/sprites/hero16/` + `ground-tiles`/`market-props`/`townsfolk-npcs` | 368 (368/0) | 28.73 MiB | 3.41 MiB | **25.32 MiB (88.1%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch | DONE (this commit) |
+| `public/sprites/hero16/` + `ground-tiles`/`market-props`/`townsfolk-npcs` | 368 (368/0) | 28.73 MiB | 3.41 MiB | **25.32 MiB (88.1%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch | DONE (`010f0ab5`) |
+| `public/art/paket6/sheets/*` (excl. `b64/`) | 688 (688/0) | 111.81 MiB | 11.21 MiB | **100.60 MiB (90.0%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch, `67` `.b64` archives preserved | DONE (this commit) |
 
-**Cumulative WebP saved so far:** **532.41 MiB** (passed ~500 MB goal!). Next: `public/art/paket6/sheets/` (preserving `b64/`), then live verification + CI/Deploy pair before image-gen quota resets ~`01:47 Sofia`.
+**Cumulative WebP saved so far:** **633.01 MiB** (far above ~500 MB goal!). Next: build + live browser sanity verification + final green CI/Deploy pair before image-gen quota resets ~`01:47 Sofia`.
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 

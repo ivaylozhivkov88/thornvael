@@ -14,8 +14,18 @@ import {
 
 const ROOT = resolve(import.meta.dirname, '..');
 const art = (rel: string) => resolve(ROOT, 'public', rel);
-const pngSize = (path: string): [number, number] => {
+const imageSize = (path: string): [number, number] => {
   const b = readFileSync(path);
+  if (b.subarray(0, 4).toString('ascii') === 'RIFF' && b.subarray(8, 12).toString('ascii') === 'WEBP') {
+    const chunk = b.subarray(12, 16).toString('ascii');
+    if (chunk === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (chunk === 'VP8L') {
+      const bits = b.readUInt32LE(21);
+      return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+    }
+    if (chunk === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    throw new Error(`Unsupported WebP chunk ${chunk} in ${path}`);
+  }
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 };
 
@@ -85,9 +95,9 @@ describe('paket 6 enemies — manifest and art wiring (Slice B)', () => {
       // Every frame path is a decoded, existing 400x400 PNG registered as own art.
       const all = [f.frames.stand, ...f.frames.walk, ...f.frames.attack, ...f.frames.cast, ...f.frames.hurt, ...f.frames.die];
       for (const rel of all) {
-        expect(rel, `${family} path`).toMatch(/^art\/(paket6\/sheets\/enemies-act[1-4]-[a-z0-9-]+\/enemies-act[1-4]-[a-z0-9-]+-\d\d\.png|enemies-act[234]\/[a-z0-9-]+\.png)$/);
+        expect(rel, `${family} path`).toMatch(/^art\/(paket6\/sheets\/enemies-act[1-4]-[a-z0-9-]+\/enemies-act[1-4]-[a-z0-9-]+-\d\d\.webp|enemies-act[234]\/[a-z0-9-]+\.png)$/);
         expect(existsSync(art(rel)), `${family}: ${rel} exists`).toBe(true);
-        expect(pngSize(art(rel)), `${family}: ${rel} is 400x400`).toEqual([400, 400]);
+        expect(imageSize(art(rel)), `${family}: ${rel} is 400x400`).toEqual([400, 400]);
         const entry = assets.find((a) => a.path === `public/${rel}`);
         expect(entry, `${rel} assets.json entry`).toBeDefined();
         expect(entry?.license).toBe('own');
@@ -143,7 +153,7 @@ describe('paket 6 enemies — manifest and art wiring (Slice B)', () => {
       const files = readdirSync(dir);
       expect(files.length, `${sheet} has 16 cells`).toBe(16);
       for (const miss of ENEMY_ANIM.missingCells.filter((m) => m.sheet === sheet)) {
-        const file = `enemies-act${sheet.includes('act1') ? '1' : sheet.includes('act2') ? '2' : sheet.includes('act3') ? '3' : '4'}-special-cast-${String(miss.cell).padStart(2, '0')}.png`;
+        const file = `enemies-act${sheet.includes('act1') ? '1' : sheet.includes('act2') ? '2' : sheet.includes('act3') ? '3' : '4'}-special-cast-${String(miss.cell).padStart(2, '0')}.webp`;
         expect(files).toContain(file);
       }
     }
@@ -169,7 +179,7 @@ describe('paket 6 enemies — manifest and art wiring (Slice B)', () => {
       const pngs = readdirSync(dir).filter((f) => f.endsWith('.png'));
       expect(pngs.length, `enemies-act${act} PNG count`).toBe(16);
       for (const file of pngs) {
-        expect(pngSize(resolve(dir, file))).toEqual([400, 400]);
+        expect(imageSize(resolve(dir, file))).toEqual([400, 400]);
         const entry = assets.find((a) => a.path === `public/art/enemies-act${act}/${file}`);
         expect(entry, `${file} provenance`).toBeDefined();
         expect(entry?.license).toBe('own');

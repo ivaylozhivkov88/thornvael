@@ -873,91 +873,91 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-attack-impact-01.png",
+     "file": "bosses-attack-impact-01.webp",
      "opaque_px": 62380
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-attack-impact-02.png",
+     "file": "bosses-attack-impact-02.webp",
      "opaque_px": 86061
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-attack-impact-03.png",
+     "file": "bosses-attack-impact-03.webp",
      "opaque_px": 57199
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-attack-impact-04.png",
+     "file": "bosses-attack-impact-04.webp",
      "opaque_px": 101458
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-attack-impact-05.png",
+     "file": "bosses-attack-impact-05.webp",
      "opaque_px": 95560
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-attack-impact-06.png",
+     "file": "bosses-attack-impact-06.webp",
      "opaque_px": 84804
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-attack-impact-07.png",
+     "file": "bosses-attack-impact-07.webp",
      "opaque_px": 69441
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-attack-impact-08.png",
+     "file": "bosses-attack-impact-08.webp",
      "opaque_px": 89367
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-attack-impact-09.png",
+     "file": "bosses-attack-impact-09.webp",
      "opaque_px": 74428
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-attack-impact-10.png",
+     "file": "bosses-attack-impact-10.webp",
      "opaque_px": 69232
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-attack-impact-11.png",
+     "file": "bosses-attack-impact-11.webp",
      "opaque_px": 85450
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-attack-impact-12.png",
+     "file": "bosses-attack-impact-12.webp",
      "opaque_px": 60813
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-attack-impact-13.png",
+     "file": "bosses-attack-impact-13.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -965,7 +965,7 @@
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-attack-impact-14.png",
+     "file": "bosses-attack-impact-14.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -973,7 +973,7 @@
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-attack-impact-15.png",
+     "file": "bosses-attack-impact-15.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -981,7 +981,7 @@
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-attack-impact-16.png",
+     "file": "bosses-attack-impact-16.webp",
      "opaque_px": 0,
      "missing": true
     }
@@ -999,112 +999,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-attack-windup-01.png",
+     "file": "bosses-attack-windup-01.webp",
      "opaque_px": 56366
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-attack-windup-02.png",
+     "file": "bosses-attack-windup-02.webp",
      "opaque_px": 85663
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-attack-windup-03.png",
+     "file": "bosses-attack-windup-03.webp",
      "opaque_px": 59258
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-attack-windup-04.png",
+     "file": "bosses-attack-windup-04.webp",
      "opaque_px": 89334
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-attack-windup-05.png",
+     "file": "bosses-attack-windup-05.webp",
      "opaque_px": 77906
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-attack-windup-06.png",
+     "file": "bosses-attack-windup-06.webp",
      "opaque_px": 66996
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-attack-windup-07.png",
+     "file": "bosses-attack-windup-07.webp",
      "opaque_px": 46230
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-attack-windup-08.png",
+     "file": "bosses-attack-windup-08.webp",
      "opaque_px": 92624
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-attack-windup-09.png",
+     "file": "bosses-attack-windup-09.webp",
      "opaque_px": 76086
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-attack-windup-10.png",
+     "file": "bosses-attack-windup-10.webp",
      "opaque_px": 74382
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-attack-windup-11.png",
+     "file": "bosses-attack-windup-11.webp",
      "opaque_px": 83671
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-attack-windup-12.png",
+     "file": "bosses-attack-windup-12.webp",
      "opaque_px": 57359
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-attack-windup-13.png",
+     "file": "bosses-attack-windup-13.webp",
      "opaque_px": 37642
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-attack-windup-14.png",
+     "file": "bosses-attack-windup-14.webp",
      "opaque_px": 45875
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-attack-windup-15.png",
+     "file": "bosses-attack-windup-15.webp",
      "opaque_px": 48331
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-attack-windup-16.png",
+     "file": "bosses-attack-windup-16.webp",
      "opaque_px": 37553
     }
    ],
@@ -1121,91 +1121,91 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-death-01.png",
+     "file": "bosses-death-01.webp",
      "opaque_px": 49357
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-death-02.png",
+     "file": "bosses-death-02.webp",
      "opaque_px": 49400
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-death-03.png",
+     "file": "bosses-death-03.webp",
      "opaque_px": 43961
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-death-04.png",
+     "file": "bosses-death-04.webp",
      "opaque_px": 70204
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-death-05.png",
+     "file": "bosses-death-05.webp",
      "opaque_px": 59884
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-death-06.png",
+     "file": "bosses-death-06.webp",
      "opaque_px": 46784
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-death-07.png",
+     "file": "bosses-death-07.webp",
      "opaque_px": 45015
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-death-08.png",
+     "file": "bosses-death-08.webp",
      "opaque_px": 72344
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-death-09.png",
+     "file": "bosses-death-09.webp",
      "opaque_px": 57516
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-death-10.png",
+     "file": "bosses-death-10.webp",
      "opaque_px": 45355
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-death-11.png",
+     "file": "bosses-death-11.webp",
      "opaque_px": 48732
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-death-12.png",
+     "file": "bosses-death-12.webp",
      "opaque_px": 35118
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-death-13.png",
+     "file": "bosses-death-13.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1213,7 +1213,7 @@
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-death-14.png",
+     "file": "bosses-death-14.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1221,7 +1221,7 @@
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-death-15.png",
+     "file": "bosses-death-15.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1229,7 +1229,7 @@
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-death-16.png",
+     "file": "bosses-death-16.webp",
      "opaque_px": 0,
      "missing": true
     }
@@ -1247,91 +1247,91 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-idle-01.png",
+     "file": "bosses-idle-01.webp",
      "opaque_px": 58354
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-idle-02.png",
+     "file": "bosses-idle-02.webp",
      "opaque_px": 53611
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-idle-03.png",
+     "file": "bosses-idle-03.webp",
      "opaque_px": 49053
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-idle-04.png",
+     "file": "bosses-idle-04.webp",
      "opaque_px": 83910
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-idle-05.png",
+     "file": "bosses-idle-05.webp",
      "opaque_px": 54213
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-idle-06.png",
+     "file": "bosses-idle-06.webp",
      "opaque_px": 65798
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-idle-07.png",
+     "file": "bosses-idle-07.webp",
      "opaque_px": 52889
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-idle-08.png",
+     "file": "bosses-idle-08.webp",
      "opaque_px": 94349
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-idle-09.png",
+     "file": "bosses-idle-09.webp",
      "opaque_px": 67861
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-idle-10.png",
+     "file": "bosses-idle-10.webp",
      "opaque_px": 59212
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-idle-11.png",
+     "file": "bosses-idle-11.webp",
      "opaque_px": 66749
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-idle-12.png",
+     "file": "bosses-idle-12.webp",
      "opaque_px": 75281
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-idle-13.png",
+     "file": "bosses-idle-13.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1339,7 +1339,7 @@
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-idle-14.png",
+     "file": "bosses-idle-14.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1347,7 +1347,7 @@
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-idle-15.png",
+     "file": "bosses-idle-15.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1355,7 +1355,7 @@
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-idle-16.png",
+     "file": "bosses-idle-16.webp",
      "opaque_px": 0,
      "missing": true
     }
@@ -1373,91 +1373,91 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-phase2-01.png",
+     "file": "bosses-phase2-01.webp",
      "opaque_px": 83415
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-phase2-02.png",
+     "file": "bosses-phase2-02.webp",
      "opaque_px": 86213
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-phase2-03.png",
+     "file": "bosses-phase2-03.webp",
      "opaque_px": 70460
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-phase2-04.png",
+     "file": "bosses-phase2-04.webp",
      "opaque_px": 103104
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-phase2-05.png",
+     "file": "bosses-phase2-05.webp",
      "opaque_px": 84846
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-phase2-06.png",
+     "file": "bosses-phase2-06.webp",
      "opaque_px": 84521
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-phase2-07.png",
+     "file": "bosses-phase2-07.webp",
      "opaque_px": 86464
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-phase2-08.png",
+     "file": "bosses-phase2-08.webp",
      "opaque_px": 98654
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-phase2-09.png",
+     "file": "bosses-phase2-09.webp",
      "opaque_px": 97231
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-phase2-10.png",
+     "file": "bosses-phase2-10.webp",
      "opaque_px": 83254
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-phase2-11.png",
+     "file": "bosses-phase2-11.webp",
      "opaque_px": 96914
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-phase2-12.png",
+     "file": "bosses-phase2-12.webp",
      "opaque_px": 82656
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-phase2-13.png",
+     "file": "bosses-phase2-13.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1465,7 +1465,7 @@
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-phase2-14.png",
+     "file": "bosses-phase2-14.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1473,7 +1473,7 @@
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-phase2-15.png",
+     "file": "bosses-phase2-15.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1481,7 +1481,7 @@
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-phase2-16.png",
+     "file": "bosses-phase2-16.webp",
      "opaque_px": 0,
      "missing": true
     }
@@ -1499,112 +1499,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-roar-01.png",
+     "file": "bosses-roar-01.webp",
      "opaque_px": 92755
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-roar-02.png",
+     "file": "bosses-roar-02.webp",
      "opaque_px": 94091
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-roar-03.png",
+     "file": "bosses-roar-03.webp",
      "opaque_px": 68508
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-roar-04.png",
+     "file": "bosses-roar-04.webp",
      "opaque_px": 89686
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-roar-05.png",
+     "file": "bosses-roar-05.webp",
      "opaque_px": 94923
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-roar-06.png",
+     "file": "bosses-roar-06.webp",
      "opaque_px": 84641
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-roar-07.png",
+     "file": "bosses-roar-07.webp",
      "opaque_px": 84321
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-roar-08.png",
+     "file": "bosses-roar-08.webp",
      "opaque_px": 108440
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-roar-09.png",
+     "file": "bosses-roar-09.webp",
      "opaque_px": 86043
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-roar-10.png",
+     "file": "bosses-roar-10.webp",
      "opaque_px": 89464
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-roar-11.png",
+     "file": "bosses-roar-11.webp",
      "opaque_px": 80608
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-roar-12.png",
+     "file": "bosses-roar-12.webp",
      "opaque_px": 83087
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-roar-13.png",
+     "file": "bosses-roar-13.webp",
      "opaque_px": 5774
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-roar-14.png",
+     "file": "bosses-roar-14.webp",
      "opaque_px": 11582
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-roar-15.png",
+     "file": "bosses-roar-15.webp",
      "opaque_px": 10874
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-roar-16.png",
+     "file": "bosses-roar-16.webp",
      "opaque_px": 583
     }
    ],
@@ -1621,91 +1621,91 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "bosses-walk-01.png",
+     "file": "bosses-walk-01.webp",
      "opaque_px": 66022
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "bosses-walk-02.png",
+     "file": "bosses-walk-02.webp",
      "opaque_px": 69907
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "bosses-walk-03.png",
+     "file": "bosses-walk-03.webp",
      "opaque_px": 53320
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "bosses-walk-04.png",
+     "file": "bosses-walk-04.webp",
      "opaque_px": 97884
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "bosses-walk-05.png",
+     "file": "bosses-walk-05.webp",
      "opaque_px": 72931
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "bosses-walk-06.png",
+     "file": "bosses-walk-06.webp",
      "opaque_px": 82514
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "bosses-walk-07.png",
+     "file": "bosses-walk-07.webp",
      "opaque_px": 58843
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "bosses-walk-08.png",
+     "file": "bosses-walk-08.webp",
      "opaque_px": 85475
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "bosses-walk-09.png",
+     "file": "bosses-walk-09.webp",
      "opaque_px": 75091
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "bosses-walk-10.png",
+     "file": "bosses-walk-10.webp",
      "opaque_px": 68599
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "bosses-walk-11.png",
+     "file": "bosses-walk-11.webp",
      "opaque_px": 66634
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "bosses-walk-12.png",
+     "file": "bosses-walk-12.webp",
      "opaque_px": 63788
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "bosses-walk-13.png",
+     "file": "bosses-walk-13.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1713,7 +1713,7 @@
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "bosses-walk-14.png",
+     "file": "bosses-walk-14.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1721,7 +1721,7 @@
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "bosses-walk-15.png",
+     "file": "bosses-walk-15.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -1729,7 +1729,7 @@
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "bosses-walk-16.png",
+     "file": "bosses-walk-16.webp",
      "opaque_px": 6,
      "missing": true
     }
@@ -2601,112 +2601,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-attack-impact-01.png",
+     "file": "enemies-act1-attack-impact-01.webp",
      "opaque_px": 49910
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-attack-impact-02.png",
+     "file": "enemies-act1-attack-impact-02.webp",
      "opaque_px": 50855
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-attack-impact-03.png",
+     "file": "enemies-act1-attack-impact-03.webp",
      "opaque_px": 45220
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-attack-impact-04.png",
+     "file": "enemies-act1-attack-impact-04.webp",
      "opaque_px": 30435
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-attack-impact-05.png",
+     "file": "enemies-act1-attack-impact-05.webp",
      "opaque_px": 34014
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-attack-impact-06.png",
+     "file": "enemies-act1-attack-impact-06.webp",
      "opaque_px": 33398
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-attack-impact-07.png",
+     "file": "enemies-act1-attack-impact-07.webp",
      "opaque_px": 39705
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-attack-impact-08.png",
+     "file": "enemies-act1-attack-impact-08.webp",
      "opaque_px": 58979
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-attack-impact-09.png",
+     "file": "enemies-act1-attack-impact-09.webp",
      "opaque_px": 47444
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-attack-impact-10.png",
+     "file": "enemies-act1-attack-impact-10.webp",
      "opaque_px": 53167
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-attack-impact-11.png",
+     "file": "enemies-act1-attack-impact-11.webp",
      "opaque_px": 58044
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-attack-impact-12.png",
+     "file": "enemies-act1-attack-impact-12.webp",
      "opaque_px": 39712
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-attack-impact-13.png",
+     "file": "enemies-act1-attack-impact-13.webp",
      "opaque_px": 63094
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-attack-impact-14.png",
+     "file": "enemies-act1-attack-impact-14.webp",
      "opaque_px": 58900
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-attack-impact-15.png",
+     "file": "enemies-act1-attack-impact-15.webp",
      "opaque_px": 44874
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-attack-impact-16.png",
+     "file": "enemies-act1-attack-impact-16.webp",
      "opaque_px": 44446
     }
    ],
@@ -2723,112 +2723,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-attack-windup-01.png",
+     "file": "enemies-act1-attack-windup-01.webp",
      "opaque_px": 60735
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-attack-windup-02.png",
+     "file": "enemies-act1-attack-windup-02.webp",
      "opaque_px": 58351
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-attack-windup-03.png",
+     "file": "enemies-act1-attack-windup-03.webp",
      "opaque_px": 38326
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-attack-windup-04.png",
+     "file": "enemies-act1-attack-windup-04.webp",
      "opaque_px": 28240
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-attack-windup-05.png",
+     "file": "enemies-act1-attack-windup-05.webp",
      "opaque_px": 36870
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-attack-windup-06.png",
+     "file": "enemies-act1-attack-windup-06.webp",
      "opaque_px": 31586
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-attack-windup-07.png",
+     "file": "enemies-act1-attack-windup-07.webp",
      "opaque_px": 48910
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-attack-windup-08.png",
+     "file": "enemies-act1-attack-windup-08.webp",
      "opaque_px": 83943
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-attack-windup-09.png",
+     "file": "enemies-act1-attack-windup-09.webp",
      "opaque_px": 54744
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-attack-windup-10.png",
+     "file": "enemies-act1-attack-windup-10.webp",
      "opaque_px": 53676
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-attack-windup-11.png",
+     "file": "enemies-act1-attack-windup-11.webp",
      "opaque_px": 59877
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-attack-windup-12.png",
+     "file": "enemies-act1-attack-windup-12.webp",
      "opaque_px": 63505
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-attack-windup-13.png",
+     "file": "enemies-act1-attack-windup-13.webp",
      "opaque_px": 78005
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-attack-windup-14.png",
+     "file": "enemies-act1-attack-windup-14.webp",
      "opaque_px": 44753
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-attack-windup-15.png",
+     "file": "enemies-act1-attack-windup-15.webp",
      "opaque_px": 43224
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-attack-windup-16.png",
+     "file": "enemies-act1-attack-windup-16.webp",
      "opaque_px": 48795
     }
    ],
@@ -2845,112 +2845,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-death-01.png",
+     "file": "enemies-act1-death-01.webp",
      "opaque_px": 41765
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-death-02.png",
+     "file": "enemies-act1-death-02.webp",
      "opaque_px": 49737
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-death-03.png",
+     "file": "enemies-act1-death-03.webp",
      "opaque_px": 38285
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-death-04.png",
+     "file": "enemies-act1-death-04.webp",
      "opaque_px": 24919
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-death-05.png",
+     "file": "enemies-act1-death-05.webp",
      "opaque_px": 27565
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-death-06.png",
+     "file": "enemies-act1-death-06.webp",
      "opaque_px": 24644
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-death-07.png",
+     "file": "enemies-act1-death-07.webp",
      "opaque_px": 26861
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-death-08.png",
+     "file": "enemies-act1-death-08.webp",
      "opaque_px": 40971
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-death-09.png",
+     "file": "enemies-act1-death-09.webp",
      "opaque_px": 25463
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-death-10.png",
+     "file": "enemies-act1-death-10.webp",
      "opaque_px": 64800
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-death-11.png",
+     "file": "enemies-act1-death-11.webp",
      "opaque_px": 51607
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-death-12.png",
+     "file": "enemies-act1-death-12.webp",
      "opaque_px": 39371
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-death-13.png",
+     "file": "enemies-act1-death-13.webp",
      "opaque_px": 40458
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-death-14.png",
+     "file": "enemies-act1-death-14.webp",
      "opaque_px": 18989
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-death-15.png",
+     "file": "enemies-act1-death-15.webp",
      "opaque_px": 11763
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-death-16.png",
+     "file": "enemies-act1-death-16.webp",
      "opaque_px": 41538
     }
    ],
@@ -2967,112 +2967,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-hit-01.png",
+     "file": "enemies-act1-hit-01.webp",
      "opaque_px": 45755
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-hit-02.png",
+     "file": "enemies-act1-hit-02.webp",
      "opaque_px": 47219
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-hit-03.png",
+     "file": "enemies-act1-hit-03.webp",
      "opaque_px": 45176
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-hit-04.png",
+     "file": "enemies-act1-hit-04.webp",
      "opaque_px": 42981
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-hit-05.png",
+     "file": "enemies-act1-hit-05.webp",
      "opaque_px": 29576
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-hit-06.png",
+     "file": "enemies-act1-hit-06.webp",
      "opaque_px": 29319
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-hit-07.png",
+     "file": "enemies-act1-hit-07.webp",
      "opaque_px": 37346
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-hit-08.png",
+     "file": "enemies-act1-hit-08.webp",
      "opaque_px": 56861
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-hit-09.png",
+     "file": "enemies-act1-hit-09.webp",
      "opaque_px": 54331
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-hit-10.png",
+     "file": "enemies-act1-hit-10.webp",
      "opaque_px": 54672
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-hit-11.png",
+     "file": "enemies-act1-hit-11.webp",
      "opaque_px": 60464
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-hit-12.png",
+     "file": "enemies-act1-hit-12.webp",
      "opaque_px": 60365
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-hit-13.png",
+     "file": "enemies-act1-hit-13.webp",
      "opaque_px": 53764
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-hit-14.png",
+     "file": "enemies-act1-hit-14.webp",
      "opaque_px": 47486
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-hit-15.png",
+     "file": "enemies-act1-hit-15.webp",
      "opaque_px": 46611
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-hit-16.png",
+     "file": "enemies-act1-hit-16.webp",
      "opaque_px": 60203
     }
    ],
@@ -3211,112 +3211,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-special-cast-01.png",
+     "file": "enemies-act1-special-cast-01.webp",
      "opaque_px": 50932
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-special-cast-02.png",
+     "file": "enemies-act1-special-cast-02.webp",
      "opaque_px": 48953
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-special-cast-03.png",
+     "file": "enemies-act1-special-cast-03.webp",
      "opaque_px": 42212
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-special-cast-04.png",
+     "file": "enemies-act1-special-cast-04.webp",
      "opaque_px": 27369
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-special-cast-05.png",
+     "file": "enemies-act1-special-cast-05.webp",
      "opaque_px": 39326
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-special-cast-06.png",
+     "file": "enemies-act1-special-cast-06.webp",
      "opaque_px": 27069
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-special-cast-07.png",
+     "file": "enemies-act1-special-cast-07.webp",
      "opaque_px": 41714
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-special-cast-08.png",
+     "file": "enemies-act1-special-cast-08.webp",
      "opaque_px": 67495
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-special-cast-09.png",
+     "file": "enemies-act1-special-cast-09.webp",
      "opaque_px": 54601
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-special-cast-10.png",
+     "file": "enemies-act1-special-cast-10.webp",
      "opaque_px": 42690
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-special-cast-11.png",
+     "file": "enemies-act1-special-cast-11.webp",
      "opaque_px": 57311
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-special-cast-12.png",
+     "file": "enemies-act1-special-cast-12.webp",
      "opaque_px": 36903
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-special-cast-13.png",
+     "file": "enemies-act1-special-cast-13.webp",
      "opaque_px": 49962
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-special-cast-14.png",
+     "file": "enemies-act1-special-cast-14.webp",
      "opaque_px": 42188
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-special-cast-15.png",
+     "file": "enemies-act1-special-cast-15.webp",
      "opaque_px": 48813
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-special-cast-16.png",
+     "file": "enemies-act1-special-cast-16.webp",
      "opaque_px": 43095
     }
    ],
@@ -3333,112 +3333,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-walk-frame1-01.png",
+     "file": "enemies-act1-walk-frame1-01.webp",
      "opaque_px": 38499
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-walk-frame1-02.png",
+     "file": "enemies-act1-walk-frame1-02.webp",
      "opaque_px": 58749
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-walk-frame1-03.png",
+     "file": "enemies-act1-walk-frame1-03.webp",
      "opaque_px": 43303
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-walk-frame1-04.png",
+     "file": "enemies-act1-walk-frame1-04.webp",
      "opaque_px": 25524
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-walk-frame1-05.png",
+     "file": "enemies-act1-walk-frame1-05.webp",
      "opaque_px": 28323
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-walk-frame1-06.png",
+     "file": "enemies-act1-walk-frame1-06.webp",
      "opaque_px": 33368
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-walk-frame1-07.png",
+     "file": "enemies-act1-walk-frame1-07.webp",
      "opaque_px": 24580
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-walk-frame1-08.png",
+     "file": "enemies-act1-walk-frame1-08.webp",
      "opaque_px": 62830
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-walk-frame1-09.png",
+     "file": "enemies-act1-walk-frame1-09.webp",
      "opaque_px": 39016
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-walk-frame1-10.png",
+     "file": "enemies-act1-walk-frame1-10.webp",
      "opaque_px": 53753
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-walk-frame1-11.png",
+     "file": "enemies-act1-walk-frame1-11.webp",
      "opaque_px": 66737
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-walk-frame1-12.png",
+     "file": "enemies-act1-walk-frame1-12.webp",
      "opaque_px": 56151
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-walk-frame1-13.png",
+     "file": "enemies-act1-walk-frame1-13.webp",
      "opaque_px": 50864
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-walk-frame1-14.png",
+     "file": "enemies-act1-walk-frame1-14.webp",
      "opaque_px": 35516
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-walk-frame1-15.png",
+     "file": "enemies-act1-walk-frame1-15.webp",
      "opaque_px": 31856
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-walk-frame1-16.png",
+     "file": "enemies-act1-walk-frame1-16.webp",
      "opaque_px": 63469
     }
    ],
@@ -3455,112 +3455,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-walk-frame2-01.png",
+     "file": "enemies-act1-walk-frame2-01.webp",
      "opaque_px": 37937
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-walk-frame2-02.png",
+     "file": "enemies-act1-walk-frame2-02.webp",
      "opaque_px": 54735
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-walk-frame2-03.png",
+     "file": "enemies-act1-walk-frame2-03.webp",
      "opaque_px": 43049
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-walk-frame2-04.png",
+     "file": "enemies-act1-walk-frame2-04.webp",
      "opaque_px": 22644
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-walk-frame2-05.png",
+     "file": "enemies-act1-walk-frame2-05.webp",
      "opaque_px": 29577
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-walk-frame2-06.png",
+     "file": "enemies-act1-walk-frame2-06.webp",
      "opaque_px": 29873
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-walk-frame2-07.png",
+     "file": "enemies-act1-walk-frame2-07.webp",
      "opaque_px": 25125
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-walk-frame2-08.png",
+     "file": "enemies-act1-walk-frame2-08.webp",
      "opaque_px": 62721
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-walk-frame2-09.png",
+     "file": "enemies-act1-walk-frame2-09.webp",
      "opaque_px": 39041
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-walk-frame2-10.png",
+     "file": "enemies-act1-walk-frame2-10.webp",
      "opaque_px": 53447
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-walk-frame2-11.png",
+     "file": "enemies-act1-walk-frame2-11.webp",
      "opaque_px": 66469
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-walk-frame2-12.png",
+     "file": "enemies-act1-walk-frame2-12.webp",
      "opaque_px": 55881
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-walk-frame2-13.png",
+     "file": "enemies-act1-walk-frame2-13.webp",
      "opaque_px": 50918
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-walk-frame2-14.png",
+     "file": "enemies-act1-walk-frame2-14.webp",
      "opaque_px": 35630
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-walk-frame2-15.png",
+     "file": "enemies-act1-walk-frame2-15.webp",
      "opaque_px": 31564
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-walk-frame2-16.png",
+     "file": "enemies-act1-walk-frame2-16.webp",
      "opaque_px": 63609
     }
    ],
@@ -3577,112 +3577,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-walk-frame3-01.png",
+     "file": "enemies-act1-walk-frame3-01.webp",
      "opaque_px": 38798
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-walk-frame3-02.png",
+     "file": "enemies-act1-walk-frame3-02.webp",
      "opaque_px": 59010
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-walk-frame3-03.png",
+     "file": "enemies-act1-walk-frame3-03.webp",
      "opaque_px": 45849
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-walk-frame3-04.png",
+     "file": "enemies-act1-walk-frame3-04.webp",
      "opaque_px": 24874
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-walk-frame3-05.png",
+     "file": "enemies-act1-walk-frame3-05.webp",
      "opaque_px": 28727
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-walk-frame3-06.png",
+     "file": "enemies-act1-walk-frame3-06.webp",
      "opaque_px": 34336
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-walk-frame3-07.png",
+     "file": "enemies-act1-walk-frame3-07.webp",
      "opaque_px": 30098
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-walk-frame3-08.png",
+     "file": "enemies-act1-walk-frame3-08.webp",
      "opaque_px": 63702
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-walk-frame3-09.png",
+     "file": "enemies-act1-walk-frame3-09.webp",
      "opaque_px": 41588
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-walk-frame3-10.png",
+     "file": "enemies-act1-walk-frame3-10.webp",
      "opaque_px": 53571
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-walk-frame3-11.png",
+     "file": "enemies-act1-walk-frame3-11.webp",
      "opaque_px": 66762
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-walk-frame3-12.png",
+     "file": "enemies-act1-walk-frame3-12.webp",
      "opaque_px": 56655
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-walk-frame3-13.png",
+     "file": "enemies-act1-walk-frame3-13.webp",
      "opaque_px": 53842
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-walk-frame3-14.png",
+     "file": "enemies-act1-walk-frame3-14.webp",
      "opaque_px": 32514
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-walk-frame3-15.png",
+     "file": "enemies-act1-walk-frame3-15.webp",
      "opaque_px": 33266
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-walk-frame3-16.png",
+     "file": "enemies-act1-walk-frame3-16.webp",
      "opaque_px": 64712
     }
    ],
@@ -3699,112 +3699,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act1-walk-frame4-01.png",
+     "file": "enemies-act1-walk-frame4-01.webp",
      "opaque_px": 37861
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act1-walk-frame4-02.png",
+     "file": "enemies-act1-walk-frame4-02.webp",
      "opaque_px": 55239
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act1-walk-frame4-03.png",
+     "file": "enemies-act1-walk-frame4-03.webp",
      "opaque_px": 43296
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act1-walk-frame4-04.png",
+     "file": "enemies-act1-walk-frame4-04.webp",
      "opaque_px": 20840
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act1-walk-frame4-05.png",
+     "file": "enemies-act1-walk-frame4-05.webp",
      "opaque_px": 27973
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act1-walk-frame4-06.png",
+     "file": "enemies-act1-walk-frame4-06.webp",
      "opaque_px": 31487
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act1-walk-frame4-07.png",
+     "file": "enemies-act1-walk-frame4-07.webp",
      "opaque_px": 25219
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act1-walk-frame4-08.png",
+     "file": "enemies-act1-walk-frame4-08.webp",
      "opaque_px": 60470
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act1-walk-frame4-09.png",
+     "file": "enemies-act1-walk-frame4-09.webp",
      "opaque_px": 41648
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act1-walk-frame4-10.png",
+     "file": "enemies-act1-walk-frame4-10.webp",
      "opaque_px": 51375
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act1-walk-frame4-11.png",
+     "file": "enemies-act1-walk-frame4-11.webp",
      "opaque_px": 65893
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act1-walk-frame4-12.png",
+     "file": "enemies-act1-walk-frame4-12.webp",
      "opaque_px": 54147
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act1-walk-frame4-13.png",
+     "file": "enemies-act1-walk-frame4-13.webp",
      "opaque_px": 50824
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act1-walk-frame4-14.png",
+     "file": "enemies-act1-walk-frame4-14.webp",
      "opaque_px": 38151
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act1-walk-frame4-15.png",
+     "file": "enemies-act1-walk-frame4-15.webp",
      "opaque_px": 30499
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act1-walk-frame4-16.png",
+     "file": "enemies-act1-walk-frame4-16.webp",
      "opaque_px": 63533
     }
    ],
@@ -3821,112 +3821,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-attack-impact-01.png",
+     "file": "enemies-act2-attack-impact-01.webp",
      "opaque_px": 40213
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-attack-impact-02.png",
+     "file": "enemies-act2-attack-impact-02.webp",
      "opaque_px": 47924
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-attack-impact-03.png",
+     "file": "enemies-act2-attack-impact-03.webp",
      "opaque_px": 38629
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-attack-impact-04.png",
+     "file": "enemies-act2-attack-impact-04.webp",
      "opaque_px": 50495
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-attack-impact-05.png",
+     "file": "enemies-act2-attack-impact-05.webp",
      "opaque_px": 63872
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-attack-impact-06.png",
+     "file": "enemies-act2-attack-impact-06.webp",
      "opaque_px": 84131
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-attack-impact-07.png",
+     "file": "enemies-act2-attack-impact-07.webp",
      "opaque_px": 67553
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-attack-impact-08.png",
+     "file": "enemies-act2-attack-impact-08.webp",
      "opaque_px": 56283
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-attack-impact-09.png",
+     "file": "enemies-act2-attack-impact-09.webp",
      "opaque_px": 77808
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-attack-impact-10.png",
+     "file": "enemies-act2-attack-impact-10.webp",
      "opaque_px": 31915
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-attack-impact-11.png",
+     "file": "enemies-act2-attack-impact-11.webp",
      "opaque_px": 72092
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-attack-impact-12.png",
+     "file": "enemies-act2-attack-impact-12.webp",
      "opaque_px": 81775
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-attack-impact-13.png",
+     "file": "enemies-act2-attack-impact-13.webp",
      "opaque_px": 49743
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-attack-impact-14.png",
+     "file": "enemies-act2-attack-impact-14.webp",
      "opaque_px": 54962
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-attack-impact-15.png",
+     "file": "enemies-act2-attack-impact-15.webp",
      "opaque_px": 57106
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-attack-impact-16.png",
+     "file": "enemies-act2-attack-impact-16.webp",
      "opaque_px": 77867
     }
    ],
@@ -3943,112 +3943,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-attack-windup-01.png",
+     "file": "enemies-act2-attack-windup-01.webp",
      "opaque_px": 37585
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-attack-windup-02.png",
+     "file": "enemies-act2-attack-windup-02.webp",
      "opaque_px": 41873
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-attack-windup-03.png",
+     "file": "enemies-act2-attack-windup-03.webp",
      "opaque_px": 41278
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-attack-windup-04.png",
+     "file": "enemies-act2-attack-windup-04.webp",
      "opaque_px": 51050
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-attack-windup-05.png",
+     "file": "enemies-act2-attack-windup-05.webp",
      "opaque_px": 69752
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-attack-windup-06.png",
+     "file": "enemies-act2-attack-windup-06.webp",
      "opaque_px": 72720
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-attack-windup-07.png",
+     "file": "enemies-act2-attack-windup-07.webp",
      "opaque_px": 66892
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-attack-windup-08.png",
+     "file": "enemies-act2-attack-windup-08.webp",
      "opaque_px": 53818
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-attack-windup-09.png",
+     "file": "enemies-act2-attack-windup-09.webp",
      "opaque_px": 68147
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-attack-windup-10.png",
+     "file": "enemies-act2-attack-windup-10.webp",
      "opaque_px": 25725
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-attack-windup-11.png",
+     "file": "enemies-act2-attack-windup-11.webp",
      "opaque_px": 62949
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-attack-windup-12.png",
+     "file": "enemies-act2-attack-windup-12.webp",
      "opaque_px": 80655
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-attack-windup-13.png",
+     "file": "enemies-act2-attack-windup-13.webp",
      "opaque_px": 51011
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-attack-windup-14.png",
+     "file": "enemies-act2-attack-windup-14.webp",
      "opaque_px": 54764
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-attack-windup-15.png",
+     "file": "enemies-act2-attack-windup-15.webp",
      "opaque_px": 49964
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-attack-windup-16.png",
+     "file": "enemies-act2-attack-windup-16.webp",
      "opaque_px": 85735
     }
    ],
@@ -4065,112 +4065,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-death-01.png",
+     "file": "enemies-act2-death-01.webp",
      "opaque_px": 29333
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-death-02.png",
+     "file": "enemies-act2-death-02.webp",
      "opaque_px": 36045
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-death-03.png",
+     "file": "enemies-act2-death-03.webp",
      "opaque_px": 36454
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-death-04.png",
+     "file": "enemies-act2-death-04.webp",
      "opaque_px": 20574
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-death-05.png",
+     "file": "enemies-act2-death-05.webp",
      "opaque_px": 50049
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-death-06.png",
+     "file": "enemies-act2-death-06.webp",
      "opaque_px": 20677
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-death-07.png",
+     "file": "enemies-act2-death-07.webp",
      "opaque_px": 66175
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-death-08.png",
+     "file": "enemies-act2-death-08.webp",
      "opaque_px": 38034
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-death-09.png",
+     "file": "enemies-act2-death-09.webp",
      "opaque_px": 60012
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-death-10.png",
+     "file": "enemies-act2-death-10.webp",
      "opaque_px": 33756
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-death-11.png",
+     "file": "enemies-act2-death-11.webp",
      "opaque_px": 50832
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-death-12.png",
+     "file": "enemies-act2-death-12.webp",
      "opaque_px": 45119
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-death-13.png",
+     "file": "enemies-act2-death-13.webp",
      "opaque_px": 18271
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-death-14.png",
+     "file": "enemies-act2-death-14.webp",
      "opaque_px": 41146
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-death-15.png",
+     "file": "enemies-act2-death-15.webp",
      "opaque_px": 14592
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-death-16.png",
+     "file": "enemies-act2-death-16.webp",
      "opaque_px": 65342
     }
    ],
@@ -4187,112 +4187,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-hit-01.png",
+     "file": "enemies-act2-hit-01.webp",
      "opaque_px": 32334
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-hit-02.png",
+     "file": "enemies-act2-hit-02.webp",
      "opaque_px": 46499
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-hit-03.png",
+     "file": "enemies-act2-hit-03.webp",
      "opaque_px": 33543
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-hit-04.png",
+     "file": "enemies-act2-hit-04.webp",
      "opaque_px": 48007
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-hit-05.png",
+     "file": "enemies-act2-hit-05.webp",
      "opaque_px": 54749
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-hit-06.png",
+     "file": "enemies-act2-hit-06.webp",
      "opaque_px": 36808
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-hit-07.png",
+     "file": "enemies-act2-hit-07.webp",
      "opaque_px": 68615
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-hit-08.png",
+     "file": "enemies-act2-hit-08.webp",
      "opaque_px": 40004
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-hit-09.png",
+     "file": "enemies-act2-hit-09.webp",
      "opaque_px": 56398
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-hit-10.png",
+     "file": "enemies-act2-hit-10.webp",
      "opaque_px": 24427
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-hit-11.png",
+     "file": "enemies-act2-hit-11.webp",
      "opaque_px": 57295
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-hit-12.png",
+     "file": "enemies-act2-hit-12.webp",
      "opaque_px": 67075
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-hit-13.png",
+     "file": "enemies-act2-hit-13.webp",
      "opaque_px": 36208
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-hit-14.png",
+     "file": "enemies-act2-hit-14.webp",
      "opaque_px": 47324
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-hit-15.png",
+     "file": "enemies-act2-hit-15.webp",
      "opaque_px": 43393
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-hit-16.png",
+     "file": "enemies-act2-hit-16.webp",
      "opaque_px": 77250
     }
    ],
@@ -4439,112 +4439,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-special-cast-01.png",
+     "file": "enemies-act2-special-cast-01.webp",
      "opaque_px": 84113
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-special-cast-02.png",
+     "file": "enemies-act2-special-cast-02.webp",
      "opaque_px": 64839
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-special-cast-03.png",
+     "file": "enemies-act2-special-cast-03.webp",
      "opaque_px": 62930
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-special-cast-04.png",
+     "file": "enemies-act2-special-cast-04.webp",
      "opaque_px": 50744
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-special-cast-05.png",
+     "file": "enemies-act2-special-cast-05.webp",
      "opaque_px": 91760
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-special-cast-06.png",
+     "file": "enemies-act2-special-cast-06.webp",
      "opaque_px": 72093
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-special-cast-07.png",
+     "file": "enemies-act2-special-cast-07.webp",
      "opaque_px": 74700
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-special-cast-08.png",
+     "file": "enemies-act2-special-cast-08.webp",
      "opaque_px": 55328
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-special-cast-09.png",
+     "file": "enemies-act2-special-cast-09.webp",
      "opaque_px": 81522
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-special-cast-10.png",
+     "file": "enemies-act2-special-cast-10.webp",
      "opaque_px": 35484
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-special-cast-11.png",
+     "file": "enemies-act2-special-cast-11.webp",
      "opaque_px": 56603
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-special-cast-12.png",
+     "file": "enemies-act2-special-cast-12.webp",
      "opaque_px": 83336
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-special-cast-13.png",
+     "file": "enemies-act2-special-cast-13.webp",
      "opaque_px": 74842
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-special-cast-14.png",
+     "file": "enemies-act2-special-cast-14.webp",
      "opaque_px": 64425
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-special-cast-15.png",
+     "file": "enemies-act2-special-cast-15.webp",
      "opaque_px": 64658
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-special-cast-16.png",
+     "file": "enemies-act2-special-cast-16.webp",
      "opaque_px": 77001
     }
    ],
@@ -4561,112 +4561,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-walk-frame1-01.png",
+     "file": "enemies-act2-walk-frame1-01.webp",
      "opaque_px": 29337
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-walk-frame1-02.png",
+     "file": "enemies-act2-walk-frame1-02.webp",
      "opaque_px": 41471
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-walk-frame1-03.png",
+     "file": "enemies-act2-walk-frame1-03.webp",
      "opaque_px": 31885
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-walk-frame1-04.png",
+     "file": "enemies-act2-walk-frame1-04.webp",
      "opaque_px": 26793
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-walk-frame1-05.png",
+     "file": "enemies-act2-walk-frame1-05.webp",
      "opaque_px": 57238
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-walk-frame1-06.png",
+     "file": "enemies-act2-walk-frame1-06.webp",
      "opaque_px": 38978
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-walk-frame1-07.png",
+     "file": "enemies-act2-walk-frame1-07.webp",
      "opaque_px": 69401
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-walk-frame1-08.png",
+     "file": "enemies-act2-walk-frame1-08.webp",
      "opaque_px": 40076
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-walk-frame1-09.png",
+     "file": "enemies-act2-walk-frame1-09.webp",
      "opaque_px": 47446
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-walk-frame1-10.png",
+     "file": "enemies-act2-walk-frame1-10.webp",
      "opaque_px": 30181
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-walk-frame1-11.png",
+     "file": "enemies-act2-walk-frame1-11.webp",
      "opaque_px": 61043
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-walk-frame1-12.png",
+     "file": "enemies-act2-walk-frame1-12.webp",
      "opaque_px": 71334
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-walk-frame1-13.png",
+     "file": "enemies-act2-walk-frame1-13.webp",
      "opaque_px": 45601
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-walk-frame1-14.png",
+     "file": "enemies-act2-walk-frame1-14.webp",
      "opaque_px": 51611
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-walk-frame1-15.png",
+     "file": "enemies-act2-walk-frame1-15.webp",
      "opaque_px": 29678
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-walk-frame1-16.png",
+     "file": "enemies-act2-walk-frame1-16.webp",
      "opaque_px": 68495
     }
    ],
@@ -4683,112 +4683,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-walk-frame2-01.png",
+     "file": "enemies-act2-walk-frame2-01.webp",
      "opaque_px": 32592
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-walk-frame2-02.png",
+     "file": "enemies-act2-walk-frame2-02.webp",
      "opaque_px": 42422
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-walk-frame2-03.png",
+     "file": "enemies-act2-walk-frame2-03.webp",
      "opaque_px": 32000
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-walk-frame2-04.png",
+     "file": "enemies-act2-walk-frame2-04.webp",
      "opaque_px": 26238
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-walk-frame2-05.png",
+     "file": "enemies-act2-walk-frame2-05.webp",
      "opaque_px": 56060
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-walk-frame2-06.png",
+     "file": "enemies-act2-walk-frame2-06.webp",
      "opaque_px": 39005
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-walk-frame2-07.png",
+     "file": "enemies-act2-walk-frame2-07.webp",
      "opaque_px": 69386
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-walk-frame2-08.png",
+     "file": "enemies-act2-walk-frame2-08.webp",
      "opaque_px": 41479
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-walk-frame2-09.png",
+     "file": "enemies-act2-walk-frame2-09.webp",
      "opaque_px": 48345
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-walk-frame2-10.png",
+     "file": "enemies-act2-walk-frame2-10.webp",
      "opaque_px": 28376
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-walk-frame2-11.png",
+     "file": "enemies-act2-walk-frame2-11.webp",
      "opaque_px": 60758
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-walk-frame2-12.png",
+     "file": "enemies-act2-walk-frame2-12.webp",
      "opaque_px": 69709
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-walk-frame2-13.png",
+     "file": "enemies-act2-walk-frame2-13.webp",
      "opaque_px": 43809
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-walk-frame2-14.png",
+     "file": "enemies-act2-walk-frame2-14.webp",
      "opaque_px": 49408
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-walk-frame2-15.png",
+     "file": "enemies-act2-walk-frame2-15.webp",
      "opaque_px": 29834
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-walk-frame2-16.png",
+     "file": "enemies-act2-walk-frame2-16.webp",
      "opaque_px": 60777
     }
    ],
@@ -4805,112 +4805,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-walk-frame3-01.png",
+     "file": "enemies-act2-walk-frame3-01.webp",
      "opaque_px": 30778
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-walk-frame3-02.png",
+     "file": "enemies-act2-walk-frame3-02.webp",
      "opaque_px": 42412
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-walk-frame3-03.png",
+     "file": "enemies-act2-walk-frame3-03.webp",
      "opaque_px": 32675
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-walk-frame3-04.png",
+     "file": "enemies-act2-walk-frame3-04.webp",
      "opaque_px": 28575
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-walk-frame3-05.png",
+     "file": "enemies-act2-walk-frame3-05.webp",
      "opaque_px": 55395
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-walk-frame3-06.png",
+     "file": "enemies-act2-walk-frame3-06.webp",
      "opaque_px": 39208
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-walk-frame3-07.png",
+     "file": "enemies-act2-walk-frame3-07.webp",
      "opaque_px": 76095
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-walk-frame3-08.png",
+     "file": "enemies-act2-walk-frame3-08.webp",
      "opaque_px": 39261
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-walk-frame3-09.png",
+     "file": "enemies-act2-walk-frame3-09.webp",
      "opaque_px": 48034
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-walk-frame3-10.png",
+     "file": "enemies-act2-walk-frame3-10.webp",
      "opaque_px": 30927
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-walk-frame3-11.png",
+     "file": "enemies-act2-walk-frame3-11.webp",
      "opaque_px": 62817
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-walk-frame3-12.png",
+     "file": "enemies-act2-walk-frame3-12.webp",
      "opaque_px": 69234
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-walk-frame3-13.png",
+     "file": "enemies-act2-walk-frame3-13.webp",
      "opaque_px": 43845
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-walk-frame3-14.png",
+     "file": "enemies-act2-walk-frame3-14.webp",
      "opaque_px": 50401
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-walk-frame3-15.png",
+     "file": "enemies-act2-walk-frame3-15.webp",
      "opaque_px": 29877
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-walk-frame3-16.png",
+     "file": "enemies-act2-walk-frame3-16.webp",
      "opaque_px": 64633
     }
    ],
@@ -4927,112 +4927,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act2-walk-frame4-01.png",
+     "file": "enemies-act2-walk-frame4-01.webp",
      "opaque_px": 31117
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act2-walk-frame4-02.png",
+     "file": "enemies-act2-walk-frame4-02.webp",
      "opaque_px": 42953
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act2-walk-frame4-03.png",
+     "file": "enemies-act2-walk-frame4-03.webp",
      "opaque_px": 32584
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act2-walk-frame4-04.png",
+     "file": "enemies-act2-walk-frame4-04.webp",
      "opaque_px": 28123
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act2-walk-frame4-05.png",
+     "file": "enemies-act2-walk-frame4-05.webp",
      "opaque_px": 54746
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act2-walk-frame4-06.png",
+     "file": "enemies-act2-walk-frame4-06.webp",
      "opaque_px": 39053
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act2-walk-frame4-07.png",
+     "file": "enemies-act2-walk-frame4-07.webp",
      "opaque_px": 73068
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act2-walk-frame4-08.png",
+     "file": "enemies-act2-walk-frame4-08.webp",
      "opaque_px": 41345
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act2-walk-frame4-09.png",
+     "file": "enemies-act2-walk-frame4-09.webp",
      "opaque_px": 47232
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act2-walk-frame4-10.png",
+     "file": "enemies-act2-walk-frame4-10.webp",
      "opaque_px": 30636
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act2-walk-frame4-11.png",
+     "file": "enemies-act2-walk-frame4-11.webp",
      "opaque_px": 63868
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act2-walk-frame4-12.png",
+     "file": "enemies-act2-walk-frame4-12.webp",
      "opaque_px": 72472
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act2-walk-frame4-13.png",
+     "file": "enemies-act2-walk-frame4-13.webp",
      "opaque_px": 44865
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act2-walk-frame4-14.png",
+     "file": "enemies-act2-walk-frame4-14.webp",
      "opaque_px": 47949
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act2-walk-frame4-15.png",
+     "file": "enemies-act2-walk-frame4-15.webp",
      "opaque_px": 29818
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act2-walk-frame4-16.png",
+     "file": "enemies-act2-walk-frame4-16.webp",
      "opaque_px": 68796
     }
    ],
@@ -5049,112 +5049,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-attack-impact-01.png",
+     "file": "enemies-act3-attack-impact-01.webp",
      "opaque_px": 26915
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-attack-impact-02.png",
+     "file": "enemies-act3-attack-impact-02.webp",
      "opaque_px": 61560
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-attack-impact-03.png",
+     "file": "enemies-act3-attack-impact-03.webp",
      "opaque_px": 41139
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-attack-impact-04.png",
+     "file": "enemies-act3-attack-impact-04.webp",
      "opaque_px": 42182
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-attack-impact-05.png",
+     "file": "enemies-act3-attack-impact-05.webp",
      "opaque_px": 60052
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-attack-impact-06.png",
+     "file": "enemies-act3-attack-impact-06.webp",
      "opaque_px": 53981
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-attack-impact-07.png",
+     "file": "enemies-act3-attack-impact-07.webp",
      "opaque_px": 45010
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-attack-impact-08.png",
+     "file": "enemies-act3-attack-impact-08.webp",
      "opaque_px": 45390
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-attack-impact-09.png",
+     "file": "enemies-act3-attack-impact-09.webp",
      "opaque_px": 61055
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-attack-impact-10.png",
+     "file": "enemies-act3-attack-impact-10.webp",
      "opaque_px": 37970
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-attack-impact-11.png",
+     "file": "enemies-act3-attack-impact-11.webp",
      "opaque_px": 63355
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-attack-impact-12.png",
+     "file": "enemies-act3-attack-impact-12.webp",
      "opaque_px": 47368
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-attack-impact-13.png",
+     "file": "enemies-act3-attack-impact-13.webp",
      "opaque_px": 42380
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-attack-impact-14.png",
+     "file": "enemies-act3-attack-impact-14.webp",
      "opaque_px": 66092
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-attack-impact-15.png",
+     "file": "enemies-act3-attack-impact-15.webp",
      "opaque_px": 47376
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-attack-impact-16.png",
+     "file": "enemies-act3-attack-impact-16.webp",
      "opaque_px": 57516
     }
    ],
@@ -5171,112 +5171,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-attack-windup-01.png",
+     "file": "enemies-act3-attack-windup-01.webp",
      "opaque_px": 38587
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-attack-windup-02.png",
+     "file": "enemies-act3-attack-windup-02.webp",
      "opaque_px": 72048
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-attack-windup-03.png",
+     "file": "enemies-act3-attack-windup-03.webp",
      "opaque_px": 35525
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-attack-windup-04.png",
+     "file": "enemies-act3-attack-windup-04.webp",
      "opaque_px": 31621
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-attack-windup-05.png",
+     "file": "enemies-act3-attack-windup-05.webp",
      "opaque_px": 54359
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-attack-windup-06.png",
+     "file": "enemies-act3-attack-windup-06.webp",
      "opaque_px": 47889
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-attack-windup-07.png",
+     "file": "enemies-act3-attack-windup-07.webp",
      "opaque_px": 66388
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-attack-windup-08.png",
+     "file": "enemies-act3-attack-windup-08.webp",
      "opaque_px": 57280
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-attack-windup-09.png",
+     "file": "enemies-act3-attack-windup-09.webp",
      "opaque_px": 64363
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-attack-windup-10.png",
+     "file": "enemies-act3-attack-windup-10.webp",
      "opaque_px": 39026
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-attack-windup-11.png",
+     "file": "enemies-act3-attack-windup-11.webp",
      "opaque_px": 58942
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-attack-windup-12.png",
+     "file": "enemies-act3-attack-windup-12.webp",
      "opaque_px": 62561
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-attack-windup-13.png",
+     "file": "enemies-act3-attack-windup-13.webp",
      "opaque_px": 47894
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-attack-windup-14.png",
+     "file": "enemies-act3-attack-windup-14.webp",
      "opaque_px": 69000
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-attack-windup-15.png",
+     "file": "enemies-act3-attack-windup-15.webp",
      "opaque_px": 61992
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-attack-windup-16.png",
+     "file": "enemies-act3-attack-windup-16.webp",
      "opaque_px": 67222
     }
    ],
@@ -5293,112 +5293,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-death-01.png",
+     "file": "enemies-act3-death-01.webp",
      "opaque_px": 38305
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-death-02.png",
+     "file": "enemies-act3-death-02.webp",
      "opaque_px": 44170
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-death-03.png",
+     "file": "enemies-act3-death-03.webp",
      "opaque_px": 37803
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-death-04.png",
+     "file": "enemies-act3-death-04.webp",
      "opaque_px": 48028
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-death-05.png",
+     "file": "enemies-act3-death-05.webp",
      "opaque_px": 34594
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-death-06.png",
+     "file": "enemies-act3-death-06.webp",
      "opaque_px": 38761
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-death-07.png",
+     "file": "enemies-act3-death-07.webp",
      "opaque_px": 45594
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-death-08.png",
+     "file": "enemies-act3-death-08.webp",
      "opaque_px": 41683
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-death-09.png",
+     "file": "enemies-act3-death-09.webp",
      "opaque_px": 40838
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-death-10.png",
+     "file": "enemies-act3-death-10.webp",
      "opaque_px": 38520
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-death-11.png",
+     "file": "enemies-act3-death-11.webp",
      "opaque_px": 65108
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-death-12.png",
+     "file": "enemies-act3-death-12.webp",
      "opaque_px": 53439
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-death-13.png",
+     "file": "enemies-act3-death-13.webp",
      "opaque_px": 37060
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-death-14.png",
+     "file": "enemies-act3-death-14.webp",
      "opaque_px": 44191
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-death-15.png",
+     "file": "enemies-act3-death-15.webp",
      "opaque_px": 33727
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-death-16.png",
+     "file": "enemies-act3-death-16.webp",
      "opaque_px": 49400
     }
    ],
@@ -5415,112 +5415,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-hit-01.png",
+     "file": "enemies-act3-hit-01.webp",
      "opaque_px": 41567
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-hit-02.png",
+     "file": "enemies-act3-hit-02.webp",
      "opaque_px": 61204
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-hit-03.png",
+     "file": "enemies-act3-hit-03.webp",
      "opaque_px": 43101
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-hit-04.png",
+     "file": "enemies-act3-hit-04.webp",
      "opaque_px": 46759
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-hit-05.png",
+     "file": "enemies-act3-hit-05.webp",
      "opaque_px": 53980
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-hit-06.png",
+     "file": "enemies-act3-hit-06.webp",
      "opaque_px": 59818
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-hit-07.png",
+     "file": "enemies-act3-hit-07.webp",
      "opaque_px": 59236
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-hit-08.png",
+     "file": "enemies-act3-hit-08.webp",
      "opaque_px": 47360
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-hit-09.png",
+     "file": "enemies-act3-hit-09.webp",
      "opaque_px": 63645
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-hit-10.png",
+     "file": "enemies-act3-hit-10.webp",
      "opaque_px": 47199
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-hit-11.png",
+     "file": "enemies-act3-hit-11.webp",
      "opaque_px": 73541
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-hit-12.png",
+     "file": "enemies-act3-hit-12.webp",
      "opaque_px": 60006
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-hit-13.png",
+     "file": "enemies-act3-hit-13.webp",
      "opaque_px": 55932
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-hit-14.png",
+     "file": "enemies-act3-hit-14.webp",
      "opaque_px": 68537
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-hit-15.png",
+     "file": "enemies-act3-hit-15.webp",
      "opaque_px": 56846
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-hit-16.png",
+     "file": "enemies-act3-hit-16.webp",
      "opaque_px": 60982
     }
    ],
@@ -5537,7 +5537,7 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-special-cast-01.png",
+     "file": "enemies-act3-special-cast-01.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -5545,21 +5545,21 @@
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-special-cast-02.png",
+     "file": "enemies-act3-special-cast-02.webp",
      "opaque_px": 83453
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-special-cast-03.png",
+     "file": "enemies-act3-special-cast-03.webp",
      "opaque_px": 75657
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-special-cast-04.png",
+     "file": "enemies-act3-special-cast-04.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -5567,21 +5567,21 @@
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-special-cast-05.png",
+     "file": "enemies-act3-special-cast-05.webp",
      "opaque_px": 81889
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-special-cast-06.png",
+     "file": "enemies-act3-special-cast-06.webp",
      "opaque_px": 88745
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-special-cast-07.png",
+     "file": "enemies-act3-special-cast-07.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -5589,21 +5589,21 @@
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-special-cast-08.png",
+     "file": "enemies-act3-special-cast-08.webp",
      "opaque_px": 74869
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-special-cast-09.png",
+     "file": "enemies-act3-special-cast-09.webp",
      "opaque_px": 88854
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-special-cast-10.png",
+     "file": "enemies-act3-special-cast-10.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -5611,7 +5611,7 @@
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-special-cast-11.png",
+     "file": "enemies-act3-special-cast-11.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -5619,35 +5619,35 @@
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-special-cast-12.png",
+     "file": "enemies-act3-special-cast-12.webp",
      "opaque_px": 79685
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-special-cast-13.png",
+     "file": "enemies-act3-special-cast-13.webp",
      "opaque_px": 74397
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-special-cast-14.png",
+     "file": "enemies-act3-special-cast-14.webp",
      "opaque_px": 86800
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-special-cast-15.png",
+     "file": "enemies-act3-special-cast-15.webp",
      "opaque_px": 81919
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-special-cast-16.png",
+     "file": "enemies-act3-special-cast-16.webp",
      "opaque_px": 0,
      "missing": true
     }
@@ -5793,112 +5793,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-walk-frame1-01.png",
+     "file": "enemies-act3-walk-frame1-01.webp",
      "opaque_px": 42497
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-walk-frame1-02.png",
+     "file": "enemies-act3-walk-frame1-02.webp",
      "opaque_px": 60204
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-walk-frame1-03.png",
+     "file": "enemies-act3-walk-frame1-03.webp",
      "opaque_px": 44939
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-walk-frame1-04.png",
+     "file": "enemies-act3-walk-frame1-04.webp",
      "opaque_px": 44032
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-walk-frame1-05.png",
+     "file": "enemies-act3-walk-frame1-05.webp",
      "opaque_px": 56237
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-walk-frame1-06.png",
+     "file": "enemies-act3-walk-frame1-06.webp",
      "opaque_px": 51334
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-walk-frame1-07.png",
+     "file": "enemies-act3-walk-frame1-07.webp",
      "opaque_px": 66141
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-walk-frame1-08.png",
+     "file": "enemies-act3-walk-frame1-08.webp",
      "opaque_px": 57424
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-walk-frame1-09.png",
+     "file": "enemies-act3-walk-frame1-09.webp",
      "opaque_px": 70396
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-walk-frame1-10.png",
+     "file": "enemies-act3-walk-frame1-10.webp",
      "opaque_px": 54917
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-walk-frame1-11.png",
+     "file": "enemies-act3-walk-frame1-11.webp",
      "opaque_px": 72693
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-walk-frame1-12.png",
+     "file": "enemies-act3-walk-frame1-12.webp",
      "opaque_px": 61316
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-walk-frame1-13.png",
+     "file": "enemies-act3-walk-frame1-13.webp",
      "opaque_px": 57739
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-walk-frame1-14.png",
+     "file": "enemies-act3-walk-frame1-14.webp",
      "opaque_px": 54193
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-walk-frame1-15.png",
+     "file": "enemies-act3-walk-frame1-15.webp",
      "opaque_px": 75653
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-walk-frame1-16.png",
+     "file": "enemies-act3-walk-frame1-16.webp",
      "opaque_px": 75636
     }
    ],
@@ -5915,112 +5915,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-walk-frame2-01.png",
+     "file": "enemies-act3-walk-frame2-01.webp",
      "opaque_px": 39292
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-walk-frame2-02.png",
+     "file": "enemies-act3-walk-frame2-02.webp",
      "opaque_px": 50822
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-walk-frame2-03.png",
+     "file": "enemies-act3-walk-frame2-03.webp",
      "opaque_px": 40182
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-walk-frame2-04.png",
+     "file": "enemies-act3-walk-frame2-04.webp",
      "opaque_px": 43323
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-walk-frame2-05.png",
+     "file": "enemies-act3-walk-frame2-05.webp",
      "opaque_px": 50913
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-walk-frame2-06.png",
+     "file": "enemies-act3-walk-frame2-06.webp",
      "opaque_px": 33314
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-walk-frame2-07.png",
+     "file": "enemies-act3-walk-frame2-07.webp",
      "opaque_px": 63461
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-walk-frame2-08.png",
+     "file": "enemies-act3-walk-frame2-08.webp",
      "opaque_px": 54277
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-walk-frame2-09.png",
+     "file": "enemies-act3-walk-frame2-09.webp",
      "opaque_px": 69567
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-walk-frame2-10.png",
+     "file": "enemies-act3-walk-frame2-10.webp",
      "opaque_px": 53904
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-walk-frame2-11.png",
+     "file": "enemies-act3-walk-frame2-11.webp",
      "opaque_px": 67397
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-walk-frame2-12.png",
+     "file": "enemies-act3-walk-frame2-12.webp",
      "opaque_px": 54380
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-walk-frame2-13.png",
+     "file": "enemies-act3-walk-frame2-13.webp",
      "opaque_px": 54818
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-walk-frame2-14.png",
+     "file": "enemies-act3-walk-frame2-14.webp",
      "opaque_px": 51251
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-walk-frame2-15.png",
+     "file": "enemies-act3-walk-frame2-15.webp",
      "opaque_px": 72629
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-walk-frame2-16.png",
+     "file": "enemies-act3-walk-frame2-16.webp",
      "opaque_px": 75308
     }
    ],
@@ -6037,112 +6037,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-walk-frame3-01.png",
+     "file": "enemies-act3-walk-frame3-01.webp",
      "opaque_px": 43130
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-walk-frame3-02.png",
+     "file": "enemies-act3-walk-frame3-02.webp",
      "opaque_px": 62039
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-walk-frame3-03.png",
+     "file": "enemies-act3-walk-frame3-03.webp",
      "opaque_px": 42451
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-walk-frame3-04.png",
+     "file": "enemies-act3-walk-frame3-04.webp",
      "opaque_px": 44204
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-walk-frame3-05.png",
+     "file": "enemies-act3-walk-frame3-05.webp",
      "opaque_px": 55928
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-walk-frame3-06.png",
+     "file": "enemies-act3-walk-frame3-06.webp",
      "opaque_px": 50298
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-walk-frame3-07.png",
+     "file": "enemies-act3-walk-frame3-07.webp",
      "opaque_px": 66328
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-walk-frame3-08.png",
+     "file": "enemies-act3-walk-frame3-08.webp",
      "opaque_px": 57925
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-walk-frame3-09.png",
+     "file": "enemies-act3-walk-frame3-09.webp",
      "opaque_px": 70841
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-walk-frame3-10.png",
+     "file": "enemies-act3-walk-frame3-10.webp",
      "opaque_px": 53580
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-walk-frame3-11.png",
+     "file": "enemies-act3-walk-frame3-11.webp",
      "opaque_px": 72193
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-walk-frame3-12.png",
+     "file": "enemies-act3-walk-frame3-12.webp",
      "opaque_px": 61206
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-walk-frame3-13.png",
+     "file": "enemies-act3-walk-frame3-13.webp",
      "opaque_px": 57334
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-walk-frame3-14.png",
+     "file": "enemies-act3-walk-frame3-14.webp",
      "opaque_px": 55135
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-walk-frame3-15.png",
+     "file": "enemies-act3-walk-frame3-15.webp",
      "opaque_px": 74030
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-walk-frame3-16.png",
+     "file": "enemies-act3-walk-frame3-16.webp",
      "opaque_px": 76249
     }
    ],
@@ -6159,112 +6159,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act3-walk-frame4-01.png",
+     "file": "enemies-act3-walk-frame4-01.webp",
      "opaque_px": 39845
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act3-walk-frame4-02.png",
+     "file": "enemies-act3-walk-frame4-02.webp",
      "opaque_px": 54948
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act3-walk-frame4-03.png",
+     "file": "enemies-act3-walk-frame4-03.webp",
      "opaque_px": 39700
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act3-walk-frame4-04.png",
+     "file": "enemies-act3-walk-frame4-04.webp",
      "opaque_px": 44535
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act3-walk-frame4-05.png",
+     "file": "enemies-act3-walk-frame4-05.webp",
      "opaque_px": 50686
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act3-walk-frame4-06.png",
+     "file": "enemies-act3-walk-frame4-06.webp",
      "opaque_px": 54931
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act3-walk-frame4-07.png",
+     "file": "enemies-act3-walk-frame4-07.webp",
      "opaque_px": 64924
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act3-walk-frame4-08.png",
+     "file": "enemies-act3-walk-frame4-08.webp",
      "opaque_px": 53140
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act3-walk-frame4-09.png",
+     "file": "enemies-act3-walk-frame4-09.webp",
      "opaque_px": 70357
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act3-walk-frame4-10.png",
+     "file": "enemies-act3-walk-frame4-10.webp",
      "opaque_px": 54208
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act3-walk-frame4-11.png",
+     "file": "enemies-act3-walk-frame4-11.webp",
      "opaque_px": 68165
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act3-walk-frame4-12.png",
+     "file": "enemies-act3-walk-frame4-12.webp",
      "opaque_px": 59486
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act3-walk-frame4-13.png",
+     "file": "enemies-act3-walk-frame4-13.webp",
      "opaque_px": 55526
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act3-walk-frame4-14.png",
+     "file": "enemies-act3-walk-frame4-14.webp",
      "opaque_px": 51226
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act3-walk-frame4-15.png",
+     "file": "enemies-act3-walk-frame4-15.webp",
      "opaque_px": 73134
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act3-walk-frame4-16.png",
+     "file": "enemies-act3-walk-frame4-16.webp",
      "opaque_px": 73665
     }
    ],
@@ -6281,112 +6281,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-attack-impact-01.png",
+     "file": "enemies-act4-attack-impact-01.webp",
      "opaque_px": 62130
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-attack-impact-02.png",
+     "file": "enemies-act4-attack-impact-02.webp",
      "opaque_px": 66810
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-attack-impact-03.png",
+     "file": "enemies-act4-attack-impact-03.webp",
      "opaque_px": 73622
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-attack-impact-04.png",
+     "file": "enemies-act4-attack-impact-04.webp",
      "opaque_px": 59457
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-attack-impact-05.png",
+     "file": "enemies-act4-attack-impact-05.webp",
      "opaque_px": 69629
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-attack-impact-06.png",
+     "file": "enemies-act4-attack-impact-06.webp",
      "opaque_px": 77145
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-attack-impact-07.png",
+     "file": "enemies-act4-attack-impact-07.webp",
      "opaque_px": 88813
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-attack-impact-08.png",
+     "file": "enemies-act4-attack-impact-08.webp",
      "opaque_px": 55250
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-attack-impact-09.png",
+     "file": "enemies-act4-attack-impact-09.webp",
      "opaque_px": 77370
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-attack-impact-10.png",
+     "file": "enemies-act4-attack-impact-10.webp",
      "opaque_px": 82164
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-attack-impact-11.png",
+     "file": "enemies-act4-attack-impact-11.webp",
      "opaque_px": 68125
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-attack-impact-12.png",
+     "file": "enemies-act4-attack-impact-12.webp",
      "opaque_px": 68012
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-attack-impact-13.png",
+     "file": "enemies-act4-attack-impact-13.webp",
      "opaque_px": 81257
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-attack-impact-14.png",
+     "file": "enemies-act4-attack-impact-14.webp",
      "opaque_px": 84155
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-attack-impact-15.png",
+     "file": "enemies-act4-attack-impact-15.webp",
      "opaque_px": 51553
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-attack-impact-16.png",
+     "file": "enemies-act4-attack-impact-16.webp",
      "opaque_px": 63887
     }
    ],
@@ -6403,112 +6403,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-attack-windup-01.png",
+     "file": "enemies-act4-attack-windup-01.webp",
      "opaque_px": 61918
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-attack-windup-02.png",
+     "file": "enemies-act4-attack-windup-02.webp",
      "opaque_px": 56774
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-attack-windup-03.png",
+     "file": "enemies-act4-attack-windup-03.webp",
      "opaque_px": 61707
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-attack-windup-04.png",
+     "file": "enemies-act4-attack-windup-04.webp",
      "opaque_px": 52011
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-attack-windup-05.png",
+     "file": "enemies-act4-attack-windup-05.webp",
      "opaque_px": 55592
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-attack-windup-06.png",
+     "file": "enemies-act4-attack-windup-06.webp",
      "opaque_px": 73685
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-attack-windup-07.png",
+     "file": "enemies-act4-attack-windup-07.webp",
      "opaque_px": 82831
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-attack-windup-08.png",
+     "file": "enemies-act4-attack-windup-08.webp",
      "opaque_px": 45138
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-attack-windup-09.png",
+     "file": "enemies-act4-attack-windup-09.webp",
      "opaque_px": 60575
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-attack-windup-10.png",
+     "file": "enemies-act4-attack-windup-10.webp",
      "opaque_px": 80814
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-attack-windup-11.png",
+     "file": "enemies-act4-attack-windup-11.webp",
      "opaque_px": 58194
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-attack-windup-12.png",
+     "file": "enemies-act4-attack-windup-12.webp",
      "opaque_px": 56608
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-attack-windup-13.png",
+     "file": "enemies-act4-attack-windup-13.webp",
      "opaque_px": 76365
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-attack-windup-14.png",
+     "file": "enemies-act4-attack-windup-14.webp",
      "opaque_px": 76933
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-attack-windup-15.png",
+     "file": "enemies-act4-attack-windup-15.webp",
      "opaque_px": 47339
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-attack-windup-16.png",
+     "file": "enemies-act4-attack-windup-16.webp",
      "opaque_px": 66150
     }
    ],
@@ -6525,112 +6525,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-death-01.png",
+     "file": "enemies-act4-death-01.webp",
      "opaque_px": 17812
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-death-02.png",
+     "file": "enemies-act4-death-02.webp",
      "opaque_px": 32005
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-death-03.png",
+     "file": "enemies-act4-death-03.webp",
      "opaque_px": 31950
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-death-04.png",
+     "file": "enemies-act4-death-04.webp",
      "opaque_px": 47523
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-death-05.png",
+     "file": "enemies-act4-death-05.webp",
      "opaque_px": 39029
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-death-06.png",
+     "file": "enemies-act4-death-06.webp",
      "opaque_px": 52017
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-death-07.png",
+     "file": "enemies-act4-death-07.webp",
      "opaque_px": 44408
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-death-08.png",
+     "file": "enemies-act4-death-08.webp",
      "opaque_px": 43284
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-death-09.png",
+     "file": "enemies-act4-death-09.webp",
      "opaque_px": 44335
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-death-10.png",
+     "file": "enemies-act4-death-10.webp",
      "opaque_px": 55993
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-death-11.png",
+     "file": "enemies-act4-death-11.webp",
      "opaque_px": 40219
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-death-12.png",
+     "file": "enemies-act4-death-12.webp",
      "opaque_px": 45074
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-death-13.png",
+     "file": "enemies-act4-death-13.webp",
      "opaque_px": 56248
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-death-14.png",
+     "file": "enemies-act4-death-14.webp",
      "opaque_px": 41261
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-death-15.png",
+     "file": "enemies-act4-death-15.webp",
      "opaque_px": 35718
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-death-16.png",
+     "file": "enemies-act4-death-16.webp",
      "opaque_px": 33335
     }
    ],
@@ -6647,112 +6647,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-hit-01.png",
+     "file": "enemies-act4-hit-01.webp",
      "opaque_px": 27201
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-hit-02.png",
+     "file": "enemies-act4-hit-02.webp",
      "opaque_px": 50625
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-hit-03.png",
+     "file": "enemies-act4-hit-03.webp",
      "opaque_px": 55981
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-hit-04.png",
+     "file": "enemies-act4-hit-04.webp",
      "opaque_px": 55268
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-hit-05.png",
+     "file": "enemies-act4-hit-05.webp",
      "opaque_px": 59860
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-hit-06.png",
+     "file": "enemies-act4-hit-06.webp",
      "opaque_px": 55616
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-hit-07.png",
+     "file": "enemies-act4-hit-07.webp",
      "opaque_px": 58768
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-hit-08.png",
+     "file": "enemies-act4-hit-08.webp",
      "opaque_px": 69647
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-hit-09.png",
+     "file": "enemies-act4-hit-09.webp",
      "opaque_px": 66158
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-hit-10.png",
+     "file": "enemies-act4-hit-10.webp",
      "opaque_px": 73014
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-hit-11.png",
+     "file": "enemies-act4-hit-11.webp",
      "opaque_px": 61396
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-hit-12.png",
+     "file": "enemies-act4-hit-12.webp",
      "opaque_px": 56080
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-hit-13.png",
+     "file": "enemies-act4-hit-13.webp",
      "opaque_px": 67255
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-hit-14.png",
+     "file": "enemies-act4-hit-14.webp",
      "opaque_px": 67669
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-hit-15.png",
+     "file": "enemies-act4-hit-15.webp",
      "opaque_px": 43285
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-hit-16.png",
+     "file": "enemies-act4-hit-16.webp",
      "opaque_px": 63738
     }
    ],
@@ -6769,7 +6769,7 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-special-cast-01.png",
+     "file": "enemies-act4-special-cast-01.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6777,28 +6777,28 @@
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-special-cast-02.png",
+     "file": "enemies-act4-special-cast-02.webp",
      "opaque_px": 73173
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-special-cast-03.png",
+     "file": "enemies-act4-special-cast-03.webp",
      "opaque_px": 78631
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-special-cast-04.png",
+     "file": "enemies-act4-special-cast-04.webp",
      "opaque_px": 53899
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-special-cast-05.png",
+     "file": "enemies-act4-special-cast-05.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6806,7 +6806,7 @@
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-special-cast-06.png",
+     "file": "enemies-act4-special-cast-06.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6814,7 +6814,7 @@
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-special-cast-07.png",
+     "file": "enemies-act4-special-cast-07.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6822,21 +6822,21 @@
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-special-cast-08.png",
+     "file": "enemies-act4-special-cast-08.webp",
      "opaque_px": 55983
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-special-cast-09.png",
+     "file": "enemies-act4-special-cast-09.webp",
      "opaque_px": 97698
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-special-cast-10.png",
+     "file": "enemies-act4-special-cast-10.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6844,7 +6844,7 @@
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-special-cast-11.png",
+     "file": "enemies-act4-special-cast-11.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6852,14 +6852,14 @@
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-special-cast-12.png",
+     "file": "enemies-act4-special-cast-12.webp",
      "opaque_px": 73958
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-special-cast-13.png",
+     "file": "enemies-act4-special-cast-13.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6867,14 +6867,14 @@
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-special-cast-14.png",
+     "file": "enemies-act4-special-cast-14.webp",
      "opaque_px": 72078
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-special-cast-15.png",
+     "file": "enemies-act4-special-cast-15.webp",
      "opaque_px": 0,
      "missing": true
     },
@@ -6882,7 +6882,7 @@
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-special-cast-16.png",
+     "file": "enemies-act4-special-cast-16.webp",
      "opaque_px": 87825
     }
    ],
@@ -7029,112 +7029,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-walk-frame1-01.png",
+     "file": "enemies-act4-walk-frame1-01.webp",
      "opaque_px": 56585
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-walk-frame1-02.png",
+     "file": "enemies-act4-walk-frame1-02.webp",
      "opaque_px": 56464
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-walk-frame1-03.png",
+     "file": "enemies-act4-walk-frame1-03.webp",
      "opaque_px": 64113
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-walk-frame1-04.png",
+     "file": "enemies-act4-walk-frame1-04.webp",
      "opaque_px": 52658
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-walk-frame1-05.png",
+     "file": "enemies-act4-walk-frame1-05.webp",
      "opaque_px": 65971
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-walk-frame1-06.png",
+     "file": "enemies-act4-walk-frame1-06.webp",
      "opaque_px": 82527
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-walk-frame1-07.png",
+     "file": "enemies-act4-walk-frame1-07.webp",
      "opaque_px": 90464
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-walk-frame1-08.png",
+     "file": "enemies-act4-walk-frame1-08.webp",
      "opaque_px": 49281
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-walk-frame1-09.png",
+     "file": "enemies-act4-walk-frame1-09.webp",
      "opaque_px": 70254
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-walk-frame1-10.png",
+     "file": "enemies-act4-walk-frame1-10.webp",
      "opaque_px": 83092
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-walk-frame1-11.png",
+     "file": "enemies-act4-walk-frame1-11.webp",
      "opaque_px": 64623
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-walk-frame1-12.png",
+     "file": "enemies-act4-walk-frame1-12.webp",
      "opaque_px": 53212
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-walk-frame1-13.png",
+     "file": "enemies-act4-walk-frame1-13.webp",
      "opaque_px": 85379
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-walk-frame1-14.png",
+     "file": "enemies-act4-walk-frame1-14.webp",
      "opaque_px": 61754
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-walk-frame1-15.png",
+     "file": "enemies-act4-walk-frame1-15.webp",
      "opaque_px": 54832
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-walk-frame1-16.png",
+     "file": "enemies-act4-walk-frame1-16.webp",
      "opaque_px": 65633
     }
    ],
@@ -7151,112 +7151,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-walk-frame2-01.png",
+     "file": "enemies-act4-walk-frame2-01.webp",
      "opaque_px": 45652
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-walk-frame2-02.png",
+     "file": "enemies-act4-walk-frame2-02.webp",
      "opaque_px": 52781
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-walk-frame2-03.png",
+     "file": "enemies-act4-walk-frame2-03.webp",
      "opaque_px": 56192
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-walk-frame2-04.png",
+     "file": "enemies-act4-walk-frame2-04.webp",
      "opaque_px": 45917
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-walk-frame2-05.png",
+     "file": "enemies-act4-walk-frame2-05.webp",
      "opaque_px": 64754
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-walk-frame2-06.png",
+     "file": "enemies-act4-walk-frame2-06.webp",
      "opaque_px": 84151
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-walk-frame2-07.png",
+     "file": "enemies-act4-walk-frame2-07.webp",
      "opaque_px": 84475
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-walk-frame2-08.png",
+     "file": "enemies-act4-walk-frame2-08.webp",
      "opaque_px": 43473
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-walk-frame2-09.png",
+     "file": "enemies-act4-walk-frame2-09.webp",
      "opaque_px": 72851
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-walk-frame2-10.png",
+     "file": "enemies-act4-walk-frame2-10.webp",
      "opaque_px": 84009
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-walk-frame2-11.png",
+     "file": "enemies-act4-walk-frame2-11.webp",
      "opaque_px": 63731
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-walk-frame2-12.png",
+     "file": "enemies-act4-walk-frame2-12.webp",
      "opaque_px": 48077
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-walk-frame2-13.png",
+     "file": "enemies-act4-walk-frame2-13.webp",
      "opaque_px": 86141
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-walk-frame2-14.png",
+     "file": "enemies-act4-walk-frame2-14.webp",
      "opaque_px": 58786
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-walk-frame2-15.png",
+     "file": "enemies-act4-walk-frame2-15.webp",
      "opaque_px": 57352
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-walk-frame2-16.png",
+     "file": "enemies-act4-walk-frame2-16.webp",
      "opaque_px": 65737
     }
    ],
@@ -7273,112 +7273,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-walk-frame3-01.png",
+     "file": "enemies-act4-walk-frame3-01.webp",
      "opaque_px": 59111
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-walk-frame3-02.png",
+     "file": "enemies-act4-walk-frame3-02.webp",
      "opaque_px": 55456
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-walk-frame3-03.png",
+     "file": "enemies-act4-walk-frame3-03.webp",
      "opaque_px": 62702
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-walk-frame3-04.png",
+     "file": "enemies-act4-walk-frame3-04.webp",
      "opaque_px": 52277
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-walk-frame3-05.png",
+     "file": "enemies-act4-walk-frame3-05.webp",
      "opaque_px": 65078
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-walk-frame3-06.png",
+     "file": "enemies-act4-walk-frame3-06.webp",
      "opaque_px": 85646
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-walk-frame3-07.png",
+     "file": "enemies-act4-walk-frame3-07.webp",
      "opaque_px": 90557
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-walk-frame3-08.png",
+     "file": "enemies-act4-walk-frame3-08.webp",
      "opaque_px": 44705
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-walk-frame3-09.png",
+     "file": "enemies-act4-walk-frame3-09.webp",
      "opaque_px": 73067
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-walk-frame3-10.png",
+     "file": "enemies-act4-walk-frame3-10.webp",
      "opaque_px": 83266
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-walk-frame3-11.png",
+     "file": "enemies-act4-walk-frame3-11.webp",
      "opaque_px": 67236
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-walk-frame3-12.png",
+     "file": "enemies-act4-walk-frame3-12.webp",
      "opaque_px": 49016
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-walk-frame3-13.png",
+     "file": "enemies-act4-walk-frame3-13.webp",
      "opaque_px": 86168
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-walk-frame3-14.png",
+     "file": "enemies-act4-walk-frame3-14.webp",
      "opaque_px": 66206
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-walk-frame3-15.png",
+     "file": "enemies-act4-walk-frame3-15.webp",
      "opaque_px": 56765
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-walk-frame3-16.png",
+     "file": "enemies-act4-walk-frame3-16.webp",
      "opaque_px": 65691
     }
    ],
@@ -7395,112 +7395,112 @@
      "index": 1,
      "row": 0,
      "col": 0,
-     "file": "enemies-act4-walk-frame4-01.png",
+     "file": "enemies-act4-walk-frame4-01.webp",
      "opaque_px": 55557
     },
     {
      "index": 2,
      "row": 0,
      "col": 1,
-     "file": "enemies-act4-walk-frame4-02.png",
+     "file": "enemies-act4-walk-frame4-02.webp",
      "opaque_px": 52664
     },
     {
      "index": 3,
      "row": 0,
      "col": 2,
-     "file": "enemies-act4-walk-frame4-03.png",
+     "file": "enemies-act4-walk-frame4-03.webp",
      "opaque_px": 66011
     },
     {
      "index": 4,
      "row": 0,
      "col": 3,
-     "file": "enemies-act4-walk-frame4-04.png",
+     "file": "enemies-act4-walk-frame4-04.webp",
      "opaque_px": 48048
     },
     {
      "index": 5,
      "row": 1,
      "col": 0,
-     "file": "enemies-act4-walk-frame4-05.png",
+     "file": "enemies-act4-walk-frame4-05.webp",
      "opaque_px": 62363
     },
     {
      "index": 6,
      "row": 1,
      "col": 1,
-     "file": "enemies-act4-walk-frame4-06.png",
+     "file": "enemies-act4-walk-frame4-06.webp",
      "opaque_px": 82105
     },
     {
      "index": 7,
      "row": 1,
      "col": 2,
-     "file": "enemies-act4-walk-frame4-07.png",
+     "file": "enemies-act4-walk-frame4-07.webp",
      "opaque_px": 86896
     },
     {
      "index": 8,
      "row": 1,
      "col": 3,
-     "file": "enemies-act4-walk-frame4-08.png",
+     "file": "enemies-act4-walk-frame4-08.webp",
      "opaque_px": 44695
     },
     {
      "index": 9,
      "row": 2,
      "col": 0,
-     "file": "enemies-act4-walk-frame4-09.png",
+     "file": "enemies-act4-walk-frame4-09.webp",
      "opaque_px": 70108
     },
     {
      "index": 10,
      "row": 2,
      "col": 1,
-     "file": "enemies-act4-walk-frame4-10.png",
+     "file": "enemies-act4-walk-frame4-10.webp",
      "opaque_px": 76596
     },
     {
      "index": 11,
      "row": 2,
      "col": 2,
-     "file": "enemies-act4-walk-frame4-11.png",
+     "file": "enemies-act4-walk-frame4-11.webp",
      "opaque_px": 65344
     },
     {
      "index": 12,
      "row": 2,
      "col": 3,
-     "file": "enemies-act4-walk-frame4-12.png",
+     "file": "enemies-act4-walk-frame4-12.webp",
      "opaque_px": 46260
     },
     {
      "index": 13,
      "row": 3,
      "col": 0,
-     "file": "enemies-act4-walk-frame4-13.png",
+     "file": "enemies-act4-walk-frame4-13.webp",
      "opaque_px": 85181
     },
     {
      "index": 14,
      "row": 3,
      "col": 1,
-     "file": "enemies-act4-walk-frame4-14.png",
+     "file": "enemies-act4-walk-frame4-14.webp",
      "opaque_px": 58911
     },
     {
      "index": 15,
      "row": 3,
      "col": 2,
-     "file": "enemies-act4-walk-frame4-15.png",
+     "file": "enemies-act4-walk-frame4-15.webp",
      "opaque_px": 54116
     },
     {
      "index": 16,
      "row": 3,
      "col": 3,
-     "file": "enemies-act4-walk-frame4-16.png",
+     "file": "enemies-act4-walk-frame4-16.webp",
      "opaque_px": 64679
     }
    ],

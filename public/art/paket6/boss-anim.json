@@ -91,15 +91,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-01.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-01.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-01.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-01.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-01.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-01.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-01.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-01.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-01.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-01.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-01.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-01.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-01.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-01.webp"
    },
    "dataIds": [
     "arch-mage-malrik",
@@ -119,15 +119,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-02.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-02.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-02.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-02.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-02.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-02.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-02.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-02.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-02.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-02.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-02.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-02.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-02.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-02.webp"
    },
    "dataIds": [
     "arch-warden-korrath",
@@ -147,15 +147,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-03.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-03.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-03.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-03.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-03.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-03.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-03.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-03.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-03.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-03.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-03.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-03.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-03.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-03.webp"
    },
    "dataIds": [
     "captain-draven"
@@ -174,15 +174,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-04.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-04.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-04.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-04.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-04.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-04.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-04.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-04.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-04.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-04.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-04.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-04.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-04.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-04.webp"
    },
    "dataIds": [
     "elder-juggernaut"
@@ -201,15 +201,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-05.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-05.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-05.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-05.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-05.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-05.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-05.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-05.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-05.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-05.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-05.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-05.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-05.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-05.webp"
    },
    "dataIds": [
     "ember-overlord-vorak",
@@ -229,15 +229,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-06.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-06.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-06.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-06.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-06.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-06.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-06.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-06.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-06.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-06.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-06.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-06.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-06.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-06.webp"
    },
    "dataIds": [
     "high-tide-oracle"
@@ -256,15 +256,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-07.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-07.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-07.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-07.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-07.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-07.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-07.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-07.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-07.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-07.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-07.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-07.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-07.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-07.webp"
    },
    "dataIds": [
     "inquisitor-varro",
@@ -284,15 +284,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-08.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-08.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-08.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-08.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-08.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-08.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-08.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-08.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-08.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-08.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-08.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-08.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-08.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-08.webp"
    },
    "dataIds": [
     "ironclad-leviathan"
@@ -311,15 +311,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-09.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-09.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-09.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-09.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-09.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-09.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-09.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-09.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-09.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-09.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-09.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-09.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-09.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-09.webp"
    },
    "dataIds": [
     "krag-ironhide"
@@ -338,15 +338,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-10.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-10.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-10.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-10.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-10.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-10.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-10.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-10.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-10.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-10.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-10.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-10.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-10.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-10.webp"
    },
    "dataIds": [
     "lady-selene"
@@ -365,15 +365,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-11.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-11.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-11.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-11.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-11.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-11.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-11.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-11.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-11.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-11.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-11.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-11.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-11.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-11.webp"
    },
    "dataIds": [
     "dreadlord-malakor",
@@ -394,15 +394,15 @@
     400
    ],
    "frames": {
-    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-12.png",
-    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-12.png",
+    "idle": "art/paket6/sheets/bosses-idle/bosses-idle-12.webp",
+    "walk": "art/paket6/sheets/bosses-walk/bosses-walk-12.webp",
     "attack": [
-     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-12.png",
-     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-12.png"
+     "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-12.webp",
+     "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-12.webp"
     ],
-    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-12.png",
-    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-12.png",
-    "death": "art/paket6/sheets/bosses-death/bosses-death-12.png"
+    "roar": "art/paket6/sheets/bosses-roar/bosses-roar-12.webp",
+    "phase2": "art/paket6/sheets/bosses-phase2/bosses-phase2-12.webp",
+    "death": "art/paket6/sheets/bosses-death/bosses-death-12.webp"
    },
    "dataIds": [
     "matriarch-voss"
@@ -465,196 +465,196 @@
   {
    "sheet": "bosses-idle",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-idle/bosses-idle-13.png",
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-13.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-idle",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-idle/bosses-idle-14.png",
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-14.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-idle",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-idle/bosses-idle-15.png",
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-15.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-idle",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-idle/bosses-idle-16.png",
+   "file": "art/paket6/sheets/bosses-idle/bosses-idle-16.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-walk",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-walk/bosses-walk-13.png",
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-13.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-walk",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-walk/bosses-walk-14.png",
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-14.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-walk",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-walk/bosses-walk-15.png",
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-15.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-walk",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-walk/bosses-walk-16.png",
+   "file": "art/paket6/sheets/bosses-walk/bosses-walk-16.webp",
    "opaque_px": 6,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-attack-windup",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-13.png",
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-13.webp",
    "opaque_px": 37642,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-attack-windup",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-14.png",
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-14.webp",
    "opaque_px": 45875,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-attack-windup",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-15.png",
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-15.webp",
    "opaque_px": 48331,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-attack-windup",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-16.png",
+   "file": "art/paket6/sheets/bosses-attack-windup/bosses-attack-windup-16.webp",
    "opaque_px": 37553,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-attack-impact",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-13.png",
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-13.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-attack-impact",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-14.png",
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-14.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-attack-impact",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-15.png",
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-15.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-attack-impact",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-16.png",
+   "file": "art/paket6/sheets/bosses-attack-impact/bosses-attack-impact-16.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-roar",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-roar/bosses-roar-13.png",
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-13.webp",
    "opaque_px": 5774,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-roar",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-roar/bosses-roar-14.png",
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-14.webp",
    "opaque_px": 11582,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-roar",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-roar/bosses-roar-15.png",
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-15.webp",
    "opaque_px": 10874,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-roar",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-roar/bosses-roar-16.png",
+   "file": "art/paket6/sheets/bosses-roar/bosses-roar-16.webp",
    "opaque_px": 583,
    "reason": "unused boss cell beyond the 12 authored bosses (not wired)"
   },
   {
    "sheet": "bosses-phase2",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-13.png",
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-13.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-phase2",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-14.png",
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-14.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-phase2",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-15.png",
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-15.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-phase2",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-16.png",
+   "file": "art/paket6/sheets/bosses-phase2/bosses-phase2-16.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-death",
    "cell": 13,
-   "file": "art/paket6/sheets/bosses-death/bosses-death-13.png",
+   "file": "art/paket6/sheets/bosses-death/bosses-death-13.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-death",
    "cell": 14,
-   "file": "art/paket6/sheets/bosses-death/bosses-death-14.png",
+   "file": "art/paket6/sheets/bosses-death/bosses-death-14.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-death",
    "cell": 15,
-   "file": "art/paket6/sheets/bosses-death/bosses-death-15.png",
+   "file": "art/paket6/sheets/bosses-death/bosses-death-15.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   },
   {
    "sheet": "bosses-death",
    "cell": 16,
-   "file": "art/paket6/sheets/bosses-death/bosses-death-16.png",
+   "file": "art/paket6/sheets/bosses-death/bosses-death-16.webp",
    "opaque_px": 0,
    "reason": "empty boss cell (opaque_px < 500) - not wired as an invisible sprite"
   }
