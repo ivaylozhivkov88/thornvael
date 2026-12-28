@@ -24,8 +24,13 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 | `public/art/paket21` | 21 (21/0) | 6.87 MiB | 4.82 MiB | **2.05 MiB (29.8%)** | `q=82, alpha=100`, `maxPink=0.122`, `0` alphaMismatch | DONE (`cdf32e46`) |
 | `public/art/paket22` | 26 (26/0) | 5.64 MiB | 4.23 MiB | **1.42 MiB (25.1%)** | `q=82, alpha=100`, `maxPink=0.071`, `0` alphaMismatch | DONE (`cdf32e46`) |
 | `public/art/paket23` | 13 (13/0) | 0.25 MiB | 0.16 MiB | **0.09 MiB (37.2%)** | `q=82, alpha=100`, `maxPink=0.075`, `0` alphaMismatch | DONE (`cdf32e46`) |
+| `public/art/paket19` | 4 (3/1) | 8.33 MiB | 7.05 MiB | **1.28 MiB (15.4%)** | `q=82, alpha=100`, `maxPink=0.165`, `0` alphaMismatch | DONE (this commit) |
+| `public/art/paket17` | 8 (7/1) | 6.04 MiB | 2.76 MiB | **3.28 MiB (54.3%)** | `6` pre-keyed, `1` `key-skip`, `0` alphaMismatch | DONE (this commit) |
+| `public/art/banners` | 4 (4/0) | 3.02 MiB | 1.22 MiB | **1.80 MiB (59.5%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
+| `public/art/loading-screens` | 5 (5/0) | 2.95 MiB | 1.02 MiB | **1.93 MiB (65.3%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
+| `public/art/logo` | 4 (4/0) | 1.17 MiB | 0.34 MiB | **0.84 MiB (71.4%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
 
-**Cumulative WebP saved so far:** **366.22 MiB** (live batch check PASS: `docs/screenshots/webp-full-2026-12-28/webp-full-town.png`, `webp-full-outskirts.png`). Next: `paket19`, `paket17`, `banners`, `loading-screens`, `logo`, then non-paperdoll PNG→WebP assessment.
+**Cumulative WebP saved so far:** **375.35 MiB** (ALL major `.webp` folders done!). Next: assess non-paperdoll `.png → .webp` conversions (~125 MiB needed to reach ~500 MB) before image-gen quota resets ~`01:47 Sofia`.
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
