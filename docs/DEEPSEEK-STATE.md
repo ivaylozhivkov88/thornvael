@@ -1,0 +1,12 @@
+# DEEPSEEK-STATE
+
+## 2026-12-28 20:55 Sofia — Q8 блокери: първа минимална поправка (суров road event slug), Q вече е бил фиксиран в 8be10250
+
+- **Свършено днес:**
+  - Реално възпроизвеждане в Chrome (production preview :5341): New Game → Mage/Female/Hard → Skip на Act I intro → Warden Hale диалог (2 бележки + Field Decision) → герой в Thornwick Outskirts.
+  - Проверени на `8be10250`: `Q` отваря `#quest-journal` (8be10250); „Rank up · 1 pt“ на Yew Tension харчи SP 1→0 и вдига rank 1; Lv2/Gold 300 идват от `purse` 300 + `enter-m01-outskirts` +80 XP (дизайн, `tests/act1-economy.test.ts`).
+  - **Поправено (този commit):** суровият slug в заглавието на road event — `src/zone-events.ts` нов `zoneEventTitle(eventId, zoneName)`, `src/main.ts` `showZoneEvent` подава името на зоната от картата; живият скрийншот `docs/screenshots/q8-road-event-title.png` показва „A Moment on the Road: Thornwick Outskirts“; тест `tests/q8-zone-event-title.test.ts` 3/3.
+  - 16px празна рамка без HUD при Skip не се възпроизведе на `8be10250` (3 опита) — записано в дневника като отворено.
+- **Къде спрях:** чакам зелен CI+Deploy чифт на този commit; след това продължавам с Q8 реалния playtest на main 1–11 (следващият quest: Thornwick Outskirts — Briar Matron + Ford Ledger) и Q13 малките проблеми (Autosave failed toast след fast-travel, временно блокиране на движението на изток след убийство на вълк).
+- **Следваща стъпка:** реален браузър playtest Акт 1 quest по quest (main 1–11, най-малка трудност, скрийншот на всеки етап, всеки проблем в дневника и веднага поправен); после Q9–Q15, Q18–Q24, Q25–Q32.
+- **Ограничения:** пик 03:00–06:00 и 08:00–12:00 Sofia — без тежка работа; бюджет днес ~0.1% при лимит ~1.4%/ден; остават ~7 дни до reset 04.01.2027.

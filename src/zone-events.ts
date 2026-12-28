@@ -12,6 +12,13 @@ export interface ZoneEventEffect {
 export const zoneEventFlag = (eventId: string, kind: ZoneEventFlagKind = 'claimed'): string =>
   `zone-event-${kind}:${eventId}`;
 
+/** Reader-facing popup heading; never leaks the raw event slug (e.g. "outskirts-kiln-row"). */
+export function zoneEventTitle(eventId: string, zoneName?: string | null): string {
+  const slug = eventId.replace(/^evt-/, '');
+  const name = zoneName?.trim() || slug.replace(/[-_]+/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase());
+  return `A Moment on the Road: ${name}`;
+}
+
 /** True when the event has already been recorded with this flag kind in campaign progress flags. */
 export function isZoneEventShown(flags: ZoneEventFlags | undefined, eventId: string, kind: ZoneEventFlagKind = 'shown'): boolean {
   return Boolean(flags?.[zoneEventFlag(eventId, kind)]);

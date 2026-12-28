@@ -106,7 +106,7 @@ import { keybindManager } from "./keybinds";
 import { resumeSave, type SaveFile, type SaveState } from "./save";
 import { autoSlotFor, getSave, isAutoSlot, restoreSaveCampaign } from "./savedb";
 import { SaveUi, simulationPaused } from "./saveui";
-import { applyZoneEventChoiceOnce, isZoneEventShown, zoneEventFlag } from "./zone-events";
+import { applyZoneEventChoiceOnce, isZoneEventShown, zoneEventFlag, zoneEventTitle } from "./zone-events";
 import { TownUi, type ShopTrade } from "./townui";
 import {
   Role,
@@ -6597,7 +6597,8 @@ function showZoneEvent(zoneId: string): void {
     crec.progress = setFlag(crec.progress, zoneEventFlag(event.id, "shown"), true);
     void saveRecord();
   }
-  const title = event.id.replace(/^evt-/, "A Moment on the Road: ");
+  const zoneName = loadedMission?.doc.zones?.find((z) => z.id === event.zone)?.name ?? null;
+  const title = zoneEventTitle(event.id, zoneName);
   openPanel(title, event.text, false, zoneId);
   for (const choice of event.choices ?? []) {
     const btn = document.createElement("button");
