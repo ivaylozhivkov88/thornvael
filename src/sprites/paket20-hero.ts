@@ -31,6 +31,8 @@ export interface Paket20HeroClipManifest {
   nativeBaseline: number;
   /** 306 - nativeBaseline: shift in source px that puts the clip on the shared ground line. */
   baselineShiftY: number;
+  /** Optional static frame index to hold instead of cycling a looping clip. */
+  holdFrame?: number;
 }
 
 export interface Paket20HeroActorManifest {
@@ -114,6 +116,9 @@ export function paket20FrameIndex(
   poseClip?: string,
 ): number {
   if (clip.loop) {
+    if (typeof clip.holdFrame === 'number') {
+      return Math.max(0, Math.min(clip.frames - 1, Math.floor(clip.holdFrame)));
+    }
     if (clipName === 'walk' || clipName === 'run') {
       if (!moving) return 0;
       const f = Math.floor(Math.max(0, clock) / clip.ticksPerFrame);

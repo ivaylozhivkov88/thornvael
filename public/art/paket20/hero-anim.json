@@ -103,6 +103,7 @@
           "frames": 4,
           "ticksPerFrame": 12,
           "loop": true,
+          "holdFrame": 0,
           "nativeBaseline": 306,
           "baselineShiftY": 0
         },

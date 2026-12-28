@@ -1217,8 +1217,8 @@ export class UnitSprite extends Container {
       this.baseScaleY = this.scale.y;
     }
     if (this.baseScaleX > 0) {
-      const hasPaintedIdle = this.paket20Active && this.paket20Clip === 'idle' && !moving;
-      if (stone || this.reducedMotion || hasPaintedIdle) {
+      const disableProceduralMotion = this.paket20Active || this.hero16Active;
+      if (stone || this.reducedMotion || disableProceduralMotion) {
         this.scale.set(this.baseScaleX, this.baseScaleY);
       } else {
         const motion = secondaryMotion(pose, tick, moving, this.motionPhase);
