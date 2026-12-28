@@ -188,7 +188,7 @@ export interface Dir16SetDef {
   /** Folder under public/art/sprites/ (or under public/ for derived body weapon pieces). */
   folder: string;
   manifest: string;
-  /** File stem: `<sex>-<prefix>-<sector>-trimmed.png`. */
+  /** File stem: `<sex>-<prefix>-<sector>-trimmed.webp`. */
   prefix: string;
   /** True when tools/make-hero16-pieces.mjs also ships a derived overlay piece for this slot. */
   piece?: boolean;
@@ -605,7 +605,7 @@ export function normalizeDir4AttackManifest(raw: unknown, sex: Dir16Sex): Dir4At
 }
 
 export function dir4TrimmedFile(setDef: Dir16SetDef, sex: Dir16Sex, direction: Dir4Sector, frame: Dir4Frame): string {
-  return `${sex}-${setDef.prefix}-${direction}-${frame}-trimmed.png`;
+  return `${sex}-${setDef.prefix}-${direction}-${frame}-trimmed.webp`;
 }
 
 /** Normalise `public/sprites/hero16/pieces.json` for one slot key ("armor", "helmet", ...) and sex. */
@@ -627,7 +627,7 @@ export function normalizeDir16PiecesManifest(raw: unknown, pieceKey: string, sex
 }
 
 export function dir16TrimmedFile(setDef: Dir16SetDef, sex: Dir16Sex, sector: Dir16Sector): string {
-  return `${sex}-${setDef.prefix}-${sector}-trimmed.png`;
+  return `${sex}-${setDef.prefix}-${sector}-trimmed.webp`;
 }
 
 export function dir16PieceFile(sex: Dir16Sex, slot: Hero16Slot, sector: Dir16Sector): string {
@@ -733,10 +733,10 @@ export function normalizeDir4BodyManifest(raw: unknown): Dir4AttackManifest {
   return { sex: 'male', frames };
 }
 
-/** Trimmed PNG file of a 4-direction body animation frame: `<sex>-<prefix>-<south|east|north|west>-0N-trimmed.png`. */
+/** Trimmed WebP file of a 4-direction body animation frame: `<sex>-<prefix>-<south|east|north|west>-0N-trimmed.webp`. */
 export function dir4BodyTrimmedFile(setDef: Dir16SetDef, sex: Dir16Sex, direction: Dir4Sector, frame: Dir4Frame): string {
   const long = BODY_DIR_LONG[direction];
-  return `${sex}-${setDef.prefix}-${long}-0${frame}-trimmed.png`;
+  return `${sex}-${setDef.prefix}-${long}-0${frame}-trimmed.webp`;
 }
 
 /**

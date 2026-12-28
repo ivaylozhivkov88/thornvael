@@ -57,7 +57,7 @@ function readBboxes(setId, sex) {
 
 async function loadCell(setId, sex, sector, bbox) {
   const prefix = setId.replace(/-16$/, '');
-  const file = join(ART, setId, `${sex}-${prefix}-${sector}-trimmed.png`);
+  const file = join(ART, setId, `${sex}-${prefix}-${sector}-trimmed.webp`);
   const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   if (info.channels !== 4) fail(`${file}: expected RGBA`);
   const [x0, y0, x1, y1] = bbox;

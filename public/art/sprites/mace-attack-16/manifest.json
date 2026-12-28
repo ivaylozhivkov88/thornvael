@@ -3,7 +3,7 @@
     {
       "direction": "south",
       "short": "s",
-      "file": "male-mace-attack-s.png",
+      "file": "male-mace-attack-s.webp",
       "bbox_in_cell": [
         100,
         62,
@@ -18,7 +18,7 @@
     {
       "direction": "south-southeast",
       "short": "sse",
-      "file": "male-mace-attack-sse.png",
+      "file": "male-mace-attack-sse.webp",
       "bbox_in_cell": [
         134,
         62,
@@ -33,7 +33,7 @@
     {
       "direction": "southeast",
       "short": "se",
-      "file": "male-mace-attack-se.png",
+      "file": "male-mace-attack-se.webp",
       "bbox_in_cell": [
         112,
         63,
@@ -48,7 +48,7 @@
     {
       "direction": "east-southeast",
       "short": "ese",
-      "file": "male-mace-attack-ese.png",
+      "file": "male-mace-attack-ese.webp",
       "bbox_in_cell": [
         103,
         69,
@@ -63,7 +63,7 @@
     {
       "direction": "east",
       "short": "e",
-      "file": "male-mace-attack-e.png",
+      "file": "male-mace-attack-e.webp",
       "bbox_in_cell": [
         93,
         71,
@@ -78,7 +78,7 @@
     {
       "direction": "east-northeast",
       "short": "ene",
-      "file": "male-mace-attack-ene.png",
+      "file": "male-mace-attack-ene.webp",
       "bbox_in_cell": [
         93,
         72,
@@ -93,7 +93,7 @@
     {
       "direction": "northeast",
       "short": "ne",
-      "file": "male-mace-attack-ne.png",
+      "file": "male-mace-attack-ne.webp",
       "bbox_in_cell": [
         112,
         72,
@@ -108,7 +108,7 @@
     {
       "direction": "north-northeast",
       "short": "nne",
-      "file": "male-mace-attack-nne.png",
+      "file": "male-mace-attack-nne.webp",
       "bbox_in_cell": [
         132,
         70,
@@ -123,7 +123,7 @@
     {
       "direction": "north",
       "short": "n",
-      "file": "male-mace-attack-n.png",
+      "file": "male-mace-attack-n.webp",
       "bbox_in_cell": [
         134,
         67,
@@ -138,7 +138,7 @@
     {
       "direction": "north-northwest",
       "short": "nnw",
-      "file": "male-mace-attack-nnw.png",
+      "file": "male-mace-attack-nnw.webp",
       "bbox_in_cell": [
         127,
         69,
@@ -153,7 +153,7 @@
     {
       "direction": "northwest",
       "short": "nw",
-      "file": "male-mace-attack-nw.png",
+      "file": "male-mace-attack-nw.webp",
       "bbox_in_cell": [
         128,
         70,
@@ -168,7 +168,7 @@
     {
       "direction": "west-northwest",
       "short": "wnw",
-      "file": "male-mace-attack-wnw.png",
+      "file": "male-mace-attack-wnw.webp",
       "bbox_in_cell": [
         69,
         72,
@@ -183,7 +183,7 @@
     {
       "direction": "west",
       "short": "w",
-      "file": "male-mace-attack-w.png",
+      "file": "male-mace-attack-w.webp",
       "bbox_in_cell": [
         25,
         71,
@@ -198,7 +198,7 @@
     {
       "direction": "west-southwest",
       "short": "wsw",
-      "file": "male-mace-attack-wsw.png",
+      "file": "male-mace-attack-wsw.webp",
       "bbox_in_cell": [
         32,
         67,
@@ -213,7 +213,7 @@
     {
       "direction": "southwest",
       "short": "sw",
-      "file": "male-mace-attack-sw.png",
+      "file": "male-mace-attack-sw.webp",
       "bbox_in_cell": [
         34,
         63,
@@ -228,7 +228,7 @@
     {
       "direction": "south-southwest",
       "short": "ssw",
-      "file": "male-mace-attack-ssw.png",
+      "file": "male-mace-attack-ssw.webp",
       "bbox_in_cell": [
         68,
         60,
@@ -245,7 +245,7 @@
     {
       "direction": "south",
       "short": "s",
-      "file": "female-mace-attack-s.png",
+      "file": "female-mace-attack-s.webp",
       "bbox_in_cell": [
         100,
         63,
@@ -260,7 +260,7 @@
     {
       "direction": "south-southeast",
       "short": "sse",
-      "file": "female-mace-attack-sse.png",
+      "file": "female-mace-attack-sse.webp",
       "bbox_in_cell": [
         135,
         62,
@@ -275,7 +275,7 @@
     {
       "direction": "southeast",
       "short": "se",
-      "file": "female-mace-attack-se.png",
+      "file": "female-mace-attack-se.webp",
       "bbox_in_cell": [
         113,
         63,
@@ -290,7 +290,7 @@
     {
       "direction": "east-southeast",
       "short": "ese",
-      "file": "female-mace-attack-ese.png",
+      "file": "female-mace-attack-ese.webp",
       "bbox_in_cell": [
         104,
         70,
@@ -305,7 +305,7 @@
     {
       "direction": "east",
       "short": "e",
-      "file": "female-mace-attack-e.png",
+      "file": "female-mace-attack-e.webp",
       "bbox_in_cell": [
         93,
         73,
@@ -320,7 +320,7 @@
     {
       "direction": "east-northeast",
       "short": "ene",
-      "file": "female-mace-attack-ene.png",
+      "file": "female-mace-attack-ene.webp",
       "bbox_in_cell": [
         93,
         73,
@@ -335,7 +335,7 @@
     {
       "direction": "northeast",
       "short": "ne",
-      "file": "female-mace-attack-ne.png",
+      "file": "female-mace-attack-ne.webp",
       "bbox_in_cell": [
         112,
         72,
@@ -350,7 +350,7 @@
     {
       "direction": "north-northeast",
       "short": "nne",
-      "file": "female-mace-attack-nne.png",
+      "file": "female-mace-attack-nne.webp",
       "bbox_in_cell": [
         132,
         70,
@@ -365,7 +365,7 @@
     {
       "direction": "north",
       "short": "n",
-      "file": "female-mace-attack-n.png",
+      "file": "female-mace-attack-n.webp",
       "bbox_in_cell": [
         134,
         67,
@@ -380,7 +380,7 @@
     {
       "direction": "north-northwest",
       "short": "nnw",
-      "file": "female-mace-attack-nnw.png",
+      "file": "female-mace-attack-nnw.webp",
       "bbox_in_cell": [
         128,
         69,
@@ -395,7 +395,7 @@
     {
       "direction": "northwest",
       "short": "nw",
-      "file": "female-mace-attack-nw.png",
+      "file": "female-mace-attack-nw.webp",
       "bbox_in_cell": [
         128,
         69,
@@ -410,7 +410,7 @@
     {
       "direction": "west-northwest",
       "short": "wnw",
-      "file": "female-mace-attack-wnw.png",
+      "file": "female-mace-attack-wnw.webp",
       "bbox_in_cell": [
         69,
         72,
@@ -425,7 +425,7 @@
     {
       "direction": "west",
       "short": "w",
-      "file": "female-mace-attack-w.png",
+      "file": "female-mace-attack-w.webp",
       "bbox_in_cell": [
         25,
         72,
@@ -440,7 +440,7 @@
     {
       "direction": "west-southwest",
       "short": "wsw",
-      "file": "female-mace-attack-wsw.png",
+      "file": "female-mace-attack-wsw.webp",
       "bbox_in_cell": [
         33,
         66,
@@ -455,7 +455,7 @@
     {
       "direction": "southwest",
       "short": "sw",
-      "file": "female-mace-attack-sw.png",
+      "file": "female-mace-attack-sw.webp",
       "bbox_in_cell": [
         34,
         62,
@@ -470,7 +470,7 @@
     {
       "direction": "south-southwest",
       "short": "ssw",
-      "file": "female-mace-attack-ssw.png",
+      "file": "female-mace-attack-ssw.webp",
       "bbox_in_cell": [
         68,
         61,

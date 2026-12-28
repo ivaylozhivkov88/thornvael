@@ -109,7 +109,7 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
           expect(y1).toBeLessThanOrEqual(DIR16_CELL);
           expect(meta.trimmedSize).toEqual([x1 - x0, y1 - y0]);
           const file = dir16TrimmedFile(setDef, sex, sector);
-          expect(file).toBe(`${sex}-${setDef.prefix}-${sector}-trimmed.png`);
+          expect(file).toBe(`${sex}-${setDef.prefix}-${sector}-trimmed.webp`);
           expect(existsSync(resolve(artDir, folder, file))).toBe(true);
         }
       }

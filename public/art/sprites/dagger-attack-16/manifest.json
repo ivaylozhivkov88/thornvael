@@ -3,7 +3,7 @@
     {
       "direction": "south",
       "short": "s",
-      "file": "male-dagger-attack-s.png",
+      "file": "male-dagger-attack-s.webp",
       "bbox_in_cell": [
         174,
         69,
@@ -18,7 +18,7 @@
     {
       "direction": "south-southeast",
       "short": "sse",
-      "file": "male-dagger-attack-sse.png",
+      "file": "male-dagger-attack-sse.webp",
       "bbox_in_cell": [
         91,
         71,
@@ -33,7 +33,7 @@
     {
       "direction": "southeast",
       "short": "se",
-      "file": "male-dagger-attack-se.png",
+      "file": "male-dagger-attack-se.webp",
       "bbox_in_cell": [
         76,
         71,
@@ -48,7 +48,7 @@
     {
       "direction": "east-southeast",
       "short": "ese",
-      "file": "male-dagger-attack-ese.png",
+      "file": "male-dagger-attack-ese.webp",
       "bbox_in_cell": [
         66,
         71,
@@ -63,7 +63,7 @@
     {
       "direction": "east",
       "short": "e",
-      "file": "male-dagger-attack-e.png",
+      "file": "male-dagger-attack-e.webp",
       "bbox_in_cell": [
         66,
         73,
@@ -78,7 +78,7 @@
     {
       "direction": "east-northeast",
       "short": "ene",
-      "file": "male-dagger-attack-ene.png",
+      "file": "male-dagger-attack-ene.webp",
       "bbox_in_cell": [
         73,
         74,
@@ -93,7 +93,7 @@
     {
       "direction": "northeast",
       "short": "ne",
-      "file": "male-dagger-attack-ne.png",
+      "file": "male-dagger-attack-ne.webp",
       "bbox_in_cell": [
         80,
         74,
@@ -108,7 +108,7 @@
     {
       "direction": "north-northeast",
       "short": "nne",
-      "file": "male-dagger-attack-nne.png",
+      "file": "male-dagger-attack-nne.webp",
       "bbox_in_cell": [
         88,
         74,
@@ -123,7 +123,7 @@
     {
       "direction": "north",
       "short": "n",
-      "file": "male-dagger-attack-n.png",
+      "file": "male-dagger-attack-n.webp",
       "bbox_in_cell": [
         136,
         70,
@@ -138,7 +138,7 @@
     {
       "direction": "north-northwest",
       "short": "nnw",
-      "file": "male-dagger-attack-nnw.png",
+      "file": "male-dagger-attack-nnw.webp",
       "bbox_in_cell": [
         134,
         73,
@@ -153,7 +153,7 @@
     {
       "direction": "northwest",
       "short": "nw",
-      "file": "male-dagger-attack-nw.png",
+      "file": "male-dagger-attack-nw.webp",
       "bbox_in_cell": [
         98,
         72,
@@ -168,7 +168,7 @@
     {
       "direction": "west-northwest",
       "short": "wnw",
-      "file": "male-dagger-attack-wnw.png",
+      "file": "male-dagger-attack-wnw.webp",
       "bbox_in_cell": [
         48,
         73,
@@ -183,7 +183,7 @@
     {
       "direction": "west",
       "short": "w",
-      "file": "male-dagger-attack-w.png",
+      "file": "male-dagger-attack-w.webp",
       "bbox_in_cell": [
         22,
         72,
@@ -198,7 +198,7 @@
     {
       "direction": "west-southwest",
       "short": "wsw",
-      "file": "male-dagger-attack-wsw.png",
+      "file": "male-dagger-attack-wsw.webp",
       "bbox_in_cell": [
         23,
         72,
@@ -213,7 +213,7 @@
     {
       "direction": "southwest",
       "short": "sw",
-      "file": "male-dagger-attack-sw.png",
+      "file": "male-dagger-attack-sw.webp",
       "bbox_in_cell": [
         32,
         71,
@@ -228,7 +228,7 @@
     {
       "direction": "south-southwest",
       "short": "ssw",
-      "file": "male-dagger-attack-ssw.png",
+      "file": "male-dagger-attack-ssw.webp",
       "bbox_in_cell": [
         130,
         69,
@@ -245,7 +245,7 @@
     {
       "direction": "south",
       "short": "s",
-      "file": "female-dagger-attack-s.png",
+      "file": "female-dagger-attack-s.webp",
       "bbox_in_cell": [
         174,
         71,
@@ -260,7 +260,7 @@
     {
       "direction": "south-southeast",
       "short": "sse",
-      "file": "female-dagger-attack-sse.png",
+      "file": "female-dagger-attack-sse.webp",
       "bbox_in_cell": [
         92,
         72,
@@ -275,7 +275,7 @@
     {
       "direction": "southeast",
       "short": "se",
-      "file": "female-dagger-attack-se.png",
+      "file": "female-dagger-attack-se.webp",
       "bbox_in_cell": [
         77,
         72,
@@ -290,7 +290,7 @@
     {
       "direction": "east-southeast",
       "short": "ese",
-      "file": "female-dagger-attack-ese.png",
+      "file": "female-dagger-attack-ese.webp",
       "bbox_in_cell": [
         66,
         72,
@@ -305,7 +305,7 @@
     {
       "direction": "east",
       "short": "e",
-      "file": "female-dagger-attack-e.png",
+      "file": "female-dagger-attack-e.webp",
       "bbox_in_cell": [
         66,
         73,
@@ -320,7 +320,7 @@
     {
       "direction": "east-northeast",
       "short": "ene",
-      "file": "female-dagger-attack-ene.png",
+      "file": "female-dagger-attack-ene.webp",
       "bbox_in_cell": [
         73,
         74,
@@ -335,7 +335,7 @@
     {
       "direction": "northeast",
       "short": "ne",
-      "file": "female-dagger-attack-ne.png",
+      "file": "female-dagger-attack-ne.webp",
       "bbox_in_cell": [
         80,
         74,
@@ -350,7 +350,7 @@
     {
       "direction": "north-northeast",
       "short": "nne",
-      "file": "female-dagger-attack-nne.png",
+      "file": "female-dagger-attack-nne.webp",
       "bbox_in_cell": [
         88,
         74,
@@ -365,7 +365,7 @@
     {
       "direction": "north",
       "short": "n",
-      "file": "female-dagger-attack-n.png",
+      "file": "female-dagger-attack-n.webp",
       "bbox_in_cell": [
         136,
         71,
@@ -380,7 +380,7 @@
     {
       "direction": "north-northwest",
       "short": "nnw",
-      "file": "female-dagger-attack-nnw.png",
+      "file": "female-dagger-attack-nnw.webp",
       "bbox_in_cell": [
         135,
         73,
@@ -395,7 +395,7 @@
     {
       "direction": "northwest",
       "short": "nw",
-      "file": "female-dagger-attack-nw.png",
+      "file": "female-dagger-attack-nw.webp",
       "bbox_in_cell": [
         98,
         73,
@@ -410,7 +410,7 @@
     {
       "direction": "west-northwest",
       "short": "wnw",
-      "file": "female-dagger-attack-wnw.png",
+      "file": "female-dagger-attack-wnw.webp",
       "bbox_in_cell": [
         49,
         73,
@@ -425,7 +425,7 @@
     {
       "direction": "west",
       "short": "w",
-      "file": "female-dagger-attack-w.png",
+      "file": "female-dagger-attack-w.webp",
       "bbox_in_cell": [
         22,
         73,
@@ -440,7 +440,7 @@
     {
       "direction": "west-southwest",
       "short": "wsw",
-      "file": "female-dagger-attack-wsw.png",
+      "file": "female-dagger-attack-wsw.webp",
       "bbox_in_cell": [
         23,
         72,
@@ -455,7 +455,7 @@
     {
       "direction": "southwest",
       "short": "sw",
-      "file": "female-dagger-attack-sw.png",
+      "file": "female-dagger-attack-sw.webp",
       "bbox_in_cell": [
         32,
         72,
@@ -470,7 +470,7 @@
     {
       "direction": "south-southwest",
       "short": "ssw",
-      "file": "female-dagger-attack-ssw.png",
+      "file": "female-dagger-attack-ssw.webp",
       "bbox_in_cell": [
         129,
         70,

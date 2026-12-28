@@ -3,7 +3,7 @@
     {
       "direction": "south",
       "short": "s",
-      "file": "male-sword-attack-s.png",
+      "file": "male-sword-attack-s.webp",
       "bbox_in_cell": [
         162,
         62,
@@ -18,7 +18,7 @@
     {
       "direction": "south-southeast",
       "short": "sse",
-      "file": "male-sword-attack-sse.png",
+      "file": "male-sword-attack-sse.webp",
       "bbox_in_cell": [
         130,
         63,
@@ -33,7 +33,7 @@
     {
       "direction": "southeast",
       "short": "se",
-      "file": "male-sword-attack-se.png",
+      "file": "male-sword-attack-se.webp",
       "bbox_in_cell": [
         110,
         63,
@@ -48,7 +48,7 @@
     {
       "direction": "east-southeast",
       "short": "ese",
-      "file": "male-sword-attack-ese.png",
+      "file": "male-sword-attack-ese.webp",
       "bbox_in_cell": [
         97,
         63,
@@ -63,7 +63,7 @@
     {
       "direction": "east",
       "short": "e",
-      "file": "male-sword-attack-e.png",
+      "file": "male-sword-attack-e.webp",
       "bbox_in_cell": [
         89,
         61,
@@ -78,7 +78,7 @@
     {
       "direction": "east-northeast",
       "short": "ene",
-      "file": "male-sword-attack-ene.png",
+      "file": "male-sword-attack-ene.webp",
       "bbox_in_cell": [
         86,
         62,
@@ -93,7 +93,7 @@
     {
       "direction": "northeast",
       "short": "ne",
-      "file": "male-sword-attack-ne.png",
+      "file": "male-sword-attack-ne.webp",
       "bbox_in_cell": [
         100,
         62,
@@ -108,7 +108,7 @@
     {
       "direction": "north-northeast",
       "short": "nne",
-      "file": "male-sword-attack-nne.png",
+      "file": "male-sword-attack-nne.webp",
       "bbox_in_cell": [
         123,
         62,
@@ -123,7 +123,7 @@
     {
       "direction": "north",
       "short": "n",
-      "file": "male-sword-attack-n.png",
+      "file": "male-sword-attack-n.webp",
       "bbox_in_cell": [
         133,
         63,
@@ -138,7 +138,7 @@
     {
       "direction": "north-northwest",
       "short": "nnw",
-      "file": "male-sword-attack-nnw.png",
+      "file": "male-sword-attack-nnw.webp",
       "bbox_in_cell": [
         57,
         63,
@@ -153,7 +153,7 @@
     {
       "direction": "northwest",
       "short": "nw",
-      "file": "male-sword-attack-nw.png",
+      "file": "male-sword-attack-nw.webp",
       "bbox_in_cell": [
         37,
         63,
@@ -168,7 +168,7 @@
     {
       "direction": "west-northwest",
       "short": "wnw",
-      "file": "male-sword-attack-wnw.png",
+      "file": "male-sword-attack-wnw.webp",
       "bbox_in_cell": [
         20,
         62,
@@ -183,7 +183,7 @@
     {
       "direction": "west",
       "short": "w",
-      "file": "male-sword-attack-w.png",
+      "file": "male-sword-attack-w.webp",
       "bbox_in_cell": [
         11,
         62,
@@ -198,7 +198,7 @@
     {
       "direction": "west-southwest",
       "short": "wsw",
-      "file": "male-sword-attack-wsw.png",
+      "file": "male-sword-attack-wsw.webp",
       "bbox_in_cell": [
         16,
         61,
@@ -213,7 +213,7 @@
     {
       "direction": "southwest",
       "short": "sw",
-      "file": "male-sword-attack-sw.png",
+      "file": "male-sword-attack-sw.webp",
       "bbox_in_cell": [
         25,
         62,
@@ -228,7 +228,7 @@
     {
       "direction": "south-southwest",
       "short": "ssw",
-      "file": "male-sword-attack-ssw.png",
+      "file": "male-sword-attack-ssw.webp",
       "bbox_in_cell": [
         168,
         59,
@@ -245,7 +245,7 @@
     {
       "direction": "south",
       "short": "s",
-      "file": "female-sword-attack-s.png",
+      "file": "female-sword-attack-s.webp",
       "bbox_in_cell": [
         162,
         62,
@@ -260,7 +260,7 @@
     {
       "direction": "south-southeast",
       "short": "sse",
-      "file": "female-sword-attack-sse.png",
+      "file": "female-sword-attack-sse.webp",
       "bbox_in_cell": [
         130,
         63,
@@ -275,7 +275,7 @@
     {
       "direction": "southeast",
       "short": "se",
-      "file": "female-sword-attack-se.png",
+      "file": "female-sword-attack-se.webp",
       "bbox_in_cell": [
         110,
         62,
@@ -290,7 +290,7 @@
     {
       "direction": "east-southeast",
       "short": "ese",
-      "file": "female-sword-attack-ese.png",
+      "file": "female-sword-attack-ese.webp",
       "bbox_in_cell": [
         97,
         62,
@@ -305,7 +305,7 @@
     {
       "direction": "east",
       "short": "e",
-      "file": "female-sword-attack-e.png",
+      "file": "female-sword-attack-e.webp",
       "bbox_in_cell": [
         89,
         62,
@@ -320,7 +320,7 @@
     {
       "direction": "east-northeast",
       "short": "ene",
-      "file": "female-sword-attack-ene.png",
+      "file": "female-sword-attack-ene.webp",
       "bbox_in_cell": [
         86,
         63,
@@ -335,7 +335,7 @@
     {
       "direction": "northeast",
       "short": "ne",
-      "file": "female-sword-attack-ne.png",
+      "file": "female-sword-attack-ne.webp",
       "bbox_in_cell": [
         100,
         63,
@@ -350,7 +350,7 @@
     {
       "direction": "north-northeast",
       "short": "nne",
-      "file": "female-sword-attack-nne.png",
+      "file": "female-sword-attack-nne.webp",
       "bbox_in_cell": [
         123,
         62,
@@ -365,7 +365,7 @@
     {
       "direction": "north",
       "short": "n",
-      "file": "female-sword-attack-n.png",
+      "file": "female-sword-attack-n.webp",
       "bbox_in_cell": [
         133,
         61,
@@ -380,7 +380,7 @@
     {
       "direction": "north-northwest",
       "short": "nnw",
-      "file": "female-sword-attack-nnw.png",
+      "file": "female-sword-attack-nnw.webp",
       "bbox_in_cell": [
         58,
         62,
@@ -395,7 +395,7 @@
     {
       "direction": "northwest",
       "short": "nw",
-      "file": "female-sword-attack-nw.png",
+      "file": "female-sword-attack-nw.webp",
       "bbox_in_cell": [
         38,
         62,
@@ -410,7 +410,7 @@
     {
       "direction": "west-northwest",
       "short": "wnw",
-      "file": "female-sword-attack-wnw.png",
+      "file": "female-sword-attack-wnw.webp",
       "bbox_in_cell": [
         20,
         62,
@@ -425,7 +425,7 @@
     {
       "direction": "west",
       "short": "w",
-      "file": "female-sword-attack-w.png",
+      "file": "female-sword-attack-w.webp",
       "bbox_in_cell": [
         11,
         62,
@@ -440,7 +440,7 @@
     {
       "direction": "west-southwest",
       "short": "wsw",
-      "file": "female-sword-attack-wsw.png",
+      "file": "female-sword-attack-wsw.webp",
       "bbox_in_cell": [
         16,
         62,
@@ -455,7 +455,7 @@
     {
       "direction": "southwest",
       "short": "sw",
-      "file": "female-sword-attack-sw.png",
+      "file": "female-sword-attack-sw.webp",
       "bbox_in_cell": [
         26,
         62,
@@ -470,7 +470,7 @@
     {
       "direction": "south-southwest",
       "short": "ssw",
-      "file": "female-sword-attack-ssw.png",
+      "file": "female-sword-attack-ssw.webp",
       "bbox_in_cell": [
         168,
         60,

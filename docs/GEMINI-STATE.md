@@ -1,6 +1,6 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-28 21:08 Sofia
+Updated: 2026-12-28 23:53 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
@@ -28,9 +28,10 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 | `public/art/paket17` | 8 (7/1) | 6.04 MiB | 2.76 MiB | **3.28 MiB (54.3%)** | `6` pre-keyed, `1` `key-skip`, `0` alphaMismatch | DONE (this commit) |
 | `public/art/banners` | 4 (4/0) | 3.02 MiB | 1.22 MiB | **1.80 MiB (59.5%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
 | `public/art/loading-screens` | 5 (5/0) | 2.95 MiB | 1.02 MiB | **1.93 MiB (65.3%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
-| `public/art/logo` | 4 (4/0) | 1.17 MiB | 0.34 MiB | **0.84 MiB (71.4%)** | `q=82`, `0` alphaMismatch | DONE (this commit) |
+| `public/art/logo` | 4 (4/0) | 1.17 MiB | 0.34 MiB | **0.84 MiB (71.4%)** | `q=82`, `0` alphaMismatch | DONE (`8c602f7a`) |
+| `public/art/sprites/*` (42 hero16 16-dir & 4-dir sets) | 1184 (1184/0) | 148.58 MiB | 16.84 MiB | **131.74 MiB (88.7%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch, 32/32 Vitest PASS | DONE (this commit) |
 
-**Cumulative WebP saved so far:** **375.35 MiB** (ALL major `.webp` folders done!). Next: assess non-paperdoll `.png → .webp` conversions (~125 MiB needed to reach ~500 MB) before image-gen quota resets ~`01:47 Sofia`.
+**Cumulative WebP saved so far:** **507.09 MiB** (passed ~500 MB goal!). Next: `public/sprites/hero16/` pieces + `town-art-pack`, then `public/art/paket6/sheets/` (preserving `b64/`), before image-gen quota resets ~`01:47 Sofia`.
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
