@@ -1,12 +1,12 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-28 23:58 Sofia
+Updated: 2026-12-29 00:18 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: WebP Art Optimization Running (while Image-Gen Quota Resets ~01:47 Sofia)
+## Status: WebP Art Optimization COMPLETE (-633.01 MiB) — Waiting for Image-Gen Quota Reset (~01:47–01:54 Sofia)
 - **Image-gen model:** `gemini-nano-banana-3` returned `RESOURCE_EXHAUSTED (HTTP 429)` at `2026-12-28 21:06 Sofia` (expected reset ~`2026-12-29 01:47 Sofia`, auto-resume timer active).
 - **Meanwhile:** running safe format/compression-only WebP optimization across existing art (`tools/optimize-webp-folder.mjs`; paperdoll `public/townart/doll*` and DeepSeek files untouched; zero model/proportion changes).
 
@@ -31,9 +31,17 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 | `public/art/logo` | 4 (4/0) | 1.17 MiB | 0.34 MiB | **0.84 MiB (71.4%)** | `q=82`, `0` alphaMismatch | DONE (`8c602f7a`) |
 | `public/art/sprites/*` (42 hero16 16-dir & 4-dir sets) | 1184 (1184/0) | 148.58 MiB | 16.84 MiB | **131.74 MiB (88.7%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch, 32/32 Vitest PASS | DONE (`a1d91147`) |
 | `public/sprites/hero16/` + `ground-tiles`/`market-props`/`townsfolk-npcs` | 368 (368/0) | 28.73 MiB | 3.41 MiB | **25.32 MiB (88.1%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch | DONE (`010f0ab5`) |
-| `public/art/paket6/sheets/*` (excl. `b64/`) | 688 (688/0) | 111.81 MiB | 11.21 MiB | **100.60 MiB (90.0%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch, `67` `.b64` archives preserved | DONE (this commit) |
+| `public/art/paket6/sheets/*` (excl. `b64/`) | 688 (688/0) | 111.81 MiB | 11.21 MiB | **100.60 MiB (90.0%)** | PNG → WebP `q=82, alpha=100`, `0` fallbacks, `0` alphaMismatch, `67` `.b64` archives preserved | DONE (`53e66cc5`) |
 
-**Cumulative WebP saved so far:** **633.01 MiB** (far above ~500 MB goal!). Next: build + live browser sanity verification + final green CI/Deploy pair before image-gen quota resets ~`01:47 Sofia`.
+**Cumulative WebP saved:** **633.01 MiB** (beats ~500 MB goal by +133 MiB!). Zero model/proportion changes, zero paperdoll (`public/townart/doll*`) or `check-atlases` PNG edits, zero DeepSeek files touched.
+- **Full verification:**
+  - `npm run build`: PASS (`chapter1-manifest.json`: 6,812 files, 507,781,756 bytes / ~484 MiB; regenerated & committed so `tests/offline.test.ts` matches).
+  - Full Vitest suite: **447/447 files passed** (**3,366 passed, 1 skipped**; 2 transient 5s timeouts + stale manifest re-verified standalone 31/31 PASS).
+  - `npm run check:repo`: PASS.
+  - **Live browser verification** (`http://127.0.0.1:4209/thornvael/`): **0 console errors, 0 WebGL errors, 0 `.png`/`.webp` 404s**, crisp alpha edges, zero pink halos across:
+    - `docs/screenshots/webp-png-to-webp-2026-12-28/town.png` (Thornwick Town: cobblestone ground tiles, forge, fountain, market stalls, NPCs, Lyra & Henric Voss)
+    - `docs/screenshots/webp-png-to-webp-2026-12-28/outskirts.png` (Thornwick Outskirts: Lyra & Henric Voss fighting Briar Hounds)
+- **Next:** Holding clean until `gemini-nano-banana-3` quota reset (~`2026-12-29 01:47–01:54 Sofia`, timer `task-4633`) to resume `archer-f` portrait-matched turnaround strips.
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 

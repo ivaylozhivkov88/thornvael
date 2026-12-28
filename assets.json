@@ -73981,6 +73981,18 @@
       "path": "docs/screenshots/webp-full-2026-12-28/webp-full-outskirts.png",
       "license": "own",
       "source": "WebP full-batch optimization live verification (-290.23 MiB, 2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-png-to-webp-2026-12-28/town.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of WebP PNG-to-WebP optimization (2026-12-28)",
+      "note": "Thornwick Town after -633.01 MiB PNG-to-WebP art optimization (ground tiles, market props, townsfolk NPCs, hero & companion; 0 console/404/WebGL errors)."
+    },
+    {
+      "path": "docs/screenshots/webp-png-to-webp-2026-12-28/outskirts.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of WebP PNG-to-WebP optimization (2026-12-28)",
+      "note": "Thornwick Outskirts active combat with Briar Hound after -633.01 MiB PNG-to-WebP art optimization (0 console/404/WebGL errors)."
     }
   ],
   "townart/portrait-necromancer.png": {
