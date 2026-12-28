@@ -73951,6 +73951,26 @@
       "path": "docs/screenshots/lyra-anim-p1-2026-12-28/walk-check.png",
       "license": "own",
       "source": "Lyra Phase 1 calm idle & zero procedural transform live verification (2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-pilot-paket20-2026-12-28/before-town.png",
+      "license": "own",
+      "source": "WebP optimization pilot (public/art/paket20) live BEFORE/AFTER screenshot (2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-pilot-paket20-2026-12-28/before-outskirts.png",
+      "license": "own",
+      "source": "WebP optimization pilot (public/art/paket20) live BEFORE/AFTER screenshot (2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-pilot-paket20-2026-12-28/after-town.png",
+      "license": "own",
+      "source": "WebP optimization pilot (public/art/paket20) live BEFORE/AFTER screenshot (2026-12-28)"
+    },
+    {
+      "path": "docs/screenshots/webp-pilot-paket20-2026-12-28/after-outskirts.png",
+      "license": "own",
+      "source": "WebP optimization pilot (public/art/paket20) live BEFORE/AFTER screenshot (2026-12-28)"
     }
   ],
   "townart/portrait-necromancer.png": {

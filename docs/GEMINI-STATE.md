@@ -6,9 +6,17 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 
 ---
 
-## Status: PAUSED — Image Generator Quota Exhausted (HTTP 429)
-- **Model hit limit:** `gemini-nano-banana-3` returned `RESOURCE_EXHAUSTED (HTTP 429) — capacity exhausted on this model, quota resets after 4h41m4s` at `2026-12-28 21:06 Sofia`.
-- **Expected reset:** ~`2026-12-29 01:47 Sofia`.
+## Status: WebP Art Optimization Running (while Image-Gen Quota Resets ~01:47 Sofia)
+- **Image-gen model:** `gemini-nano-banana-3` returned `RESOURCE_EXHAUSTED (HTTP 429)` at `2026-12-28 21:06 Sofia` (expected reset ~`2026-12-29 01:47 Sofia`, auto-resume timer active).
+- **Meanwhile:** running safe format/compression-only WebP optimization across existing art (`tools/optimize-webp-folder.mjs`; paperdoll `public/townart/doll*` and DeepSeek files untouched; zero model/proportion changes).
+
+### WebP Optimization Progress
+| Folder | Files (Opt/Skip) | Before | After | Saved | Guard / Notes | Status |
+|---|---|---|---|---|---|---|
+| `public/art/paket20` (PILOT) | 106 (105/1) | 88.38 MiB | 61.71 MiB | **26.68 MiB (30.2%)** | `q=82, alpha=100`, `alphaMismatch=0`, `1` skipped (`rgba-pink-guard`), 6/6 Vitest PASS, live BEFORE/AFTER PASS (`docs/screenshots/webp-pilot-paket20-2026-12-28/`) | DONE (this commit) |
+
+**Cumulative WebP saved so far:** **26.68 MiB** (next: `public/sprites/hero16/paket`, `public/art/paket12`, `paket13`, `paket18`, `paket16`, `paket15`, `paket14`, `paket21-23`).
+
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
 ---
@@ -17,7 +25,8 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 
 ### 1. Phase 1 — Eliminate Lyra Idle Sway & All Programmatic Hero Transforms (**APPROVED by Ivaylo**)
 - **Commit:** `d57cc19e` (`fix(anim): hold clean frame 0 on Lyra idle and disable procedural hero scale warping`)
-- **CI / Deploy:** CI `52362271571` (in_progress at 21:06 Sofia) / Deploy `52362271547` (pending).
+- **CI / Deploy:** CI `52362271571` ✅ (`success`) / Deploy `52362271547` superseded (`cancelled` by `da9a703f`).
+- **`da9a703f` (hero-class engine + 4+4 keyer + `GEMINI-STATE.md`):** **GREEN PAIR** — CI `52365355591` ✅ (`success`, 16m0s) + Deploy `52365355347` ✅ (`success`, 40m41s).
 - **Root cause verified in pixels:** `public/art/paket20/heroine-idle.webp` Col 1–3 had severe A-pose/bracer-pop/45–60° twist corruption; `src/sprites/units.ts` only disabled `secondaryMotion` scale transforms on `paket20Clip === 'idle'`.
 - **Changes:** `src/sprites/paket20-hero.ts` (`holdFrame`), `public/art/paket20/hero-anim.json` (`female.idle.holdFrame = 0`), `src/sprites/units.ts` (`disableProceduralMotion = paket20Active || hero16Active`), `tests/lyra-dead-target-idle.test.ts`.
 - **Live proof (5 screenshots, `assets.json` provenance, `check:repo` PASS):**
