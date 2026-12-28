@@ -48,6 +48,8 @@
 |---|---|---|---|---|
 | 2026-12-28 08:23 | Thornwick (fast-travel) | Toast `"Autosave failed — the previous autosave is unchanged."` след fast-travel | малък | TODO (`Q13`) |
 | 2026-12-28 08:23 | Thornwick Outskirts | След убийство на вълк LMB клик на изток в тревата временно не мести героя, докато `ArrowRight`/WASD мести веднага | малък | TODO (`Q13`) |
+| 2026-12-28 08:50 | Act 1 Start (`Skip` intro) | След New Game → `Skip` на Act I intro `#gothic-dialogue` засяда като 16px рамка (само портрет), без bottom HUD bar | блокер | TODO (`Q8`) |
+| 2026-12-28 08:50 | Act 1 Continue (`LyraQ8b`) | `Continue` зарежда нов `Level 1` герой като `Level 2`, `Gold: 300` върху суров road event `outskirts-kiln-row`; `Q` не отваря journal; `Rank up Yew Tension` не харчи Skill Point | голям | TODO (`Q8`/`Q13`) |
 
 ## ПРАВИЛО ЗА ИСТИНСКА ИГРА (Ивайло, 27.12 17:36)
 - Играеш в браузър, истински, като играч: кликаш, движиш се, биеш се, умираш, купуваш, говориш с NPC. НЕ симулация, НЕ скрипт, който уж минава куеста, НЕ телепортиране и НЕ конзолни команди за прескачане.
