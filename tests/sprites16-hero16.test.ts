@@ -249,7 +249,8 @@ describe('sprites16: manifests, files and pivot normalisation', () => {
           const file = dir16PieceFile(sex, setDef.slot, sector);
           expect(raw.sets[setDef.slot][sex][sector].file).toBe(file);
           const bytes = readFileSync(resolve(piecesDir, file));
-          expect(bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))).toBe(true);
+          expect(bytes.subarray(0, 4).toString('ascii')).toBe('RIFF');
+          expect(bytes.subarray(8, 12).toString('ascii')).toBe('WEBP');
         }
       }
     }

@@ -14,7 +14,7 @@
   "sword": {
    "male": {
     "s": {
-     "file": "male-sword-s.png",
+     "file": "male-sword-s.webp",
      "bbox": [
       137,
       247,
@@ -28,7 +28,7 @@
      ]
     },
     "e": {
-     "file": "male-sword-e.png",
+     "file": "male-sword-e.webp",
      "bbox": [
       235,
       236,
@@ -42,7 +42,7 @@
      ]
     },
     "n": {
-     "file": "male-sword-n.png",
+     "file": "male-sword-n.webp",
      "bbox": [
       315,
       303,
@@ -56,7 +56,7 @@
      ]
     },
     "w": {
-     "file": "male-sword-w.png",
+     "file": "male-sword-w.webp",
      "bbox": [
       110,
       241,
@@ -72,7 +72,7 @@
    },
    "female": {
     "s": {
-     "file": "female-sword-s.png",
+     "file": "female-sword-s.webp",
      "bbox": [
       138,
       108,
@@ -86,7 +86,7 @@
      ]
     },
     "e": {
-     "file": "female-sword-e.png",
+     "file": "female-sword-e.webp",
      "bbox": [
       238,
       254,
@@ -100,7 +100,7 @@
      ]
     },
     "n": {
-     "file": "female-sword-n.png",
+     "file": "female-sword-n.webp",
      "bbox": [
       226,
       221,
@@ -114,7 +114,7 @@
      ]
     },
     "w": {
-     "file": "female-sword-w.png",
+     "file": "female-sword-w.webp",
      "bbox": [
       110,
       188,
@@ -132,7 +132,7 @@
   "dagger": {
    "male": {
     "s": {
-     "file": "male-dagger-s.png",
+     "file": "male-dagger-s.webp",
      "bbox": [
       121,
       138,
@@ -146,7 +146,7 @@
      ]
     },
     "e": {
-     "file": "male-dagger-e.png",
+     "file": "male-dagger-e.webp",
      "bbox": [
       206,
       171,
@@ -160,7 +160,7 @@
      ]
     },
     "n": {
-     "file": "male-dagger-n.png",
+     "file": "male-dagger-n.webp",
      "bbox": [
       218,
       232,
@@ -174,7 +174,7 @@
      ]
     },
     "w": {
-     "file": "male-dagger-w.png",
+     "file": "male-dagger-w.webp",
      "bbox": [
       124,
       163,
@@ -190,7 +190,7 @@
    },
    "female": {
     "s": {
-     "file": "female-dagger-s.png",
+     "file": "female-dagger-s.webp",
      "bbox": [
       122,
       78,
@@ -204,7 +204,7 @@
      ]
     },
     "e": {
-     "file": "female-dagger-e.png",
+     "file": "female-dagger-e.webp",
      "bbox": [
       210,
       158,
@@ -218,7 +218,7 @@
      ]
     },
     "n": {
-     "file": "female-dagger-n.png",
+     "file": "female-dagger-n.webp",
      "bbox": [
       183,
       226,
@@ -232,7 +232,7 @@
      ]
     },
     "w": {
-     "file": "female-dagger-w.png",
+     "file": "female-dagger-w.webp",
      "bbox": [
       125,
       202,
@@ -250,7 +250,7 @@
   "axe": {
    "male": {
     "s": {
-     "file": "male-axe-s.png",
+     "file": "male-axe-s.webp",
      "bbox": [
       146,
       305,
@@ -264,7 +264,7 @@
      ]
     },
     "e": {
-     "file": "male-axe-e.png",
+     "file": "male-axe-e.webp",
      "bbox": [
       235,
       236,
@@ -278,7 +278,7 @@
      ]
     },
     "n": {
-     "file": "male-axe-n.png",
+     "file": "male-axe-n.webp",
      "bbox": [
       328,
       310,
@@ -292,7 +292,7 @@
      ]
     },
     "w": {
-     "file": "male-axe-w.png",
+     "file": "male-axe-w.webp",
      "bbox": [
       157,
       241,
@@ -308,7 +308,7 @@
    },
    "female": {
     "s": {
-     "file": "female-axe-s.png",
+     "file": "female-axe-s.webp",
      "bbox": [
       146,
       109,
@@ -322,7 +322,7 @@
      ]
     },
     "e": {
-     "file": "female-axe-e.png",
+     "file": "female-axe-e.webp",
      "bbox": [
       238,
       254,
@@ -336,7 +336,7 @@
      ]
     },
     "n": {
-     "file": "female-axe-n.png",
+     "file": "female-axe-n.webp",
      "bbox": [
       226,
       225,
@@ -350,7 +350,7 @@
      ]
     },
     "w": {
-     "file": "female-axe-w.png",
+     "file": "female-axe-w.webp",
      "bbox": [
       157,
       189,
@@ -368,7 +368,7 @@
   "mace": {
    "male": {
     "s": {
-     "file": "male-mace-s.png",
+     "file": "male-mace-s.webp",
      "bbox": [
       114,
       303,
@@ -382,7 +382,7 @@
      ]
     },
     "e": {
-     "file": "male-mace-e.png",
+     "file": "male-mace-e.webp",
      "bbox": [
       191,
       176,
@@ -396,7 +396,7 @@
      ]
     },
     "n": {
-     "file": "male-mace-n.png",
+     "file": "male-mace-n.webp",
      "bbox": [
       334,
       290,
@@ -410,7 +410,7 @@
      ]
     },
     "w": {
-     "file": "male-mace-w.png",
+     "file": "male-mace-w.webp",
      "bbox": [
       116,
       260,
@@ -426,7 +426,7 @@
    },
    "female": {
     "s": {
-     "file": "female-mace-s.png",
+     "file": "female-mace-s.webp",
      "bbox": [
       114,
       152,
@@ -440,7 +440,7 @@
      ]
     },
     "e": {
-     "file": "female-mace-e.png",
+     "file": "female-mace-e.webp",
      "bbox": [
       191,
       164,
@@ -454,7 +454,7 @@
      ]
     },
     "n": {
-     "file": "female-mace-n.png",
+     "file": "female-mace-n.webp",
      "bbox": [
       221,
       227,
@@ -468,7 +468,7 @@
      ]
     },
     "w": {
-     "file": "female-mace-w.png",
+     "file": "female-mace-w.webp",
      "bbox": [
       116,
       199,
@@ -486,7 +486,7 @@
   "bow": {
    "male": {
     "s": {
-     "file": "male-bow-s.png",
+     "file": "male-bow-s.webp",
      "bbox": [
       269,
       184,
@@ -500,7 +500,7 @@
      ]
     },
     "e": {
-     "file": "male-bow-e.png",
+     "file": "male-bow-e.webp",
      "bbox": [
       90,
       209,
@@ -514,7 +514,7 @@
      ]
     },
     "n": {
-     "file": "male-bow-n.png",
+     "file": "male-bow-n.webp",
      "bbox": [
       141,
       203,
@@ -528,7 +528,7 @@
      ]
     },
     "w": {
-     "file": "male-bow-w.png",
+     "file": "male-bow-w.webp",
      "bbox": [
       89,
       210,
@@ -544,7 +544,7 @@
    },
    "female": {
     "s": {
-     "file": "female-bow-s.png",
+     "file": "female-bow-s.webp",
      "bbox": [
       226,
       109,
@@ -558,7 +558,7 @@
      ]
     },
     "e": {
-     "file": "female-bow-e.png",
+     "file": "female-bow-e.webp",
      "bbox": [
       91,
       209,
@@ -572,7 +572,7 @@
      ]
     },
     "n": {
-     "file": "female-bow-n.png",
+     "file": "female-bow-n.webp",
      "bbox": [
       141,
       203,
@@ -586,7 +586,7 @@
      ]
     },
     "w": {
-     "file": "female-bow-w.png",
+     "file": "female-bow-w.webp",
      "bbox": [
       89,
       210,
@@ -604,7 +604,7 @@
   "crossbow": {
    "male": {
     "s": {
-     "file": "male-crossbow-s.png",
+     "file": "male-crossbow-s.webp",
      "bbox": [
       204,
       28,
@@ -618,7 +618,7 @@
      ]
     },
     "e": {
-     "file": "male-crossbow-e.png",
+     "file": "male-crossbow-e.webp",
      "bbox": [
       150,
       30,
@@ -632,7 +632,7 @@
      ]
     },
     "n": {
-     "file": "male-crossbow-n.png",
+     "file": "male-crossbow-n.webp",
      "bbox": [
       94,
       29,
@@ -646,7 +646,7 @@
      ]
     },
     "w": {
-     "file": "male-crossbow-w.png",
+     "file": "male-crossbow-w.webp",
      "bbox": [
       177,
       29,
@@ -662,7 +662,7 @@
    },
    "female": {
     "s": {
-     "file": "female-crossbow-s.png",
+     "file": "female-crossbow-s.webp",
      "bbox": [
       199,
       28,
@@ -676,7 +676,7 @@
      ]
     },
     "e": {
-     "file": "female-crossbow-e.png",
+     "file": "female-crossbow-e.webp",
      "bbox": [
       150,
       29,
@@ -690,7 +690,7 @@
      ]
     },
     "n": {
-     "file": "female-crossbow-n.png",
+     "file": "female-crossbow-n.webp",
      "bbox": [
       94,
       29,
@@ -704,7 +704,7 @@
      ]
     },
     "w": {
-     "file": "female-crossbow-w.png",
+     "file": "female-crossbow-w.webp",
      "bbox": [
       178,
       28,
@@ -722,7 +722,7 @@
   "staff": {
    "male": {
     "s": {
-     "file": "male-staff-s.png",
+     "file": "male-staff-s.webp",
      "bbox": [
       154,
       46,
@@ -736,7 +736,7 @@
      ]
     },
     "e": {
-     "file": "male-staff-e.png",
+     "file": "male-staff-e.webp",
      "bbox": [
       268,
       50,
@@ -750,7 +750,7 @@
      ]
     },
     "n": {
-     "file": "male-staff-n.png",
+     "file": "male-staff-n.webp",
      "bbox": [
       218,
       49,
@@ -764,7 +764,7 @@
      ]
     },
     "w": {
-     "file": "male-staff-w.png",
+     "file": "male-staff-w.webp",
      "bbox": [
       166,
       51,
@@ -780,7 +780,7 @@
    },
    "female": {
     "s": {
-     "file": "female-staff-s.png",
+     "file": "female-staff-s.webp",
      "bbox": [
       155,
       46,
@@ -794,7 +794,7 @@
      ]
     },
     "e": {
-     "file": "female-staff-e.png",
+     "file": "female-staff-e.webp",
      "bbox": [
       228,
       50,
@@ -808,7 +808,7 @@
      ]
     },
     "n": {
-     "file": "female-staff-n.png",
+     "file": "female-staff-n.webp",
      "bbox": [
       219,
       49,
@@ -822,7 +822,7 @@
      ]
     },
     "w": {
-     "file": "female-staff-w.png",
+     "file": "female-staff-w.webp",
      "bbox": [
       166,
       51,
@@ -840,7 +840,7 @@
   "wand": {
    "male": {
     "s": {
-     "file": "male-wand-s.png",
+     "file": "male-wand-s.webp",
      "bbox": [
       149,
       226,
@@ -854,7 +854,7 @@
      ]
     },
     "e": {
-     "file": "male-wand-e.png",
+     "file": "male-wand-e.webp",
      "bbox": [
       245,
       230,
@@ -868,7 +868,7 @@
      ]
     },
     "n": {
-     "file": "male-wand-n.png",
+     "file": "male-wand-n.webp",
      "bbox": [
       218,
       232,
@@ -882,7 +882,7 @@
      ]
     },
     "w": {
-     "file": "male-wand-w.png",
+     "file": "male-wand-w.webp",
      "bbox": [
       126,
       131,
@@ -898,7 +898,7 @@
    },
    "female": {
     "s": {
-     "file": "female-wand-s.png",
+     "file": "female-wand-s.webp",
      "bbox": [
       149,
       151,
@@ -912,7 +912,7 @@
      ]
     },
     "e": {
-     "file": "female-wand-e.png",
+     "file": "female-wand-e.webp",
      "bbox": [
       237,
       226,
@@ -926,7 +926,7 @@
      ]
     },
     "n": {
-     "file": "female-wand-n.png",
+     "file": "female-wand-n.webp",
      "bbox": [
       220,
       227,
@@ -940,7 +940,7 @@
      ]
     },
     "w": {
-     "file": "female-wand-w.png",
+     "file": "female-wand-w.webp",
      "bbox": [
       126,
       133,

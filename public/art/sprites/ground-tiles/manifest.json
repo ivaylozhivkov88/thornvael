@@ -16,7 +16,7 @@
       {
         "index": 1,
         "name": "cobblestone-worn",
-        "file": "cobblestone-worn.png",
+        "file": "cobblestone-worn.webp",
         "row": 1,
         "col": 1,
         "cell": [
@@ -37,7 +37,7 @@
       {
         "index": 2,
         "name": "cobblestone-clean",
-        "file": "cobblestone-clean.png",
+        "file": "cobblestone-clean.webp",
         "row": 1,
         "col": 2,
         "cell": [
@@ -58,7 +58,7 @@
       {
         "index": 3,
         "name": "cobblestone-moss",
-        "file": "cobblestone-moss.png",
+        "file": "cobblestone-moss.webp",
         "row": 1,
         "col": 3,
         "cell": [
@@ -79,7 +79,7 @@
       {
         "index": 4,
         "name": "cobblestone-broken",
-        "file": "cobblestone-broken.png",
+        "file": "cobblestone-broken.webp",
         "row": 1,
         "col": 4,
         "cell": [
@@ -100,7 +100,7 @@
       {
         "index": 5,
         "name": "dirt-road",
-        "file": "dirt-road.png",
+        "file": "dirt-road.webp",
         "row": 2,
         "col": 1,
         "cell": [
@@ -121,7 +121,7 @@
       {
         "index": 6,
         "name": "dirt-ruts",
-        "file": "dirt-ruts.png",
+        "file": "dirt-ruts.webp",
         "row": 2,
         "col": 2,
         "cell": [
@@ -142,7 +142,7 @@
       {
         "index": 7,
         "name": "dirt-muddy",
-        "file": "dirt-muddy.png",
+        "file": "dirt-muddy.webp",
         "row": 2,
         "col": 3,
         "cell": [
@@ -163,7 +163,7 @@
       {
         "index": 8,
         "name": "gravel-path",
-        "file": "gravel-path.png",
+        "file": "gravel-path.webp",
         "row": 2,
         "col": 4,
         "cell": [
@@ -184,7 +184,7 @@
       {
         "index": 9,
         "name": "grass-dark",
-        "file": "grass-dark.png",
+        "file": "grass-dark.webp",
         "row": 3,
         "col": 1,
         "cell": [
@@ -205,7 +205,7 @@
       {
         "index": 10,
         "name": "grass-stones",
-        "file": "grass-stones.png",
+        "file": "grass-stones.webp",
         "row": 3,
         "col": 2,
         "cell": [
@@ -226,7 +226,7 @@
       {
         "index": 11,
         "name": "grass-flowers",
-        "file": "grass-flowers.png",
+        "file": "grass-flowers.webp",
         "row": 3,
         "col": 3,
         "cell": [
@@ -247,7 +247,7 @@
       {
         "index": 12,
         "name": "grass-dry",
-        "file": "grass-dry.png",
+        "file": "grass-dry.webp",
         "row": 3,
         "col": 4,
         "cell": [
@@ -268,7 +268,7 @@
       {
         "index": 13,
         "name": "stone-slabs",
-        "file": "stone-slabs.png",
+        "file": "stone-slabs.webp",
         "row": 4,
         "col": 1,
         "cell": [
@@ -289,7 +289,7 @@
       {
         "index": 14,
         "name": "wooden-planks",
-        "file": "wooden-planks.png",
+        "file": "wooden-planks.webp",
         "row": 4,
         "col": 2,
         "cell": [
@@ -310,7 +310,7 @@
       {
         "index": 15,
         "name": "straw-floor",
-        "file": "straw-floor.png",
+        "file": "straw-floor.webp",
         "row": 4,
         "col": 3,
         "cell": [
@@ -331,7 +331,7 @@
       {
         "index": 16,
         "name": "ash-ground",
-        "file": "ash-ground.png",
+        "file": "ash-ground.webp",
         "row": 4,
         "col": 4,
         "cell": [

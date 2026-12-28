@@ -8,7 +8,7 @@
   "armor": {
    "male": {
     "s": {
-     "file": "male-armor-s.png",
+     "file": "male-armor-s.webp",
      "bbox": [
       197,
       112,
@@ -22,7 +22,7 @@
      ]
     },
     "sse": {
-     "file": "male-armor-sse.png",
+     "file": "male-armor-sse.webp",
      "bbox": [
       197,
       112,
@@ -36,7 +36,7 @@
      ]
     },
     "se": {
-     "file": "male-armor-se.png",
+     "file": "male-armor-se.webp",
      "bbox": [
       200,
       112,
@@ -50,7 +50,7 @@
      ]
     },
     "ese": {
-     "file": "male-armor-ese.png",
+     "file": "male-armor-ese.webp",
      "bbox": [
       203,
       112,
@@ -64,7 +64,7 @@
      ]
     },
     "e": {
-     "file": "male-armor-e.png",
+     "file": "male-armor-e.webp",
      "bbox": [
       208,
       113,
@@ -78,7 +78,7 @@
      ]
     },
     "ene": {
-     "file": "male-armor-ene.png",
+     "file": "male-armor-ene.webp",
      "bbox": [
       201,
       114,
@@ -92,7 +92,7 @@
      ]
     },
     "ne": {
-     "file": "male-armor-ne.png",
+     "file": "male-armor-ne.webp",
      "bbox": [
       182,
       114,
@@ -106,7 +106,7 @@
      ]
     },
     "nne": {
-     "file": "male-armor-nne.png",
+     "file": "male-armor-nne.webp",
      "bbox": [
       182,
       114,
@@ -120,7 +120,7 @@
      ]
     },
     "n": {
-     "file": "male-armor-n.png",
+     "file": "male-armor-n.webp",
      "bbox": [
       180,
       114,
@@ -134,7 +134,7 @@
      ]
     },
     "nnw": {
-     "file": "male-armor-nnw.png",
+     "file": "male-armor-nnw.webp",
      "bbox": [
       180,
       115,
@@ -148,7 +148,7 @@
      ]
     },
     "nw": {
-     "file": "male-armor-nw.png",
+     "file": "male-armor-nw.webp",
      "bbox": [
       184,
       115,
@@ -162,7 +162,7 @@
      ]
     },
     "wnw": {
-     "file": "male-armor-wnw.png",
+     "file": "male-armor-wnw.webp",
      "bbox": [
       206,
       115,
@@ -176,7 +176,7 @@
      ]
     },
     "w": {
-     "file": "male-armor-w.png",
+     "file": "male-armor-w.webp",
      "bbox": [
       214,
       113,
@@ -190,7 +190,7 @@
      ]
     },
     "wsw": {
-     "file": "male-armor-wsw.png",
+     "file": "male-armor-wsw.webp",
      "bbox": [
       195,
       116,
@@ -204,7 +204,7 @@
      ]
     },
     "sw": {
-     "file": "male-armor-sw.png",
+     "file": "male-armor-sw.webp",
      "bbox": [
       205,
       114,
@@ -218,7 +218,7 @@
      ]
     },
     "ssw": {
-     "file": "male-armor-ssw.png",
+     "file": "male-armor-ssw.webp",
      "bbox": [
       194,
       112,
@@ -234,7 +234,7 @@
    },
    "female": {
     "s": {
-     "file": "female-armor-s.png",
+     "file": "female-armor-s.webp",
      "bbox": [
       183,
       112,
@@ -248,7 +248,7 @@
      ]
     },
     "sse": {
-     "file": "female-armor-sse.png",
+     "file": "female-armor-sse.webp",
      "bbox": [
       197,
       112,
@@ -262,7 +262,7 @@
      ]
     },
     "se": {
-     "file": "female-armor-se.png",
+     "file": "female-armor-se.webp",
      "bbox": [
       201,
       112,
@@ -276,7 +276,7 @@
      ]
     },
     "ese": {
-     "file": "female-armor-ese.png",
+     "file": "female-armor-ese.webp",
      "bbox": [
       203,
       112,
@@ -290,7 +290,7 @@
      ]
     },
     "e": {
-     "file": "female-armor-e.png",
+     "file": "female-armor-e.webp",
      "bbox": [
       210,
       112,
@@ -304,7 +304,7 @@
      ]
     },
     "ene": {
-     "file": "female-armor-ene.png",
+     "file": "female-armor-ene.webp",
      "bbox": [
       203,
       112,
@@ -318,7 +318,7 @@
      ]
     },
     "ne": {
-     "file": "female-armor-ne.png",
+     "file": "female-armor-ne.webp",
      "bbox": [
       184,
       112,
@@ -332,7 +332,7 @@
      ]
     },
     "nne": {
-     "file": "female-armor-nne.png",
+     "file": "female-armor-nne.webp",
      "bbox": [
       183,
       112,
@@ -346,7 +346,7 @@
      ]
     },
     "n": {
-     "file": "female-armor-n.png",
+     "file": "female-armor-n.webp",
      "bbox": [
       182,
       112,
@@ -360,7 +360,7 @@
      ]
     },
     "nnw": {
-     "file": "female-armor-nnw.png",
+     "file": "female-armor-nnw.webp",
      "bbox": [
       182,
       112,
@@ -374,7 +374,7 @@
      ]
     },
     "nw": {
-     "file": "female-armor-nw.png",
+     "file": "female-armor-nw.webp",
      "bbox": [
       186,
       112,
@@ -388,7 +388,7 @@
      ]
     },
     "wnw": {
-     "file": "female-armor-wnw.png",
+     "file": "female-armor-wnw.webp",
      "bbox": [
       207,
       112,
@@ -402,7 +402,7 @@
      ]
     },
     "w": {
-     "file": "female-armor-w.png",
+     "file": "female-armor-w.webp",
      "bbox": [
       218,
       112,
@@ -416,7 +416,7 @@
      ]
     },
     "wsw": {
-     "file": "female-armor-wsw.png",
+     "file": "female-armor-wsw.webp",
      "bbox": [
       197,
       112,
@@ -430,7 +430,7 @@
      ]
     },
     "sw": {
-     "file": "female-armor-sw.png",
+     "file": "female-armor-sw.webp",
      "bbox": [
       205,
       112,
@@ -444,7 +444,7 @@
      ]
     },
     "ssw": {
-     "file": "female-armor-ssw.png",
+     "file": "female-armor-ssw.webp",
      "bbox": [
       198,
       112,
@@ -462,7 +462,7 @@
   "helmet": {
    "male": {
     "s": {
-     "file": "male-helmet-s.png",
+     "file": "male-helmet-s.webp",
      "bbox": [
       230,
       28,
@@ -476,7 +476,7 @@
      ]
     },
     "sse": {
-     "file": "male-helmet-sse.png",
+     "file": "male-helmet-sse.webp",
      "bbox": [
       230,
       29,
@@ -490,7 +490,7 @@
      ]
     },
     "se": {
-     "file": "male-helmet-se.png",
+     "file": "male-helmet-se.webp",
      "bbox": [
       229,
       32,
@@ -504,7 +504,7 @@
      ]
     },
     "ese": {
-     "file": "male-helmet-ese.png",
+     "file": "male-helmet-ese.webp",
      "bbox": [
       230,
       32,
@@ -518,7 +518,7 @@
      ]
     },
     "e": {
-     "file": "male-helmet-e.png",
+     "file": "male-helmet-e.webp",
      "bbox": [
       226,
       35,
@@ -532,7 +532,7 @@
      ]
     },
     "ene": {
-     "file": "male-helmet-ene.png",
+     "file": "male-helmet-ene.webp",
      "bbox": [
       223,
       35,
@@ -546,7 +546,7 @@
      ]
     },
     "ne": {
-     "file": "male-helmet-ne.png",
+     "file": "male-helmet-ne.webp",
      "bbox": [
       223,
       36,
@@ -560,7 +560,7 @@
      ]
     },
     "nne": {
-     "file": "male-helmet-nne.png",
+     "file": "male-helmet-nne.webp",
      "bbox": [
       228,
       34,
@@ -574,7 +574,7 @@
      ]
     },
     "n": {
-     "file": "male-helmet-n.png",
+     "file": "male-helmet-n.webp",
      "bbox": [
       229,
       34,
@@ -588,7 +588,7 @@
      ]
     },
     "nnw": {
-     "file": "male-helmet-nnw.png",
+     "file": "male-helmet-nnw.webp",
      "bbox": [
       228,
       35,
@@ -602,7 +602,7 @@
      ]
     },
     "nw": {
-     "file": "male-helmet-nw.png",
+     "file": "male-helmet-nw.webp",
      "bbox": [
       227,
       36,
@@ -616,7 +616,7 @@
      ]
     },
     "wnw": {
-     "file": "male-helmet-wnw.png",
+     "file": "male-helmet-wnw.webp",
      "bbox": [
       229,
       36,
@@ -630,7 +630,7 @@
      ]
     },
     "w": {
-     "file": "male-helmet-w.png",
+     "file": "male-helmet-w.webp",
      "bbox": [
       225,
       36,
@@ -644,7 +644,7 @@
      ]
     },
     "wsw": {
-     "file": "male-helmet-wsw.png",
+     "file": "male-helmet-wsw.webp",
      "bbox": [
       230,
       35,
@@ -658,7 +658,7 @@
      ]
     },
     "sw": {
-     "file": "male-helmet-sw.png",
+     "file": "male-helmet-sw.webp",
      "bbox": [
       230,
       34,
@@ -672,7 +672,7 @@
      ]
     },
     "ssw": {
-     "file": "male-helmet-ssw.png",
+     "file": "male-helmet-ssw.webp",
      "bbox": [
       230,
       30,
@@ -688,7 +688,7 @@
    },
    "female": {
     "s": {
-     "file": "female-helmet-s.png",
+     "file": "female-helmet-s.webp",
      "bbox": [
       229,
       29,
@@ -702,7 +702,7 @@
      ]
     },
     "sse": {
-     "file": "female-helmet-sse.png",
+     "file": "female-helmet-sse.webp",
      "bbox": [
       230,
       30,
@@ -716,7 +716,7 @@
      ]
     },
     "se": {
-     "file": "female-helmet-se.png",
+     "file": "female-helmet-se.webp",
      "bbox": [
       229,
       32,
@@ -730,7 +730,7 @@
      ]
     },
     "ese": {
-     "file": "female-helmet-ese.png",
+     "file": "female-helmet-ese.webp",
      "bbox": [
       230,
       33,
@@ -744,7 +744,7 @@
      ]
     },
     "e": {
-     "file": "female-helmet-e.png",
+     "file": "female-helmet-e.webp",
      "bbox": [
       227,
       36,
@@ -758,7 +758,7 @@
      ]
     },
     "ene": {
-     "file": "female-helmet-ene.png",
+     "file": "female-helmet-ene.webp",
      "bbox": [
       223,
       36,
@@ -772,7 +772,7 @@
      ]
     },
     "ne": {
-     "file": "female-helmet-ne.png",
+     "file": "female-helmet-ne.webp",
      "bbox": [
       223,
       36,
@@ -786,7 +786,7 @@
      ]
     },
     "nne": {
-     "file": "female-helmet-nne.png",
+     "file": "female-helmet-nne.webp",
      "bbox": [
       229,
       34,
@@ -800,7 +800,7 @@
      ]
     },
     "n": {
-     "file": "female-helmet-n.png",
+     "file": "female-helmet-n.webp",
      "bbox": [
       229,
       34,
@@ -814,7 +814,7 @@
      ]
     },
     "nnw": {
-     "file": "female-helmet-nnw.png",
+     "file": "female-helmet-nnw.webp",
      "bbox": [
       228,
       36,
@@ -828,7 +828,7 @@
      ]
     },
     "nw": {
-     "file": "female-helmet-nw.png",
+     "file": "female-helmet-nw.webp",
      "bbox": [
       228,
       36,
@@ -842,7 +842,7 @@
      ]
     },
     "wnw": {
-     "file": "female-helmet-wnw.png",
+     "file": "female-helmet-wnw.webp",
      "bbox": [
       230,
       36,
@@ -856,7 +856,7 @@
      ]
     },
     "w": {
-     "file": "female-helmet-w.png",
+     "file": "female-helmet-w.webp",
      "bbox": [
       225,
       36,
@@ -870,7 +870,7 @@
      ]
     },
     "wsw": {
-     "file": "female-helmet-wsw.png",
+     "file": "female-helmet-wsw.webp",
      "bbox": [
       230,
       36,
@@ -884,7 +884,7 @@
      ]
     },
     "sw": {
-     "file": "female-helmet-sw.png",
+     "file": "female-helmet-sw.webp",
      "bbox": [
       230,
       34,
@@ -898,7 +898,7 @@
      ]
     },
     "ssw": {
-     "file": "female-helmet-ssw.png",
+     "file": "female-helmet-ssw.webp",
      "bbox": [
       230,
       31,
@@ -916,7 +916,7 @@
   "shield": {
    "male": {
     "s": {
-     "file": "male-shield-s.png",
+     "file": "male-shield-s.webp",
      "bbox": [
       177,
       170,
@@ -930,7 +930,7 @@
      ]
     },
     "sse": {
-     "file": "male-shield-sse.png",
+     "file": "male-shield-sse.webp",
      "bbox": [
       178,
       154,
@@ -944,7 +944,7 @@
      ]
     },
     "se": {
-     "file": "male-shield-se.png",
+     "file": "male-shield-se.webp",
      "bbox": [
       174,
       156,
@@ -958,7 +958,7 @@
      ]
     },
     "ese": {
-     "file": "male-shield-ese.png",
+     "file": "male-shield-ese.webp",
      "bbox": [
       206,
       161,
@@ -972,7 +972,7 @@
      ]
     },
     "e": {
-     "file": "male-shield-e.png",
+     "file": "male-shield-e.webp",
      "bbox": [
       122,
       178,
@@ -986,7 +986,7 @@
      ]
     },
     "ene": {
-     "file": "male-shield-ene.png",
+     "file": "male-shield-ene.webp",
      "bbox": [
       106,
       186,
@@ -1000,7 +1000,7 @@
      ]
     },
     "ne": {
-     "file": "male-shield-ne.png",
+     "file": "male-shield-ne.webp",
      "bbox": [
       104,
       184,
@@ -1014,7 +1014,7 @@
      ]
     },
     "nne": {
-     "file": "male-shield-nne.png",
+     "file": "male-shield-nne.webp",
      "bbox": [
       140,
       171,
@@ -1028,7 +1028,7 @@
      ]
     },
     "n": {
-     "file": "male-shield-n.png",
+     "file": "male-shield-n.webp",
      "bbox": [
       147,
       170,
@@ -1042,7 +1042,7 @@
      ]
     },
     "nnw": {
-     "file": "male-shield-nnw.png",
+     "file": "male-shield-nnw.webp",
      "bbox": [
       149,
       170,
@@ -1056,7 +1056,7 @@
      ]
     },
     "nw": {
-     "file": "male-shield-nw.png",
+     "file": "male-shield-nw.webp",
      "bbox": [
       148,
       170,
@@ -1070,7 +1070,7 @@
      ]
     },
     "wnw": {
-     "file": "male-shield-wnw.png",
+     "file": "male-shield-wnw.webp",
      "bbox": [
       106,
       188,
@@ -1084,7 +1084,7 @@
      ]
     },
     "w": {
-     "file": "male-shield-w.png",
+     "file": "male-shield-w.webp",
      "bbox": [
       184,
       174,
@@ -1098,7 +1098,7 @@
      ]
     },
     "wsw": {
-     "file": "male-shield-wsw.png",
+     "file": "male-shield-wsw.webp",
      "bbox": [
       208,
       173,
@@ -1112,7 +1112,7 @@
      ]
     },
     "sw": {
-     "file": "male-shield-sw.png",
+     "file": "male-shield-sw.webp",
      "bbox": [
       204,
       176,
@@ -1126,7 +1126,7 @@
      ]
     },
     "ssw": {
-     "file": "male-shield-ssw.png",
+     "file": "male-shield-ssw.webp",
      "bbox": [
       178,
       170,
@@ -1142,7 +1142,7 @@
    },
    "female": {
     "s": {
-     "file": "female-shield-s.png",
+     "file": "female-shield-s.webp",
      "bbox": [
       179,
       120,
@@ -1156,7 +1156,7 @@
      ]
     },
     "sse": {
-     "file": "female-shield-sse.png",
+     "file": "female-shield-sse.webp",
      "bbox": [
       179,
       147,
@@ -1170,7 +1170,7 @@
      ]
     },
     "se": {
-     "file": "female-shield-se.png",
+     "file": "female-shield-se.webp",
      "bbox": [
       175,
       159,
@@ -1184,7 +1184,7 @@
      ]
     },
     "ese": {
-     "file": "female-shield-ese.png",
+     "file": "female-shield-ese.webp",
      "bbox": [
       192,
       146,
@@ -1198,7 +1198,7 @@
      ]
     },
     "e": {
-     "file": "female-shield-e.png",
+     "file": "female-shield-e.webp",
      "bbox": [
       122,
       120,
@@ -1212,7 +1212,7 @@
      ]
     },
     "ene": {
-     "file": "female-shield-ene.png",
+     "file": "female-shield-ene.webp",
      "bbox": [
       106,
       120,
@@ -1226,7 +1226,7 @@
      ]
     },
     "ne": {
-     "file": "female-shield-ne.png",
+     "file": "female-shield-ne.webp",
      "bbox": [
       105,
       120,
@@ -1240,7 +1240,7 @@
      ]
     },
     "nne": {
-     "file": "female-shield-nne.png",
+     "file": "female-shield-nne.webp",
      "bbox": [
       140,
       120,
@@ -1254,7 +1254,7 @@
      ]
     },
     "n": {
-     "file": "female-shield-n.png",
+     "file": "female-shield-n.webp",
      "bbox": [
       148,
       120,
@@ -1268,7 +1268,7 @@
      ]
     },
     "nnw": {
-     "file": "female-shield-nnw.png",
+     "file": "female-shield-nnw.webp",
      "bbox": [
       149,
       120,
@@ -1282,7 +1282,7 @@
      ]
     },
     "nw": {
-     "file": "female-shield-nw.png",
+     "file": "female-shield-nw.webp",
      "bbox": [
       149,
       120,
@@ -1296,7 +1296,7 @@
      ]
     },
     "wnw": {
-     "file": "female-shield-wnw.png",
+     "file": "female-shield-wnw.webp",
      "bbox": [
       106,
       120,
@@ -1310,7 +1310,7 @@
      ]
     },
     "w": {
-     "file": "female-shield-w.png",
+     "file": "female-shield-w.webp",
      "bbox": [
       184,
       162,
@@ -1324,7 +1324,7 @@
      ]
     },
     "wsw": {
-     "file": "female-shield-wsw.png",
+     "file": "female-shield-wsw.webp",
      "bbox": [
       173,
       164,
@@ -1338,7 +1338,7 @@
      ]
     },
     "sw": {
-     "file": "female-shield-sw.png",
+     "file": "female-shield-sw.webp",
      "bbox": [
       203,
       163,
@@ -1352,7 +1352,7 @@
      ]
     },
     "ssw": {
-     "file": "female-shield-ssw.png",
+     "file": "female-shield-ssw.webp",
      "bbox": [
       179,
       120,
@@ -1370,7 +1370,7 @@
   "boots": {
    "male": {
     "s": {
-     "file": "male-boots-s.png",
+     "file": "male-boots-s.webp",
      "bbox": [
       220,
       368,
@@ -1384,7 +1384,7 @@
      ]
     },
     "sse": {
-     "file": "male-boots-sse.png",
+     "file": "male-boots-sse.webp",
      "bbox": [
       217,
       361,
@@ -1398,7 +1398,7 @@
      ]
     },
     "se": {
-     "file": "male-boots-se.png",
+     "file": "male-boots-se.webp",
      "bbox": [
       206,
       373,
@@ -1412,7 +1412,7 @@
      ]
     },
     "ese": {
-     "file": "male-boots-ese.png",
+     "file": "male-boots-ese.webp",
      "bbox": [
       198,
       371,
@@ -1426,7 +1426,7 @@
      ]
     },
     "e": {
-     "file": "male-boots-e.png",
+     "file": "male-boots-e.webp",
      "bbox": [
       155,
       379,
@@ -1440,7 +1440,7 @@
      ]
     },
     "ene": {
-     "file": "male-boots-ene.png",
+     "file": "male-boots-ene.webp",
      "bbox": [
       166,
       383,
@@ -1454,7 +1454,7 @@
      ]
     },
     "ne": {
-     "file": "male-boots-ne.png",
+     "file": "male-boots-ne.webp",
      "bbox": [
       195,
       380,
@@ -1468,7 +1468,7 @@
      ]
     },
     "nne": {
-     "file": "male-boots-nne.png",
+     "file": "male-boots-nne.webp",
      "bbox": [
       216,
       383,
@@ -1482,7 +1482,7 @@
      ]
     },
     "n": {
-     "file": "male-boots-n.png",
+     "file": "male-boots-n.webp",
      "bbox": [
       217,
       383,
@@ -1496,7 +1496,7 @@
      ]
     },
     "nnw": {
-     "file": "male-boots-nnw.png",
+     "file": "male-boots-nnw.webp",
      "bbox": [
       214,
       378,
@@ -1510,7 +1510,7 @@
      ]
     },
     "nw": {
-     "file": "male-boots-nw.png",
+     "file": "male-boots-nw.webp",
      "bbox": [
       206,
       380,
@@ -1524,7 +1524,7 @@
      ]
     },
     "wnw": {
-     "file": "male-boots-wnw.png",
+     "file": "male-boots-wnw.webp",
      "bbox": [
       172,
       380,
@@ -1538,7 +1538,7 @@
      ]
     },
     "w": {
-     "file": "male-boots-w.png",
+     "file": "male-boots-w.webp",
      "bbox": [
       155,
       380,
@@ -1552,7 +1552,7 @@
      ]
     },
     "wsw": {
-     "file": "male-boots-wsw.png",
+     "file": "male-boots-wsw.webp",
      "bbox": [
       168,
       380,
@@ -1566,7 +1566,7 @@
      ]
     },
     "sw": {
-     "file": "male-boots-sw.png",
+     "file": "male-boots-sw.webp",
      "bbox": [
       201,
       373,
@@ -1580,7 +1580,7 @@
      ]
     },
     "ssw": {
-     "file": "male-boots-ssw.png",
+     "file": "male-boots-ssw.webp",
      "bbox": [
       220,
       378,
@@ -1596,7 +1596,7 @@
    },
    "female": {
     "s": {
-     "file": "female-boots-s.png",
+     "file": "female-boots-s.webp",
      "bbox": [
       221,
       349,
@@ -1610,7 +1610,7 @@
      ]
     },
     "sse": {
-     "file": "female-boots-sse.png",
+     "file": "female-boots-sse.webp",
      "bbox": [
       217,
       349,
@@ -1624,7 +1624,7 @@
      ]
     },
     "se": {
-     "file": "female-boots-se.png",
+     "file": "female-boots-se.webp",
      "bbox": [
       206,
       374,
@@ -1638,7 +1638,7 @@
      ]
     },
     "ese": {
-     "file": "female-boots-ese.png",
+     "file": "female-boots-ese.webp",
      "bbox": [
       199,
       374,
@@ -1652,7 +1652,7 @@
      ]
     },
     "e": {
-     "file": "female-boots-e.png",
+     "file": "female-boots-e.webp",
      "bbox": [
       155,
       379,
@@ -1666,7 +1666,7 @@
      ]
     },
     "ene": {
-     "file": "female-boots-ene.png",
+     "file": "female-boots-ene.webp",
      "bbox": [
       166,
       384,
@@ -1680,7 +1680,7 @@
      ]
     },
     "ne": {
-     "file": "female-boots-ne.png",
+     "file": "female-boots-ne.webp",
      "bbox": [
       196,
       386,
@@ -1694,7 +1694,7 @@
      ]
     },
     "nne": {
-     "file": "female-boots-nne.png",
+     "file": "female-boots-nne.webp",
      "bbox": [
       216,
       380,
@@ -1708,7 +1708,7 @@
      ]
     },
     "n": {
-     "file": "female-boots-n.png",
+     "file": "female-boots-n.webp",
      "bbox": [
       217,
       382,
@@ -1722,7 +1722,7 @@
      ]
     },
     "nnw": {
-     "file": "female-boots-nnw.png",
+     "file": "female-boots-nnw.webp",
      "bbox": [
       214,
       376,
@@ -1736,7 +1736,7 @@
      ]
     },
     "nw": {
-     "file": "female-boots-nw.png",
+     "file": "female-boots-nw.webp",
      "bbox": [
       207,
       376,
@@ -1750,7 +1750,7 @@
      ]
     },
     "wnw": {
-     "file": "female-boots-wnw.png",
+     "file": "female-boots-wnw.webp",
      "bbox": [
       173,
       381,
@@ -1764,7 +1764,7 @@
      ]
     },
     "w": {
-     "file": "female-boots-w.png",
+     "file": "female-boots-w.webp",
      "bbox": [
       155,
       380,
@@ -1778,7 +1778,7 @@
      ]
     },
     "wsw": {
-     "file": "female-boots-wsw.png",
+     "file": "female-boots-wsw.webp",
      "bbox": [
       168,
       380,
@@ -1792,7 +1792,7 @@
      ]
     },
     "sw": {
-     "file": "female-boots-sw.png",
+     "file": "female-boots-sw.webp",
      "bbox": [
       201,
       374,
@@ -1806,7 +1806,7 @@
      ]
     },
     "ssw": {
-     "file": "female-boots-ssw.png",
+     "file": "female-boots-ssw.webp",
      "bbox": [
       221,
       372,
@@ -1824,7 +1824,7 @@
   "robe": {
    "male": {
     "s": {
-     "file": "male-robe-s.png",
+     "file": "male-robe-s.webp",
      "bbox": [
       172,
       103,
@@ -1838,7 +1838,7 @@
      ]
     },
     "sse": {
-     "file": "male-robe-sse.png",
+     "file": "male-robe-sse.webp",
      "bbox": [
       172,
       101,
@@ -1852,7 +1852,7 @@
      ]
     },
     "se": {
-     "file": "male-robe-se.png",
+     "file": "male-robe-se.webp",
      "bbox": [
       158,
       107,
@@ -1866,7 +1866,7 @@
      ]
     },
     "ese": {
-     "file": "male-robe-ese.png",
+     "file": "male-robe-ese.webp",
      "bbox": [
       156,
       105,
@@ -1880,7 +1880,7 @@
      ]
     },
     "e": {
-     "file": "male-robe-e.png",
+     "file": "male-robe-e.webp",
      "bbox": [
       154,
       100,
@@ -1894,7 +1894,7 @@
      ]
     },
     "ene": {
-     "file": "male-robe-ene.png",
+     "file": "male-robe-ene.webp",
      "bbox": [
       154,
       100,
@@ -1908,7 +1908,7 @@
      ]
     },
     "ne": {
-     "file": "male-robe-ne.png",
+     "file": "male-robe-ne.webp",
      "bbox": [
       164,
       100,
@@ -1922,7 +1922,7 @@
      ]
     },
     "nne": {
-     "file": "male-robe-nne.png",
+     "file": "male-robe-nne.webp",
      "bbox": [
       174,
       100,
@@ -1936,7 +1936,7 @@
      ]
     },
     "n": {
-     "file": "male-robe-n.png",
+     "file": "male-robe-n.webp",
      "bbox": [
       173,
       100,
@@ -1950,7 +1950,7 @@
      ]
     },
     "nnw": {
-     "file": "male-robe-nnw.png",
+     "file": "male-robe-nnw.webp",
      "bbox": [
       174,
       100,
@@ -1964,7 +1964,7 @@
      ]
     },
     "nw": {
-     "file": "male-robe-nw.png",
+     "file": "male-robe-nw.webp",
      "bbox": [
       171,
       100,
@@ -1978,7 +1978,7 @@
      ]
     },
     "wnw": {
-     "file": "male-robe-wnw.png",
+     "file": "male-robe-wnw.webp",
      "bbox": [
       184,
       100,
@@ -1992,7 +1992,7 @@
      ]
     },
     "w": {
-     "file": "male-robe-w.png",
+     "file": "male-robe-w.webp",
      "bbox": [
       178,
       100,
@@ -2006,7 +2006,7 @@
      ]
     },
     "wsw": {
-     "file": "male-robe-wsw.png",
+     "file": "male-robe-wsw.webp",
      "bbox": [
       180,
       106,
@@ -2020,7 +2020,7 @@
      ]
     },
     "sw": {
-     "file": "male-robe-sw.png",
+     "file": "male-robe-sw.webp",
      "bbox": [
       173,
       106,
@@ -2034,7 +2034,7 @@
      ]
     },
     "ssw": {
-     "file": "male-robe-ssw.png",
+     "file": "male-robe-ssw.webp",
      "bbox": [
       172,
       102,
@@ -2050,7 +2050,7 @@
    },
    "female": {
     "s": {
-     "file": "female-robe-s.png",
+     "file": "female-robe-s.webp",
      "bbox": [
       172,
       100,
@@ -2064,7 +2064,7 @@
      ]
     },
     "sse": {
-     "file": "female-robe-sse.png",
+     "file": "female-robe-sse.webp",
      "bbox": [
       172,
       100,
@@ -2078,7 +2078,7 @@
      ]
     },
     "se": {
-     "file": "female-robe-se.png",
+     "file": "female-robe-se.webp",
      "bbox": [
       158,
       100,
@@ -2092,7 +2092,7 @@
      ]
     },
     "ese": {
-     "file": "female-robe-ese.png",
+     "file": "female-robe-ese.webp",
      "bbox": [
       156,
       100,
@@ -2106,7 +2106,7 @@
      ]
     },
     "e": {
-     "file": "female-robe-e.png",
+     "file": "female-robe-e.webp",
      "bbox": [
       154,
       100,
@@ -2120,7 +2120,7 @@
      ]
     },
     "ene": {
-     "file": "female-robe-ene.png",
+     "file": "female-robe-ene.webp",
      "bbox": [
       154,
       100,
@@ -2134,7 +2134,7 @@
      ]
     },
     "ne": {
-     "file": "female-robe-ne.png",
+     "file": "female-robe-ne.webp",
      "bbox": [
       165,
       100,
@@ -2148,7 +2148,7 @@
      ]
     },
     "nne": {
-     "file": "female-robe-nne.png",
+     "file": "female-robe-nne.webp",
      "bbox": [
       174,
       100,
@@ -2162,7 +2162,7 @@
      ]
     },
     "n": {
-     "file": "female-robe-n.png",
+     "file": "female-robe-n.webp",
      "bbox": [
       173,
       100,
@@ -2176,7 +2176,7 @@
      ]
     },
     "nnw": {
-     "file": "female-robe-nnw.png",
+     "file": "female-robe-nnw.webp",
      "bbox": [
       174,
       100,
@@ -2190,7 +2190,7 @@
      ]
     },
     "nw": {
-     "file": "female-robe-nw.png",
+     "file": "female-robe-nw.webp",
      "bbox": [
       165,
       100,
@@ -2204,7 +2204,7 @@
      ]
     },
     "wnw": {
-     "file": "female-robe-wnw.png",
+     "file": "female-robe-wnw.webp",
      "bbox": [
       185,
       100,
@@ -2218,7 +2218,7 @@
      ]
     },
     "w": {
-     "file": "female-robe-w.png",
+     "file": "female-robe-w.webp",
      "bbox": [
       179,
       100,
@@ -2232,7 +2232,7 @@
      ]
     },
     "wsw": {
-     "file": "female-robe-wsw.png",
+     "file": "female-robe-wsw.webp",
      "bbox": [
       181,
       100,
@@ -2246,7 +2246,7 @@
      ]
     },
     "sw": {
-     "file": "female-robe-sw.png",
+     "file": "female-robe-sw.webp",
      "bbox": [
       173,
       100,
@@ -2260,7 +2260,7 @@
      ]
     },
     "ssw": {
-     "file": "female-robe-ssw.png",
+     "file": "female-robe-ssw.webp",
      "bbox": [
       172,
       100,
@@ -2278,7 +2278,7 @@
   "lava-armor": {
    "male": {
     "s": {
-     "file": "male-lava-armor-s.png",
+     "file": "male-lava-armor-s.webp",
      "bbox": [
       165,
       104,
@@ -2292,7 +2292,7 @@
      ]
     },
     "sse": {
-     "file": "male-lava-armor-sse.png",
+     "file": "male-lava-armor-sse.webp",
      "bbox": [
       168,
       104,
@@ -2306,7 +2306,7 @@
      ]
     },
     "se": {
-     "file": "male-lava-armor-se.png",
+     "file": "male-lava-armor-se.webp",
      "bbox": [
       165,
       104,
@@ -2320,7 +2320,7 @@
      ]
     },
     "ese": {
-     "file": "male-lava-armor-ese.png",
+     "file": "male-lava-armor-ese.webp",
      "bbox": [
       162,
       104,
@@ -2334,7 +2334,7 @@
      ]
     },
     "e": {
-     "file": "male-lava-armor-e.png",
+     "file": "male-lava-armor-e.webp",
      "bbox": [
       194,
       104,
@@ -2348,7 +2348,7 @@
      ]
     },
     "ene": {
-     "file": "male-lava-armor-ene.png",
+     "file": "male-lava-armor-ene.webp",
      "bbox": [
       186,
       104,
@@ -2362,7 +2362,7 @@
      ]
     },
     "ne": {
-     "file": "male-lava-armor-ne.png",
+     "file": "male-lava-armor-ne.webp",
      "bbox": [
       166,
       104,
@@ -2376,7 +2376,7 @@
      ]
     },
     "nne": {
-     "file": "male-lava-armor-nne.png",
+     "file": "male-lava-armor-nne.webp",
      "bbox": [
       166,
       104,
@@ -2390,7 +2390,7 @@
      ]
     },
     "n": {
-     "file": "male-lava-armor-n.png",
+     "file": "male-lava-armor-n.webp",
      "bbox": [
       166,
       104,
@@ -2404,7 +2404,7 @@
      ]
     },
     "nnw": {
-     "file": "male-lava-armor-nnw.png",
+     "file": "male-lava-armor-nnw.webp",
      "bbox": [
       165,
       104,
@@ -2418,7 +2418,7 @@
      ]
     },
     "nw": {
-     "file": "male-lava-armor-nw.png",
+     "file": "male-lava-armor-nw.webp",
      "bbox": [
       169,
       104,
@@ -2432,7 +2432,7 @@
      ]
     },
     "wnw": {
-     "file": "male-lava-armor-wnw.png",
+     "file": "male-lava-armor-wnw.webp",
      "bbox": [
       174,
       104,
@@ -2446,7 +2446,7 @@
      ]
     },
     "w": {
-     "file": "male-lava-armor-w.png",
+     "file": "male-lava-armor-w.webp",
      "bbox": [
       181,
       104,
@@ -2460,7 +2460,7 @@
      ]
     },
     "wsw": {
-     "file": "male-lava-armor-wsw.png",
+     "file": "male-lava-armor-wsw.webp",
      "bbox": [
       170,
       104,
@@ -2474,7 +2474,7 @@
      ]
     },
     "sw": {
-     "file": "male-lava-armor-sw.png",
+     "file": "male-lava-armor-sw.webp",
      "bbox": [
       167,
       104,
@@ -2488,7 +2488,7 @@
      ]
     },
     "ssw": {
-     "file": "male-lava-armor-ssw.png",
+     "file": "male-lava-armor-ssw.webp",
      "bbox": [
       166,
       104,
@@ -2504,7 +2504,7 @@
    },
    "female": {
     "s": {
-     "file": "female-lava-armor-s.png",
+     "file": "female-lava-armor-s.webp",
      "bbox": [
       165,
       104,
@@ -2518,7 +2518,7 @@
      ]
     },
     "sse": {
-     "file": "female-lava-armor-sse.png",
+     "file": "female-lava-armor-sse.webp",
      "bbox": [
       168,
       104,
@@ -2532,7 +2532,7 @@
      ]
     },
     "se": {
-     "file": "female-lava-armor-se.png",
+     "file": "female-lava-armor-se.webp",
      "bbox": [
       166,
       104,
@@ -2546,7 +2546,7 @@
      ]
     },
     "ese": {
-     "file": "female-lava-armor-ese.png",
+     "file": "female-lava-armor-ese.webp",
      "bbox": [
       163,
       104,
@@ -2560,7 +2560,7 @@
      ]
     },
     "e": {
-     "file": "female-lava-armor-e.png",
+     "file": "female-lava-armor-e.webp",
      "bbox": [
       196,
       104,
@@ -2574,7 +2574,7 @@
      ]
     },
     "ene": {
-     "file": "female-lava-armor-ene.png",
+     "file": "female-lava-armor-ene.webp",
      "bbox": [
       186,
       104,
@@ -2588,7 +2588,7 @@
      ]
     },
     "ne": {
-     "file": "female-lava-armor-ne.png",
+     "file": "female-lava-armor-ne.webp",
      "bbox": [
       166,
       104,
@@ -2602,7 +2602,7 @@
      ]
     },
     "nne": {
-     "file": "female-lava-armor-nne.png",
+     "file": "female-lava-armor-nne.webp",
      "bbox": [
       166,
       104,
@@ -2616,7 +2616,7 @@
      ]
     },
     "n": {
-     "file": "female-lava-armor-n.png",
+     "file": "female-lava-armor-n.webp",
      "bbox": [
       166,
       104,
@@ -2630,7 +2630,7 @@
      ]
     },
     "nnw": {
-     "file": "female-lava-armor-nnw.png",
+     "file": "female-lava-armor-nnw.webp",
      "bbox": [
       166,
       104,
@@ -2644,7 +2644,7 @@
      ]
     },
     "nw": {
-     "file": "female-lava-armor-nw.png",
+     "file": "female-lava-armor-nw.webp",
      "bbox": [
       170,
       104,
@@ -2658,7 +2658,7 @@
      ]
     },
     "wnw": {
-     "file": "female-lava-armor-wnw.png",
+     "file": "female-lava-armor-wnw.webp",
      "bbox": [
       174,
       104,
@@ -2672,7 +2672,7 @@
      ]
     },
     "w": {
-     "file": "female-lava-armor-w.png",
+     "file": "female-lava-armor-w.webp",
      "bbox": [
       182,
       104,
@@ -2686,7 +2686,7 @@
      ]
     },
     "wsw": {
-     "file": "female-lava-armor-wsw.png",
+     "file": "female-lava-armor-wsw.webp",
      "bbox": [
       170,
       104,
@@ -2700,7 +2700,7 @@
      ]
     },
     "sw": {
-     "file": "female-lava-armor-sw.png",
+     "file": "female-lava-armor-sw.webp",
      "bbox": [
       167,
       104,
@@ -2714,7 +2714,7 @@
      ]
     },
     "ssw": {
-     "file": "female-lava-armor-ssw.png",
+     "file": "female-lava-armor-ssw.webp",
      "bbox": [
       166,
       104,
@@ -2732,7 +2732,7 @@
   "roman-armor": {
    "male": {
     "s": {
-     "file": "male-roman-armor-s.png",
+     "file": "male-roman-armor-s.webp",
      "bbox": [
       165,
       104,
@@ -2746,7 +2746,7 @@
      ]
     },
     "sse": {
-     "file": "male-roman-armor-sse.png",
+     "file": "male-roman-armor-sse.webp",
      "bbox": [
       168,
       104,
@@ -2760,7 +2760,7 @@
      ]
     },
     "se": {
-     "file": "male-roman-armor-se.png",
+     "file": "male-roman-armor-se.webp",
      "bbox": [
       165,
       104,
@@ -2774,7 +2774,7 @@
      ]
     },
     "ese": {
-     "file": "male-roman-armor-ese.png",
+     "file": "male-roman-armor-ese.webp",
      "bbox": [
       163,
       104,
@@ -2788,7 +2788,7 @@
      ]
     },
     "e": {
-     "file": "male-roman-armor-e.png",
+     "file": "male-roman-armor-e.webp",
      "bbox": [
       194,
       104,
@@ -2802,7 +2802,7 @@
      ]
     },
     "ene": {
-     "file": "male-roman-armor-ene.png",
+     "file": "male-roman-armor-ene.webp",
      "bbox": [
       189,
       104,
@@ -2816,7 +2816,7 @@
      ]
     },
     "ne": {
-     "file": "male-roman-armor-ne.png",
+     "file": "male-roman-armor-ne.webp",
      "bbox": [
       166,
       104,
@@ -2830,7 +2830,7 @@
      ]
     },
     "nne": {
-     "file": "male-roman-armor-nne.png",
+     "file": "male-roman-armor-nne.webp",
      "bbox": [
       167,
       104,
@@ -2844,7 +2844,7 @@
      ]
     },
     "n": {
-     "file": "male-roman-armor-n.png",
+     "file": "male-roman-armor-n.webp",
      "bbox": [
       166,
       104,
@@ -2858,7 +2858,7 @@
      ]
     },
     "nnw": {
-     "file": "male-roman-armor-nnw.png",
+     "file": "male-roman-armor-nnw.webp",
      "bbox": [
       166,
       104,
@@ -2872,7 +2872,7 @@
      ]
     },
     "nw": {
-     "file": "male-roman-armor-nw.png",
+     "file": "male-roman-armor-nw.webp",
      "bbox": [
       169,
       104,
@@ -2886,7 +2886,7 @@
      ]
     },
     "wnw": {
-     "file": "male-roman-armor-wnw.png",
+     "file": "male-roman-armor-wnw.webp",
      "bbox": [
       174,
       104,
@@ -2900,7 +2900,7 @@
      ]
     },
     "w": {
-     "file": "male-roman-armor-w.png",
+     "file": "male-roman-armor-w.webp",
      "bbox": [
       181,
       104,
@@ -2914,7 +2914,7 @@
      ]
     },
     "wsw": {
-     "file": "male-roman-armor-wsw.png",
+     "file": "male-roman-armor-wsw.webp",
      "bbox": [
       169,
       104,
@@ -2928,7 +2928,7 @@
      ]
     },
     "sw": {
-     "file": "male-roman-armor-sw.png",
+     "file": "male-roman-armor-sw.webp",
      "bbox": [
       167,
       104,
@@ -2942,7 +2942,7 @@
      ]
     },
     "ssw": {
-     "file": "male-roman-armor-ssw.png",
+     "file": "male-roman-armor-ssw.webp",
      "bbox": [
       166,
       104,
@@ -2958,7 +2958,7 @@
    },
    "female": {
     "s": {
-     "file": "female-roman-armor-s.png",
+     "file": "female-roman-armor-s.webp",
      "bbox": [
       165,
       104,
@@ -2972,7 +2972,7 @@
      ]
     },
     "sse": {
-     "file": "female-roman-armor-sse.png",
+     "file": "female-roman-armor-sse.webp",
      "bbox": [
       168,
       104,
@@ -2986,7 +2986,7 @@
      ]
     },
     "se": {
-     "file": "female-roman-armor-se.png",
+     "file": "female-roman-armor-se.webp",
      "bbox": [
       166,
       104,
@@ -3000,7 +3000,7 @@
      ]
     },
     "ese": {
-     "file": "female-roman-armor-ese.png",
+     "file": "female-roman-armor-ese.webp",
      "bbox": [
       163,
       104,
@@ -3014,7 +3014,7 @@
      ]
     },
     "e": {
-     "file": "female-roman-armor-e.png",
+     "file": "female-roman-armor-e.webp",
      "bbox": [
       196,
       104,
@@ -3028,7 +3028,7 @@
      ]
     },
     "ene": {
-     "file": "female-roman-armor-ene.png",
+     "file": "female-roman-armor-ene.webp",
      "bbox": [
       189,
       104,
@@ -3042,7 +3042,7 @@
      ]
     },
     "ne": {
-     "file": "female-roman-armor-ne.png",
+     "file": "female-roman-armor-ne.webp",
      "bbox": [
       166,
       104,
@@ -3056,7 +3056,7 @@
      ]
     },
     "nne": {
-     "file": "female-roman-armor-nne.png",
+     "file": "female-roman-armor-nne.webp",
      "bbox": [
       167,
       104,
@@ -3070,7 +3070,7 @@
      ]
     },
     "n": {
-     "file": "female-roman-armor-n.png",
+     "file": "female-roman-armor-n.webp",
      "bbox": [
       166,
       104,
@@ -3084,7 +3084,7 @@
      ]
     },
     "nnw": {
-     "file": "female-roman-armor-nnw.png",
+     "file": "female-roman-armor-nnw.webp",
      "bbox": [
       166,
       104,
@@ -3098,7 +3098,7 @@
      ]
     },
     "nw": {
-     "file": "female-roman-armor-nw.png",
+     "file": "female-roman-armor-nw.webp",
      "bbox": [
       170,
       104,
@@ -3112,7 +3112,7 @@
      ]
     },
     "wnw": {
-     "file": "female-roman-armor-wnw.png",
+     "file": "female-roman-armor-wnw.webp",
      "bbox": [
       174,
       104,
@@ -3126,7 +3126,7 @@
      ]
     },
     "w": {
-     "file": "female-roman-armor-w.png",
+     "file": "female-roman-armor-w.webp",
      "bbox": [
       182,
       104,
@@ -3140,7 +3140,7 @@
      ]
     },
     "wsw": {
-     "file": "female-roman-armor-wsw.png",
+     "file": "female-roman-armor-wsw.webp",
      "bbox": [
       170,
       104,
@@ -3154,7 +3154,7 @@
      ]
     },
     "sw": {
-     "file": "female-roman-armor-sw.png",
+     "file": "female-roman-armor-sw.webp",
      "bbox": [
       167,
       104,
@@ -3168,7 +3168,7 @@
      ]
     },
     "ssw": {
-     "file": "female-roman-armor-ssw.png",
+     "file": "female-roman-armor-ssw.webp",
      "bbox": [
       166,
       104,
@@ -3186,7 +3186,7 @@
   "veil-robe": {
    "male": {
     "s": {
-     "file": "male-veil-robe-s.png",
+     "file": "male-veil-robe-s.webp",
      "bbox": [
       164,
       40,
@@ -3200,7 +3200,7 @@
      ]
     },
     "sse": {
-     "file": "male-veil-robe-sse.png",
+     "file": "male-veil-robe-sse.webp",
      "bbox": [
       148,
       40,
@@ -3214,7 +3214,7 @@
      ]
     },
     "se": {
-     "file": "male-veil-robe-se.png",
+     "file": "male-veil-robe-se.webp",
      "bbox": [
       150,
       40,
@@ -3228,7 +3228,7 @@
      ]
     },
     "ese": {
-     "file": "male-veil-robe-ese.png",
+     "file": "male-veil-robe-ese.webp",
      "bbox": [
       160,
       40,
@@ -3242,7 +3242,7 @@
      ]
     },
     "e": {
-     "file": "male-veil-robe-e.png",
+     "file": "male-veil-robe-e.webp",
      "bbox": [
       142,
       40,
@@ -3256,7 +3256,7 @@
      ]
     },
     "ene": {
-     "file": "male-veil-robe-ene.png",
+     "file": "male-veil-robe-ene.webp",
      "bbox": [
       162,
       40,
@@ -3270,7 +3270,7 @@
      ]
     },
     "ne": {
-     "file": "male-veil-robe-ne.png",
+     "file": "male-veil-robe-ne.webp",
      "bbox": [
       158,
       40,
@@ -3284,7 +3284,7 @@
      ]
     },
     "nne": {
-     "file": "male-veil-robe-nne.png",
+     "file": "male-veil-robe-nne.webp",
      "bbox": [
       164,
       40,
@@ -3298,7 +3298,7 @@
      ]
     },
     "n": {
-     "file": "male-veil-robe-n.png",
+     "file": "male-veil-robe-n.webp",
      "bbox": [
       164,
       40,
@@ -3312,7 +3312,7 @@
      ]
     },
     "nnw": {
-     "file": "male-veil-robe-nnw.png",
+     "file": "male-veil-robe-nnw.webp",
      "bbox": [
       160,
       40,
@@ -3326,7 +3326,7 @@
      ]
     },
     "nw": {
-     "file": "male-veil-robe-nw.png",
+     "file": "male-veil-robe-nw.webp",
      "bbox": [
       152,
       40,
@@ -3340,7 +3340,7 @@
      ]
     },
     "wnw": {
-     "file": "male-veil-robe-wnw.png",
+     "file": "male-veil-robe-wnw.webp",
      "bbox": [
       143,
       40,
@@ -3354,7 +3354,7 @@
      ]
     },
     "w": {
-     "file": "male-veil-robe-w.png",
+     "file": "male-veil-robe-w.webp",
      "bbox": [
       177,
       40,
@@ -3368,7 +3368,7 @@
      ]
     },
     "wsw": {
-     "file": "male-veil-robe-wsw.png",
+     "file": "male-veil-robe-wsw.webp",
      "bbox": [
       165,
       40,
@@ -3382,7 +3382,7 @@
      ]
     },
     "sw": {
-     "file": "male-veil-robe-sw.png",
+     "file": "male-veil-robe-sw.webp",
      "bbox": [
       172,
       40,
@@ -3396,7 +3396,7 @@
      ]
     },
     "ssw": {
-     "file": "male-veil-robe-ssw.png",
+     "file": "male-veil-robe-ssw.webp",
      "bbox": [
       164,
       40,
@@ -3412,7 +3412,7 @@
    },
    "female": {
     "s": {
-     "file": "female-veil-robe-s.png",
+     "file": "female-veil-robe-s.webp",
      "bbox": [
       164,
       40,
@@ -3426,7 +3426,7 @@
      ]
     },
     "sse": {
-     "file": "female-veil-robe-sse.png",
+     "file": "female-veil-robe-sse.webp",
      "bbox": [
       148,
       40,
@@ -3440,7 +3440,7 @@
      ]
     },
     "se": {
-     "file": "female-veil-robe-se.png",
+     "file": "female-veil-robe-se.webp",
      "bbox": [
       150,
       40,
@@ -3454,7 +3454,7 @@
      ]
     },
     "ese": {
-     "file": "female-veil-robe-ese.png",
+     "file": "female-veil-robe-ese.webp",
      "bbox": [
       160,
       40,
@@ -3468,7 +3468,7 @@
      ]
     },
     "e": {
-     "file": "female-veil-robe-e.png",
+     "file": "female-veil-robe-e.webp",
      "bbox": [
       142,
       40,
@@ -3482,7 +3482,7 @@
      ]
     },
     "ene": {
-     "file": "female-veil-robe-ene.png",
+     "file": "female-veil-robe-ene.webp",
      "bbox": [
       162,
       40,
@@ -3496,7 +3496,7 @@
      ]
     },
     "ne": {
-     "file": "female-veil-robe-ne.png",
+     "file": "female-veil-robe-ne.webp",
      "bbox": [
       159,
       40,
@@ -3510,7 +3510,7 @@
      ]
     },
     "nne": {
-     "file": "female-veil-robe-nne.png",
+     "file": "female-veil-robe-nne.webp",
      "bbox": [
       164,
       40,
@@ -3524,7 +3524,7 @@
      ]
     },
     "n": {
-     "file": "female-veil-robe-n.png",
+     "file": "female-veil-robe-n.webp",
      "bbox": [
       164,
       40,
@@ -3538,7 +3538,7 @@
      ]
     },
     "nnw": {
-     "file": "female-veil-robe-nnw.png",
+     "file": "female-veil-robe-nnw.webp",
      "bbox": [
       160,
       40,
@@ -3552,7 +3552,7 @@
      ]
     },
     "nw": {
-     "file": "female-veil-robe-nw.png",
+     "file": "female-veil-robe-nw.webp",
      "bbox": [
       152,
       40,
@@ -3566,7 +3566,7 @@
      ]
     },
     "wnw": {
-     "file": "female-veil-robe-wnw.png",
+     "file": "female-veil-robe-wnw.webp",
      "bbox": [
       143,
       40,
@@ -3580,7 +3580,7 @@
      ]
     },
     "w": {
-     "file": "female-veil-robe-w.png",
+     "file": "female-veil-robe-w.webp",
      "bbox": [
       155,
       40,
@@ -3594,7 +3594,7 @@
      ]
     },
     "wsw": {
-     "file": "female-veil-robe-wsw.png",
+     "file": "female-veil-robe-wsw.webp",
      "bbox": [
       165,
       40,
@@ -3608,7 +3608,7 @@
      ]
     },
     "sw": {
-     "file": "female-veil-robe-sw.png",
+     "file": "female-veil-robe-sw.webp",
      "bbox": [
       173,
       40,
@@ -3622,7 +3622,7 @@
      ]
     },
     "ssw": {
-     "file": "female-veil-robe-ssw.png",
+     "file": "female-veil-robe-ssw.webp",
      "bbox": [
       164,
       40,

@@ -51,14 +51,14 @@ export async function loadTownArtPack(): Promise<TownArtPack> {
   const jobs: Promise<void>[] = [];
   for (const npc of npcBlock?.npcs ?? []) {
     jobs.push((async () => {
-      const texture = await loadTexture(`${base}${BASE}townsfolk-npcs/${npc.name}-trimmed.png`);
+      const texture = await loadTexture(`${base}${BASE}townsfolk-npcs/${npc.name}-trimmed.webp`);
       const [x0, y0, x1, y1] = npc.bbox;
       pack.npcs[npc.name] = { texture, bbox: [x0!, y0!, x1!, y1!], width: x1! - x0!, height: y1! - y0! };
     })());
   }
   for (const prop of propBlock?.props ?? []) {
     jobs.push((async () => {
-      const texture = await loadTexture(`${base}${BASE}market-props/${prop.name}-trimmed.png`);
+      const texture = await loadTexture(`${base}${BASE}market-props/${prop.name}-trimmed.webp`);
       const [x0, y0, x1, y1] = prop.bbox;
       pack.props[prop.name] = { texture, bbox: [x0!, y0!, x1!, y1!], width: x1! - x0!, height: y1! - y0! };
     })());

@@ -631,7 +631,7 @@ export function dir16TrimmedFile(setDef: Dir16SetDef, sex: Dir16Sex, sector: Dir
 }
 
 export function dir16PieceFile(sex: Dir16Sex, slot: Hero16Slot, sector: Dir16Sector): string {
-  return `${sex}-${slot}-${sector}.png`;
+  return `${sex}-${slot}-${sector}.webp`;
 }
 
 export interface Dir16FramePlacement {
