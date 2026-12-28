@@ -3145,6 +3145,7 @@ export class Renderer {
             ? {
                 running: sim.hero.running === true && !!sim.moving[i],
                 female: sim.hero.female,
+                cls: sim.hero.cls,
                 hasArmor: !!armorDef,
                 hasShield: !!shieldDef && !isFocusOffhandName(shieldDef.name),
                 weaponKind: isSpearWeapon(weaponDef) ? 'spear' : (hero16Kind ?? 'sword'),

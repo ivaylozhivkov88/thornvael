@@ -37,6 +37,15 @@ import {
   type HeroLayerClipName,
   type HeroLayerSlot,
 } from './paket21-hero-layers';
+import { HeroClassAtlas } from './hero-class-atlas';
+import {
+  heroClassActor,
+  heroClassClipResolve,
+  heroClassDisplayPlacement,
+  heroClassFrameIndex,
+  heroClassKeyFor,
+  type HeroClassKey,
+} from './hero-class-anim';
 
 export const UNIT_ART = ['hero', 'hero-warrior', 'hero-warrior-mixamo', 'archer', 'golem', 'warrior', 'mage', 'gnoll', 'imp',
   'briar-hound', 'thorn-boar', 'flintback', 'mire-wisp', 'cinder-shaman', 'quill-fiend', 'necromancer'] as const;
@@ -673,6 +682,18 @@ export class UnitSprite extends Container {
   /** Test seam for the paket 21 + 22 Tier 1 hero / heroine overlay layers. */
   static paket21LayersLoader: (sex: Dir16Sex) => Promise<Paket21HeroLayersAtlas | null> = (sex) =>
     Paket21HeroLayersAtlas.load(sex);
+  /** Test seam for portrait-matched hero class sheets (public/art/hero-classes/). */
+  static heroClassLoader: (key: HeroClassKey) => Promise<HeroClassAtlas | null> = (key) =>
+    HeroClassAtlas.load(key);
+  // Portrait-matched hero class sprite (takes precedence over paket20 / hero16 / legacy when loaded).
+  private heroClassAtlas: HeroClassAtlas | null = null;
+  private heroClassRequested: HeroClassKey | null = null;
+  private heroClassSprite: Sprite | null = null;
+  private heroClassActive = false;
+  private heroClassClip: Paket20HeroClipName | null = null;
+  private heroClassFrame = '';
+  private heroClassSector = -1;
+  private heroClassAnimFrame = 0;
   // Paket 20 Claim 1: multi-frame 16-dir hero sheets replace the hero16 stack when loaded.
   private paket20Atlas: Paket20HeroAtlas | null = null;
   private paket20Requested: Dir16Sex | null = null;
@@ -829,11 +850,27 @@ export class UnitSprite extends Container {
     weaponType: HeroWeaponVisual = 'sword',
     armourItemTint = 0,
     haste = false,
-    heroOpts?: { running?: boolean; female?: boolean; hasArmor?: boolean; hasShield?: boolean; weaponKind?: string },
+    heroOpts?: { running?: boolean; female?: boolean; hasArmor?: boolean; hasShield?: boolean; weaponKind?: string; cls?: number },
   ): void {
     this.weaponType = weaponType;
     this.armorTier = armour;
     const isHeroUnit = this.atlas.unit === 'hero' || isHero;
+
+    // Portrait-matched hero class sheets (e.g. archer-f matching portrait-archer-f.png).
+    const wantedClassKey = isHeroUnit ? heroClassKeyFor(heroOpts?.cls, heroOpts?.female) : null;
+    if (wantedClassKey && this.heroClassRequested !== wantedClassKey) {
+      this.heroClassRequested = wantedClassKey;
+      this.heroClassAtlas = null;
+      const targetKey = wantedClassKey;
+      void UnitSprite.heroClassLoader(targetKey)
+        .then((atlas) => {
+          if (atlas && this.heroClassRequested === targetKey) this.heroClassAtlas = atlas;
+        })
+        .catch(() => { /* keep paket20/hero16 fallback */ });
+    } else if (!wantedClassKey && this.heroClassRequested !== null) {
+      this.heroClassRequested = null;
+      this.heroClassAtlas = null;
+    }
 
     // Paket 20 hero / heroine sheets: request once per sex (missing/broken -> stays on the
     // hero16 / legacy visuals below, so the old art is always the fallback).
@@ -1023,9 +1060,69 @@ export class UnitSprite extends Container {
       for (const view of this.hero16Views.values()) view.sprite.visible = false;
     }
 
+    // Portrait-matched hero class sheets override paket20 / hero16 / legacy when loaded.
+    const classAtlas = isHeroUnit && wantedClassKey ? this.heroClassAtlas : null;
+    const classActor = classAtlas ? heroClassActor(classAtlas.key) : null;
+    const requestedHeroClip = paket20ClipFor({ poseClip: pose?.clip, moving, running: heroOpts?.running === true });
+    const resolvedClassClip = classActor ? heroClassClipResolve(classActor, requestedHeroClip) : null;
+    if (classAtlas && resolvedClassClip && classAtlas.hasClip(resolvedClassClip.name)) {
+      if (!this.heroClassSprite) {
+        this.heroClassSprite = new Sprite();
+        this.heroClassSprite.visible = false;
+        this.addChildAt(this.heroClassSprite, 0);
+      }
+      const now = typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : -1;
+      if (now >= 0) {
+        if (this.paket20LastTick !== tick || this.paket20TickAnchorNow < 0) {
+          this.paket20TickAnchorNow = now;
+          this.paket20LastTick = tick;
+        }
+      }
+      const frac = now >= 0 && this.paket20TickAnchorNow >= 0 ? Math.max(0, Math.min(1, (now - this.paket20TickAnchorNow) / 40)) : 0;
+      const clock = tick + frac;
+      const age = Math.max(0, pose?.age ?? 0) + frac;
+      const animFrame = heroClassFrameIndex(resolvedClassClip.name, resolvedClassClip.clip, moving, age, clock, pose?.clip);
+      const sector = dir16SectorForSimDir(dir);
+      const cSprite = this.heroClassSprite;
+      const cKey = `${classAtlas.key}/${resolvedClassClip.name}/${sector}#${animFrame}`;
+      if (cKey !== this.heroClassFrame) {
+        const tex = classAtlas.frame(resolvedClassClip.name, sector, animFrame);
+        if (tex) cSprite.texture = tex;
+        this.heroClassFrame = cKey;
+      }
+      const place = heroClassDisplayPlacement(resolvedClassClip.clip);
+      cSprite.anchor.set(0, 0);
+      cSprite.position.set(place.x, place.y);
+      cSprite.scale.set(place.scale, place.scale);
+      const cTint = stone ? 0x8a8a8a : statusTint > 0 ? statusTint : 0xffffff;
+      if (cSprite.tint !== cTint) cSprite.tint = cTint;
+      cSprite.visible = true;
+      this.heroClassActive = true;
+      this.heroClassClip = resolvedClassClip.name;
+      this.heroClassSector = sector;
+      this.heroClassAnimFrame = animFrame;
+
+      // Hide paket20 / paket21 / hero16 / legacy layers cleanly.
+      this.paket20Active = false;
+      this.paket20Clip = null;
+      this.paket20Sector = -1;
+      if (this.paket20Sprite) this.paket20Sprite.visible = false;
+      for (const ls of this.paket21LayerSprites.values()) ls.visible = false;
+      this.paket21ActiveSlots = [];
+      this.hero16Active = false;
+      if (this.hero16Root) this.hero16Root.visible = false;
+      for (const layer of this.layers) layer.visible = false;
+      for (const view of this.hero16Views.values()) view.sprite.visible = false;
+    } else {
+      this.heroClassActive = false;
+      this.heroClassClip = null;
+      this.heroClassSector = -1;
+      if (this.heroClassSprite) this.heroClassSprite.visible = false;
+    }
+
     // Paket 20 Claim 1: hero / heroine multi-frame 16-dir clips (idle/walk/run/attack/cast/
     // hurt/die). Active only when all 7 sheets for the sex loaded; then the old stack hides.
-    const paket20Atlas = isHeroUnit ? this.paket20Atlas : null;
+    const paket20Atlas = isHeroUnit && !this.heroClassActive ? this.paket20Atlas : null;
     if (paket20Atlas) {
       if (!this.paket20Sprite) {
         this.paket20Sprite = new Sprite();
@@ -1124,7 +1221,7 @@ export class UnitSprite extends Container {
       if (this.hero16Root) this.hero16Root.visible = false;
       for (const layer of this.layers) layer.visible = false;
       for (const view of this.hero16Views.values()) view.sprite.visible = false;
-    } else {
+    } else if (!this.heroClassActive) {
       this.paket20Active = false;
       this.paket20Clip = null;
       this.paket20Sector = -1;
@@ -1159,11 +1256,13 @@ export class UnitSprite extends Container {
     this.flashSprite.visible = this.flashAlpha > 0.02;
     if (this.flashSprite.visible) {
       const lastEntry = this.hero16Layers[this.hero16Layers.length - 1];
-      const top = this.paket20Active && this.paket20Sprite
-        ? this.paket20Sprite
-        : this.hero16Active && lastEntry
-          ? this.hero16Views.get(hero16ViewKey(lastEntry))?.sprite
-          : undefined;
+      const top = this.heroClassActive && this.heroClassSprite
+        ? this.heroClassSprite
+        : this.paket20Active && this.paket20Sprite
+          ? this.paket20Sprite
+          : this.hero16Active && lastEntry
+            ? this.hero16Views.get(hero16ViewKey(lastEntry))?.sprite
+            : undefined;
       if (top) {
         this.flashSprite.texture = top.texture;
         this.flashSprite.anchor.set(0, 0);
@@ -1217,7 +1316,7 @@ export class UnitSprite extends Container {
       this.baseScaleY = this.scale.y;
     }
     if (this.baseScaleX > 0) {
-      const disableProceduralMotion = this.paket20Active || this.hero16Active;
+      const disableProceduralMotion = this.heroClassActive || this.paket20Active || this.hero16Active;
       if (stone || this.reducedMotion || disableProceduralMotion) {
         this.scale.set(this.baseScaleX, this.baseScaleY);
       } else {
@@ -1234,6 +1333,8 @@ export class UnitSprite extends Container {
     if (this.filters) this.filters = null;
     this.hero16Views.clear();
     this.hero16Layers = [];
+    this.heroClassSprite = null;
+    this.heroClassAtlas = null;
     this.paket20Sprite = null;
     this.paket20Atlas = null;
     this.paket21LayerSprites.clear();
@@ -1273,6 +1374,15 @@ export class UnitSprite extends Container {
         animFrame: this.paket20AnimFrame,
         frameCount: this.paket20Clip && this.paket20Atlas ? this.paket20Atlas.frameCount(this.paket20Clip) : 0,
         layers: this.paket21ActiveSlots,
+      },
+      heroClass: {
+        active: this.heroClassActive,
+        key: this.heroClassAtlas?.key ?? this.heroClassRequested,
+        clip: this.heroClassClip,
+        frame: this.heroClassFrame,
+        sector: this.heroClassSector,
+        animFrame: this.heroClassAnimFrame,
+        frameCount: this.heroClassClip && this.heroClassAtlas ? this.heroClassAtlas.frameCount(this.heroClassClip) : 0,
       },
     };
   }

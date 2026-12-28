@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "directions": 16,
+  "directionOrder": [
+    "S",
+    "SSW",
+    "SW",
+    "WSW",
+    "W",
+    "WNW",
+    "NW",
+    "NNW",
+    "N",
+    "NNE",
+    "NE",
+    "ENE",
+    "E",
+    "ESE",
+    "SE",
+    "SSE"
+  ],
+  "cell": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    306
+  ],
+  "baseline": 306,
+  "scale": 0.16,
+  "actors": {}
+}
