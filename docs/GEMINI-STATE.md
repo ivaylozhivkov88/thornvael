@@ -1,6 +1,6 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 00:18 Sofia
+Updated: 2026-12-29 01:02 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
@@ -38,6 +38,7 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
   - `npm run build`: PASS (`chapter1-manifest.json`: 6,812 files, 507,781,756 bytes / ~484 MiB; regenerated & committed so `tests/offline.test.ts` matches).
   - Full Vitest suite: **447/447 files passed** (**3,366 passed, 1 skipped**; 2 transient 5s timeouts + stale manifest re-verified standalone 31/31 PASS).
   - `npm run check:repo`: PASS.
+  - **Green CI + Deploy pair (`055e7268`):** CI `52397539699` ✅ (`success`, 10m24s) + Deploy `52397539624` ✅ (`success`, 41m34s: `build` 10m33s, `e2e` 24m4s, `deploy` 46s).
   - **Live browser verification** (`http://127.0.0.1:4209/thornvael/`): **0 console errors, 0 WebGL errors, 0 `.png`/`.webp` 404s**, crisp alpha edges, zero pink halos across:
     - `docs/screenshots/webp-png-to-webp-2026-12-28/town.png` (Thornwick Town: cobblestone ground tiles, forge, fountain, market stalls, NPCs, Lyra & Henric Voss)
     - `docs/screenshots/webp-png-to-webp-2026-12-28/outskirts.png` (Thornwick Outskirts: Lyra & Henric Voss fighting Briar Hounds)
