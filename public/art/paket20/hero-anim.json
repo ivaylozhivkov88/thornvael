@@ -25,7 +25,7 @@
           "cols": 4,
           "rows": 16,
           "frames": 4,
-          "ticksPerFrame": 4,
+          "ticksPerFrame": 12,
           "loop": true,
           "nativeBaseline": 306,
           "baselineShiftY": 0
@@ -101,7 +101,7 @@
           "cols": 4,
           "rows": 16,
           "frames": 4,
-          "ticksPerFrame": 4,
+          "ticksPerFrame": 12,
           "loop": true,
           "nativeBaseline": 306,
           "baselineShiftY": 0

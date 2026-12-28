@@ -234,8 +234,8 @@ describe('paket20 Claim 1 — direction mapping, clip selection, frame timing an
     expect(paket20FrameIndex('run', run, true, 0, 1, 'walk')).toBe(1);
     expect(paket20FrameIndex('run', run, true, 0, 8, 'walk')).toBe(0);
     expect(paket20FrameIndex('idle', idle, false, 0, 0, 'stand')).toBe(0);
-    expect(paket20FrameIndex('idle', idle, false, 0, 4, 'stand')).toBe(1);
-    expect(paket20FrameIndex('idle', idle, false, 0, 16, 'stand')).toBe(0);
+    expect(paket20FrameIndex('idle', idle, false, 0, 12, 'stand')).toBe(1);
+    expect(paket20FrameIndex('idle', idle, false, 0, 48, 'stand')).toBe(0);
     const attack = paket20Clip('male', 'attack');
     expect(paket20FrameIndex('attack', attack, false, 0, 50, 'attack')).toBe(0);
     expect(paket20FrameIndex('attack', attack, false, 3, 50, 'attack')).toBe(1);
