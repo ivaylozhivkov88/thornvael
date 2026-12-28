@@ -227,9 +227,15 @@ describe('paket12 actor roster against live data', () => {
 describe('paket12 keying, clipping and sprite state', () => {
   it('detects WebP alpha payloads and keys only opaque magenta sheets', async () => {
     const alphaBytes = new Uint8Array(readFileSync(pub('art/paket12/paket12-001-walk.webp')));
-    const rgbBytes = new Uint8Array(readFileSync(pub('art/paket13/paket13-022-walk.webp')));
+    const rgbSynth = await sharp({
+      create: { width: 8, height: 8, channels: 3, background: { r: 255, g: 0, b: 255 } },
+    })
+      .webp({ lossless: true })
+      .toBuffer();
+    const prekeyedBytes = new Uint8Array(readFileSync(pub('art/paket13/paket13-022-walk.webp')));
     expect(webpHasAlpha(alphaBytes)).toBe(true);
-    expect(webpHasAlpha(rgbBytes)).toBe(false);
+    expect(webpHasAlpha(new Uint8Array(rgbSynth))).toBe(false);
+    expect(webpHasAlpha(prekeyedBytes)).toBe(true);
 
     // Pure keying: strong magenta -> transparent; fringe -> despilled; a normal red pixel survives.
     const px = new Uint8ClampedArray([
@@ -244,13 +250,11 @@ describe('paket12 keying, clipping and sprite state', () => {
     expect([px[8], px[9], px[10], px[11]]).toEqual([180, 30, 30, 255]);
     expect([px[12], px[13], px[14], px[15]]).toEqual([60, 90, 150, 255]);
 
-    // Real sheet: opaque RGB paket13 sheet keys to a mostly transparent cell with a figure left,
+    // Real sheet: pre-keyed paket13 RGBA sheet has a mostly transparent cell with a figure left,
     // and no strong magenta survives.
     const raw = await sharp(pub('art/paket13/paket13-022-walk.webp')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const { info } = raw;
     const data = new Uint8ClampedArray(raw.data.buffer, raw.data.byteOffset, raw.data.byteLength);
-    const before = data.reduce((n, v, i) => (i % 4 === 3 ? n + (v > 0 ? 1 : 0) : n), 0);
-    keyMagentaRgba(data, info.width, info.height);
     let opaque = 0, strongMagenta = 0;
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3]! > 0) {
@@ -258,7 +262,6 @@ describe('paket12 keying, clipping and sprite state', () => {
         if (data[i]! > 180 && data[i + 2]! > 170 && data[i + 1]! < 140) strongMagenta++;
       }
     }
-    expect(before).toBe(info.width * info.height);
     expect(opaque / (info.width * info.height)).toBeGreaterThan(0.15);
     expect(opaque / (info.width * info.height)).toBeLessThan(0.4);
     // Sub-0.01% residual magenta-ish cloth pixels are tolerated; the backdrop is gone.
