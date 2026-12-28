@@ -73896,6 +73896,31 @@
       "path": "docs/screenshots/q17-live-2026-12-27/q17-shop.png",
       "license": "own",
       "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
+    },
+    {
+      "path": "docs/screenshots/lyra-idle-2026-12-28/lyra-idle-1.png",
+      "license": "own",
+      "source": "Lyra idle & visual live verification screenshot (2026-12-28, build c7bb0697)"
+    },
+    {
+      "path": "docs/screenshots/lyra-idle-2026-12-28/lyra-idle-2.png",
+      "license": "own",
+      "source": "Lyra idle & visual live verification screenshot (2026-12-28, build c7bb0697)"
+    },
+    {
+      "path": "docs/screenshots/lyra-idle-2026-12-28/modal-stats.png",
+      "license": "own",
+      "source": "Lyra idle & visual live verification screenshot (2026-12-28, build c7bb0697)"
+    },
+    {
+      "path": "docs/screenshots/lyra-idle-2026-12-28/modal-inv.png",
+      "license": "own",
+      "source": "Lyra idle & visual live verification screenshot (2026-12-28, build c7bb0697)"
+    },
+    {
+      "path": "docs/screenshots/lyra-idle-2026-12-28/post-kill-idle.png",
+      "license": "own",
+      "source": "Lyra idle & visual live verification screenshot (2026-12-28, build c7bb0697)"
     }
   ],
   "townart/portrait-necromancer.png": {
