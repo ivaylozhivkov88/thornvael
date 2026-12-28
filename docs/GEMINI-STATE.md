@@ -15,7 +15,7 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 |---|---|---|---|---|---|---|
 | `public/art/paket20` (PILOT) | 106 (105/1) | 88.38 MiB | 61.71 MiB | **26.68 MiB (30.2%)** | `q=82, alpha=100`, `alphaMismatch=0`, `1` skipped (`rgba-pink-guard`), 6/6 Vitest PASS, live BEFORE/AFTER PASS (`docs/screenshots/webp-pilot-paket20-2026-12-28/`) | DONE (`5e90a31a`) |
 | `public/sprites/hero16/paket` | 42 (41/1) | 29.73 MiB | 6.58 MiB | **23.15 MiB (77.9%)** | `q=82, alpha=100`, `alphaMismatch=0`, `1` skipped (`rgba-pink-guard`) | DONE (`738d2b02`) |
-| `public/art/paket12` | 482 (418/64) | 166.89 MiB | 127.38 MiB | **39.50 MiB (23.7%)** | `q=82, alpha=100`, `alphaMismatch=0`, `62` `rgba-pink-guard` + `2` `key-skip`, `12/12` `paket12-anim` PASS | DONE (`4750b041`) |
+| `public/art/paket12` | 482 (448/34) | 166.89 MiB | 119.15 MiB | **47.74 MiB (28.6%)** | Pass 1+2 (`q=82, alpha=100`, `alphaMismatch=0`, `12/12` `paket12-anim` PASS) | DONE (this commit) |
 | `public/art/paket13` | 87 (81/6) | 108.99 MiB | 33.15 MiB | **75.84 MiB (69.6%)** | `75` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `6` `key-skip`, `12/12` `paket12-anim` PASS, Matriarch Voss + 015 visually crisp | DONE (`60336043`) |
 | `public/art/paket18` | 82 (80/2) | 109.23 MiB | 27.99 MiB | **81.25 MiB (74.4%)** | Pass 1+2 (`78` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `0` alphaMismatch, `36/36` `paket18` PASS) | DONE (`f840f1c8`) |
 | `public/art/paket16` | 67 (65/2) | 73.04 MiB | 21.19 MiB | **51.85 MiB (71.0%)** | Pass 1+2 (`58` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `2` `key-skip`, `0` alphaMismatch) | DONE (this commit) |
@@ -25,7 +25,7 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 | `public/art/paket22` | 26 (26/0) | 5.64 MiB | 4.23 MiB | **1.42 MiB (25.1%)** | `q=82, alpha=100`, `maxPink=0.071`, `0` alphaMismatch | DONE (`cdf32e46`) |
 | `public/art/paket23` | 13 (13/0) | 0.25 MiB | 0.16 MiB | **0.09 MiB (37.2%)** | `q=82, alpha=100`, `maxPink=0.075`, `0` alphaMismatch | DONE (`cdf32e46`) |
 
-**Cumulative WebP saved so far:** **342.99 MiB** (live batch check PASS: `docs/screenshots/webp-full-2026-12-28/webp-full-town.png`, `webp-full-outskirts.png`). Next: Pass 2 on `paket12`, `paket13`, `paket15`, then `paket19`, `paket17`, `banners`, `loading-screens`, `logo`.
+**Cumulative WebP saved so far:** **351.23 MiB** (live batch check PASS: `docs/screenshots/webp-full-2026-12-28/webp-full-town.png`, `webp-full-outskirts.png`). Next: Pass 2 on `paket13`, `paket15`, then `paket19`, `paket17`, `banners`, `loading-screens`, `logo`.
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
