@@ -2351,8 +2351,7 @@ const inputController = createInputController({
   toggleHeroStats: () => heroUi.toggleStats(),
   toggleHeroInventory: () => heroUi.toggleInventory(),
   toggleObjectivesOrQuests: () => {
-    if (missionUi) missionUi.toggleObjectives();
-    else toggleQuestLog();
+    toggleQuestLog();
   },
   toggleQuestLog,
   toggleMinimap,
