@@ -13,9 +13,10 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 ### WebP Optimization Progress
 | Folder | Files (Opt/Skip) | Before | After | Saved | Guard / Notes | Status |
 |---|---|---|---|---|---|---|
-| `public/art/paket20` (PILOT) | 106 (105/1) | 88.38 MiB | 61.71 MiB | **26.68 MiB (30.2%)** | `q=82, alpha=100`, `alphaMismatch=0`, `1` skipped (`rgba-pink-guard`), 6/6 Vitest PASS, live BEFORE/AFTER PASS (`docs/screenshots/webp-pilot-paket20-2026-12-28/`) | DONE (this commit) |
+| `public/art/paket20` (PILOT) | 106 (105/1) | 88.38 MiB | 61.71 MiB | **26.68 MiB (30.2%)** | `q=82, alpha=100`, `alphaMismatch=0`, `1` skipped (`rgba-pink-guard`), 6/6 Vitest PASS, live BEFORE/AFTER PASS (`docs/screenshots/webp-pilot-paket20-2026-12-28/`) | DONE (`5e90a31a`) |
+| `public/sprites/hero16/paket` | 42 (41/1) | 29.73 MiB | 6.58 MiB | **23.15 MiB (77.9%)** | `q=82, alpha=100`, `alphaMismatch=0`, `1` skipped (`rgba-pink-guard`) | DONE (this commit) |
 
-**Cumulative WebP saved so far:** **26.68 MiB** (next: `public/sprites/hero16/paket`, `public/art/paket12`, `paket13`, `paket18`, `paket16`, `paket15`, `paket14`, `paket21-23`).
+**Cumulative WebP saved so far:** **49.83 MiB** (next: `public/art/paket12`, `paket13`, `paket18`, `paket16`, `paket15`, `paket14`, `paket21-23`).
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
