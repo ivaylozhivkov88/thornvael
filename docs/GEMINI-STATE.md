@@ -19,9 +19,13 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 | `public/art/paket13` | 87 (81/6) | 108.99 MiB | 33.15 MiB | **75.84 MiB (69.6%)** | `75` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `6` `key-skip`, `12/12` `paket12-anim` PASS, Matriarch Voss + 015 visually crisp | DONE (`60336043`) |
 | `public/art/paket18` | 82 (46/36) | 109.23 MiB | 64.56 MiB | **44.67 MiB (40.9%)** | `44` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `36` `key-skip` (safe), `0` alphaMismatch | DONE (`1a904f34`) |
 | `public/art/paket16` | 67 (43/24) | 73.04 MiB | 37.37 MiB | **35.67 MiB (48.8%)** | `36` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `24` `key-skip` (safe), `0` alphaMismatch | DONE (`27125214`) |
-| `public/art/paket15` | 54 (47/7) | 49.22 MiB | 22.37 MiB | **26.85 MiB (54.5%)** | `34` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `7` `key-skip` (safe), `12/12` `paket12-anim` PASS | DONE (this commit) |
+| `public/art/paket15` | 54 (47/7) | 49.22 MiB | 22.37 MiB | **26.85 MiB (54.5%)** | `34` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `7` `key-skip` (safe), `12/12` `paket12-anim` PASS | DONE (`2c3fe979`) |
+| `public/art/paket14` | 15 (15/0) | 19.38 MiB | 5.07 MiB | **14.31 MiB (73.8%)** | `14` pre-keyed `#FF00FF` → RGBA `q=82, alpha=100`, `maxPink=0.216`, `0` alphaMismatch | DONE (this batch) |
+| `public/art/paket21` | 21 (21/0) | 6.87 MiB | 4.82 MiB | **2.05 MiB (29.8%)** | `q=82, alpha=100`, `maxPink=0.122`, `0` alphaMismatch | DONE (this batch) |
+| `public/art/paket22` | 26 (26/0) | 5.64 MiB | 4.23 MiB | **1.42 MiB (25.1%)** | `q=82, alpha=100`, `maxPink=0.071`, `0` alphaMismatch | DONE (this batch) |
+| `public/art/paket23` | 13 (13/0) | 0.25 MiB | 0.16 MiB | **0.09 MiB (37.2%)** | `q=82, alpha=100`, `maxPink=0.075`, `0` alphaMismatch | DONE (this batch) |
 
-**Cumulative WebP saved so far:** **272.36 MiB** (next: `public/art/paket14`, `paket21-23`).
+**Cumulative WebP saved so far:** **290.23 MiB** (~210 MiB remaining to ~500 MB goal — next: inspect `.b64` / skipped `key-skip` `.webp` / non-paperdoll `.png → .webp` candidates!).
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
