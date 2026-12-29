@@ -74177,6 +74177,30 @@
       "license": "own",
       "source": "Live browser verification screenshot for portrait audit fix (2026-12-29)",
       "note": "School openNodeDialogue Widow Marta (npc-leech-apothecary.jpg)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b4-15of16-2026-12-29/walk-nne.png",
+      "license": "own",
+      "source": "Live 1280x720 browser verification screenshot of archer-f Batch 4 (2026-12-29)",
+      "note": "Live NNE walk frame of archer-f-walk.webp (15/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b4-15of16-2026-12-29/idle-ene-polished.png",
+      "license": "own",
+      "source": "Live 1280x720 browser verification screenshot of archer-f Batch 4 (2026-12-29)",
+      "note": "Live polished ENE 247.5deg back-right idle/hold of archer-f (16/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b4-15of16-2026-12-29/walk-ese.png",
+      "license": "own",
+      "source": "Live 1280x720 browser verification screenshot of archer-f Batch 4 (2026-12-29)",
+      "note": "Live ESE walk frame of archer-f-walk.webp (15/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b4-15of16-2026-12-29/walk-sse.png",
+      "license": "own",
+      "source": "Live 1280x720 browser verification screenshot of archer-f Batch 4 (2026-12-29)",
+      "note": "Live SSE walk frame of archer-f-walk.webp (15/16)"
     }
   ],
   "townart/portrait-necromancer.png": {

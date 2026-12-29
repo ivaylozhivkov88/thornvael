@@ -97,7 +97,7 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
   - Batch 2a (`SW`): `docs/screenshots/archer-f-walk-b2a-2026-12-29/{walk-sw-f1,walk-sw-f2,walk-sw-f3}.png`
   - Batch 2b (`SE`/`NE`): `docs/screenshots/archer-f-walk-b2b-2026-12-29/{walk-se-f1,walk-se-f2,walk-se-f3,walk-ne-f1,walk-ne-f2}.png`
   - Batch 3 (`SSW`/`WSW`/`WNW`/`NNW`): `docs/screenshots/archer-f-walk-b3-2026-12-29/{walk-ssw,walk-wsw,walk-wnw,walk-nnw}.png`
-  - Batch 4 (`NNE`/polished `ENE`/`ESE`/`SSE`): pending `47878acc` (`1280×720`).
+  - Batch 4 (`NNE`/polished `ENE`/`ESE`/`SSE`): `docs/screenshots/archer-f-walk-b4-15of16-2026-12-29/{walk-nne,idle-ene-polished,walk-ese,walk-sse}.png` (`1280×720`, HTTP 200 OK, 0 404s, 0 WebGL errors)
 - **Next:** After weekly quota reset (`~2027-01-04 20:47 Sofia`), complete `ENE` Row 11 walk (`16/16`) → remaining Lyra actions (`attack`, `cast`, `hurt`, `die`, `run`). **After Lyra 100% → Act 1 priority** (Tier A max quality: 8 heroes + bosses; Tier B packed Nano Banana: enemies, mercs, NPCs).
 
 ### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & `ENE` POLISHED)
