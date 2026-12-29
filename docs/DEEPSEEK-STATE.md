@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-29 20:21 Sofia — Q8 Quest 1 ЗАВЪРШЕН в реален браузър (Warrior Easy); заседналият водач = грешна цел, не блокер
+
+- **HEAD:** `37932a30` + този docs commit (production build в `_wt-q8`, preview `:5341`, Chrome 1280×720, само WASD + LMB).
+- **Свършено:** ръчна проверка на заседналия водач: целта на Quest 1 е Briar Matron при (191, 85), пътят е проходим; глутницата при (70, 52) е друга група. Изиграни ~75 s до боса + бой: Briar Matron убит, взети Ford Ledger + Blood-Marked Coin, Lv 2→4, Gold 751, HP 120/120, целта се смени на `Clear The Whispering Willows & Marshes: Recover the Drowned Reliquary` → **Quest 1 DONE**. 0 page/console errors. Скрийншот `docs/screenshots/q8-play-q1-cleared.png`; доклад `docs/Q8-PLAYTEST.md` (сесия 2).
+- **Къде спрях:** Q8 остава IN PROGRESS — следва Quest 2 (The Whispering Willows — Drowned Reliquary), после main 3–11; после Q9–Q15, Q18–Q24, Q25–Q32, трите одобрени теста и Q33/Q34.
+- **Ограничения:** пик 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; бюджет днес 0.06% (лимит ~1.4%/ден), остават ~11% / 6 дни до reset 04.01.2027.
+
 ## 2026-12-29 12:58 Sofia — Q8 playtest сесия 1 (реален браузър): Warrior Easy, Quest 1 Thornwick Outskirts — 17 убити врага, куестът още не е завършен
 
 - **HEAD при теста:** `7cc34e5a` (production build в `_wt-q8`, preview `:5341`, Chrome 1280×720, само WASD + LMB клик).
