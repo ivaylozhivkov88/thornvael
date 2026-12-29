@@ -1,14 +1,15 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 18:06 Sofia
+Updated: 2026-12-29 18:52 Sofia
 Scope: **Animations only** — **100% Lyra (`archer-f`) first → Act 1 ONLY** (Act 1 heroes & mercenaries → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
 Standing directive (Ivaylo 2026-12-29): work continuously without waiting; pause image-gen **only** on HTTP 429 (during 429: update `docs/GEMINI-STATE.md`, do non-image wiring/tests/screenshots/polishing, auto-resume after reset). Keep exact `portrait-archer-f.png` fidelity, bow/armor/quiver/braids, zero wobble, redrawn limbs, 8 frames, smooth classic 2D ARPG feel, portrait-vs-sprite proof, live screenshots, commit+push, green CI+Deploy.
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: `archer-f-walk.webp` Batch 2 Complete (`8/16`: W, E, S, N, SW, NW, NE, SE) — Next: Batch 3 (`SSW, WSW, WNW, NNW`)
+## Status: `archer-f-walk.webp` Batch 3 Complete (`12/16`: S, SSW, SW, WSW, W, WNW, NW, NNW, N, NE, E, SE) — Next: Batch 4 (`NNE`, polished `ENE`, `ESE`, `SSE`)
 - **Green CI + Deploy pairs confirmed:**
+  - `7e8b90ee` (Batch 2 diagonals `NW, NE, SE` `8/16`): CI `52560205670` ✅ (`success`, 12m10s) + Deploy `52560205669` ✅ (`success`, 25m39s).
   - `47856781` (`SW` walk `5/16` + per-strip scale norm): CI `52507265095` ✅ (`success`, 18m10s) + Deploy `52507265163` ✅ (`success`, 54m36s).
   - `d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround): CI `52453953963` ✅ (`success`, 11m17s) + Deploy `52453953872` ✅ (`success`, 29m12s).
   - `7cc34e5a` (includes `c823f51e` Batch 1 walk `W, E, S, N`): CI `52457815648` ✅ + Deploy `52457815595` ✅.
@@ -16,8 +17,8 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
 - **Image-gen model:** `gemini-nano-banana-3` active and healthy (no 429s). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
 - **Pipeline upgrade (`tools/lyra-strip-key.mjs`):** independent per-strip height scaling (`scaleA` / `scaleB` to `refH`) in `cmdAssembleRow`.
 
-### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 8 / 16 Rows Animated)
-- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,583,672` B, `pink=0`, `strongPink=0`, `maxPink=0.161`, `badBottoms=0`). Remaining 8 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 3–4.
+### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 12 / 16 Rows Animated)
+- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,771,892` B, `pink=0`, `strongPink=0`, `maxPink=0.149`, `badBottoms=0`). Remaining 4 rows (`NNE`, `ENE`, `ESE`, `SSE`) hold the locked idle silhouette from `archer-f-idle.webp` until Batch 4.
 - **Completed 8-frame cycles (true redrawn limbs, zero programmatic warping, locked at `by=306`):**
   - Row 4 (`W`): `diffs=[6.8, 9.9, 9.1, 7.3, 9.6, 7.1, 9.7, 6.1]`, `h=282..287`, `pink=0`
   - Row 12 (`E`): `diffs=[10.8, 6.3, 9.1, 8.7, 12.1, 4.7, 11.6, 5.1]`, `h=281..286`, `pink=0`
@@ -27,12 +28,17 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
   - Row 6 (`NW`): `diffs=[5.6, 5.0, 7.7, 6.4, 1.6, 6.3, 6.7, 4.3]`, `h=283..288`, `pink=0`, `by=306`
   - Row 10 (`NE`): `diffs=[6.3, 5.6, 5.3, 7.0, 9.0, 2.6, 6.0, 3.0]`, `h=283..287`, `pink=0`, `by=306`
   - Row 14 (`SE`): `diffs=[6.9, 7.9, 7.9, 9.7, 9.9, 3.3, 7.4, 6.3]`, `h=278..289`, `pink=0`, `by=306`
-- **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
+  - Row 1 (`SSW`): `diffs=[7.3, 2.4, 7.1, 4.8, 8.3, 4.4, 5.3, 4.6]`, `h=285..290`, `pink=0`, `by=306`
+  - Row 3 (`WSW`): `diffs=[7.7, 8.0, 8.5, 5.0, 7.4, 7.5, 7.0, 9.4]`, `h=286..292`, `pink=0`, `by=306`
+  - Row 5 (`WNW`): `diffs=[8.4, 6.6, 8.8, 5.6, 6.7, 6.8, 8.3, 7.4]`, `h=282..287`, `pink=0`, `by=306`
+  - Row 7 (`NNW`): `diffs=[3.6, 5.4, 5.5, 5.3, 5.3, 3.1, 6.7, 5.4]`, `h=282..287`, `pink=0`, `by=306`
+- **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `tests/lyra-dead-target-idle.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
 - **Live browser motion proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**):
   - Batch 1: `docs/screenshots/archer-f-walk-b1-2026-12-29/{walk-w-f1,walk-w-f2,walk-w-f3,walk-s-f1,walk-s-f2,idle-after-walk}.png`
   - Batch 2a (`SW`): `docs/screenshots/archer-f-walk-b2a-2026-12-29/{walk-sw-f1,walk-sw-f2,walk-sw-f3}.png`
   - Batch 2b (`SE`/`NE`): `docs/screenshots/archer-f-walk-b2b-2026-12-29/{walk-se-f1,walk-se-f2,walk-se-f3,walk-ne-f1,walk-ne-f2}.png`
-- **Next:** Batch 3 (`SSW` Row 1, `WSW` Row 3, `WNW` Row 5, `NNW` Row 7 → `12/16`), then Batch 4 (`NNE` Row 9, `ENE` Row 11 [polished distinct from `E`!], `ESE` Row 13, `SSE` Row 15 → `16/16`), then remaining Lyra actions (`attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`). **After Lyra 100% → Act 1 ONLY** (Act 1 heroes & mercs → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
+  - Batch 3 (`SSW`/`WSW`/`WNW`/`NNW`): `docs/screenshots/archer-f-walk-b3-2026-12-29/{walk-ssw,walk-wsw,walk-wnw,walk-nnw}.png`
+- **Next:** Batch 4 (`NNE` Row 9, `ENE` Row 11 [polished distinct 247.5° back-right angle from `E`!], `ESE` Row 13, `SSE` Row 15 → `16/16`), then remaining Lyra actions (`attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`). **After Lyra 100% → Act 1 ONLY** (Act 1 heroes & mercs → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
 
 ### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE — `d7aae4f9`)
 - **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `242,514` B, `pink=0`, `maxPink=0.184`, `badBottoms=0`, heights `284–288px` locked at `by=306`).

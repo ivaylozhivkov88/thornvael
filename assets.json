@@ -74124,6 +74124,30 @@
       "license": "own",
       "source": "Live browser motion verification screenshot of archer-f SE/NE diagonal walk (2026-12-29)",
       "note": "Live NE diagonal walk frame 2 of archer-f-walk.webp (8/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b3-2026-12-29/walk-ssw.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f Batch 3 West intercardinal walk (2026-12-29)",
+      "note": "Live SSW walk frame of archer-f-walk.webp (12/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b3-2026-12-29/walk-wsw.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f Batch 3 West intercardinal walk (2026-12-29)",
+      "note": "Live WSW walk frame of archer-f-walk.webp (12/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b3-2026-12-29/walk-wnw.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f Batch 3 West intercardinal walk (2026-12-29)",
+      "note": "Live WNW walk frame of archer-f-walk.webp (12/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b3-2026-12-29/walk-nnw.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f Batch 3 West intercardinal walk (2026-12-29)",
+      "note": "Live NNW walk frame of archer-f-walk.webp (12/16)"
     }
   ],
   "townart/portrait-necromancer.png": {
