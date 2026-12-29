@@ -1,29 +1,33 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 07:36 Sofia
-Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
+Updated: 2026-12-29 12:51 Sofia
+Scope: **Animations only** — **100% Lyra (`archer-f`) first → Act 1 ONLY** (Act 1 heroes & mercenaries → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
+Standing directive (Ivaylo 2026-12-29): work continuously without waiting; pause image-gen **only** on HTTP 429 (during 429: update `docs/GEMINI-STATE.md`, do non-image wiring/tests/screenshots/polishing, auto-resume after reset). Keep exact `portrait-archer-f.png` fidelity, bow/armor/quiver/braids, zero wobble, redrawn limbs, 8 frames, smooth classic 2D ARPG feel, portrait-vs-sprite proof, live screenshots, commit+push, green CI+Deploy.
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: `archer-f-walk.webp` Batch 1 (4/4 Cardinals: W, E, S, N) DONE & LIVE (`c823f51e`) — Paused on Image-Gen 429 Until ~11:47 Sofia
-- **WebP Art Optimization (`-633.01 MiB`):** **COMPLETE & GREEN** — `2776147f` CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0` CI `52414913673` ✅ / Deploy `52414913684` ✅.
-- **`d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround):** CI `52453953963` ✅ (`success`, 11m17s) / Deploy `52453953872` (`in_progress` at 25m43s — check on resume).
-- **`c823f51e` (`archer-f-walk.webp` Batch 1: W, E, S, N):** pushed to `main` (`check:repo` PASS 17,481 files; check CI/Deploy on resume).
-- **Image-gen model:** `gemini-nano-banana-3` hit `HTTP 429 RESOURCE_EXHAUSTED` on `SW` Strip A at `2026-12-29 07:35 Sofia` (reset in `4h12m21s` → **`2026-12-29 11:47 Sofia`**, auto-resume timer `task-5381` scheduled for **`~11:50 Sofia`**). Keep strict **MAX 1 call per subagent** and **NEVER pass Strip A into Strip B** (avoids pose cloning).
+## Status: `archer-f-walk.webp` Batch 2 In Progress (`5/16`: W, E, S, N, SW) — Shipping SW Live Proof
+- **Green CI + Deploy pairs confirmed:**
+  - `d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround): CI `52453953963` ✅ (`success`, 11m17s) + Deploy `52453953872` ✅ (`success`, 29m12s).
+  - `7cc34e5a` (includes `c823f51e` Batch 1 walk `W, E, S, N`): CI `52457815648` ✅ + Deploy `52457815595` ✅.
+  - `2776147f` (WebP `-633.01 MiB`): CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0`: CI `52414913673` ✅ / Deploy `52414913684` ✅.
+- **Image-gen model:** `gemini-nano-banana-3` quota reset at `11:47 Sofia`; `NW` Strip A hit transient `HTTP 503` (capacity dip, NOT 429). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
+- **Pipeline upgrade (`tools/lyra-strip-key.mjs`):** added independent per-strip height scaling (`scaleA` / `scaleB` to `refH`) in `cmdAssembleRow`, eliminating zoom pops between Strip A and Strip B.
 
-### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 4 / 16 Rows Animated)
-- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,405,336` B, `pink=0`, `strongPink=0`, `maxPink=0.149`, `badBottoms=0`). Remaining 12 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 2+.
-- **Completed 8-frame cardinal cycles (true redrawn limbs, zero programmatic warping, locked at `by=306`):**
+### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 5 / 16 Rows Animated)
+- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,452,956` B, `pink=0`, `strongPink=0`, `maxPink=0.180`, `badBottoms=0`). Remaining 11 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 2b–4.
+- **Completed 8-frame cycles (true redrawn limbs, zero programmatic warping, locked at `by=306`):**
   - Row 4 (`W`): `diffs=[6.8, 9.9, 9.1, 7.3, 9.6, 7.1, 9.7, 6.1]`, `h=282..287`, `pink=0`
   - Row 12 (`E`): `diffs=[10.8, 6.3, 9.1, 8.7, 12.1, 4.7, 11.6, 5.1]`, `h=281..286`, `pink=0`
   - Row 0 (`S`): `diffs=[5.6, 4.4, 3.7, 6.1, 6.1, 3.4, 3.8, 4.4]`, `h=284..288`, `pink=0`
   - Row 8 (`N`): `diffs=[3.2, 2.4, 2.3, 3.2, 4.4, 4.6, 4.3, 4.1]`, `h=281..284`, `pink=0`
+  - Row 2 (`SW`): height-normalized (`h=281..291`, zero F3→F4 pop), `pink=0`, `by=306`
 - **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
-- **Live browser motion proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**, visible stride/mid-stride/idle transitions):
-  - `docs/screenshots/archer-f-walk-b1-2026-12-29/walk-w-f1.png`, `walk-w-f2.png`, `walk-w-f3.png`
-  - `docs/screenshots/archer-f-walk-b1-2026-12-29/walk-s-f1.png`, `walk-s-f2.png`, `idle-after-walk.png`
-- **Next:** **`archer-f-walk.webp` Batch 2** — 4 main diagonals (`SW` Row 2, `NW` Row 6, `NE` Row 10, `SE` Row 14) via 4+4 split (8 calls total, **MAX 1 call per subagent**, neutral ref only!). Then Batch 3–4 (remaining 8 intercardinals), then `attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`.
+- **Live browser motion proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**):
+  - Batch 1: `docs/screenshots/archer-f-walk-b1-2026-12-29/{walk-w-f1,walk-w-f2,walk-w-f3,walk-s-f1,walk-s-f2,idle-after-walk}.png`
+  - Batch 2a (`SW`): `docs/screenshots/archer-f-walk-b2a-2026-12-29/{walk-sw-f1,walk-sw-f2,walk-sw-f3}.png`
+- **Next:** Finish Batch 2 diagonals (`NW` Row 6, `NE` Row 10, `SE` Row 14 → `8/16`), then Batch 3–4 intercardinals (`SSW, WSW, WNW, NNW, NNE, ENE, ESE, SSE` → `16/16`) + polish `ENE` (Row 11) distinct from `E` (Row 12), then remaining Lyra actions (`attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`). **After Lyra 100% → Act 1 ONLY** (Act 1 heroes & mercs → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
 
 ### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE — `d7aae4f9`)
 - **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `242,514` B, `pink=0`, `maxPink=0.184`, `badBottoms=0`, heights `284–288px` locked at `by=306`).

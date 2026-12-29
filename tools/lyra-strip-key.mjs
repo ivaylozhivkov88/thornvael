@@ -325,11 +325,15 @@ async function cmdAssembleRow(opts) {
   const figsA = await decodeAndKeyStrip(stripA, 'stripA');
   const figsB = await decodeAndKeyStrip(stripB, 'stripB');
   const all = [...figsA, ...figsB];
-  const medH = median(all.map((f) => f.h));
-  const maxH = Math.max(...all.map((f) => f.h));
-  const maxW = Math.max(...all.map((f) => f.w));
-  const scale = Math.min(refH / medH, TARGET_BASELINE / maxH, (CELL - 4) / maxW);
-  console.log(`Scaling: refH=${refH}, medH=${medH.toFixed(1)}, maxH=${maxH}, maxW=${maxW}, unifiedScale=${scale.toFixed(4)}`);
+  const scaleFor = (figs) => {
+    const medH = median(figs.map((f) => f.h));
+    const maxH = Math.max(...figs.map((f) => f.h));
+    const maxW = Math.max(...figs.map((f) => f.w));
+    return Math.min(refH / medH, TARGET_BASELINE / maxH, (CELL - 4) / maxW);
+  };
+  const scaleA = scaleFor(figsA);
+  const scaleB = scaleFor(figsB);
+  console.log(`Scaling: refH=${refH}, scaleA=${scaleA.toFixed(4)}, scaleB=${scaleB.toFixed(4)}`);
 
   const rowW = COLS * CELL;
   const rowBuf = Buffer.alloc(rowW * CELL * 4);
@@ -337,6 +341,7 @@ async function cmdAssembleRow(opts) {
 
   for (let i = 0; i < COLS; i++) {
     const f = all[i];
+    const scale = i < figsA.length ? scaleA : scaleB;
     const rw = Math.max(1, Math.round(f.w * scale));
     const rh = Math.max(1, Math.round(f.h * scale));
     const resized = await sharp(f.buf, { raw: { width: f.w, height: f.h, channels: 4 } })
