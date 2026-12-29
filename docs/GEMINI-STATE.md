@@ -1,12 +1,36 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 01:02 Sofia
+Updated: 2026-12-29 02:12 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: WebP Art Optimization COMPLETE (-633.01 MiB) — Waiting for Image-Gen Quota Reset (~01:47–01:54 Sofia)
+## Status: `archer-f` Turnaround 11/16 Locked — Paused on Image-Gen 429 Until ~06:47 Sofia
+- **WebP Art Optimization (`-633.01 MiB`):** **COMPLETE & GREEN** — `2776147f` has **GREEN CI + Deploy pair**: CI `52404577703` ✅ (`success`, 13m29s) + Deploy `52404577702` ✅ (`success`, 36m38s).
+- **Image-gen model:** `gemini-nano-banana-3` resumed at `01:54 Sofia`, generated **11/16 locked `archer-f` turnaround angles**, then hit `HTTP 429 RESOURCE_EXHAUSTED` at `2026-12-29 02:11 Sofia` (reset in `4h35m59s` → **`2026-12-29 06:47 Sofia`**, auto-resume timer scheduled for `06:50 Sofia`).
+- **CRITICAL QUOTA RULE (learned today):** Always instruct `image-generator` subagents to make **MAX 1 generation call per invocation** (do NOT allow 3 internal draft retries — internal retries burned ~12 calls in 3 strips).
+
+### `archer-f` Portrait-Matched Turnaround Progress (11 / 16 Locked Locally)
+All saved outside `public/` in `C:\Users\SD\.gemini\antigravity\brain\bbcde682-ba2a-4e93-bab1-d5beef4f27d9\`:
+- **`S0` (`archer_f_turnaround_s0_v3_1798502296021.jpg`):**
+  - Row 0 (`S`, 0°), Row 1 (`SSW`, 22.5°), Row 2 (`SW`, 45°), Row 3 (`WSW`, 67.5°) — **ALL 4 ACCEPTED** (100% portrait match, crisp `#FF00FF`, exact clockwise turn).
+- **`S1` (`archer_f_turnaround_s1_v3_1798502599080.jpg`):**
+  - Row 4 (`W`, 90°), Row 5 (`WNW`, 112.5°), Row 6 (`NW`, 135°), Row 7 (`NNW`, 157.5°) — **ALL 4 ACCEPTED** (pure left profile → back, exact height/style/quiver/bow).
+- **`S2_v5` (`archer_f_turnaround_s2_v5_1798502878614.jpg`):**
+  - Row 8 (`N`, 180°, Col 1) — **ACCEPTED**.
+  - Row 10 (`NE`, 225°, Col 3) — **ACCEPTED**.
+  - Row 12 (`E`, 270°, Col 4) — **ACCEPTED** (flawless right profile: empty right hand by hip pouch, bow in far left hand, quiver on back, auburn braids peeking forward!).
+  - *(Note: Col 2 of `S2_v5` remained slightly left-angled like `NNW` — REJECTED.)*
+- **Remaining 5 angles ONLY:**
+  1. `ESE` (Row 13, 292.5°)
+  2. `SE` (Row 14, 315°)
+  3. `SSE` (Row 15, 337.5°)
+  4. `NNE` (Row 9, 202.5° — must angle slightly RIGHT, NOT left!)
+  5. `ENE` (Row 11, 247.5° — near right hand EMPTY, bow in far left hand!)
+- **Locked `S` single-figure ref:** `...\scratch\archer-f\ref_s_locked.png` (cropped cleanly from `lyra_archer_turnaround_s_wsw_v2_1798484754997.jpg`).
+
+### WebP Art Optimization (DONE — -633.01 MiB)
 - **Image-gen model:** `gemini-nano-banana-3` returned `RESOURCE_EXHAUSTED (HTTP 429)` at `2026-12-28 21:06 Sofia` (expected reset ~`2026-12-29 01:47 Sofia`, auto-resume timer active).
 - **Meanwhile:** running safe format/compression-only WebP optimization across existing art (`tools/optimize-webp-folder.mjs`; paperdoll `public/townart/doll*` and DeepSeek files untouched; zero model/proportion changes).
 
@@ -42,7 +66,7 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
   - **Live browser verification** (`http://127.0.0.1:4209/thornvael/`): **0 console errors, 0 WebGL errors, 0 `.png`/`.webp` 404s**, crisp alpha edges, zero pink halos across:
     - `docs/screenshots/webp-png-to-webp-2026-12-28/town.png` (Thornwick Town: cobblestone ground tiles, forge, fountain, market stalls, NPCs, Lyra & Henric Voss)
     - `docs/screenshots/webp-png-to-webp-2026-12-28/outskirts.png` (Thornwick Outskirts: Lyra & Henric Voss fighting Briar Hounds)
-- **Next:** Holding clean until `gemini-nano-banana-3` quota reset (~`2026-12-29 01:47–01:54 Sofia`, timer `task-4633`) to resume `archer-f` portrait-matched turnaround strips.
+- **Next:** At `2026-12-29 06:47–06:50 Sofia` quota reset, generate the final **5 `archer-f` angles** (`S3`: `ESE / SE / SSE / NNE` in 1 call + `ENE` in 1 call — **MAX 1 call per subagent!**), splice all 16 rows into `public/art/hero-classes/archer-f-idle.webp`, wire `"archer-f"` in `manifest.json`, verify live portrait-vs-sprite (S, W, N, E + 2s zero-sway), commit/push, then start `archer-f-walk.webp` with remaining quota!
 
 - **Repo state:** clean, green, safe to deploy — `public/art/hero-classes/manifest.json` keeps `"actors": {}` until `archer-f-idle.webp` is generated and verified.
 
