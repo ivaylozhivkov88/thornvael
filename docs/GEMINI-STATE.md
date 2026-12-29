@@ -1,33 +1,38 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 12:51 Sofia
+Updated: 2026-12-29 18:06 Sofia
 Scope: **Animations only** — **100% Lyra (`archer-f`) first → Act 1 ONLY** (Act 1 heroes & mercenaries → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
 Standing directive (Ivaylo 2026-12-29): work continuously without waiting; pause image-gen **only** on HTTP 429 (during 429: update `docs/GEMINI-STATE.md`, do non-image wiring/tests/screenshots/polishing, auto-resume after reset). Keep exact `portrait-archer-f.png` fidelity, bow/armor/quiver/braids, zero wobble, redrawn limbs, 8 frames, smooth classic 2D ARPG feel, portrait-vs-sprite proof, live screenshots, commit+push, green CI+Deploy.
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: `archer-f-walk.webp` Batch 2 In Progress (`5/16`: W, E, S, N, SW) — Shipping SW Live Proof
+## Status: `archer-f-walk.webp` Batch 2 Complete (`8/16`: W, E, S, N, SW, NW, NE, SE) — Next: Batch 3 (`SSW, WSW, WNW, NNW`)
 - **Green CI + Deploy pairs confirmed:**
+  - `47856781` (`SW` walk `5/16` + per-strip scale norm): CI `52507265095` ✅ (`success`, 18m10s) + Deploy `52507265163` ✅ (`success`, 54m36s).
   - `d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround): CI `52453953963` ✅ (`success`, 11m17s) + Deploy `52453953872` ✅ (`success`, 29m12s).
   - `7cc34e5a` (includes `c823f51e` Batch 1 walk `W, E, S, N`): CI `52457815648` ✅ + Deploy `52457815595` ✅.
   - `2776147f` (WebP `-633.01 MiB`): CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0`: CI `52414913673` ✅ / Deploy `52414913684` ✅.
-- **Image-gen model:** `gemini-nano-banana-3` quota reset at `11:47 Sofia`; `NW` Strip A hit transient `HTTP 503` (capacity dip, NOT 429). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
-- **Pipeline upgrade (`tools/lyra-strip-key.mjs`):** added independent per-strip height scaling (`scaleA` / `scaleB` to `refH`) in `cmdAssembleRow`, eliminating zoom pops between Strip A and Strip B.
+- **Image-gen model:** `gemini-nano-banana-3` active and healthy (no 429s). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
+- **Pipeline upgrade (`tools/lyra-strip-key.mjs`):** independent per-strip height scaling (`scaleA` / `scaleB` to `refH`) in `cmdAssembleRow`.
 
-### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 5 / 16 Rows Animated)
-- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,452,956` B, `pink=0`, `strongPink=0`, `maxPink=0.180`, `badBottoms=0`). Remaining 11 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 2b–4.
+### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 8 / 16 Rows Animated)
+- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,583,672` B, `pink=0`, `strongPink=0`, `maxPink=0.161`, `badBottoms=0`). Remaining 8 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 3–4.
 - **Completed 8-frame cycles (true redrawn limbs, zero programmatic warping, locked at `by=306`):**
   - Row 4 (`W`): `diffs=[6.8, 9.9, 9.1, 7.3, 9.6, 7.1, 9.7, 6.1]`, `h=282..287`, `pink=0`
   - Row 12 (`E`): `diffs=[10.8, 6.3, 9.1, 8.7, 12.1, 4.7, 11.6, 5.1]`, `h=281..286`, `pink=0`
   - Row 0 (`S`): `diffs=[5.6, 4.4, 3.7, 6.1, 6.1, 3.4, 3.8, 4.4]`, `h=284..288`, `pink=0`
   - Row 8 (`N`): `diffs=[3.2, 2.4, 2.3, 3.2, 4.4, 4.6, 4.3, 4.1]`, `h=281..284`, `pink=0`
   - Row 2 (`SW`): height-normalized (`h=281..291`, zero F3→F4 pop), `pink=0`, `by=306`
+  - Row 6 (`NW`): `diffs=[5.6, 5.0, 7.7, 6.4, 1.6, 6.3, 6.7, 4.3]`, `h=283..288`, `pink=0`, `by=306`
+  - Row 10 (`NE`): `diffs=[6.3, 5.6, 5.3, 7.0, 9.0, 2.6, 6.0, 3.0]`, `h=283..287`, `pink=0`, `by=306`
+  - Row 14 (`SE`): `diffs=[6.9, 7.9, 7.9, 9.7, 9.9, 3.3, 7.4, 6.3]`, `h=278..289`, `pink=0`, `by=306`
 - **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
 - **Live browser motion proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**):
   - Batch 1: `docs/screenshots/archer-f-walk-b1-2026-12-29/{walk-w-f1,walk-w-f2,walk-w-f3,walk-s-f1,walk-s-f2,idle-after-walk}.png`
   - Batch 2a (`SW`): `docs/screenshots/archer-f-walk-b2a-2026-12-29/{walk-sw-f1,walk-sw-f2,walk-sw-f3}.png`
-- **Next:** Finish Batch 2 diagonals (`NW` Row 6, `NE` Row 10, `SE` Row 14 → `8/16`), then Batch 3–4 intercardinals (`SSW, WSW, WNW, NNW, NNE, ENE, ESE, SSE` → `16/16`) + polish `ENE` (Row 11) distinct from `E` (Row 12), then remaining Lyra actions (`attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`). **After Lyra 100% → Act 1 ONLY** (Act 1 heroes & mercs → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
+  - Batch 2b (`SE`/`NE`): `docs/screenshots/archer-f-walk-b2b-2026-12-29/{walk-se-f1,walk-se-f2,walk-se-f3,walk-ne-f1,walk-ne-f2}.png`
+- **Next:** Batch 3 (`SSW` Row 1, `WSW` Row 3, `WNW` Row 5, `NNW` Row 7 → `12/16`), then Batch 4 (`NNE` Row 9, `ENE` Row 11 [polished distinct from `E`!], `ESE` Row 13, `SSE` Row 15 → `16/16`), then remaining Lyra actions (`attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`). **After Lyra 100% → Act 1 ONLY** (Act 1 heroes & mercs → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
 
 ### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE — `d7aae4f9`)
 - **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `242,514` B, `pink=0`, `maxPink=0.184`, `badBottoms=0`, heights `284–288px` locked at `by=306`).

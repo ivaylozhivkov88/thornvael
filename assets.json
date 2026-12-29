@@ -74094,6 +74094,36 @@
       "license": "own",
       "source": "Live browser motion verification screenshot of archer-f SW diagonal walk (2026-12-29)",
       "note": "Live SW diagonal walk frame 3 of archer-f-walk.webp (5/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b2b-2026-12-29/walk-se-f1.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f SE/NE diagonal walk (2026-12-29)",
+      "note": "Live SE diagonal walk frame 1 of archer-f-walk.webp (8/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b2b-2026-12-29/walk-se-f2.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f SE/NE diagonal walk (2026-12-29)",
+      "note": "Live SE diagonal walk frame 2 of archer-f-walk.webp (8/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b2b-2026-12-29/walk-se-f3.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f SE/NE diagonal walk (2026-12-29)",
+      "note": "Live SE diagonal walk frame 3 of archer-f-walk.webp (8/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b2b-2026-12-29/walk-ne-f1.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f SE/NE diagonal walk (2026-12-29)",
+      "note": "Live NE diagonal walk frame 1 of archer-f-walk.webp (8/16)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b2b-2026-12-29/walk-ne-f2.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f SE/NE diagonal walk (2026-12-29)",
+      "note": "Live NE diagonal walk frame 2 of archer-f-walk.webp (8/16)"
     }
   ],
   "townart/portrait-necromancer.png": {
