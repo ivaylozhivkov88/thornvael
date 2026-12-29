@@ -1,16 +1,29 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 07:06 Sofia
+Updated: 2026-12-29 07:31 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: `archer-f-idle.webp` (16-Dir Portrait-Matched Turnaround) DONE & LIVE — Next: `archer-f-walk.webp`
-- **WebP Art Optimization (`-633.01 MiB`):** **COMPLETE & GREEN** — `2776147f` has **GREEN CI + Deploy pair**: CI `52404577703` ✅ (`success`, 13m29s) + Deploy `52404577702` ✅ (`success`, 36m38s).
-- **Image-gen model:** `gemini-nano-banana-3` resumed cleanly at `06:51 Sofia`. Used only **2 image-gen calls** (with the strict **MAX 1 call per subagent** rule!) to finish all 16 directions — **~10 calls remaining** in this window for `archer-f-walk.webp`!
+## Status: `archer-f-walk.webp` Batch 1 (4/4 Cardinals: W, E, S, N) DONE & LIVE — Next: Batch 2 Diagonals (SW, NW, NE, SE)
+- **WebP Art Optimization (`-633.01 MiB`):** **COMPLETE & GREEN** — `2776147f` CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0` CI `52414913673` ✅ / Deploy `52414913684` ✅.
+- **Image-gen model:** `gemini-nano-banana-3` active (zero 429s so far this window; ~11 calls used: 2 turnaround + 9 walk B1). Keep strict **MAX 1 call per subagent** and **NEVER pass Strip A into Strip B** (avoids pose cloning).
 
-### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE)
+### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 4 / 16 Rows Animated)
+- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,405,336` B, `pink=0`, `strongPink=0`, `maxPink=0.149`, `badBottoms=0`). Remaining 12 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 2+.
+- **Completed 8-frame cardinal cycles (true redrawn limbs, zero programmatic warping, locked at `by=306`):**
+  - Row 4 (`W`): `diffs=[6.8, 9.9, 9.1, 7.3, 9.6, 7.1, 9.7, 6.1]`, `h=282..287`, `pink=0`
+  - Row 12 (`E`): `diffs=[10.8, 6.3, 9.1, 8.7, 12.1, 4.7, 11.6, 5.1]`, `h=281..286`, `pink=0`
+  - Row 0 (`S`): `diffs=[5.6, 4.4, 3.7, 6.1, 6.1, 3.4, 3.8, 4.4]`, `h=284..288`, `pink=0`
+  - Row 8 (`N`): `diffs=[3.2, 2.4, 2.3, 3.2, 4.4, 4.6, 4.3, 4.1]`, `h=281..284`, `pink=0`
+- **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
+- **Live browser motion proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**, visible stride/mid-stride/idle transitions):
+  - `docs/screenshots/archer-f-walk-b1-2026-12-29/walk-w-f1.png`, `walk-w-f2.png`, `walk-w-f3.png`
+  - `docs/screenshots/archer-f-walk-b1-2026-12-29/walk-s-f1.png`, `walk-s-f2.png`, `idle-after-walk.png`
+- **Next:** **`archer-f-walk.webp` Batch 2** — 4 main diagonals (`SW` Row 2, `NW` Row 6, `NE` Row 10, `SE` Row 14) via 4+4 split (8 calls total, **MAX 1 call per subagent**, neutral ref only!). Then Batch 3–4 (remaining 8 intercardinals), then `attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`.
+
+### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE — `d7aae4f9`)
 - **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `242,514` B, `pink=0`, `maxPink=0.184`, `badBottoms=0`, heights `284–288px` locked at `by=306`).
 - **Source strips (outside repo):**
   - `S0` (`S/SSW/SW/WSW`): `archer_f_turnaround_s0_v3_1798502296021.jpg`

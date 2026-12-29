@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   HERO_CLASS_ANIM,
+  heroClassActor,
   heroClassClipResolve,
   heroClassDisplayPlacement,
   heroClassFrameIndex,
@@ -57,6 +58,23 @@ describe('portrait-matched hero class animation engine', () => {
           ? [(bytes.readUInt32LE(21) & 0x3fff) + 1, ((bytes.readUInt32LE(21) >> 14) & 0x3fff) + 1]
           : [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
     expect(size).toEqual([320, 5120]);
+
+    const actor = heroClassActor('archer-f');
+    expect(actor).not.toBeNull();
+    expect(heroClassClipResolve(actor!, 'walk')?.name).toBe('walk');
+    const walkPath = resolve(import.meta.dirname, '../public/art/hero-classes/archer-f-walk.webp');
+    expect(existsSync(walkPath)).toBe(true);
+    const wb = readFileSync(walkPath);
+    expect(wb.subarray(0, 4).toString('ascii')).toBe('RIFF');
+    expect(wb.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    const wChunk = wb.subarray(12, 16).toString('ascii');
+    const wSize =
+      wChunk === 'VP8X'
+        ? [1 + wb.readUIntLE(24, 3), 1 + wb.readUIntLE(27, 3)]
+        : wChunk === 'VP8L'
+          ? [(wb.readUInt32LE(21) & 0x3fff) + 1, ((wb.readUInt32LE(21) >> 14) & 0x3fff) + 1]
+          : [wb.readUInt16LE(26) & 0x3fff, wb.readUInt16LE(28) & 0x3fff];
+    expect(wSize).toEqual([2560, 5120]);
   });
 
   it('resolves missing clips inside the same actor and aligns baseline 306', () => {

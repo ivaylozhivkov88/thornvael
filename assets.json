@@ -74029,6 +74029,48 @@
       "license": "own",
       "source": "Live browser verification screenshot of archer-f portrait-matched turnaround (2026-12-29)",
       "note": "Live East profile verification of archer-f-idle.webp"
+    },
+    {
+      "path": "public/art/hero-classes/archer-f-walk.webp",
+      "license": "own",
+      "source": "Portrait-matched 16-direction 8-frame archer-f walk sheet generated via 4+4 split from portrait-archer-f.png and keyed via tools/lyra-strip-key.mjs (2026-12-29)",
+      "note": "Portrait-matched female Archer (Lyra) 8-frame walk cycles (Batch 1 animated: W, E, S, N; remaining rows hold locked idle silhouette until Batch 2+)"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b1-2026-12-29/walk-w-f1.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f walk Batch 1 (2026-12-29)",
+      "note": "Live West walk frame 1 of portrait-matched archer-f-walk.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b1-2026-12-29/walk-w-f2.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f walk Batch 1 (2026-12-29)",
+      "note": "Live West walk frame 2 (mid-stride) of archer-f-walk.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b1-2026-12-29/walk-w-f3.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f walk Batch 1 (2026-12-29)",
+      "note": "Live West walk frame 3 (full stride) of archer-f-walk.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b1-2026-12-29/walk-s-f1.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f walk Batch 1 (2026-12-29)",
+      "note": "Live South walk frame 1 of archer-f-walk.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b1-2026-12-29/walk-s-f2.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f walk Batch 1 (2026-12-29)",
+      "note": "Live South walk frame 2 of archer-f-walk.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-walk-b1-2026-12-29/idle-after-walk.png",
+      "license": "own",
+      "source": "Live browser motion verification screenshot of archer-f walk Batch 1 (2026-12-29)",
+      "note": "Live settled idle pose after stopping walk (archer-f-idle.webp)"
     }
   ],
   "townart/portrait-necromancer.png": {

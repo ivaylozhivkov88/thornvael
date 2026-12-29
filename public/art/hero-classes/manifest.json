@@ -43,6 +43,16 @@
           "loop": true,
           "nativeBaseline": 306,
           "baselineShiftY": 0
+        },
+        "walk": {
+          "file": "art/hero-classes/archer-f-walk.webp",
+          "cols": 8,
+          "rows": 16,
+          "frames": 8,
+          "ticksPerFrame": 2,
+          "loop": true,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
         }
       }
     }
