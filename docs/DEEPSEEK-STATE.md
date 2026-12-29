@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-29 12:58 Sofia — Q8 playtest сесия 1 (реален браузър): Warrior Easy, Quest 1 Thornwick Outskirts — 17 убити врага, куестът още не е завършен
+
+- **HEAD при теста:** `7cc34e5a` (production build в `_wt-q8`, preview `:5341`, Chrome 1280×720, само WASD + LMB клик).
+- **Свършено:** New Game → Warrior/Male/Easy → Skip intro → Warden Hale (2 бележки) → Field Decision a → `Dain Ironclad` Lv2, 120/120 HP, Gold 260, `Henric Voss` в отряда; ~5 мин реален бой в Thornwick Outskirts: 17 убити briar-hound, Gold 413, HP 86, 0 page/console errors. Скрийншот `docs/screenshots/q8-play-q1-outskirts.png`; пълен доклад `docs/Q8-PLAYTEST.md`.
+- **Къде спрях:** куест 1 (Briar Matron + Ford Ledger) НЕ е завършен — водачът заседна на ~(70.5, 51–54) до дърво/тъмна граница, не е доказана играва блокировка (за ръчна проверка/продължаване). Следва: продължаване на Quest 1 до Briar Matron + Ford Ledger, после main 2–11, после Q9–Q15, Q18–Q24, Q25–Q32, после трите одобрени теста (време в една зона, свързващо заклинание, дъжд с вълнички).
+- **Ограничения:** пик 03:00–06:00 и 08:00–12:00 Sofia без тежка работа; бюджет днес 0.00–~0.2% (лимит ~1.4%/ден), остават ~11.1% / 6 дни до reset 04.01.2027.
+
 ## 2026-12-28 20:55 Sofia — Q8 блокери: първа минимална поправка (суров road event slug), Q вече е бил фиксиран в 8be10250
 
 - **Свършено днес:**

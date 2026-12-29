@@ -30,7 +30,7 @@
 ## Допълнителни задачи (Muse, 27.12)
 | ID | Задача | Статус |
 |---|---|---|
-| Q8 | Playtest Акт 1 куест по куест от начало: main 1-11 по ред, най-малка трудност, скрийншот на всеки, блокерите се оправят веднага | IN PROGRESS Antigravity 2026-12-27 21:44 Sofia |
+| Q8 | Playtest Акт 1 куест по куест от начало: main 1-11 по ред, най-малка трудност, скрийншот на всеки, блокерите се оправят веднага | IN PROGRESS Antigravity 2026-12-27 21:44 Sofia; DeepSeek сесия 1 29.12 12:50–12:58: Warrior Easy, Thornwick Outskirts, 17 убити врага, куест 1 още не е завършен (`docs/Q8-PLAYTEST.md`) |
 | Q9 | Playtest side куестовете на Акт 1 (13), същия цикъл | TODO |
 | Q10 | Визуална чистка от playtest 26.12: застъпващи се етикети, quest панел, Auto-Navigate tooltip, плосък терен, мащаб на героите, loot етикети | TODO |
 | Q11 | Merc follow/Regroup + циан fallback пионки | TODO |

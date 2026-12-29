@@ -73883,6 +73883,11 @@
       "source": "Q8 live browser verification: road event popup shows zone name instead of raw slug (2026-12-28)"
     },
     {
+      "path": "docs/screenshots/q8-play-q1-outskirts.png",
+      "license": "own",
+      "source": "Q8 real-browser playtest 29.12: Warrior Easy fighting briar hounds in Thornwick Outskirts (Chrome 1280x720, build 7cc34e5a)"
+    },
+    {
       "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-2.png",
       "license": "own",
       "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
