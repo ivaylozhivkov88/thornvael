@@ -1,14 +1,16 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 07:31 Sofia
+Updated: 2026-12-29 07:36 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: `archer-f-walk.webp` Batch 1 (4/4 Cardinals: W, E, S, N) DONE & LIVE — Next: Batch 2 Diagonals (SW, NW, NE, SE)
+## Status: `archer-f-walk.webp` Batch 1 (4/4 Cardinals: W, E, S, N) DONE & LIVE (`c823f51e`) — Paused on Image-Gen 429 Until ~11:47 Sofia
 - **WebP Art Optimization (`-633.01 MiB`):** **COMPLETE & GREEN** — `2776147f` CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0` CI `52414913673` ✅ / Deploy `52414913684` ✅.
-- **Image-gen model:** `gemini-nano-banana-3` active (zero 429s so far this window; ~11 calls used: 2 turnaround + 9 walk B1). Keep strict **MAX 1 call per subagent** and **NEVER pass Strip A into Strip B** (avoids pose cloning).
+- **`d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround):** CI `52453953963` ✅ (`success`, 11m17s) / Deploy `52453953872` (`in_progress` at 25m43s — check on resume).
+- **`c823f51e` (`archer-f-walk.webp` Batch 1: W, E, S, N):** pushed to `main` (`check:repo` PASS 17,481 files; check CI/Deploy on resume).
+- **Image-gen model:** `gemini-nano-banana-3` hit `HTTP 429 RESOURCE_EXHAUSTED` on `SW` Strip A at `2026-12-29 07:35 Sofia` (reset in `4h12m21s` → **`2026-12-29 11:47 Sofia`**, auto-resume timer `task-5381` scheduled for **`~11:50 Sofia`**). Keep strict **MAX 1 call per subagent** and **NEVER pass Strip A into Strip B** (avoids pose cloning).
 
 ### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 4 / 16 Rows Animated)
 - **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,405,336` B, `pink=0`, `strongPink=0`, `maxPink=0.149`, `badBottoms=0`). Remaining 12 rows hold the locked idle silhouette from `archer-f-idle.webp` until Batch 2+.
