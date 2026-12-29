@@ -73993,6 +73993,42 @@
       "license": "own",
       "source": "Live browser verification screenshot of WebP PNG-to-WebP optimization (2026-12-28)",
       "note": "Thornwick Outskirts active combat with Briar Hound after -633.01 MiB PNG-to-WebP art optimization (0 console/404/WebGL errors)."
+    },
+    {
+      "path": "public/art/hero-classes/archer-f-idle.webp",
+      "license": "own",
+      "source": "Portrait-matched 16-direction archer-f turnaround generated from portrait-archer-f.png and keyed via tools/lyra-strip-key.mjs (2026-12-29)",
+      "note": "Portrait-matched female Archer (Lyra) 16-dir standing turnaround matching public/townart/portrait-archer-f.png"
+    },
+    {
+      "path": "docs/screenshots/archer-f-turnaround-2026-12-29/portrait-vs-sprite-s-t0.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of archer-f portrait-matched turnaround (2026-12-29)",
+      "note": "Live South (t=0s) portrait-vs-sprite verification of archer-f-idle.webp matching portrait-archer-f.png"
+    },
+    {
+      "path": "docs/screenshots/archer-f-turnaround-2026-12-29/portrait-vs-sprite-s-t2.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of archer-f portrait-matched turnaround (2026-12-29)",
+      "note": "Live South (t=2s idle) confirming zero idle wobble/sway on archer-f-idle.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-turnaround-2026-12-29/dir-w.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of archer-f portrait-matched turnaround (2026-12-29)",
+      "note": "Live West profile verification of archer-f-idle.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-turnaround-2026-12-29/dir-n.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of archer-f portrait-matched turnaround (2026-12-29)",
+      "note": "Live North back view verification of archer-f-idle.webp"
+    },
+    {
+      "path": "docs/screenshots/archer-f-turnaround-2026-12-29/dir-e.png",
+      "license": "own",
+      "source": "Live browser verification screenshot of archer-f portrait-matched turnaround (2026-12-29)",
+      "note": "Live East profile verification of archer-f-idle.webp"
     }
   ],
   "townart/portrait-necromancer.png": {

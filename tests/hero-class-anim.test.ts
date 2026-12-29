@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   HERO_CLASS_ANIM,
@@ -36,12 +38,25 @@ describe('portrait-matched hero class animation engine', () => {
     expect(HERO_CLASS_ANIM.scale).toBe(0.16);
   });
 
-  it('returns null from heroClassKeyFor when cls is omitted or actor is not yet shipped', () => {
+  it('maps shipped archer-f actor and validates archer-f-idle.webp (320x5120 WebP)', () => {
     expect(heroClassKeyFor(undefined, true)).toBeNull();
     expect(heroClassKeyFor(2, undefined)).toBeNull();
     expect(heroClassKeyFor(99, true)).toBeNull();
-    // Until archer-f-idle.webp lands (pending image quota reset), heroClassKeyFor safely stays null.
-    expect(heroClassKeyFor(2, true)).toBeNull();
+    expect(heroClassKeyFor(2, true)).toBe('archer-f');
+
+    const sheetPath = resolve(import.meta.dirname, '../public/art/hero-classes/archer-f-idle.webp');
+    expect(existsSync(sheetPath)).toBe(true);
+    const bytes = readFileSync(sheetPath);
+    expect(bytes.subarray(0, 4).toString('ascii')).toBe('RIFF');
+    expect(bytes.subarray(8, 12).toString('ascii')).toBe('WEBP');
+    const chunk = bytes.subarray(12, 16).toString('ascii');
+    const size =
+      chunk === 'VP8X'
+        ? [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)]
+        : chunk === 'VP8L'
+          ? [(bytes.readUInt32LE(21) & 0x3fff) + 1, ((bytes.readUInt32LE(21) >> 14) & 0x3fff) + 1]
+          : [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+    expect(size).toEqual([320, 5120]);
   });
 
   it('resolves missing clips inside the same actor and aligns baseline 306', () => {

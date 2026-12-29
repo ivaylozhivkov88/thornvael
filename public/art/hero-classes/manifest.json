@@ -29,5 +29,22 @@
   ],
   "baseline": 306,
   "scale": 0.16,
-  "actors": {}
+  "actors": {
+    "archer-f": {
+      "label": "Lyra (Female Archer)",
+      "portrait": "townart/portrait-archer-f.png",
+      "clips": {
+        "idle": {
+          "file": "art/hero-classes/archer-f-idle.webp",
+          "cols": 1,
+          "rows": 16,
+          "frames": 1,
+          "ticksPerFrame": 12,
+          "loop": true,
+          "nativeBaseline": 306,
+          "baselineShiftY": 0
+        }
+      }
+    }
+  }
 }

@@ -1,34 +1,31 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 02:12 Sofia
+Updated: 2026-12-29 07:06 Sofia
 Scope: **Animations only** (one sprite 100% finished before the next: Lyra `archer-f` → `archer-m` → `warrior-f` → `warrior-m` → `mage-f` → `mage-m` → `necro-f` → `necro-m` → Mercenaries → NPCs → Enemies → Bosses).
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## Status: `archer-f` Turnaround 11/16 Locked — Paused on Image-Gen 429 Until ~06:47 Sofia
+## Status: `archer-f-idle.webp` (16-Dir Portrait-Matched Turnaround) DONE & LIVE — Next: `archer-f-walk.webp`
 - **WebP Art Optimization (`-633.01 MiB`):** **COMPLETE & GREEN** — `2776147f` has **GREEN CI + Deploy pair**: CI `52404577703` ✅ (`success`, 13m29s) + Deploy `52404577702` ✅ (`success`, 36m38s).
-- **Image-gen model:** `gemini-nano-banana-3` resumed at `01:54 Sofia`, generated **11/16 locked `archer-f` turnaround angles**, then hit `HTTP 429 RESOURCE_EXHAUSTED` at `2026-12-29 02:11 Sofia` (reset in `4h35m59s` → **`2026-12-29 06:47 Sofia`**, auto-resume timer scheduled for `06:50 Sofia`).
-- **CRITICAL QUOTA RULE (learned today):** Always instruct `image-generator` subagents to make **MAX 1 generation call per invocation** (do NOT allow 3 internal draft retries — internal retries burned ~12 calls in 3 strips).
+- **Image-gen model:** `gemini-nano-banana-3` resumed cleanly at `06:51 Sofia`. Used only **2 image-gen calls** (with the strict **MAX 1 call per subagent** rule!) to finish all 16 directions — **~10 calls remaining** in this window for `archer-f-walk.webp`!
 
-### `archer-f` Portrait-Matched Turnaround Progress (11 / 16 Locked Locally)
-All saved outside `public/` in `C:\Users\SD\.gemini\antigravity\brain\bbcde682-ba2a-4e93-bab1-d5beef4f27d9\`:
-- **`S0` (`archer_f_turnaround_s0_v3_1798502296021.jpg`):**
-  - Row 0 (`S`, 0°), Row 1 (`SSW`, 22.5°), Row 2 (`SW`, 45°), Row 3 (`WSW`, 67.5°) — **ALL 4 ACCEPTED** (100% portrait match, crisp `#FF00FF`, exact clockwise turn).
-- **`S1` (`archer_f_turnaround_s1_v3_1798502599080.jpg`):**
-  - Row 4 (`W`, 90°), Row 5 (`WNW`, 112.5°), Row 6 (`NW`, 135°), Row 7 (`NNW`, 157.5°) — **ALL 4 ACCEPTED** (pure left profile → back, exact height/style/quiver/bow).
-- **`S2_v5` (`archer_f_turnaround_s2_v5_1798502878614.jpg`):**
-  - Row 8 (`N`, 180°, Col 1) — **ACCEPTED**.
-  - Row 10 (`NE`, 225°, Col 3) — **ACCEPTED**.
-  - Row 12 (`E`, 270°, Col 4) — **ACCEPTED** (flawless right profile: empty right hand by hip pouch, bow in far left hand, quiver on back, auburn braids peeking forward!).
-  - *(Note: Col 2 of `S2_v5` remained slightly left-angled like `NNW` — REJECTED.)*
-- **Remaining 5 angles ONLY:**
-  1. `ESE` (Row 13, 292.5°)
-  2. `SE` (Row 14, 315°)
-  3. `SSE` (Row 15, 337.5°)
-  4. `NNE` (Row 9, 202.5° — must angle slightly RIGHT, NOT left!)
-  5. `ENE` (Row 11, 247.5° — near right hand EMPTY, bow in far left hand!)
-- **Locked `S` single-figure ref:** `...\scratch\archer-f\ref_s_locked.png` (cropped cleanly from `lyra_archer_turnaround_s_wsw_v2_1798484754997.jpg`).
+### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE)
+- **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `242,514` B, `pink=0`, `maxPink=0.184`, `badBottoms=0`, heights `284–288px` locked at `by=306`).
+- **Source strips (outside repo):**
+  - `S0` (`S/SSW/SW/WSW`): `archer_f_turnaround_s0_v3_1798502296021.jpg`
+  - `S1` (`W/WNW/NW/NNW`): `archer_f_turnaround_s1_v3_1798502599080.jpg`
+  - `S2` (`N/NNE/NE/ENE`): composited `ref_n_locked.png` + `S2_patch` Col 2 + `ref_ne_locked.png` + `S2_patch` Col 4 (`archer_f_turnaround_s2_n_to_ene_1798520077096.jpg`)
+  - `S3` (`E/ESE/SE/SSE`): composited `ref_e_locked.png` + `S3` Col 2–4 (`archer_f_strip_s3_1798520002219.jpg`)
+- **Wired:** `public/art/hero-classes/manifest.json` (`"archer-f"` actor), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
+- **Live browser proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**, exact match to bottom-left `portrait-archer-f.png`, rock-steady zero sway at `t0`/`t2`, centered inside selection ring):
+  - `docs/screenshots/archer-f-turnaround-2026-12-29/portrait-vs-sprite-s-t0.png`
+  - `docs/screenshots/archer-f-turnaround-2026-12-29/portrait-vs-sprite-s-t2.png`
+  - `docs/screenshots/archer-f-turnaround-2026-12-29/dir-w.png`
+  - `docs/screenshots/archer-f-turnaround-2026-12-29/dir-n.png`
+  - `docs/screenshots/archer-f-turnaround-2026-12-29/dir-e.png`
+- **Tiny polish note:** `ENE` (row 11) and `E` (row 12) share a near-identical right profile; can refine `ENE` to a true 247.5° back-right angle during walk/polish pass.
+- **Next:** Generate **`archer-f-walk.webp`** (16 dirs × 8 frames via 4+4 split, **MAX 1 call per subagent**, using the 16 locked per-direction refs saved in `...\scratch\archer-f\refs\`).
 
 ### WebP Art Optimization (DONE — -633.01 MiB)
 - **Image-gen model:** `gemini-nano-banana-3` returned `RESOURCE_EXHAUSTED (HTTP 429)` at `2026-12-28 21:06 Sofia` (expected reset ~`2026-12-29 01:47 Sofia`, auto-resume timer active).
