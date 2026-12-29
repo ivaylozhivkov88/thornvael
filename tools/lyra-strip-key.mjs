@@ -8,6 +8,10 @@
 //     --stripA <stripA.jpg|png> --stripB <stripB.jpg|png> --ref <col0.png> \
 //     --outRow <row_2560x320.png> --outPreview <preview_dark.png>
 //
+//   node tools/lyra-strip-key.mjs assemble-row-2x4 \
+//     --grid <2x4.jpg|png> --ref <col0.png> \
+//     --outRow <row_2560x320.png> --outPreview <preview_dark.png>
+//
 //   node tools/lyra-strip-key.mjs splice \
 //     --sheet <public/art/paket20/heroine-walk.webp> --row <0..15> --rowPng <row_2560x320.png> [--cols 8]
 //
@@ -224,6 +228,47 @@ function findSpans(rgba, width, height, expected = 4) {
   return raw;
 }
 
+function findRowBands(rgba, width, height, expectedRows = 2) {
+  const rowCounts = new Int32Array(height);
+  for (let y = 0; y < height; y++) {
+    let c = 0;
+    for (let x = 0; x < width; x++) {
+      if (rgba[(y * width + x) * 4 + 3] >= 128) c++;
+    }
+    rowCounts[y] = c;
+  }
+  const raw = [];
+  let inBand = false;
+  let start = 0;
+  for (let y = 0; y < height; y++) {
+    if (rowCounts[y] >= 3 && !inBand) {
+      inBand = true;
+      start = y;
+    } else if (rowCounts[y] < 3 && inBand) {
+      inBand = false;
+      if (y - start >= 20) raw.push([start, y - 1]);
+    }
+  }
+  if (inBand && height - start >= 20) raw.push([start, height - 1]);
+
+  while (raw.length > expectedRows) {
+    let bestIdx = 0;
+    let bestGap = Infinity;
+    for (let i = 0; i < raw.length - 1; i++) {
+      const gap = raw[i + 1][0] - raw[i][1];
+      if (gap < bestGap) {
+        bestGap = gap;
+        bestIdx = i;
+      }
+    }
+    raw.splice(bestIdx, 2, [raw[bestIdx][0], raw[bestIdx + 1][1]]);
+  }
+  if (raw.length !== expectedRows) {
+    throw new Error(`Expected ${expectedRows} horizontal row bands, found ${raw.length}: ${JSON.stringify(raw)}`);
+  }
+  return raw;
+}
+
 function measureFigureBox(rgba, width, height) {
   let minX = width;
   let maxX = -1;
@@ -291,6 +336,54 @@ async function decodeAndKeyStrip(stripPath, label) {
   }
   console.log(`[${label}] ${width}x${height} snapped(border=${snapped.borderSnapped},gap=${snapped.gapSnapped}) guard(decontam=${guard.decontaminated},cleared=${guard.cleared}) spans=${JSON.stringify(spans)}`);
   return figures;
+}
+
+async function decodeAndKeyGrid2x4(gridPath, label) {
+  const { data: rgb, info } = await sharp(gridPath)
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const snapped = snapNearMagentaToExact(rgb, width, height);
+  const { data: rgba } = keyPixels(snapped.data, width, height, 3, { threshold: 0.015, deep: 0.1, depth: 4 });
+  const guard = guardResidualPink(rgba, width, height);
+  const bands = findRowBands(rgba, width, height, 2);
+  const rows = [];
+  for (let r = 0; r < bands.length; r++) {
+    const [sy, ey] = bands[r];
+    const padY = 4;
+    const y0 = Math.max(0, sy - padY);
+    const y1 = Math.min(height - 1, ey + padY);
+    const bandH = y1 - y0 + 1;
+    const bandBuf = Buffer.alloc(width * bandH * 4);
+    rgba.copy(bandBuf, 0, y0 * width * 4, (y0 + bandH) * width * 4);
+    const spans = findSpans(bandBuf, width, bandH, 4);
+    const figures = [];
+    for (let i = 0; i < spans.length; i++) {
+      const [sx, ex] = spans[i];
+      const padX = 6;
+      const x0 = Math.max(0, sx - padX);
+      const x1 = Math.min(width - 1, ex + padX);
+      const cropW = x1 - x0 + 1;
+      const cropBuf = Buffer.alloc(cropW * bandH * 4);
+      for (let y = 0; y < bandH; y++) {
+        bandBuf.copy(cropBuf, y * cropW * 4, (y * width + x0) * 4, (y * width + x0 + cropW) * 4);
+      }
+      const box = measureFigureBox(cropBuf, cropW, bandH);
+      const tightW = box.w + 1;
+      const tightH = box.h + 1;
+      const tightBuf = Buffer.alloc(tightW * tightH * 4);
+      for (let y = 0; y < tightH; y++) {
+        cropBuf.copy(tightBuf, y * tightW * 4, ((box.minY + y) * cropW + box.minX) * 4, ((box.minY + y) * cropW + box.minX + tightW) * 4);
+      }
+      figures.push({ buf: tightBuf, w: tightW, h: tightH });
+    }
+    rows.push({ figs: figures, band: [sy, ey], spans });
+  }
+  console.log(
+    `[${label}] ${width}x${height} snapped(border=${snapped.borderSnapped},gap=${snapped.gapSnapped}) guard(decontam=${guard.decontaminated},cleared=${guard.cleared}) bands=${JSON.stringify(bands)} spansTop=${JSON.stringify(rows[0].spans)} spansBot=${JSON.stringify(rows[1].spans)}`,
+  );
+  return { top: rows[0].figs, bot: rows[1].figs };
 }
 
 function median(values) {
@@ -403,6 +496,114 @@ async function cmdAssembleRow(opts) {
     .png()
     .toFile(outPreview);
   console.log(`Saved ${outRow} and ${outPreview}`);
+}
+
+async function cmdAssembleRow2x4(opts) {
+  const { grid, ref, outRow, outPreview } = opts;
+  if (!grid || !ref || !outRow || !outPreview) {
+    throw new Error('assemble-row-2x4 requires --grid --ref --outRow --outPreview');
+  }
+  const refRaw = await sharp(ref).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const rw0 = refRaw.info.width;
+  const rh0 = refRaw.info.height;
+  let refData = refRaw.data;
+  let hasTrans = false;
+  for (let i = 3; i < refData.length; i += 4) {
+    if (refData[i] < 128) {
+      hasTrans = true;
+      break;
+    }
+  }
+  if (!hasTrans) {
+    refData = Buffer.from(refRaw.data);
+    for (let i = 0; i < refData.length; i += 4) {
+      if (isNearMagentaBorder(refData[i], refData[i + 1], refData[i + 2])) refData[i + 3] = 0;
+    }
+  }
+  const refBox = measureFigureBox(refData, rw0, rh0);
+  const refH = refBox.h + 1;
+
+  const { top, bot } = await decodeAndKeyGrid2x4(grid, 'grid2x4');
+  const all = [...top, ...bot];
+  const scaleFor = (figs) => {
+    const medH = median(figs.map((f) => f.h));
+    const maxH = Math.max(...figs.map((f) => f.h));
+    const maxW = Math.max(...figs.map((f) => f.w));
+    return Math.min(refH / medH, TARGET_BASELINE / maxH, (CELL - 4) / maxW);
+  };
+  const scaleTop = scaleFor(top);
+  const scaleBot = scaleFor(bot);
+  console.log(`Scaling: refH=${refH}, scaleTop=${scaleTop.toFixed(4)}, scaleBot=${scaleBot.toFixed(4)}`);
+
+  const rowW = COLS * CELL;
+  const rowBuf = Buffer.alloc(rowW * CELL * 4);
+  const cells = [];
+
+  for (let i = 0; i < COLS; i++) {
+    const f = all[i];
+    const scale = i < top.length ? scaleTop : scaleBot;
+    const rw = Math.max(1, Math.round(f.w * scale));
+    const rh = Math.max(1, Math.round(f.h * scale));
+    const resized = await sharp(f.buf, { raw: { width: f.w, height: f.h, channels: 4 } })
+      .resize(rw, rh, { kernel: 'lanczos3' })
+      .raw()
+      .toBuffer();
+    const box = measureFigureBox(resized, rw, rh);
+    const torsoX = measureTorsoX(resized, rw, rh, box);
+    let placeX = Math.round(CELL / 2 - torsoX);
+    if (placeX + box.minX < 1) placeX = 1 - box.minX;
+    if (placeX + box.maxX > CELL - 2) placeX = CELL - 2 - box.maxX;
+    const placeY = TARGET_BASELINE - box.maxY;
+
+    const cellBuf = Buffer.alloc(CELL * CELL * 4);
+    for (let y = 0; y < rh; y++) {
+      const dy = placeY + y;
+      if (dy < 0 || dy >= CELL) continue;
+      for (let x = 0; x < rw; x++) {
+        const dx = placeX + x;
+        if (dx < 0 || dx >= CELL) continue;
+        const so = (y * rw + x) * 4;
+        const doff = (dy * CELL + dx) * 4;
+        cellBuf[doff] = resized[so];
+        cellBuf[doff + 1] = resized[so + 1];
+        cellBuf[doff + 2] = resized[so + 2];
+        cellBuf[doff + 3] = resized[so + 3];
+      }
+    }
+    const cBox = measureFigureBox(cellBuf, CELL, CELL);
+    guardResidualPink(cellBuf, CELL, CELL);
+    cells.push(cellBuf);
+
+    for (let y = 0; y < CELL; y++) {
+      cellBuf.copy(rowBuf, (y * rowW + i * CELL) * 4, y * CELL * 4, (y + 1) * CELL * 4);
+    }
+    console.log(`  F${i}: w=${cBox.w} h=${cBox.h} by=${cBox.maxY} torsoX=${torsoX.toFixed(1)} place=(${placeX},${placeY})`);
+  }
+
+  const diffs = [];
+  for (let i = 0; i < COLS; i++) {
+    const a = cells[i];
+    const b = cells[(i + 1) % COLS];
+    let sum = 0;
+    for (let p = 0; p < a.length; p++) sum += Math.abs(a[p] - b[p]);
+    diffs.push((sum / a.length).toFixed(1));
+  }
+  const scan = scanPinkAndAlpha(rowBuf);
+  console.log(`Row stats: diffs(F0>1..F7>0)=[${diffs.join(', ')}] pink=${scan.pink} strongPink=${scan.strongPink} maxPink=${scan.maxPink} transparent=${scan.transparentPct}%`);
+
+  mkdirSync(dirname(outRow), { recursive: true });
+  mkdirSync(dirname(outPreview), { recursive: true });
+  await sharp(rowBuf, { raw: { width: rowW, height: CELL, channels: 4 } }).png().toFile(outRow);
+  await sharp({
+    create: { width: rowW, height: CELL, channels: 4, background: { r: 40, g: 40, b: 40, alpha: 1 } },
+  })
+    .composite([{ input: await sharp(outRow).toBuffer(), left: 0, top: 0 }])
+    .png()
+    .toFile(outPreview);
+  console.log(`Saved ${outRow} and ${outPreview}`);
+  if (scan.pink > 0 || scan.maxPink >= 0.25) {
+    process.exitCode = 1;
+  }
 }
 
 async function cmdSplice(opts) {
@@ -681,10 +882,11 @@ async function cmdBuildTurnaround(opts) {
 
 const { cmd, opts } = parseArgs(process.argv.slice(2));
 if (cmd === 'assemble-row') await cmdAssembleRow(opts);
+else if (cmd === 'assemble-row-2x4') await cmdAssembleRow2x4(opts);
 else if (cmd === 'splice') await cmdSplice(opts);
 else if (cmd === 'normalize-cell') await cmdNormalizeCell(opts);
 else if (cmd === 'build-turnaround') await cmdBuildTurnaround(opts);
 else {
-  console.error('Usage: node tools/lyra-strip-key.mjs <assemble-row|splice|normalize-cell|build-turnaround> ...');
+  console.error('Usage: node tools/lyra-strip-key.mjs <assemble-row|assemble-row-2x4|splice|normalize-cell|build-turnaround> ...');
   process.exit(1);
 }

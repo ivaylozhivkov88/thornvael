@@ -1,35 +1,80 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 18:54 Sofia
-Scope: **Animations only** — **100% Lyra (`archer-f`) first → Act 1 ONLY** (Act 1 heroes & mercenaries → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
-Standing directive (Ivaylo 2026-12-29): work continuously without waiting; pause image-gen **only** on HTTP 429 (during 429: update `docs/GEMINI-STATE.md`, do non-image wiring/tests/screenshots/polishing, auto-resume after reset). Keep exact `portrait-archer-f.png` fidelity, bow/armor/quiver/braids, zero wobble, redrawn limbs, 8 frames, smooth classic 2D ARPG feel, portrait-vs-sprite proof, live screenshots, commit+push, green CI+Deploy.
+Updated: 2026-12-29 23:55 Sofia
+Scope: **Animations only** — **100% Lyra (`archer-f`) first → Act 1 ONLY** (other acts wait!).
+**Approved Nano Banana Two-Tier Quality Policy (Ivaylo, 2026-12-29 22:57 Sofia):**
+- **100% Nano Banana** (`gemini-nano-banana-3`) for all characters — no model switch.
+- **Tier A — Full Max Quality (Lyra standard: 16 dirs, 4+4 split 8-frame walk, full actions, highest detail):** all **8 playable heroes** (4 classes × male & female) + **bosses** (incl. Act / town bosses).
+- **Tier B — Packed / Quota-Optimized Nano Banana (e.g. 2×4 8-frame single sheets, 2 dirs per sheet for short clips like `hurt`, exact portrait/style fidelity, ~40–45% fewer generations):** regular **enemies, mercenaries, and town NPCs**.
+Standing directive: keep exact portrait fidelity, zero wobble, redrawn limbs, smooth classic 2D ARPG feel, portrait-vs-sprite proof, live screenshots, commit+push, green CI+Deploy.
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
 
-## PAUSED ON IMAGE-GEN HTTP 429 (`2026-12-29 18:52 Sofia`) — Auto-Resume at `~22:33 Sofia`
-- **Batch 3 (`12/16`) COMMITTED & PUSHED:** `51134d57` (`SSW, WSW, WNW, NNW`, `q=92`, `1,771,892` B, `pink=0`, `badBottoms=0`, live screenshots verified, `check:repo` PASS). CI+Deploy queued on `51134d57`.
-- **Exact HTTP 429 error:** `RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 3h37m34s.` (at `2026-12-29T16:52:01Z` → reset ~`20:29:35Z` / **`22:29:35 Sofia`**).
-- **One-shot auto-resume timer scheduled** for `22:33 Sofia` (`+3 min` safety margin).
-- **Non-image prep completed during pause:** upgraded `tools/lyra-strip-key.mjs` with `--cols` on `splice` (enables `--cols 1` single-cell update on `archer-f-idle.webp` `320×5120`) and `normalize-cell` (`--in --ref --outCell --outRef`).
-- **Exact resume step:**
-  1. Verify `gh run list --limit 4` for `51134d57` green CI+Deploy pair.
-  2. Regenerate **`ENE` (Row 11)** standing neutral ref (`247.5°` back-right 3/4 between `NE` Row 10 & `E` Row 12, **empty near RIGHT arm by hip pouch/dagger**, **bow in far LEFT hand curving forward on right edge** — DO NOT mention "mirror of WNW"!), run `normalize-cell` + `splice --cols 1` into `archer-f-idle.webp` & save updated `archer_f_ref_row11_ENE.png`.
-  3. Generate **Batch 4** walk strips (MAX 1 call per subagent, ONLY neutral ref from `...\refs\`, NEVER pass Strip A into Strip B): **`NNE` (Row 9)**, **`ENE` (Row 11)**, **`ESE` (Row 13)**, **`SSE` (Row 15)** → **`16/16` complete `archer-f-walk.webp`!**
-  4. Verify, live browser screenshots, commit & push, green CI+Deploy pair, then begin **`archer-f-attack.webp`** (manifest/engine already supports `attack` with zero code changes!).
+## PAUSED ON WEEKLY IMAGE-GEN HTTP 429 (`2026-12-29 22:39 Sofia`) — Reset `~2027-01-04 20:47 Sofia`
+- **Batch 4 (`15/16` walk + polished `ENE` idle) complete & built locally** (awaiting `1280×720` live screenshots before push).
+- **Exact HTTP 429 error (`0095d741` on `ENE` Strip B):** `RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 142h8m16s.` (at `2026-12-29T20:39:01Z` → reset **`~2027-01-04T18:47:17Z` / `2027-01-04 20:47 Sofia`**).
+- **NO image-gen until weekly quota reset.** Do NOT schedule a 142h timer.
+- **Saved on disk (outside repo):** `archer_f_walk_ene_stripa_1798576656260.jpg` (`ENE` Walk Strip A — great rotation/hand rule, slight left-edge lower bow-tip clip on F0; re-shoot `ENE` Strip A+B with generous left/right margin on resume for zero clip, OR shoot just Strip B).
+- **Exact resume step after weekly reset (~2027-01-04 20:47 Sofia):**
+  1. Generate final **`ENE` (Row 11)** walk strips (`Strip B`, or clean `Strip A + Strip B` w/ generous left/right margin using updated `archer_f_ref_row11_ENE.png`), assemble, inspect, splice Row 11 → **`16/16` complete `archer-f-walk.webp`!**
+  2. Begin **`archer-f-attack.webp`** (Tier A, 16 dirs, engine/manifest already support `attack` with zero code changes!).
+  3. Finish remaining Lyra actions (`cast`, `hurt`, `die`, `run`), then Act 1 priority (Tier A: heroes/bosses; Tier B packed: enemies/mercs/NPCs).
 
-## Status: `archer-f-walk.webp` Batch 3 Complete (`12/16`: S, SSW, SW, WSW, W, WNW, NW, NNW, N, NE, E, SE) — Next: Batch 4 (`NNE`, polished `ENE`, `ESE`, `SSE`)
+## Status: `archer-f-walk.webp` `15/16` + Polished `ENE` Idle (`16/16`)
 - **Green CI + Deploy pairs confirmed:**
-  - `7e8b90ee` (Batch 2 diagonals `NW, NE, SE` `8/16`): CI `52560205670` ✅ (`success`, 12m10s) + Deploy `52560205669` ✅ (`success`, 25m39s).
-  - `47856781` (`SW` walk `5/16` + per-strip scale norm): CI `52507265095` ✅ (`success`, 18m10s) + Deploy `52507265163` ✅ (`success`, 54m36s).
-  - `d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround): CI `52453953963` ✅ (`success`, 11m17s) + Deploy `52453953872` ✅ (`success`, 29m12s).
+  - `817266ea` (portrait audit fix: all broken/old/SVG-fallback portraits + `portrait-audit.test.ts`): CI `52597620853` ✅ (`12m34s`) + Deploy `52597620858` ✅ (`32m27s`).
+  - `827d5076` (429 pause + `lyra-strip-key.mjs` `--cols` & `normalize-cell`): CI `52568709340` ✅ + Deploy `52568709307` ✅.
+  - `51134d57` (Batch 3 walk `12/16`: `SSW, WSW, WNW, NNW`): CI `52568455026` ✅ + Deploy `52568454850` ✅.
+  - `7e8b90ee` (Batch 2 diagonals `NW, NE, SE` `8/16`): CI `52560205670` ✅ (`12m10s`) + Deploy `52560205669` ✅ (`25m39s`).
+  - `47856781` (`SW` walk `5/16` + per-strip scale norm): CI `52507265095` ✅ (`18m10s`) + Deploy `52507265163` ✅ (`54m36s`).
+  - `d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround): CI `52453953963` ✅ (`11m17s`) + Deploy `52453953872` ✅ (`29m12s`).
   - `7cc34e5a` (includes `c823f51e` Batch 1 walk `W, E, S, N`): CI `52457815648` ✅ + Deploy `52457815595` ✅.
   - `2776147f` (WebP `-633.01 MiB`): CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0`: CI `52414913673` ✅ / Deploy `52414913684` ✅.
-- **Image-gen model:** `gemini-nano-banana-3` paused on `HTTP 429` at `18:52 Sofia` (reset ~`22:30 Sofia`). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
-- **Pipeline upgrade (`tools/lyra-strip-key.mjs`):** independent per-strip height scaling (`scaleA` / `scaleB` to `refH`) in `cmdAssembleRow`.
+- **Image-gen model:** `gemini-nano-banana-3` paused on weekly `HTTP 429` at `22:39 Sofia` (reset `~2027-01-04 20:47 Sofia`). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
+- **Pipeline upgrades (`tools/lyra-strip-key.mjs`):** independent per-strip height scaling (`scaleA`/`scaleB`), `--cols` on `splice`, `normalize-cell` for single-cell updates, and Tier B **`assemble-row-2x4`** (2×4 packed 8-frame single-sheet assembler w/ independent top/bottom row scaling + `tests/lyra-strip-key.test.ts` 2/2 PASS).
 
-### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 12 / 16 Rows Animated)
-- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,771,892` B, `pink=0`, `strongPink=0`, `maxPink=0.149`, `badBottoms=0`). Remaining 4 rows (`NNE`, `ENE`, `ESE`, `SSE`) hold the locked idle silhouette from `archer-f-idle.webp` until Batch 4.
+---
+
+## Day-by-Day Animation Schedule (For Muse — 100% Nano Banana Free Quota)
+
+**Quota cadence:** `gemini-nano-banana-3` free weekly quota yields **~45–50 sheets per 7-day cycle**.
+- **Days 1–2 of each cycle:** burn the weekly sheet batch cleanly (**MAX 1 call per subagent**, never pass Strip A into Strip B).
+- **Days 3–7 of each cycle:** non-image work — keying, splicing, tests, live browser proof, `assets.json`, commit/push, green CI+Deploy pair.
+
+**Two-tier standard (approved by Ivaylo, 2026-12-29 22:57 Sofia):**
+- **Tier A — Max Quality (Lyra standard: 16 dirs, 4+4 split 8f walk, full actions):** 8 playable heroes (`archer-f`, `warrior-m`, `warrior-f`, `mage-m`, `mage-f`, `archer-m`, `necro-m`, `necro-f`) + Act/town bosses (`morvessa`, `su-bramblefist-oakhulk` Thornmaw, `su-grok-tar` Grok'tar, `su-mordred-the-ashen`, `su-krag-ironhide`, `su-velen`).
+- **Tier B — Packed `2×4` Nano Banana (`assemble-row-2x4`, ~45% fewer calls, exact portrait/style fidelity):**
+  - 6 Act 1 mercenaries: `merc-greywood-chopper` (Henric Voss), `merc-thornwick-levyman`, `merc-alder-poacher`, `merc-hedge-leech`, `merc-lantern-novice`, `merc-parish-sexton`.
+  - 11 Act 1 base enemies: `briar-hound`, `cinderling`, `fallen-shaman`, `flintback`, `glasswing`, `gloom-stag`, `mire-wisp`, `quill-fiend`, `rootbound`, `ruin-mite`, `thorn-boar`.
+  - Act 1 NPCs (10 key Thornwick Hub NPCs + field/ambient archetypes).
+
+### Detailed Calendar (Dec 30, 2026 – Jan 31, 2027)
+| Dates | Phase / Cycle | Work | Budget | Milestone / Muse Checkpoint |
+|---|---|---|---:|---|
+| **2026-12-30 – 2027-01-03** | Pre-Reset Prep | 0 image-gen: push Lyra `15/16` walk + polished `ENE` idle (`16/16`), ship `assemble-row-2x4` + tests, prep refs/manifests for `archer-f-attack` & Act 1 bosses/mercs | 0 | Zero wasted calls on reset day; `15/16` live in `main` |
+| **2027-01-04 night – Jan 5** | Cycle 1, Days 1–2 | Lyra `ENE` Row 11 walk (2) → `archer-f-attack.webp` 16/16 (16, 4f) → `archer-f-cast.webp` 16/16 (16, 4f) → start `archer-f-hurt.webp` (12–16) | ~46–50 | **`archer-f-walk.webp` 16/16 COMPLETE** + `attack`/`cast` generated |
+| **2027-01-06 – Jan 10** | Cycle 1, Days 3–7 | Key/splice `walk 16/16`, `attack`, `cast`, `hurt`; wire `manifest.json`; live combat/cast screenshots; commit+push; CI+Deploy | 0 | Lyra shoots & casts with portrait-matched sprite, green CI+Deploy |
+| **2027-01-11 night – Jan 12** | Cycle 2, Days 1–2 | Finish `archer-f-hurt.webp` (0–4) → `archer-f-die.webp` 16/16 (16) → `archer-f-run.webp` 16/16 (28–32) | ~45–50 | All remaining Lyra clips generated |
+| **2027-01-13 – Jan 17** | Cycle 2, Days 3–7 | Key/splice `die` + `run`; full portrait-vs-sprite, combat/death/run live proof; green CI+Deploy | 0 | **LYRA (`archer-f`) 100% COMPLETE!** |
+| **2027-01-18 night – Jan 19** | Cycle 3, Days 1–2 | Any final `archer-f-run` rows → **Act 1 Boss #1 `morvessa` (Tier A)**: 16/16 `idle` (4) + `walk` 16/16 (32) + start `attack` (10–14) | ~46–50 | `morvessa` idle+walk generated |
+| **2027-01-20 – Jan 24** | Cycle 3, Days 3–7 | Key/splice `morvessa` idle+walk, wire, live browser check, green CI+Deploy | 0 | `morvessa` idle+walk live & green |
+| **2027-01-25 night – Jan 26** | Cycle 4, Days 1–2 | Finish `morvessa` (`attack`/`cast`/`hurt`/`die`) → start **Act 1 Boss #2 `su-bramblefist-oakhulk` Thornmaw (Tier A)** `idle` + `walk` B1 | ~45–50 | **`morvessa` 100% COMPLETE!** |
+| **2027-01-27 – Jan 31** | Cycle 4, Days 3–7 | Key/splice, live proof, green CI+Deploy | 0 | `morvessa` 100% live & green |
+
+### Subsequent Weekly Cycles (Act 1 Priority → Remaining Heroes)
+| Cycles | Dates (approx.) | Target | Tier | Pace |
+|---|---|---|---|---|
+| **Cycles 5–7** | Feb 2027 (~3 wks) | Remaining Act 1 main bosses: `su-bramblefist-oakhulk` (Thornmaw) + `su-grok-tar` (Chieftain Grok'tar) | **Tier A** | ~1.5 cycles / boss |
+| **Cycles 8–13** | Mar – mid-Apr 2027 (~6 wks) | All **6 Act 1 Mercenaries** (start w/ `merc-greywood-chopper` Henric Voss) | **Tier B** (`2×4`) | ~1 merc / cycle (~45–48 sheets) |
+| **Cycles 14–23** | mid-Apr – Jun 2027 (~10 wks) | All **11 Act 1 Base Enemies** (`briar-hound` … `thorn-boar`) | **Tier B** (`2×4`) | ~1 enemy / cycle |
+| **Cycles 24–32** | Jul – Aug 2027 (~9 wks) | **Act 1 Town & Field NPCs** (10 key Thornwick Hub NPCs first) | **Tier B** (`2×4`) | ~2–3 NPCs / cycle (~16–20 sheets/NPC) |
+| **Cycles 33–50** | Sep 2027 – Jan 2028 (~18 wks) | Remaining **7 Playable Heroes** (`warrior-m`, `mage-m`, `necro-m`, `archer-m`, `warrior-f`, `mage-f`, `necro-f`) | **Tier A** | ~2–2.5 cycles / hero |
+
+*Note: If Ivaylo prefers 1 hero per class earlier (Warrior / Mage / Necro right after Lyra), swap those ahead of Cycles 8–13 with zero wasted work.*
+
+### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 15 / 16 Rows Animated)
+- **Shipped asset:** `public/art/hero-classes/archer-f-walk.webp` (`2560×5120`, `q=92`, `1,902,816` B, `pink=0`, `strongPink=0`, `maxPink=0.149`, `badBottoms=0`). Row 11 (`ENE`) holds the **newly polished `ENE` 247.5° back-right idle silhouette** across all 8 columns (replacing the old duplicated `E` profile) until the weekly quota reset.
 - **Completed 8-frame cycles (true redrawn limbs, zero programmatic warping, locked at `by=306`):**
   - Row 4 (`W`): `diffs=[6.8, 9.9, 9.1, 7.3, 9.6, 7.1, 9.7, 6.1]`, `h=282..287`, `pink=0`
   - Row 12 (`E`): `diffs=[10.8, 6.3, 9.1, 8.7, 12.1, 4.7, 11.6, 5.1]`, `h=281..286`, `pink=0`
@@ -43,16 +88,20 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
   - Row 3 (`WSW`): `diffs=[7.7, 8.0, 8.5, 5.0, 7.4, 7.5, 7.0, 9.4]`, `h=286..292`, `pink=0`, `by=306`
   - Row 5 (`WNW`): `diffs=[8.4, 6.6, 8.8, 5.6, 6.7, 6.8, 8.3, 7.4]`, `h=282..287`, `pink=0`, `by=306`
   - Row 7 (`NNW`): `diffs=[3.6, 5.4, 5.5, 5.3, 5.3, 3.1, 6.7, 5.4]`, `h=282..287`, `pink=0`, `by=306`
-- **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `tests/lyra-dead-target-idle.test.ts` (4/4 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
+  - Row 9 (`NNE`): `diffs=[7.5, 4.2, 6.9, 5.6, 5.6, 4.7, 7.2, 5.4]`, `h=280..287`, `pink=0`, `by=306`
+  - Row 13 (`ESE`): `diffs=[7.2, 8.8, 6.9, 7.1, 7.8, 9.4, 8.4, 6.4]`, `h=279..291`, `pink=0`, `by=306`
+  - Row 15 (`SSE`): `diffs=[6.7, 6.1, 5.9, 6.7, 6.0, 6.5, 6.6, 5.9]`, `h=282..289`, `pink=0`, `by=306`
+- **Wired:** `public/art/hero-classes/manifest.json` (`"walk"`, `cols: 8, rows: 16, frames: 8, ticksPerFrame: 2, loop: true`), `assets.json`, `tests/hero-class-anim.test.ts` (4/4 PASS), `tests/lyra-dead-target-idle.test.ts` (4/4 PASS), `tests/portrait-audit.test.ts` (5/5 PASS), `public/chapter1-manifest.json` (`offline.test.ts` 7/7 PASS), `npm run build` PASS, `npm run check:repo` PASS.
 - **Live browser motion proof** (`http://127.0.0.1:4209/thornvael/`, **HTTP 200 OK**, **0 console/WebGL/404 errors**):
   - Batch 1: `docs/screenshots/archer-f-walk-b1-2026-12-29/{walk-w-f1,walk-w-f2,walk-w-f3,walk-s-f1,walk-s-f2,idle-after-walk}.png`
   - Batch 2a (`SW`): `docs/screenshots/archer-f-walk-b2a-2026-12-29/{walk-sw-f1,walk-sw-f2,walk-sw-f3}.png`
   - Batch 2b (`SE`/`NE`): `docs/screenshots/archer-f-walk-b2b-2026-12-29/{walk-se-f1,walk-se-f2,walk-se-f3,walk-ne-f1,walk-ne-f2}.png`
   - Batch 3 (`SSW`/`WSW`/`WNW`/`NNW`): `docs/screenshots/archer-f-walk-b3-2026-12-29/{walk-ssw,walk-wsw,walk-wnw,walk-nnw}.png`
-- **Next:** Batch 4 (`NNE` Row 9, `ENE` Row 11 [polished distinct 247.5° back-right angle from `E`!], `ESE` Row 13, `SSE` Row 15 → `16/16`), then remaining Lyra actions (`attack`, `idle` breathing, `run`, `cast`, `hurt`, `die`). **After Lyra 100% → Act 1 ONLY** (Act 1 heroes & mercs → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
+  - Batch 4 (`NNE`/polished `ENE`/`ESE`/`SSE`): pending `47878acc` (`1280×720`).
+- **Next:** After weekly quota reset (`~2027-01-04 20:47 Sofia`), complete `ENE` Row 11 walk (`16/16`) → remaining Lyra actions (`attack`, `cast`, `hurt`, `die`, `run`). **After Lyra 100% → Act 1 priority** (Tier A max quality: 8 heroes + bosses; Tier B packed Nano Banana: enemies, mercs, NPCs).
 
-### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & LIVE — `d7aae4f9`)
-- **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `242,514` B, `pink=0`, `maxPink=0.184`, `badBottoms=0`, heights `284–288px` locked at `by=306`).
+### `archer-f` Portrait-Matched Turnaround (16 / 16 DONE & `ENE` POLISHED)
+- **Shipped asset:** `public/art/hero-classes/archer-f-idle.webp` (`320×5120`, `q=92`, `236,356` B, `pink=0`, `maxPink=0.157`, `badBottoms=0`, heights `284–288px` locked at `by=306`). Row 11 (`ENE`) polished to true `247.5°` back-right 3/4 view (empty near right arm by pouch/dagger, bow in far left hand, diagonal quiver, slight cheek/braid glimpse).
 - **Source strips (outside repo):**
   - `S0` (`S/SSW/SW/WSW`): `archer_f_turnaround_s0_v3_1798502296021.jpg`
   - `S1` (`W/WNW/NW/NNW`): `archer_f_turnaround_s1_v3_1798502599080.jpg`
