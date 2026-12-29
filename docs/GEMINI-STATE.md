@@ -1,11 +1,22 @@
 # GEMINI-STATE — Animation Track (Thornvael)
 
-Updated: 2026-12-29 18:52 Sofia
+Updated: 2026-12-29 18:54 Sofia
 Scope: **Animations only** — **100% Lyra (`archer-f`) first → Act 1 ONLY** (Act 1 heroes & mercenaries → Act 1 boss → Act 1 NPCs & enemies; other acts wait!).
 Standing directive (Ivaylo 2026-12-29): work continuously without waiting; pause image-gen **only** on HTTP 429 (during 429: update `docs/GEMINI-STATE.md`, do non-image wiring/tests/screenshots/polishing, auto-resume after reset). Keep exact `portrait-archer-f.png` fidelity, bow/armor/quiver/braids, zero wobble, redrawn limbs, 8 frames, smooth classic 2D ARPG feel, portrait-vs-sprite proof, live screenshots, commit+push, green CI+Deploy.
 DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASKS.md`) are NOT touched.
 
 ---
+
+## PAUSED ON IMAGE-GEN HTTP 429 (`2026-12-29 18:52 Sofia`) — Auto-Resume at `~22:33 Sofia`
+- **Batch 3 (`12/16`) COMMITTED & PUSHED:** `51134d57` (`SSW, WSW, WNW, NNW`, `q=92`, `1,771,892` B, `pink=0`, `badBottoms=0`, live screenshots verified, `check:repo` PASS). CI+Deploy queued on `51134d57`.
+- **Exact HTTP 429 error:** `RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 3h37m34s.` (at `2026-12-29T16:52:01Z` → reset ~`20:29:35Z` / **`22:29:35 Sofia`**).
+- **One-shot auto-resume timer scheduled** for `22:33 Sofia` (`+3 min` safety margin).
+- **Non-image prep completed during pause:** upgraded `tools/lyra-strip-key.mjs` with `--cols` on `splice` (enables `--cols 1` single-cell update on `archer-f-idle.webp` `320×5120`) and `normalize-cell` (`--in --ref --outCell --outRef`).
+- **Exact resume step:**
+  1. Verify `gh run list --limit 4` for `51134d57` green CI+Deploy pair.
+  2. Regenerate **`ENE` (Row 11)** standing neutral ref (`247.5°` back-right 3/4 between `NE` Row 10 & `E` Row 12, **empty near RIGHT arm by hip pouch/dagger**, **bow in far LEFT hand curving forward on right edge** — DO NOT mention "mirror of WNW"!), run `normalize-cell` + `splice --cols 1` into `archer-f-idle.webp` & save updated `archer_f_ref_row11_ENE.png`.
+  3. Generate **Batch 4** walk strips (MAX 1 call per subagent, ONLY neutral ref from `...\refs\`, NEVER pass Strip A into Strip B): **`NNE` (Row 9)**, **`ENE` (Row 11)**, **`ESE` (Row 13)**, **`SSE` (Row 15)** → **`16/16` complete `archer-f-walk.webp`!**
+  4. Verify, live browser screenshots, commit & push, green CI+Deploy pair, then begin **`archer-f-attack.webp`** (manifest/engine already supports `attack` with zero code changes!).
 
 ## Status: `archer-f-walk.webp` Batch 3 Complete (`12/16`: S, SSW, SW, WSW, W, WNW, NW, NNW, N, NE, E, SE) — Next: Batch 4 (`NNE`, polished `ENE`, `ESE`, `SSE`)
 - **Green CI + Deploy pairs confirmed:**
@@ -14,7 +25,7 @@ DeepSeek's files (`docs/MUSE-QUEUE.md`, `docs/AGENT-QUEUE.md`, `STATE.md`, `TASK
   - `d7aae4f9` (`archer-f-idle.webp` 16-dir turnaround): CI `52453953963` ✅ (`success`, 11m17s) + Deploy `52453953872` ✅ (`success`, 29m12s).
   - `7cc34e5a` (includes `c823f51e` Batch 1 walk `W, E, S, N`): CI `52457815648` ✅ + Deploy `52457815595` ✅.
   - `2776147f` (WebP `-633.01 MiB`): CI `52404577703` ✅ / Deploy `52404577702` ✅; `d0d008d0`: CI `52414913673` ✅ / Deploy `52414913684` ✅.
-- **Image-gen model:** `gemini-nano-banana-3` active and healthy (no 429s). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
+- **Image-gen model:** `gemini-nano-banana-3` paused on `HTTP 429` at `18:52 Sofia` (reset ~`22:30 Sofia`). Strict rules: **MAX 1 call per subagent**, **NEVER pass Strip A into Strip B**.
 - **Pipeline upgrade (`tools/lyra-strip-key.mjs`):** independent per-strip height scaling (`scaleA` / `scaleB` to `refH`) in `cmdAssembleRow`.
 
 ### `archer-f` Portrait-Matched Walk Sheet (`archer-f-walk.webp`, 12 / 16 Rows Animated)

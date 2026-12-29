@@ -9,7 +9,10 @@
 //     --outRow <row_2560x320.png> --outPreview <preview_dark.png>
 //
 //   node tools/lyra-strip-key.mjs splice \
-//     --sheet <public/art/paket20/heroine-walk.webp> --row <0..15> --rowPng <row_2560x320.png>
+//     --sheet <public/art/paket20/heroine-walk.webp> --row <0..15> --rowPng <row_2560x320.png> [--cols 8]
+//
+//   node tools/lyra-strip-key.mjs normalize-cell \
+//     --in <single.jpg|png> --ref <col0.png> --outCell <320x320_rgba.png> --outRef <320x320_magenta.png>
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
@@ -405,12 +408,13 @@ async function cmdAssembleRow(opts) {
 async function cmdSplice(opts) {
   const { sheet, row, rowPng } = opts;
   const rowIdx = Number(row);
-  if (!sheet || !Number.isInteger(rowIdx) || rowIdx < 0 || rowIdx >= ROWS || !rowPng) {
-    throw new Error('splice requires --sheet --row <0..15> --rowPng <2560x320.png>');
+  const cols = opts.cols ? Number(opts.cols) : COLS;
+  if (!sheet || !Number.isInteger(rowIdx) || rowIdx < 0 || rowIdx >= ROWS || !Number.isInteger(cols) || cols < 1 || !rowPng) {
+    throw new Error('splice requires --sheet --row <0..15> --rowPng <Wx320.png> [--cols 8]');
   }
   const baseRaw = await sharp(readFileSync(sheet)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const rowRaw = await sharp(readFileSync(rowPng)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const W = COLS * CELL;
+  const W = cols * CELL;
   const H = ROWS * CELL;
   if (baseRaw.info.width !== W || baseRaw.info.height !== H) {
     throw new Error(`Sheet size ${baseRaw.info.width}x${baseRaw.info.height} != ${W}x${H}`);
@@ -437,7 +441,7 @@ async function cmdSplice(opts) {
   const scan = scanPinkAndAlpha(check.data);
   let badBottoms = 0;
   for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
+    for (let c = 0; c < cols; c++) {
       let b = -1;
       for (let y = CELL - 1; y >= 0 && b < 0; y--) {
         for (let x = 0; x < CELL; x++) {
@@ -455,6 +459,90 @@ async function cmdSplice(opts) {
   }
   console.log(`Spliced row ${rowIdx} into ${sheet}: q=${chosen.q} size=${chosen.buf.length} pink=${scan.pink} strongPink=${scan.strongPink} maxPink=${scan.maxPink} badBottoms=${badBottoms}`);
   if (chosen.buf.length >= MAX_BIN || scan.pink > 0 || scan.maxPink >= 0.25 || badBottoms > 0) {
+    process.exitCode = 1;
+  }
+}
+
+async function cmdNormalizeCell(opts) {
+  const { in: inPath, ref, outCell, outRef } = opts;
+  if (!inPath || !ref || !outCell || !outRef) {
+    throw new Error('normalize-cell requires --in --ref --outCell --outRef');
+  }
+  const refRaw = await sharp(ref).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const refData = Buffer.from(refRaw.data);
+  let hasTrans = false;
+  for (let i = 3; i < refData.length; i += 4) {
+    if (refData[i] < 128) {
+      hasTrans = true;
+      break;
+    }
+  }
+  if (!hasTrans) {
+    for (let i = 0; i < refData.length; i += 4) {
+      if (isNearMagentaBorder(refData[i], refData[i + 1], refData[i + 2])) refData[i + 3] = 0;
+    }
+  }
+  const refBox = measureFigureBox(refData, refRaw.info.width, refRaw.info.height);
+  const refH = refBox.h + 1;
+
+  const { data: rgb, info } = await sharp(inPath).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const snapped = snapNearMagentaToExact(rgb, info.width, info.height);
+  const { data: rgba } = keyPixels(snapped.data, info.width, info.height, 3, { threshold: 0.015, deep: 0.1, depth: 4 });
+  const guard = guardResidualPink(rgba, info.width, info.height);
+  const box0 = measureFigureBox(rgba, info.width, info.height);
+  const tightW = box0.w + 1;
+  const tightH = box0.h + 1;
+  const tightBuf = Buffer.alloc(tightW * tightH * 4);
+  for (let y = 0; y < tightH; y++) {
+    rgba.copy(tightBuf, y * tightW * 4, ((box0.minY + y) * info.width + box0.minX) * 4, ((box0.minY + y) * info.width + box0.minX + tightW) * 4);
+  }
+  const scale = Math.min(refH / tightH, TARGET_BASELINE / tightH, (CELL - 4) / tightW);
+  const rw = Math.max(1, Math.round(tightW * scale));
+  const rh = Math.max(1, Math.round(tightH * scale));
+  const resized = await sharp(tightBuf, { raw: { width: tightW, height: tightH, channels: 4 } })
+    .resize(rw, rh, { kernel: 'lanczos3' })
+    .raw()
+    .toBuffer();
+  const box = measureFigureBox(resized, rw, rh);
+  const torsoX = measureTorsoX(resized, rw, rh, box);
+  let placeX = Math.round(CELL / 2 - torsoX);
+  if (placeX + box.minX < 1) placeX = 1 - box.minX;
+  if (placeX + box.maxX > CELL - 2) placeX = CELL - 2 - box.maxX;
+  const placeY = TARGET_BASELINE - box.maxY;
+
+  const cellBuf = Buffer.alloc(CELL * CELL * 4);
+  for (let y = 0; y < rh; y++) {
+    const dy = placeY + y;
+    if (dy < 0 || dy >= CELL) continue;
+    for (let x = 0; x < rw; x++) {
+      const dx = placeX + x;
+      if (dx < 0 || dx >= CELL) continue;
+      const so = (y * rw + x) * 4;
+      const doff = (dy * CELL + dx) * 4;
+      cellBuf[doff] = resized[so];
+      cellBuf[doff + 1] = resized[so + 1];
+      cellBuf[doff + 2] = resized[so + 2];
+      cellBuf[doff + 3] = resized[so + 3];
+    }
+  }
+  guardResidualPink(cellBuf, CELL, CELL);
+  const cBox = measureFigureBox(cellBuf, CELL, CELL);
+  const scan = scanPinkAndAlpha(cellBuf);
+
+  mkdirSync(dirname(outCell), { recursive: true });
+  mkdirSync(dirname(outRef), { recursive: true });
+  await sharp(cellBuf, { raw: { width: CELL, height: CELL, channels: 4 } }).png().toFile(outCell);
+
+  const refOut = Buffer.alloc(CELL * CELL * 3);
+  for (let p = 0; p < CELL * CELL; p++) {
+    const a = cellBuf[p * 4 + 3] / 255;
+    refOut[p * 3] = Math.round(cellBuf[p * 4] * a + 255 * (1 - a));
+    refOut[p * 3 + 1] = Math.round(cellBuf[p * 4 + 1] * a);
+    refOut[p * 3 + 2] = Math.round(cellBuf[p * 4 + 2] * a + 255 * (1 - a));
+  }
+  await sharp(refOut, { raw: { width: CELL, height: CELL, channels: 3 } }).png().toFile(outRef);
+  console.log(`Normalized cell: refH=${refH} w=${cBox.w} h=${cBox.h} by=${cBox.maxY} torsoX=${torsoX.toFixed(1)} snapped(border=${snapped.borderSnapped},gap=${snapped.gapSnapped}) guard(decontam=${guard.decontaminated},cleared=${guard.cleared}) pink=${scan.pink} maxPink=${scan.maxPink}`);
+  if (scan.pink > 0 || scan.maxPink >= 0.25 || cBox.maxY !== TARGET_BASELINE) {
     process.exitCode = 1;
   }
 }
@@ -594,8 +682,9 @@ async function cmdBuildTurnaround(opts) {
 const { cmd, opts } = parseArgs(process.argv.slice(2));
 if (cmd === 'assemble-row') await cmdAssembleRow(opts);
 else if (cmd === 'splice') await cmdSplice(opts);
+else if (cmd === 'normalize-cell') await cmdNormalizeCell(opts);
 else if (cmd === 'build-turnaround') await cmdBuildTurnaround(opts);
 else {
-  console.error('Usage: node tools/lyra-strip-key.mjs <assemble-row|splice|build-turnaround> ...');
+  console.error('Usage: node tools/lyra-strip-key.mjs <assemble-row|splice|normalize-cell|build-turnaround> ...');
   process.exit(1);
 }
