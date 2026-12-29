@@ -74153,6 +74153,30 @@
       "license": "own",
       "source": "Live browser motion verification screenshot of archer-f Batch 3 West intercardinal walk (2026-12-29)",
       "note": "Live NNW walk frame of archer-f-walk.webp (12/16)"
+    },
+    {
+      "path": "docs/screenshots/fix-portraits-audit-2026-12-29/marlow-dialogue.png",
+      "license": "own",
+      "source": "Live browser verification screenshot for portrait audit fix (2026-12-29)",
+      "note": "Reeve Marlow painted portrait (npc-marlow-reeve.jpg)"
+    },
+    {
+      "path": "docs/screenshots/fix-portraits-audit-2026-12-29/warden-hale-dialogue.png",
+      "license": "own",
+      "source": "Live browser verification screenshot for portrait audit fix (2026-12-29)",
+      "note": "Warden Hale painted portrait (npc-warden-hale.jpg)"
+    },
+    {
+      "path": "docs/screenshots/fix-portraits-audit-2026-12-29/tavern-garrick-dialogue.png",
+      "license": "own",
+      "source": "Live browser verification screenshot for portrait audit fix (2026-12-29)",
+      "note": "Tavern openNodeDialogue Sergeant-at-Arms Garrick (npc-ashbrook-watchman.jpg)"
+    },
+    {
+      "path": "docs/screenshots/fix-portraits-audit-2026-12-29/school-marta-dialogue.png",
+      "license": "own",
+      "source": "Live browser verification screenshot for portrait audit fix (2026-12-29)",
+      "note": "School openNodeDialogue Widow Marta (npc-leech-apothecary.jpg)"
     }
   ],
   "townart/portrait-necromancer.png": {

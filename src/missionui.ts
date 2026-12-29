@@ -649,517 +649,7 @@ export class MissionUi {
     rank: string;
     portraitSvg: string;
   } {
-    const lower = who.toLowerCase();
-    const pid = /^(field|merc|npc)-([a-z-]+)$/.exec(lower);
-    if (pid && pid[2] !== "warden-hale") {
-      const artKey = `${pid[1] === "merc" ? "merc" : "npc"}-${pid[2]}`;
-      if (PAINTED_SPEAKERS.has(artKey)) {
-        const title = pid[2]
-          .split("-")
-          .map((w) => w[0].toUpperCase() + w.slice(1))
-          .join(" ");
-        return {
-          name: title,
-          rank: pid[1] === "merc" ? "Hired Sellsword" : "Border Folk",
-          portraitSvg: paintedPortrait(
-            `portraits/${artKey}`,
-            getFallbackPortraitSvg(),
-          ),
-        };
-      }
-    }
-    if (lower.includes("garrick")) {
-      return {
-        name: "Captain Garrick",
-        rank: "Highland Border Sentinel & Commander of the Sunken Ford Picket",
-        portraitSvg: paintedPortrait(
-          "portraits/npc-ashbrook-watchman",
-          getCaptainMerrickPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("hale") || lower.includes("warden")) {
-      return {
-        name: "Warden Hale",
-        rank: "High Captain of the Thornwick Border Guard & Knight-Commander",
-        portraitSvg: paintedPortrait(
-          "portraits/npc-warden-hale",
-          getWardenHalePortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("vaelen") || lower.includes("arcanist")) {
-      return {
-        name: "High Arcanist Vaelen",
-        rank: "Grand Scholar of the Astral Veil & Keeper of the Primeval Runes",
-        portraitSvg: paintedPortrait(
-          "npc-aldren",
-          getHighArcanistVaelenPortraitSvg(),
-        ),
-      };
-    }
-    if (
-      lower.includes("bren") ||
-      lower.includes("ford-scout") ||
-      lower.includes("river scout")
-    ) {
-      return {
-        name: "Ford-Scout Bren",
-        rank: "Chief Frontier Pathfinder & Master of the River Marches",
-        portraitSvg: paintedPortrait(
-          "npc-scout",
-          getFordScoutBrenPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("merrick") || lower.includes("commander merrick")) {
-      return {
-        name: "Captain Merrick",
-        rank: "Garrison Commander of the High Keep & Master of Ordnance",
-        portraitSvg: paintedPortrait(
-          "npc-aldren",
-          getCaptainMerrickPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("corin") && lower.includes("scout")) {
-      return {
-        name: "Scout Captain Corin",
-        rank: "Scout Captain of the Highland Passes",
-        portraitSvg: paintedPortrait(
-          "portraits/npc-border-peddler",
-          getFallbackPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("corin") && lower.includes("courier")) {
-      return {
-        name: "Courier Corin",
-        rank: "Sealed Dispatch Rider of the Highland Passes",
-        portraitSvg: paintedPortrait(
-          "portraits/npc-border-peddler",
-          getFallbackPortraitSvg(),
-        ),
-      };
-    }
-    if (
-      lower.includes("patron") ||
-      lower.includes("barkeep") ||
-      lower.includes("corin") ||
-      lower.includes("rumor")
-    ) {
-      return {
-        name: "Master Corin",
-        rank: "Tavern Chronicler & Informant of the Frontier Underworld",
-        portraitSvg: paintedPortrait(
-          "npc-quillon",
-          getTavernPatronPortraitSvg(),
-        ),
-      };
-    }
-    if (
-      lower.includes("grok") ||
-      lower.includes("chief") ||
-      lower.includes("gnoll")
-    ) {
-      return {
-        name: "Chieftain Grok'tar",
-        rank: "Blood-Warlord of the Riverfang Gnoll Horde",
-        portraitSvg: paintedPortrait(
-          "npc-groktar",
-          getChieftainGroktarPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("korvus") || lower.includes("iron anchor")) {
-      return {
-        name: "Lord-Captain Korvus",
-        rank: "The Iron Anchor, Warlord of the Eastern War Pier",
-        portraitSvg: paintedPortrait(
-          "frame-ashkarath",
-          getBossOverlordPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("malrik")) {
-      return {
-        name: "Arch-Mage Malrik",
-        rank: "Grand Conspirator of the Iron Pact",
-        portraitSvg: paintedPortrait(
-          "frame-vesperion",
-          getHighNecromancerPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("juggernaut")) {
-      return {
-        name: "Elder Juggernaut",
-        rank: "Primeval Titan of the Highland Cairn",
-        portraitSvg: paintedPortrait(
-          "frame-gorrathul",
-          getBossOverlordPortraitSvg(),
-        ),
-      };
-    }
-    if (
-      lower.includes("vorak") ||
-      lower.includes("ashkarath") ||
-      lower.includes("cinder") ||
-      lower.includes("ember")
-    ) {
-      return {
-        name: who.includes("Ashkarath")
-          ? "Ashkarath the Cinder King"
-          : "Ember Overlord Vorak",
-        rank: "Primordial Sovereign of the Obsidian Caldera & Cleansing Flame",
-        portraitSvg: paintedPortrait(
-          "frame-ashkarath",
-          getBossOverlordPortraitSvg(),
-        ),
-      };
-    }
-    if (
-      lower.includes("malgath") ||
-      lower.includes("necro") ||
-      lower.includes("mordred") ||
-      lower.includes("vesperion")
-    ) {
-      return {
-        name: who.includes("Mordred")
-          ? "Mordred the Ashen"
-          : who.includes("Vesperion")
-            ? "Vesperion the Hollow Choir"
-            : "High Necromancer Malgath",
-        rank: "Arch-Prelate of Immutable Silence & the Bone Choir",
-        portraitSvg: paintedPortrait(
-          "frame-vesperion",
-          getHighNecromancerPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("korrath") || lower.includes("arch-warden")) {
-      return {
-        name: "Arch-Warden Korrath",
-        rank: "Eternal Sentinel of Imperial Law & Granite Petrifaction",
-        portraitSvg: paintedPortrait(
-          "frame-gorrathul",
-          getBossOverlordPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("gorrathul")) {
-      return {
-        name: "Gorrathul the Sand Glutton",
-        rank: "Subterranean Frost-Gorged Colossus of the Dunes",
-        portraitSvg: paintedPortrait(
-          "frame-gorrathul",
-          getBossOverlordPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("morvessa")) {
-      return {
-        name: "Morvessa the Silk Matron",
-        rank: "Brood Queen of the Sunless Bone Catacombs",
-        portraitSvg: paintedPortrait(
-          "frame-morvessa",
-          getHighNecromancerPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("ledger")) {
-      return {
-        name: "THE LEDGER",
-        rank: "The Commander's Private Account",
-        portraitSvg: paintedPortrait(
-          "portraits/npc-disgraced-scribe",
-          getCaptainMerrickPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("narrator") || lower === "chronicle") {
-      return {
-        name: "Chronicle of Thornvael",
-        rank: "Campaign Record",
-        portraitSvg: paintedPortrait(
-          "portraits/npc-disgraced-scribe",
-          getCaptainMerrickPortraitSvg(),
-        ),
-      };
-    }
-    if (lower.includes("hero") || lower.includes("you")) {
-      return {
-        name: "Expeditionary Commander",
-        rank: "Leader of the Twelve & Chosen Champion of Thornvael",
-        portraitSvg: paintedPortrait("npc-commander", getHeroPortraitSvg()),
-      };
-    }
-    const named: Array<[string, string, string, string]> = [
-      [
-        "garrick",
-        "Captain Garrick",
-        "Highland Border Sentinel & Commander of the Sunken Ford Picket",
-        "portraits/npc-ashbrook-watchman",
-      ],
-      [
-        "fenwick",
-        "Ferryman Fenwick",
-        "Master of the Border Shallows & River Ferry",
-        "portraits/npc-alder-ferryman",
-      ],
-      [
-        "bram",
-        "Quartermaster Bram",
-        "Provincial Requisition Officer & Camp Purveyor",
-        "portraits/npc-border-peddler",
-      ],
-      [
-        "elias",
-        "Brother Elias the Scorched",
-        "Penitent Cleric of the Ashen Way",
-        "portraits/npc-threshold-penitent",
-      ],
-      [
-        "hobb",
-        "Hobb the Smith",
-        "Frontier Armorer & Anvil Master",
-        "portraits/npc-foundry-stoker",
-      ],
-      [
-        "kors",
-        "Shipwright Kors",
-        "Master Carpenter of the Drowned Coast",
-        "portraits/npc-harbor-pilot",
-      ],
-      [
-        "lyra",
-        "Warden Lyra",
-        "Shield-Captain of the Highland Patrols",
-        "portraits/npc-warden-hale",
-      ],
-      [
-        "marta",
-        "Alchemist Marta",
-        "Keeper of Vials & Peat Distillates",
-        "portraits/npc-leech-apothecary",
-      ],
-      [
-        "tarn",
-        "Quartermaster Tarn",
-        "Turncoat Quartermaster of Greywood",
-        "portraits/npc-border-peddler",
-      ],
-      [
-        "pip",
-        "Pip the Mudlark",
-        "Canal Scavenger & Fen Runner",
-        "portraits/npc-fen-peatcutter",
-      ],
-      [
-        "rowan",
-        "Commander Rowan",
-        "Garrison Commander of the Caldera Redoubts",
-        "portraits/npc-greystone-sentry",
-      ],
-      [
-        "sera",
-        "Healer Sera",
-        "Field Chirurgeon of the Border Levies",
-        "portraits/npc-ford-herbalist",
-      ],
-      [
-        "tull",
-        "Tull the Water-Seller",
-        "Alkali Basin Carver & Sump Trader",
-        "portraits/npc-alkali-drover",
-      ],
-      [
-        "vok",
-        "Forgemaster Vok",
-        "Imperial Smith & Blade Hardener",
-        "portraits/npc-foundry-stoker",
-      ],
-      [
-        "zahra",
-        "Scholar Zahra",
-        "Antiquarian & Chronicle Notary",
-        "portraits/npc-disgraced-scribe",
-      ],
-      [
-        "orlen",
-        "Orlen the Grave-Tender",
-        "Marsh Herbalist & Master of Rot-Wards",
-        "npc-orlen",
-      ],
-      [
-        "sabik",
-        "Sabik the Sand-Walker",
-        "Chief Dune Scout of the Glass Wastes",
-        "npc-sabik",
-      ],
-      [
-        "quillon",
-        "Sage Quillon",
-        "High Sage of the Drowned Coast & Tide-Caller",
-        "npc-quillon",
-      ],
-      [
-        "aldren",
-        "Sir Aldren the Iron-Willed",
-        "Veteran Knight-Commander of the Burnt Keep",
-        "npc-aldren",
-      ],
-      [
-        "isolde",
-        "Captain Isolde",
-        "Vanguard Commander of the Ashbrook Relief Cohort",
-        "npc-commander",
-      ],
-      [
-        "vance",
-        "Marshal Vance",
-        "Supreme Commander of the Highcrest Vanguard",
-        "npc-commander",
-      ],
-      [
-        "veyra",
-        "Harbor Marshal Veyra",
-        "Defender of the Drowned Bastions & Sea Lanes",
-        "npc-quillon",
-      ],
-      [
-        "marlow",
-        "Reeve Marlow",
-        "Frontier Bailiff of Thornwick Market",
-        "npc-hale",
-      ],
-      [
-        "aldric",
-        "Bailiff Aldric",
-        "Harbor Bailiff & Civic Auditor of Oakhaven",
-        "portraits/npc-ashbrook-watchman",
-      ],
-      [
-        "orla",
-        "Archivist Orla",
-        "Keeper of the Highcrest Pre-Calamity Archives",
-        "portraits/npc-disgraced-scribe",
-      ],
-      [
-        "elowen",
-        "Ward-Scholar Elowen",
-        "Keeper of Coastal Harmonics at Oakhaven",
-        "portraits/npc-disgraced-scribe",
-      ],
-      [
-        "toren",
-        "Master-at-Arms Toren",
-        "Arms Instructor of Oakhaven Ironwood Armory",
-        "npc-commander",
-      ],
-      [
-        "orson",
-        "Quartermaster Orson",
-        "Requisition Officer of Harborwatch",
-        "portraits/npc-border-peddler",
-      ],
-      [
-        "elda",
-        "Weaponsmith Elda",
-        "Master Meteoric Forger of Highcrest Citadel",
-        "portraits/npc-foundry-stoker",
-      ],
-      [
-        "tessa",
-        "Warden Tessa",
-        "Outrider Captain of Three-Roads Watch",
-        "npc-commander",
-      ],
-      [
-        "hal",
-        "Bridgewright Hal",
-        "Canal Engineer of the Harborwatch Riverlocks",
-        "portraits/npc-harbor-pilot",
-      ],
-      [
-        "kael",
-        "Huntsman Kael",
-        "Highland Tracker of the Iron Coast",
-        "npc-scout",
-      ],
-      [
-        "gorin",
-        "Miner Gorin",
-        "Foreman of the Freed Deep Quarry Smiths",
-        "portraits/npc-foundry-stoker",
-      ],
-      [
-        "seti",
-        "Tomb-Notary Seti",
-        "Chronicler & Bailiff of Redmarsh Outpost",
-        "portraits/npc-disgraced-scribe",
-      ],
-      [
-        "cael",
-        "Father Cael",
-        "Northern Parish Priest of Thornwick",
-        "portraits/npc-disgraced-scribe",
-      ],
-      [
-        "outpost scout",
-        "Frontier Ranger",
-        "Highland Reconnaissance Scout",
-        "npc-scout",
-      ],
-      [
-        "vorn",
-        "Commander Vorn",
-        "Garrison Commander",
-        "npc-commander",
-      ],
-      [
-        "ravenwatch-deserter",
-        "Ravenwatch Deserter",
-        "Deserter of the Ravenwatch",
-        "portraits/npc-ashbrook-watchman",
-      ],
-    ];
-    for (const [key, name, rank, imgKey] of named) {
-      if (lower.includes(key)) {
-        return {
-          name,
-          rank,
-          portraitSvg: paintedPortrait(imgKey, getCaptainMerrickPortraitSvg()),
-        };
-      }
-    }
-    if (
-      lower.includes("cache") ||
-      lower.includes("coffer") ||
-      lower.includes("granary") ||
-      lower.includes("lockbox")
-    ) {
-      return {
-        name: who || "Garrison Requisition Coffer",
-        rank: "Recovered Military Baggage & Ledgers",
-        portraitSvg: getFallbackPortraitSvg(),
-      };
-    }
-    if (lower.includes("shrine")) {
-      return {
-        name: "Purified Shrine",
-        rank: "Ancient Elemental Wardstone",
-        portraitSvg: getFallbackPortraitSvg(),
-      };
-    }
-    return {
-      name: who || "Garrison Scout",
-      rank: "Highland Border Sentinel",
-      portraitSvg: paintedPortrait(
-        "portraits/npc-ashbrook-watchman",
-        getCaptainMerrickPortraitSvg(),
-      ),
-    };
+    return resolveSpeakerInfo(who);
   }
 
   /** Formats dialogues into rich literary prose with internal voices, sensory action beats, and player stances */
@@ -3159,6 +2649,8 @@ const PAINTED_SPEAKERS = new Set<string>([
   "npc-cliff-falconer",
   "npc-dike-surveyor",
   "npc-disgraced-scribe",
+  "npc-dunstan-innkeeper",
+  "npc-edda-miller",
   "npc-escaped-oarsman",
   "npc-fen-hermit",
   "npc-fen-peatcutter",
@@ -3172,6 +2664,7 @@ const PAINTED_SPEAKERS = new Set<string>([
   "npc-leech-apothecary",
   "npc-lighthouse-keeper",
   "npc-mad-prophet",
+  "npc-marlow-reeve",
   "npc-marsh-flagellant",
   "npc-miner-tomas",
   "npc-net-mender",
@@ -3185,11 +2678,535 @@ const PAINTED_SPEAKERS = new Set<string>([
   "npc-siege-deserter",
   "npc-siege-sapper",
   "npc-threshold-penitent",
+  "npc-vaelen-arcanist",
+  "npc-vaelen-siege-commander",
   "npc-warden-hale",
   "npc-wardstone-surveyor",
   "npc-willow-deserter",
   "npc-wreck-diver",
 ]);
+
+interface SpeakerPortraitSpec {
+  name: string;
+  rank: string;
+  imgKey: string;
+  fallback: () => string;
+}
+
+const NAMED_SPEAKERS: ReadonlyArray<readonly [string, string, string, string]> = [
+  [
+    "garrick",
+    "Captain Garrick",
+    "Highland Border Sentinel & Commander of the Sunken Ford Picket",
+    "portraits/npc-ashbrook-watchman",
+  ],
+  [
+    "fenwick",
+    "Ferryman Fenwick",
+    "Master of the Border Shallows & River Ferry",
+    "portraits/npc-alder-ferryman",
+  ],
+  [
+    "bram",
+    "Quartermaster Bram",
+    "Provincial Requisition Officer & Camp Purveyor",
+    "portraits/npc-border-peddler",
+  ],
+  [
+    "elias",
+    "Brother Elias the Scorched",
+    "Penitent Cleric of the Ashen Way",
+    "portraits/npc-threshold-penitent",
+  ],
+  [
+    "hobb",
+    "Hobb the Smith",
+    "Frontier Armorer & Anvil Master",
+    "portraits/npc-foundry-stoker",
+  ],
+  [
+    "kors",
+    "Shipwright Kors",
+    "Master Carpenter of the Drowned Coast",
+    "portraits/npc-harbor-pilot",
+  ],
+  [
+    "lyra",
+    "Warden Lyra",
+    "Shield-Captain of the Highland Patrols",
+    "portraits/npc-warden-hale",
+  ],
+  [
+    "marta",
+    "Alchemist Marta",
+    "Keeper of Vials & Peat Distillates",
+    "portraits/npc-leech-apothecary",
+  ],
+  [
+    "tarn",
+    "Quartermaster Tarn",
+    "Turncoat Quartermaster of Greywood",
+    "portraits/npc-border-peddler",
+  ],
+  [
+    "pip",
+    "Pip the Mudlark",
+    "Canal Scavenger & Fen Runner",
+    "portraits/npc-fen-peatcutter",
+  ],
+  [
+    "rowan",
+    "Commander Rowan",
+    "Garrison Commander of the Caldera Redoubts",
+    "portraits/npc-greystone-sentry",
+  ],
+  [
+    "sera",
+    "Healer Sera",
+    "Field Chirurgeon of the Border Levies",
+    "portraits/npc-ford-herbalist",
+  ],
+  [
+    "tull",
+    "Tull the Water-Seller",
+    "Alkali Basin Carver & Sump Trader",
+    "portraits/npc-alkali-drover",
+  ],
+  [
+    "vok",
+    "Forgemaster Vok",
+    "Imperial Smith & Blade Hardener",
+    "portraits/npc-foundry-stoker",
+  ],
+  [
+    "zahra",
+    "Scholar Zahra",
+    "Antiquarian & Chronicle Notary",
+    "portraits/npc-disgraced-scribe",
+  ],
+  [
+    "dunstan",
+    "Dunstan the Innkeeper",
+    "Keeper of the Hearth & Tavern",
+    "portraits/npc-dunstan-innkeeper",
+  ],
+  [
+    "edda",
+    "Edda the Miller",
+    "Keeper of the Thornwick Mill",
+    "portraits/npc-edda-miller",
+  ],
+  [
+    "durn",
+    "Foreman Durn",
+    "Wagonmaster of the Border Road",
+    "portraits/npc-foundry-stoker",
+  ],
+  [
+    "orlen",
+    "Orlen the Grave-Tender",
+    "Marsh Herbalist & Master of Rot-Wards",
+    "portraits/merc-parish-sexton",
+  ],
+  [
+    "sabik",
+    "Sabik the Sand-Walker",
+    "Chief Dune Scout of the Glass Wastes",
+    "portraits/npc-alkali-drover",
+  ],
+  [
+    "quillon",
+    "Sage Quillon",
+    "High Sage of the Drowned Coast & Tide-Caller",
+    "portraits/npc-disgraced-scribe",
+  ],
+  [
+    "aldren",
+    "Sir Aldren the Iron-Willed",
+    "Veteran Knight-Commander of the Burnt Keep",
+    "npc-aldren",
+  ],
+  [
+    "isolde",
+    "Captain Isolde",
+    "Vanguard Commander of the Ashbrook Relief Cohort",
+    "npc-commander",
+  ],
+  [
+    "vance",
+    "Marshal Vance",
+    "Supreme Commander of the Highcrest Vanguard",
+    "npc-commander",
+  ],
+  [
+    "veyra",
+    "Harbor Marshal Veyra",
+    "Defender of the Drowned Bastions & Sea Lanes",
+    "portraits/npc-harbor-firewarden",
+  ],
+  [
+    "marlow",
+    "Reeve Marlow",
+    "Frontier Bailiff of Thornwick Market",
+    "portraits/npc-marlow-reeve",
+  ],
+  [
+    "aldric",
+    "Bailiff Aldric",
+    "Harbor Bailiff & Civic Auditor of Oakhaven",
+    "portraits/npc-ashbrook-watchman",
+  ],
+  [
+    "orla",
+    "Archivist Orla",
+    "Keeper of the Highcrest Pre-Calamity Archives",
+    "portraits/npc-disgraced-scribe",
+  ],
+  [
+    "elowen",
+    "Ward-Scholar Elowen",
+    "Keeper of Coastal Harmonics at Oakhaven",
+    "portraits/npc-disgraced-scribe",
+  ],
+  [
+    "toren",
+    "Master-at-Arms Toren",
+    "Arms Instructor of Oakhaven Ironwood Armory",
+    "npc-commander",
+  ],
+  [
+    "orson",
+    "Quartermaster Orson",
+    "Requisition Officer of Harborwatch",
+    "portraits/npc-border-peddler",
+  ],
+  [
+    "elda",
+    "Weaponsmith Elda",
+    "Master Meteoric Forger of Highcrest Citadel",
+    "portraits/npc-foundry-stoker",
+  ],
+  [
+    "tessa",
+    "Warden Tessa",
+    "Outrider Captain of Three-Roads Watch",
+    "npc-commander",
+  ],
+  [
+    "hal",
+    "Bridgewright Hal",
+    "Canal Engineer of the Harborwatch Riverlocks",
+    "portraits/npc-harbor-pilot",
+  ],
+  [
+    "kael",
+    "Huntsman Kael",
+    "Highland Tracker of the Iron Coast",
+    "portraits/npc-ash-scout",
+  ],
+  [
+    "gorin",
+    "Miner Gorin",
+    "Foreman of the Freed Deep Quarry Smiths",
+    "portraits/npc-foundry-stoker",
+  ],
+  [
+    "seti",
+    "Tomb-Notary Seti",
+    "Chronicler & Bailiff of Redmarsh Outpost",
+    "portraits/npc-disgraced-scribe",
+  ],
+  [
+    "cael",
+    "Father Cael",
+    "Northern Parish Priest of Thornwick",
+    "portraits/npc-disgraced-scribe",
+  ],
+  [
+    "outpost scout",
+    "Frontier Ranger",
+    "Highland Reconnaissance Scout",
+    "portraits/npc-ash-scout",
+  ],
+  ["vorn", "Commander Vorn", "Garrison Commander", "npc-commander"],
+  [
+    "ravenwatch-deserter",
+    "Ravenwatch Deserter",
+    "Deserter of the Ravenwatch",
+    "portraits/npc-ashbrook-watchman",
+  ],
+];
+
+function resolveSpeakerSpec(who: string): SpeakerPortraitSpec {
+  const lower = who.toLowerCase();
+  const pid = /^(field|merc|npc)-([a-z-]+)$/.exec(lower);
+  if (pid && pid[2] !== "warden-hale") {
+    const artKey = `${pid[1] === "merc" ? "merc" : "npc"}-${pid[2]}`;
+    if (PAINTED_SPEAKERS.has(artKey)) {
+      const title = pid[2]
+        .split("-")
+        .map((w) => w[0].toUpperCase() + w.slice(1))
+        .join(" ");
+      return {
+        name: title,
+        rank: pid[1] === "merc" ? "Hired Sellsword" : "Border Folk",
+        imgKey: `portraits/${artKey}`,
+        fallback: getFallbackPortraitSvg,
+      };
+    }
+  }
+  if (lower.includes("hale-sapper")) {
+    return {
+      name: "Sapper Hale",
+      rank: "Siege Sapper of the Iron Camp",
+      imgKey: "portraits/npc-siege-sapper",
+      fallback: getCaptainMerrickPortraitSvg,
+    };
+  }
+  if (lower.includes("garrick")) {
+    return {
+      name: "Captain Garrick",
+      rank: "Highland Border Sentinel & Commander of the Sunken Ford Picket",
+      imgKey: "portraits/npc-ashbrook-watchman",
+      fallback: getCaptainMerrickPortraitSvg,
+    };
+  }
+  if (lower.includes("hale") || lower.includes("warden")) {
+    return {
+      name: "Warden Hale",
+      rank: "High Captain of the Thornwick Border Guard & Knight-Commander",
+      imgKey: "portraits/npc-warden-hale",
+      fallback: getWardenHalePortraitSvg,
+    };
+  }
+  if (lower.includes("vaelen") || lower.includes("arcanist")) {
+    return {
+      name: "High Arcanist Vaelen",
+      rank: "Grand Scholar of the Astral Veil & Keeper of the Primeval Runes",
+      imgKey: "portraits/npc-vaelen-arcanist",
+      fallback: getHighArcanistVaelenPortraitSvg,
+    };
+  }
+  if (
+    lower.includes("bren") ||
+    lower.includes("ford-scout") ||
+    lower.includes("river scout")
+  ) {
+    return {
+      name: "Ford-Scout Bren",
+      rank: "Chief Frontier Pathfinder & Master of the River Marches",
+      imgKey: "portraits/npc-ash-scout",
+      fallback: getFordScoutBrenPortraitSvg,
+    };
+  }
+  if (lower.includes("merrick") || lower.includes("commander merrick")) {
+    return {
+      name: "Captain Merrick",
+      rank: "Garrison Commander of the High Keep & Master of Ordnance",
+      imgKey: "npc-aldren",
+      fallback: getCaptainMerrickPortraitSvg,
+    };
+  }
+  if (lower.includes("corin") && lower.includes("scout")) {
+    return {
+      name: "Scout Captain Corin",
+      rank: "Scout Captain of the Highland Passes",
+      imgKey: "portraits/npc-ash-scout",
+      fallback: getFallbackPortraitSvg,
+    };
+  }
+  if (lower.includes("corin") && lower.includes("courier")) {
+    return {
+      name: "Courier Corin",
+      rank: "Sealed Dispatch Rider of the Highland Passes",
+      imgKey: "portraits/npc-border-peddler",
+      fallback: getFallbackPortraitSvg,
+    };
+  }
+  if (
+    lower.includes("patron") ||
+    lower.includes("barkeep") ||
+    lower.includes("corin") ||
+    lower.includes("rumor")
+  ) {
+    return {
+      name: "Master Corin",
+      rank: "Tavern Chronicler & Informant of the Frontier Underworld",
+      imgKey: "portraits/npc-dunstan-innkeeper",
+      fallback: getTavernPatronPortraitSvg,
+    };
+  }
+  if (
+    lower.includes("grok") ||
+    lower.includes("chief") ||
+    lower.includes("gnoll")
+  ) {
+    return {
+      name: "Chieftain Grok'tar",
+      rank: "Blood-Warlord of the Riverfang Gnoll Horde",
+      imgKey: "mon/gnoll",
+      fallback: getChieftainGroktarPortraitSvg,
+    };
+  }
+  if (lower.includes("korvus") || lower.includes("iron anchor")) {
+    return {
+      name: "Lord-Captain Korvus",
+      rank: "The Iron Anchor, Warlord of the Eastern War Pier",
+      imgKey: "mon/lord-captain-korvus",
+      fallback: getBossOverlordPortraitSvg,
+    };
+  }
+  if (lower.includes("malrik")) {
+    return {
+      name: "Arch-Mage Malrik",
+      rank: "Grand Conspirator of the Iron Pact",
+      imgKey: "mon/arch-mage-malrik",
+      fallback: getHighNecromancerPortraitSvg,
+    };
+  }
+  if (lower.includes("juggernaut")) {
+    return {
+      name: "Elder Juggernaut",
+      rank: "Primeval Titan of the Highland Cairn",
+      imgKey: "mon/elder-juggernaut",
+      fallback: getBossOverlordPortraitSvg,
+    };
+  }
+  if (
+    lower.includes("vorak") ||
+    lower.includes("ashkarath") ||
+    lower.includes("cinder") ||
+    lower.includes("ember")
+  ) {
+    const isAshkarath = who.includes("Ashkarath");
+    return {
+      name: isAshkarath ? "Ashkarath the Cinder King" : "Ember Overlord Vorak",
+      rank: "Primordial Sovereign of the Obsidian Caldera & Cleansing Flame",
+      imgKey: isAshkarath ? "frame-ashkarath" : "mon/ember-overlord-vorak",
+      fallback: getBossOverlordPortraitSvg,
+    };
+  }
+  if (
+    lower.includes("malgath") ||
+    lower.includes("necro") ||
+    lower.includes("mordred") ||
+    lower.includes("vesperion")
+  ) {
+    return {
+      name: who.includes("Mordred")
+        ? "Mordred the Ashen"
+        : who.includes("Vesperion")
+          ? "Vesperion the Hollow Choir"
+          : "High Necromancer Malgath",
+      rank: "Arch-Prelate of Immutable Silence & the Bone Choir",
+      imgKey: "frame-vesperion",
+      fallback: getHighNecromancerPortraitSvg,
+    };
+  }
+  if (lower.includes("korrath") || lower.includes("arch-warden")) {
+    return {
+      name: "Arch-Warden Korrath",
+      rank: "Eternal Sentinel of Imperial Law & Granite Petrifaction",
+      imgKey: "mon/arch-warden-korrath",
+      fallback: getBossOverlordPortraitSvg,
+    };
+  }
+  if (lower.includes("gorrathul")) {
+    return {
+      name: "Gorrathul the Sand Glutton",
+      rank: "Subterranean Frost-Gorged Colossus of the Dunes",
+      imgKey: "frame-gorrathul",
+      fallback: getBossOverlordPortraitSvg,
+    };
+  }
+  if (lower.includes("morvessa")) {
+    return {
+      name: "Morvessa the Silk Matron",
+      rank: "Brood Queen of the Sunless Bone Catacombs",
+      imgKey: "frame-morvessa",
+      fallback: getHighNecromancerPortraitSvg,
+    };
+  }
+  if (lower.includes("ledger")) {
+    return {
+      name: "THE LEDGER",
+      rank: "The Commander's Private Account",
+      imgKey: "portraits/npc-disgraced-scribe",
+      fallback: getCaptainMerrickPortraitSvg,
+    };
+  }
+  if (lower.includes("narrator") || lower === "chronicle") {
+    return {
+      name: "Chronicle of Thornvael",
+      rank: "Campaign Record",
+      imgKey: "portraits/npc-disgraced-scribe",
+      fallback: getCaptainMerrickPortraitSvg,
+    };
+  }
+  if (lower.includes("hero") || lower.includes("you")) {
+    return {
+      name: "Expeditionary Commander",
+      rank: "Leader of the Twelve & Chosen Champion of Thornvael",
+      imgKey: "npc-commander",
+      fallback: getHeroPortraitSvg,
+    };
+  }
+  for (const [key, name, rank, imgKey] of NAMED_SPEAKERS) {
+    if (lower.includes(key)) {
+      return {
+        name,
+        rank,
+        imgKey,
+        fallback: getCaptainMerrickPortraitSvg,
+      };
+    }
+  }
+  if (
+    lower.includes("cache") ||
+    lower.includes("coffer") ||
+    lower.includes("granary") ||
+    lower.includes("lockbox")
+  ) {
+    return {
+      name: who || "Garrison Requisition Coffer",
+      rank: "Recovered Military Baggage & Ledgers",
+      imgKey: "portraits/npc-border-peddler",
+      fallback: getFallbackPortraitSvg,
+    };
+  }
+  if (lower.includes("shrine")) {
+    return {
+      name: "Purified Shrine",
+      rank: "Ancient Elemental Wardstone",
+      imgKey: "portraits/npc-wardstone-surveyor",
+      fallback: getFallbackPortraitSvg,
+    };
+  }
+  return {
+    name: who || "Garrison Scout",
+    rank: "Highland Border Sentinel",
+    imgKey: "portraits/npc-ashbrook-watchman",
+    fallback: getCaptainMerrickPortraitSvg,
+  };
+}
+
+/** Resolve a speaker ID or display name to its painted `townart/` relative image key (no extension). */
+export function portraitKeyForSpeaker(who: string): string {
+  return resolveSpeakerSpec(who).imgKey;
+}
+
+function resolveSpeakerInfo(who: string): {
+  name: string;
+  rank: string;
+  portraitSvg: string;
+} {
+  const spec = resolveSpeakerSpec(who);
+  return {
+    name: spec.name,
+    rank: spec.rank,
+    portraitSvg: paintedPortrait(spec.imgKey, spec.fallback()),
+  };
+}
 
 /** Painted portrait (Gemini-generated, see assets.json) with the vector portrait as an offline fallback. */
 export function paintedPortrait(file: string, fallbackSvg: string): string {

@@ -37,6 +37,7 @@ import {
   getCaptainMerrickPortraitSvg,
   getTavernPatronPortraitSvg,
   paintedPortrait,
+  portraitKeyForSpeaker,
 } from './missionui';
 
 /**
@@ -590,7 +591,12 @@ export class TownUi {
     const figure = el('figure', 'hero-portrait');
     figure.style.cursor = 'pointer';
     const image = el('img');
-    image.src = `${import.meta.env.BASE_URL}townart/frame-hero-${sim.hero!.cls ? 'mage' : 'warrior'}.jpg`;
+    const h0 = sim.hero!;
+    const clsName = h0.cls === 3 ? 'necromancer' : h0.cls === 2 ? 'archer' : h0.cls ? 'mage' : 'warrior';
+    const gen = h0.female ? 'f' : 'm';
+    // The male necromancer uses the shared portrait: there is no portrait-necromancer-m.png.
+    const portrait = clsName === 'necromancer' && gen === 'm' ? 'necromancer' : `${clsName}-${gen}`;
+    image.src = `${import.meta.env.BASE_URL}townart/portrait-${portrait}.png`;
     image.alt = S.hero.classNames[sim.hero!.cls];
     const h = sim.hero!;
     const trySlot = this.tryOn >= 0 ? (getItemDef(this.tryOn)?.slot ?? -1) : -1;
@@ -1481,7 +1487,10 @@ export class TownUi {
       this.loreModal.replaceChildren();
       const frame = el('div', `gothic-dialogue-frame${isSwitch ? ' speaker-switch-thrill' : ''}`);
       const portraitCol = el('div', `gothic-portrait-wrapper${isSwitch ? ' portrait-shiver-thrill' : ''}`);
-      portraitCol.innerHTML = paintedPortrait(speaker.npcId, getTavernPatronPortraitSvg());
+      portraitCol.innerHTML = paintedPortrait(
+        portraitKeyForSpeaker(speaker.npcId),
+        getTavernPatronPortraitSvg(),
+      );
 
       const contentCol = el('div', 'gothic-dialogue-content');
       const nameplate = el('div', 'gothic-nameplate');
@@ -1675,7 +1684,7 @@ export class TownUi {
         {
           name: 'Warden Hale',
           rank: 'High Captain of the Thornwick Border Guard & Knight-Commander',
-          portraitSvg: paintedPortrait('npc-hale', getWardenHalePortraitSvg()),
+          portraitSvg: paintedPortrait('portraits/npc-warden-hale', getWardenHalePortraitSvg()),
           topics: [
             {
               label: 'The Sunken Ford Incursion',
@@ -1718,7 +1727,7 @@ export class TownUi {
         {
           name: 'Ford-Scout Bren',
           rank: 'Chief Frontier Pathfinder & Master of the River Marches',
-          portraitSvg: paintedPortrait('npc-scout', getFordScoutBrenPortraitSvg()),
+          portraitSvg: paintedPortrait('portraits/npc-ash-scout', getFordScoutBrenPortraitSvg()),
           topics: [
             {
               label: 'Anatomy of an Ambuscade',
@@ -1761,7 +1770,7 @@ export class TownUi {
         {
           name: 'Master Corin',
           rank: 'Tavern Chronicler & Informant of the Frontier Underworld',
-          portraitSvg: paintedPortrait('npc-quillon', getTavernPatronPortraitSvg()),
+          portraitSvg: paintedPortrait('portraits/npc-dunstan-innkeeper', getTavernPatronPortraitSvg()),
           topics: [
             {
               label: 'Price of Grain & Smuggler Ledgers',
@@ -1828,7 +1837,7 @@ export class TownUi {
         {
           name: 'High Arcanist Vaelen',
           rank: 'Grand Scholar of the Astral Veil & Keeper of the Primeval Runes',
-          portraitSvg: paintedPortrait('npc-aldren', getHighArcanistVaelenPortraitSvg()),
+          portraitSvg: paintedPortrait('portraits/npc-vaelen-arcanist', getHighArcanistVaelenPortraitSvg()),
           topics: [
             {
               label: 'Bleeding Membrane of the Veil',
