@@ -73927,6 +73927,11 @@
       "source": "Paket 24 armor walk (004) live in game: female Warrior walking SE with the new armor overlay (Chrome 1280x720, 30.12.2026)"
     },
     {
+      "path": "docs/screenshots/p24-forge-plus3.png",
+      "license": "own",
+      "source": "Paket 23 Forge upgrade UI live in Thornwick shop: Spiked Cudgel upgraded +0 to +3 (Gold 300->55, 2 failures no destruction, Ward OFF), Chrome 1280x720, 30.12.2026"
+    },
+    {
       "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-2.png",
       "license": "own",
       "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"

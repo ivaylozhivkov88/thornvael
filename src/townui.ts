@@ -13,7 +13,8 @@ import { VETERAN_RANKS, templeResurrectionCost } from './sim/mercs';
 import { S } from './strings';
 import { TAVERN_REST_LABEL, isShopOpen } from './sim/town-hours';
 import { respecCost } from './skills/engine';
-import { createRarityBadgeEl, itemIconEl } from './townicons';
+import { createRarityBadgeEl, glowAssetForUpgradeLevel, itemIconEl, paket23ForgeAssetPath, starsAssetForUpgradeLevel } from './townicons';
+import { MAX_FORGE_LEVEL, applyForgeLevel, forgeAttempt, forgeCost, forgeDropChance, forgeLevelLabel, forgeSuccessChance, forgeWardCost } from './forge';
 import { getRumorsByStage, loadTavernRumors, type CampaignStage, type TavernRumorEntry } from './data/text/index';
 import { getHubEvolutionStage, isCanonicalHubId } from './data/hub-evolution';
 import { equipmentLayers } from './hero-presentation';
@@ -177,6 +178,10 @@ export class TownUi {
   private dialogueNodes: DialogueNode[] = [];
   private dialogueBarks: DialogueQueryState['barks'] = [];
   private reputation = 0;
+  private forgeMode = false;
+  private forgeItemId = -1;
+  private forgeWard = false;
+  private forgeMessage = '';
 
   public setSteppedQuests(adapter: SteppedQuestAdapter | null): void {
     this.steppedQuests = adapter;
@@ -247,6 +252,10 @@ export class TownUi {
     this.buys = [];
     this.sells = [];
     this.picks = [];
+    this.forgeMode = false;
+    this.forgeItemId = -1;
+    this.forgeWard = false;
+    this.forgeMessage = '';
     this.pendingSchool = null;
     clearTimeout(this.exitTimer);
     this.previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -439,7 +448,10 @@ export class TownUi {
       );
       this.root.append(evo);
     }
-    if (this.role === Role.Shop) this.renderShop(sim);
+    if (this.role === Role.Shop) {
+      if (this.forgeMode) this.renderForge(sim);
+      else this.renderShop(sim);
+    }
     else if (this.role === Role.Tavern) {
       if (this.tavernRumors.length > 0) {
         const hubFilter = hubKey.toLowerCase().includes('highcrest') ? 'ironcamp' : hubKey.toLowerCase();
@@ -940,12 +952,163 @@ export class TownUi {
     identify.disabled = unid === 0;
     this.ctx.tipOn(identify, 'Reveal all unidentified items (pack and equipped) — free');
 
-    acts.append(deal, undo, refresh, slotPick, gamble, identify, button('💬 Lore & Spoils', () => this.openLoreDialogue('shop')), exit);
+    const forgeBtn = button('🔨 Forge Upgrades', () => {
+      this.hideCardTooltip();
+      this.forgeMode = true;
+      this.forgeItemId = -1;
+      this.forgeWard = false;
+      this.forgeMessage = '';
+      this.render();
+    });
+    forgeBtn.dataset.testid = 'forge-open-btn';
+    acts.append(deal, undo, refresh, slotPick, gamble, identify, forgeBtn, button('💬 Lore & Spoils', () => this.openLoreDialogue('shop')), exit);
     const details = el('section', 'trade-details');
     details.setAttribute('aria-label', S.town.itemDetails);
     details.append(this.renderDetailView(h));
     const layout = el('div', 'trade-layout');
     layout.append(stockPanel, keeper, acts, this.renderTray(sim), this.portrait(sim), packPanel, details);
+    this.root.append(layout);
+  }
+
+  /** Ensures a static gear item has a dynamic instance so its forge level/def can be tracked. */
+  private forgeInstance(sim: Sim, id: number): Sim['instances'] extends Map<number, infer T> ? T | null : never {
+    const existing = sim.instances.get(id);
+    if (existing) return existing;
+    const def = getItemDef(id);
+    if (!def || def.kind !== Ik.Gear) return null;
+    const hero = sim.hero;
+    const inst = sim.createItemInstance(id, 'normal', { ...def });
+    if (hero) {
+      for (let k = 0; k < hero.eq.length; k++) if (hero.eq[k] === id) hero.eq[k] = inst.id;
+      for (const st of hero.inv) if (st.item === id) st.item = inst.id;
+    }
+    return sim.instances.get(inst.id) ?? inst;
+  }
+
+  private renderForge(sim: Sim): void {
+    const h = sim.hero!;
+    const baseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) ? import.meta.env.BASE_URL : './';
+    const ids = [...new Set([...h.eq.filter((x) => x >= 0), ...h.inv.map((s) => s.item)])]
+      .filter((id) => getItemDef(id)?.kind === Ik.Gear);
+    if (!ids.includes(this.forgeItemId)) this.forgeItemId = ids[0] ?? -1;
+    const gridPanel = el('div', 'forge-panel-left');
+    gridPanel.style.cssText = 'flex:0 0 360px;min-width:280px;color:#f1e6d0;';
+    gridPanel.append(el('h3', '', 'Forge · Upgrades (+0 to +10)'));
+    const sg = el('div', 'grid shelf');
+    for (const id of ids) {
+      const def = getItemDef(id)!;
+      const inst = sim.instances.get(id);
+      const lvl = inst?.upgrade ?? 0;
+      const b = button(`${def.name} ${forgeLevelLabel(lvl)}`, () => {
+        this.hideCardTooltip();
+        this.forgeItemId = id;
+        this.forgeWard = false;
+        this.forgeMessage = '';
+        this.render();
+      });
+      b.className = `cell${id === this.forgeItemId ? ' sel' : ''}`;
+      b.dataset.forgeItem = String(id);
+      const icon = itemIconEl(id);
+      b.append(' ', icon);
+      sg.append(b);
+    }
+    if (ids.length === 0) gridPanel.append(el('p', 'muted', 'No gear to upgrade — buy or loot a weapon or armour first.'));
+    else gridPanel.append(this.scrollBox(sg, 'shelf'));
+
+    const detail = el('div', 'forge-panel-right');
+    detail.style.cssText = 'flex:1 1 420px;min-width:300px;padding:12px;border:1px solid #8c6d3f;background:rgba(20,16,12,0.65);color:#f1e6d0;';
+    const selDef = this.forgeItemId >= 0 ? getItemDef(this.forgeItemId) : null;
+    if (selDef) {
+      const inst = sim.instances.get(this.forgeItemId);
+      const lvl = inst?.upgrade ?? 0;
+      const cost = forgeCost(selDef, inst?.quality, lvl);
+      const wardCost = forgeWardCost(selDef, inst?.quality, lvl);
+      const head = el('div', 'forge-selected');
+      const iconWrap = el('div', 'forge-icon-wrap');
+      iconWrap.style.position = 'relative';
+      iconWrap.append(itemIconEl(this.forgeItemId));
+      const glow = glowAssetForUpgradeLevel(lvl);
+      if (glow) {
+        const g = document.createElement('img');
+        g.src = `${baseUrl}${glow}`;
+        g.alt = '';
+        g.className = 'forge-glow';
+        g.style.cssText = 'position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);pointer-events:none;';
+        iconWrap.append(g);
+      }
+      head.append(iconWrap);
+      const title = el('div', 'forge-title');
+      title.append(el('strong', '', `${selDef.name} ${forgeLevelLabel(lvl)}`));
+      const stars = starsAssetForUpgradeLevel(lvl);
+      if (stars) {
+        const s = document.createElement('img');
+        s.src = `${baseUrl}${stars}`;
+        s.alt = `${lvl >= 10 ? 3 : lvl - 7} star${lvl > 8 ? 's' : ''}`;
+        s.className = 'forge-stars';
+        s.style.cssText = 'width:42px;height:42px;vertical-align:middle;margin-left:6px;';
+        title.append(s);
+      }
+      title.append(el('p', 'muted', lvl >= MAX_FORGE_LEVEL
+        ? 'Maximum upgrade level reached.'
+        : `Next: ${forgeLevelLabel(lvl + 1)} · Success ${Math.round(forgeSuccessChance(lvl) * 100)}% · Drop on failure ${Math.round(forgeDropChance(lvl) * 100)}%${this.forgeWard ? ' (blocked by Ward)' : ''}`));
+      head.append(title);
+      detail.append(head);
+
+      const wardBtn = el('button', `forge-ward-btn${this.forgeWard ? ' active' : ''}`);
+      wardBtn.setAttribute('type', 'button');
+      wardBtn.dataset.testid = 'forge-ward-btn';
+      const wardImg = document.createElement('img');
+      wardImg.src = `${baseUrl}${paket23ForgeAssetPath(this.forgeWard ? 'wardActive' : 'wardInactive')}`;
+      wardImg.alt = '';
+      wardImg.style.cssText = 'width:28px;height:28px;vertical-align:middle;margin-right:6px;';
+      wardBtn.append(wardImg, `Ward ${this.forgeWard ? 'ON' : 'OFF'} (+${wardCost}g)`);
+      wardBtn.onclick = () => { this.forgeWard = !this.forgeWard; this.forgeMessage = ''; this.render(); };
+
+      const upgradeBtn = el('button', 'forge-upgrade-btn');
+      upgradeBtn.setAttribute('type', 'button');
+      upgradeBtn.dataset.testid = 'forge-upgrade-btn';
+      upgradeBtn.textContent = `Upgrade to ${forgeLevelLabel(lvl + 1)} (${cost + (this.forgeWard ? wardCost : 0)}g)`;
+      upgradeBtn.disabled = lvl >= MAX_FORGE_LEVEL || sim.cb.gold[0] < cost + (this.forgeWard ? wardCost : 0);
+      upgradeBtn.onclick = () => {
+        const cur = sim.instances.get(this.forgeItemId) ?? this.forgeInstance(sim, this.forgeItemId);
+        if (!cur) return;
+        this.forgeItemId = cur.id;
+        const curDef = getItemDef(cur.id) ?? selDef;
+        const before = cur.upgrade ?? 0;
+        const out = forgeAttempt(curDef, cur.quality, before, sim.cb.gold[0], this.forgeWard);
+        if (!out.ok) {
+          this.forgeMessage = out.reason === 'gold' ? 'Not enough gold.' : 'Already at +10.';
+        } else {
+          sim.cb.gold[0] -= out.spent;
+          applyForgeLevel(sim, cur.id, out.after);
+          if (out.success) this.forgeMessage = `Success! ${curDef.name} is now ${forgeLevelLabel(out.after)}.`;
+          else if (out.dropped) this.forgeMessage = `Failed — ${curDef.name} dropped to ${forgeLevelLabel(out.after)}. It was not destroyed.`;
+          else this.forgeMessage = `Failed — ${curDef.name} stays ${forgeLevelLabel(out.after)}. It was not destroyed.${this.forgeWard ? ' Ward held the level.' : ''}`;
+          this.ctx.changed();
+        }
+        this.render();
+      };
+      const actions = el('div', 'forge-actions');
+      actions.append(upgradeBtn, wardBtn);
+      detail.append(actions);
+      if (this.forgeMessage) {
+        const msg = el('p', 'forge-message', this.forgeMessage);
+        msg.dataset.testid = 'forge-message';
+        detail.append(msg);
+      }
+      detail.append(el('p', 'muted', 'An item can never be destroyed and never falls below +0. Ward only prevents a one-level drop on failure.'));
+    } else {
+      detail.append(el('p', 'muted', 'Select a gear item to forge.'));
+    }
+    const back = button('← Back to Shop', () => {
+      this.forgeMode = false;
+      this.forgeMessage = '';
+      this.render();
+    });
+    back.dataset.testid = 'forge-back-btn';
+    const layout = el('div', 'forge-layout');
+    layout.style.cssText = 'display:flex;gap:16px;padding:12px;align-items:flex-start;flex-wrap:wrap;color:#f1e6d0;';
+    layout.append(gridPanel, detail, back);
     this.root.append(layout);
   }
 

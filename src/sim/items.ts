@@ -687,6 +687,8 @@ export interface ItemInstance {
   readonly affixes?: readonly string[];
   /** uint32 serial number, unique per instance; absent on instances from older saves. */
   readonly serial?: number;
+  /** Blacksmith upgrade level 0..10 (absent = +0). */
+  readonly upgrade?: number;
 }
 
 /** True when two instances share an id or a serial number: a copied (duplicated) item. */
