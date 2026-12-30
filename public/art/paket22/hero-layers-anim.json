@@ -2,7 +2,8 @@
   "version": 1,
   "pakets": [
     21,
-    22
+    22,
+    24
   ],
   "actors": {
     "male": {
@@ -11,8 +12,8 @@
       "layers": {
         "armor": {
           "walk": {
-            "file": "art/paket21/hero-armor-walk.webp",
-            "task": "p21-003",
+            "file": "art/paket20/hero-armor-walk-p24.webp",
+            "task": "p24-006",
             "cols": 8,
             "rows": 16,
             "frames": 8,
@@ -40,15 +41,15 @@
             ]
           },
           "run": {
-            "file": "art/paket22/hero-armor-run.webp",
-            "task": "p22-004",
+            "file": "art/paket20/hero-armor-run-p24.webp",
+            "task": "p24-007",
             "cols": 8,
             "rows": 16,
             "frames": 8,
             "registeredBodyBaseline": 300,
             "nativeBaseline": 300,
             "baselineShiftY": 6,
-            "minMarginPx": 14,
+            "minMarginPx": 16,
             "directionOrder": [
               "S",
               "SSE",
@@ -315,8 +316,8 @@
       "layers": {
         "armor": {
           "walk": {
-            "file": "art/paket21/heroine-armor-walk.webp",
-            "task": "p21-001",
+            "file": "art/paket20/heroine-armor-walk-p24.webp",
+            "task": "p24-004",
             "cols": 8,
             "rows": 16,
             "frames": 8,
@@ -344,8 +345,8 @@
             ]
           },
           "run": {
-            "file": "art/paket22/heroine-armor-run.webp",
-            "task": "p22-001",
+            "file": "art/paket20/heroine-armor-run-p24.webp",
+            "task": "p24-005",
             "cols": 8,
             "rows": 16,
             "frames": 8,

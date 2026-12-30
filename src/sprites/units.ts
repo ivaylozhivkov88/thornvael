@@ -1168,9 +1168,9 @@ export class UnitSprite extends Container {
         const layerClipName = clipName as HeroLayerClipName;
         const wanted = selectHeroLayerSlots({
           clip: clipName,
-          // Suppress the opaque monochrome gray female armor overlay (paket21/22 heroine-armor-*)
-          // so the full-color painted heroine-walk/run body stays visible below the neck.
-          hasArmor: !heroOpts?.female && (heroOpts?.hasArmor ?? false),
+          // Paket 24 armor sheets (approved 30.12) are registered to the new hero/heroine bodies;
+          // both sexes now render the armor overlay.
+          hasArmor: heroOpts?.hasArmor ?? false,
           hasShield: heroOpts?.hasShield ?? false,
           weaponKind: heroOpts?.weaponKind ?? weaponType,
         });

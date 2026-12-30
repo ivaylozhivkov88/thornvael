@@ -11378,6 +11378,30 @@
       "note": "Paket 20 hero armor-walk layer sheet (keyed alpha; baseline 300 -> +6 shift in manifest; NOT wired in game, Claim 2 BLOCKED registration)"
     },
     {
+      "path": "public/art/paket20/hero-armor-walk-p24.webp",
+      "license": "own",
+      "source": "Ivan paket24 (task 006, 30.12.2026, approved by Ivaylo 30.12)",
+      "note": "Paket 24 male armor walk 16x8 (2560x5120, 320 px cells, baseline 306, registered to new hero body via engine anchor)"
+    },
+    {
+      "path": "public/art/paket20/hero-armor-run-p24.webp",
+      "license": "own",
+      "source": "Ivan paket24 (task 007, 30.12.2026, approved by Ivaylo 30.12)",
+      "note": "Paket 24 male armor run 16x8 (2560x5120, 320 px cells, baseline 300, +6 ground shift -> 306 via engine anchor)"
+    },
+    {
+      "path": "public/art/paket20/heroine-armor-walk-p24.webp",
+      "license": "own",
+      "source": "Ivan paket24 (task 004, 30.12.2026, approved by Ivaylo 30.12)",
+      "note": "Paket 24 female armor walk 16x8 (2560x5120, 320 px cells, baseline 306, registered to new heroine body)"
+    },
+    {
+      "path": "public/art/paket20/heroine-armor-run-p24.webp",
+      "license": "own",
+      "source": "Ivan paket24 (task 005, 30.12.2026, approved by Ivaylo 30.12)",
+      "note": "Paket 24 female armor run 16x8 (2560x5120, 320 px cells, baseline 300, +2 px engine anchor 298->300, +6 ground shift -> 306)"
+    },
+    {
       "path": "public/art/paket20/hero-attack.webp",
       "license": "own",
       "source": "Ivan paket20 originals (D:\\downloads\\_paket20-orig, SHA 251/251) via tools/paket19-keying.mjs + tools/paket20-c1-build.mjs",
@@ -73891,6 +73915,16 @@
       "path": "docs/screenshots/q8-play-q1-cleared.png",
       "license": "own",
       "source": "Q8 real-browser playtest 29.12: Quest 1 cleared — Briar Matron dead, Ford Ledger looted, objective advanced to The Whispering Willows (Warrior Easy Lv4, Gold 751)"
+    },
+    {
+      "path": "docs/screenshots/p24-armor-male-S.png",
+      "license": "own",
+      "source": "Paket 24 armor walk (006) live in game: male Warrior walking S with the new Padded Jerkin armor overlay (Chrome 1280x720, 30.12.2026)"
+    },
+    {
+      "path": "docs/screenshots/p24-armor-female-SE.png",
+      "license": "own",
+      "source": "Paket 24 armor walk (004) live in game: female Warrior walking SE with the new armor overlay (Chrome 1280x720, 30.12.2026)"
     },
     {
       "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-2.png",

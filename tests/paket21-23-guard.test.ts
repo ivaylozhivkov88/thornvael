@@ -431,10 +431,10 @@ describe('paket21-23 guard — runtime UnitSprite layers & boss closure/special 
     await Promise.resolve();
     await Promise.resolve();
     sprite.update(1, true, 4, 0, 0, 1, false, pose('walk', 0), 0, true, 'sword', 0, false, opts);
-    expect(sprite.inspect().paket20.layers).toEqual(['shield', 'spear']);
+    expect(sprite.inspect().paket20.layers).toEqual(['armor', 'shield', 'spear']);
 
-    // Check female run y coordinates: shield sits at y(300) (2*0.16 higher than raw body y(298)),
-    // while female spear run sits at y(298) (equal to body y). Opaque gray female armor overlay is excluded.
+    // Check female run y coordinates: shield/armor sit at y(300) (2*0.16 higher than raw body y(298)),
+    // while female spear run sits at y(298) (equal to body y). Paket 24 armor overlay is included.
     const children = sprite.children as Sprite[];
     const bodyPlacement = paket20DisplayPlacement(paket20Clip('female', 'run'));
     const shieldPlacement = layerDisplayPlacement(paket21LayerClip('female', 'shield', 'run')!);
