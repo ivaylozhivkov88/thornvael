@@ -1,5 +1,9 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 01:25 Sofia - BUG-HUNT-1 (claim IN PROGRESS)
+
+- **Claim:** BUG-HUNT-1 — пълен проход Акт 1 в реален браузър само за бъгове (без куест цели), списък с възпроизвеждане, поправка един по един с commit. Пускам официалния `tools/playtest-drive.mjs` (реален Chrome, production build, preview :5341) за дълъг пробег + преглед на предишни логове/доклади за потвърдени бъгове.
+
 ## 2026-01-01 01:20 Sofia - ISO-7, ISO-8, ISO-9 DONE (live from deployed 1aecb09c) + PERF-1 DONE + Q8-5 числа
 
 - **HEAD:** `1aecb09c` — CI 53049566190 green, Deploy 53049566145 green (e2e успешно). Live `iso.html` = `iso-C-sueFpT.js`: backdrop 4 ridges/mist 3/smoothNoise, path 5 routes/3 forks/3 signs/3 quest points, village inn 2.4H/store 2H/chapel 2.6H/stable 1.8H/tower 3H/3 lanterns/7 buildings/10 warm lights; 0 console errors.
