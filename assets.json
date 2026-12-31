@@ -10926,12 +10926,12 @@
       "license": "own",
       "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
       "note": "Decoded from .webp.b64 (paket18); b64 removed"
-    },    {
+    },
+    {
       "path": "public/art/iso-p0/chest-trimmed.webp",
       "license": "own",
       "source": "Crop of Ivan/Muse paket 18 sheet public/art/paket18/paket18-056-chests.webp (cell 0,0, wooden chest), trimmed; ISO prototype village prop"
     },
-
     {
       "path": "public/art/paket18/paket18-056-entrances.webp",
       "license": "own",
@@ -74290,6 +74290,21 @@
       "path": "docs/screenshots/2026-12-31-iso-lighting-after.png",
       "license": "own",
       "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53000377099, commit 84abfa9f) - isometric prototype start view after lighting E5: warm vignette with ~2.5H (298 px) hero light radius, 2 pulsing warm point lights (lantern post, cauldron fire), warm rim silhouette behind hero; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-props.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53016205378, commit f0f0e4cd, iso-DCIbsfCz.js) - isometric prototype start view with ISO-2 village props from Muse sheets: well, lantern post, market stall, hay cart, weapon rack, notice board, signpost, barrels, crates, sacks, cauldron, stump, fallen log, footbridge, berry bush, chest, fence line; y-sort + soft shadows; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-path.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53016205378, commit f0f0e4cd, iso-DCIbsfCz.js) - ISO-3 path layer: separate gravel/dirt ribbon over grass with soft feathered edges, fork south of the village green (main road from the south, west branch to the well/orchard, east branch toward the house and forge), hero at (7.61,7.40); Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-buildings.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53016205378, commit f0f0e4cd, iso-DCIbsfCz.js) - ISO-4 buildings from Muse town-buildings: thatched cottage (house 2H = 238 px, door = 1H standard, 2 warm lit windows) and forge hall (2.3H = 274 px, lit hearth fire + chimney), y-sorted in front of the oak; hero at (8.73,6.31); Chrome 1280x720, 31.12.2026"
     }
   ],
   "townart/portrait-necromancer.png": {

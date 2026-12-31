@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 21:10 Sofia - ISO-2, ISO-3, ISO-4 DONE (live from deployed f0f0e4cd)
+
+- **HEAD:** `f0f0e4cd` — CI 53016205427 green, Deploy 53016205378 green. Live `https://ivaylozhivkov88.github.io/thornvael/iso.html` сервира `iso-DCIbsfCz.js`; state: props 29, lighting 5 пулсиращи светлини (vignette, rim, heroLightRadius 2.5H=298 px), path 3 routes (layerIso true, 24854 sampled px, width 1.26H), buildings house 2H (2 прозореца), forge 2.3H (огнище). 0 console/page errors.
+- **Живи снимки:** `docs/screenshots/2026-12-31-iso-props.png` (ISO-2), `docs/screenshots/2026-12-31-iso-path.png` (ISO-3, разклонение), `docs/screenshots/2026-12-31-iso-buildings.png` (ISO-4, къща + ковачница) + `assets.json` записи.
+- **CI/Deploy бележка:** `6414c0fd` CI green, Deploy падна (стар флейки `keyWalk` на бавен runner); `4fb6840b` CI green, Deploy падна (същият); `f0f0e4cd` носи e2e фикса (state-feedback keyWalk + detour + state waits) и е първият зелен Deploy след ISO-1, затова живите снимки за ISO-2/3/4 са от него.
+- **Следва:** тежката серия от `docs/MUSE-QUEUE.md` (ISO-5..ISO-9, PERF-1, BUG-HUNT-1), редувана с Q8 куестове Q8-3..Q8-11.
+
 ## 2026-12-31 20:35 Sofia - ISO-4 сгради (къща + ковачница) + стабилен e2e keyWalk (code, pending live shots)
 
 - **Направено (ISO-4):** в `src/iso-prototype.ts` добавени готовите сгради от Muse `town-buildings`: `house` (`cottage-trimmed.png`, височина `SCALE_STANDARD.house` = 2H = 238 px, ширина 306 px, врата по стандарт = 1H) на (9.35, 7.65) и `forgeHall` (`forge-trimmed.png`, 2.3H = 274 px, ширина 261 px) на (10.15, 6.95) — y-sort по gx+gy (depth 17.0/17.1, пред дъба), меки сенки, сблъсък; 3 нови топли светлини в `LIGHTS` (2 прозореца на къщата + огнище на ковачницата, с `xOffPx`) → общо 5 пулсиращи светлини; state.buildings за проверки; HUD ред.
