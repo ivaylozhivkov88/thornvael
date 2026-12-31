@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     target: 'safari16',
     rolldownOptions: {
-      input: { main: 'index.html', editor: 'editor.html', wiki: 'wiki.html' },
+      input: { main: 'index.html', editor: 'editor.html', wiki: 'wiki.html', iso: 'iso.html' },
       output: {
         strictExecutionOrder: true,
         codeSplitting: {
@@ -86,8 +86,10 @@ export default defineConfig({
           'audio/**',
           'editor.html',
           'wiki.html',
+          'iso.html',
           'assets/editor*',
           'assets/wiki*',
+          'assets/iso*',
           'assets/world-act2*',
           'assets/world-act3*',
           'assets/world-act4*',

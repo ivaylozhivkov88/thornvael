@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100c">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./icons/icon-192.png">
+<title>Thornvael - Isometric prototype (Phase 0)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0c100b; color: #ecdcb8; font: 13px/1.35 Georgia, serif; }
+  #iso-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  #iso-hud { position: fixed; left: 12px; top: 12px; max-width: min(760px, calc(100vw - 24px)); padding: 10px 12px; background: rgba(18, 14, 10, 0.82); border: 1px solid #8a6b3a; border-radius: 4px; pointer-events: none; }
+  #iso-hud h1 { margin: 0 0 4px; font-size: 15px; color: #e8c877; letter-spacing: 0.02em; }
+  #iso-hud p { margin: 0 0 6px; color: #cdbb97; }
+  #iso-info { color: #b7d59a; font-size: 12px; }
+  #iso-toggle { position: fixed; right: 12px; top: 12px; padding: 7px 12px; background: #3a2c1c; color: #f0e2bd; border: 1px solid #8a6b3a; border-radius: 4px; font: inherit; cursor: pointer; }
+  #iso-toggle:hover { background: #54401f; }
+  #iso-status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 14px; background: rgba(18, 14, 10, 0.9); border: 1px solid #8a6b3a; border-radius: 4px; color: #e8c877; }
+</style>
+</head>
+<body data-iso-view="iso">
+<canvas id="iso-canvas" aria-label="Isometric prototype scene"></canvas>
+<div id="iso-hud">
+  <h1>Thornwick Outskirts - isometric prototype (Phase 0)</h1>
+  <p>WASD / arrows: move along the floor axes &middot; click: walk toward a point (any of 16 screen directions) &middot; I or the button: same zone top-down</p>
+  <div id="iso-info">Loading...</div>
+</div>
+<button id="iso-toggle" type="button">View: Isometric (2:1 diamonds)</button>
+<div id="iso-status">Loading prototype art...</div>
+<script type="module" src="/src/iso-prototype.ts"></script>
+</body>
+</html>

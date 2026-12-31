@@ -79,7 +79,8 @@ test("shop lists the whole stock and pack in scroll boxes, with layered shop art
         (window as unknown as { __game: TownGame }).__game.sim.hero!.inv.length,
     ),
   );
-  await expect(shop.locator(".trade-actions > button")).toHaveCount(7);
+  // 8 = the previous 7 tray actions + Forge Upgrades (Paket 23 forge button, 30.12.2026)
+  await expect(shop.locator(".trade-actions > button")).toHaveCount(8);
   // The seventh action is the stock refresh added with the per-visit inventory (P1-1).
   await expect(shop.locator(".trade-actions .refresh-btn")).toBeVisible();
   await expect(shop.locator(".scroll-btn")).toHaveCount(4);

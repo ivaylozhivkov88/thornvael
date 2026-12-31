@@ -1,5 +1,14 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 16:30 Sofia — Фаза 0: изометричен прототип (отделна страница `iso.html`, БЕЗ промяна по живата игра)
+
+- **Какво:** нова страница `iso.html` + `src/iso-prototype.ts` + `src/iso-projection.ts` (не се зарежда от `index.html`; живата игра, куестове, баланс, икономика и карти — непокътнати; само `vite.config.ts` добавя `iso` вход и изключва `iso.html`/`assets/iso*` от PWA precache). Отваря се на `/thornvael/iso.html`.
+- **Сцена (Act 1 Thornwick Outskirts):** ромбови плочки 2:1 — 384×192 px, ръб 215 px = **2.99 × височина на герой** (72 px); трева (3 варианта текстури, без жълти петна) + 7 малки кални петна; Lyra (archy-f 16-посочен walk/idle лист, 8 кадъра) + 2 patrol-ещи briar хънда (16-посочен лист); дъб, бор, мъртво дърво, мъхести скали, купчина камъни, ограда от 6 сегмента по iso оста; сенки (меки елипси) под всички герои и предмети.
+- **Y-sort:** дълбочина = gx+gy; Lyra зад дъба (depth 16.13 < 17.40) се скрива зад короната, пред дъба (18.03 > 17.40) се рисува отгоре; `tests/iso-projection.test.ts` 5/5 + `e2e/iso-prototype.spec.ts` (реален Chrome: 16 посоки чрез клик-ходене, WASD по iso оси, y-sort, top-down toggle, 0 console/page errors) — PASS.
+- **Скрийншоти:** `docs/screenshots/iso-phase0-iso-start.png`, `iso-phase0-iso-behind.png`, `iso-phase0-iso-front.png`, `iso-phase0-top-down.png` (същата зона/състояние отгоре за сравнение, toggle с бутон/I).
+- **Попътно:** `e2e/town-fidelity.spec.ts:82` 7→8 бутона в `.trade-actions` (Forge бутонът от 68372311) — локално 9/9 PASS; това беше причината Deploy 52890094274 да пада.
+- **СТОП след прототипа:** Фаза 1 (конвертиране на останалите карти) НЕ се започва до одобрение на скрийншотите от Ивайло.
+
 ## 2026-12-31 05:30 Sofia — push към main (одобрен от Ивайло): CI зелен, Deploy червен на e2e (Forge бутон)
 
 - **Push-нато в `origin/main`:** `e12c3f0f..f885518c` (rebase върху актуалния main, без конфликти; 3 commit-а: `7eac85f9` paket24 armor 004–007, `68372311` Forge UI, `f885518c` docs). Тестове преди push: 45/45 (paket21-23-guard + claim2 + hero-class + forge + Q150), `tsc` 0, check-repo 17516. Push мина от 2-ри опит (1-ви HTTP 408).

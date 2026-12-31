@@ -73932,6 +73932,26 @@
       "source": "Paket 23 Forge upgrade UI live in Thornwick shop: Spiked Cudgel upgraded +0 to +3 (Gold 300->55, 2 failures no destruction, Ward OFF), Chrome 1280x720, 30.12.2026"
     },
     {
+      "path": "docs/screenshots/iso-phase0-iso-start.png",
+      "license": "own",
+      "source": "Phase 0 isometric prototype (iso.html, Act 1 Thornwick Outskirts): 2:1 diamond tiles 384x192, edge 215 px = 2.99 hero heights, Lyra at start with briar hounds, oak, fence, rocks, mud spots; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/iso-phase0-iso-behind.png",
+      "license": "own",
+      "source": "Phase 0 isometric prototype y-sort: Lyra standing behind the oak (depth 16.13 < oak 17.40), canopy covers her lower body; real WASD keys; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/iso-phase0-iso-front.png",
+      "license": "own",
+      "source": "Phase 0 isometric prototype y-sort: Lyra in front of the oak (depth 18.03 > oak 17.40), drawn over the tree; real WASD keys; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/iso-phase0-top-down.png",
+      "license": "own",
+      "source": "Phase 0 isometric prototype top-down comparison view of the same zone/state (square 192 px tiles, upright props) via the in-page toggle; Chrome 1280x720, 31.12.2026"
+    },
+    {
       "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-2.png",
       "license": "own",
       "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
