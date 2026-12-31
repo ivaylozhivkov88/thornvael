@@ -1,28 +1,48 @@
 /**
  * Phase 0 isometric prototype math (pure, no DOM): 2:1 diamond tiles, screen/grid mapping,
- * 16-direction row mapping and tile-to-hero scale. Used by src/iso-prototype.ts and its unit test.
+ * 16-direction row mapping, tile-to-hero scale and the world scale standard.
  *
  * Grid -> screen (y down):  sx = (gx - gy) * HALF_W,  sy = (gx + gy) * HALF_H.
- * +gx is down-right on screen, +gy is down-left; the diamond is exactly 2:1 (384 x 192 px).
+ * +gx is down-right on screen, +gy is down-left; the diamond is exactly 2:1 (640 x 320 px).
  */
 
-export const ISO_TILE_W = 384;
-export const ISO_TILE_H = 192;
+export const ISO_TILE_W = 640;
+export const ISO_TILE_H = 320;
 export const ISO_HALF_W = ISO_TILE_W / 2;
 export const ISO_HALF_H = ISO_TILE_H / 2;
 
 /** Square tile used only by the top-down comparison view. */
-export const TOP_TILE = 192;
+export const TOP_TILE = 320;
 
-/** Hero class sheet cell is 320 px; drawn at 0.26 => 83 px cell, figure ~72 px tall (276 px figure in the cell). */
+/** Hero class sheet cell is 320 px; drawn at 0.432 => 138 px cell, figure ~119 px tall (276 px figure in the cell). */
 export const HERO_CELL = 320;
 export const HERO_BASELINE = 306;
-export const HERO_SCALE = 0.26;
-export const HERO_FIGURE_PX = 276 * HERO_SCALE; // 71.76 px
+export const HERO_SCALE = 0.432;
+export const HERO_FIGURE_PX = 276 * HERO_SCALE; // 119.23 px
 
-/** Diamond edge length in pixels: sqrt(192^2 + 96^2) = 214.66 px. */
+/**
+ * World scale standard (Ivan, 31.12.2026), in hero heights (1 H = HERO_FIGURE_PX = 119 px):
+ * hero = one doorway, house ≈ 2x hero, tower ≈ 3x hero, tree 3-4x hero, fence to the waist/chest,
+ * barrel to the knee, rock to the waist at most. Tile scale follows the hero, not the other way round.
+ */
+export const SCALE_STANDARD = {
+  hero: 1,
+  door: 1,
+  house: 2,
+  tower: 3,
+  treeMin: 3,
+  treeMax: 4,
+  fence: 0.6,
+  barrel: 0.35,
+  rockMax: 0.5,
+} as const;
+
+/** World height in pixels for a size given in hero heights. */
+export const scalePx = (heroHeights: number): number => heroHeights * HERO_FIGURE_PX;
+
+/** Diamond edge length in pixels: sqrt(320^2 + 160^2) = 357.77 px. */
 export const ISO_TILE_EDGE = Math.hypot(ISO_HALF_W, ISO_HALF_H);
-/** Tile edge in hero heights: 214.66 / 71.76 = 2.991 (~3 hero heights, Ivan's scale rule). */
+/** Tile edge in hero heights: 357.77 / 119.23 = 3.001 (~3 hero heights). */
 export const TILE_EDGE_IN_HERO_HEIGHTS = ISO_TILE_EDGE / HERO_FIGURE_PX;
 
 /** Sheet row order for 16 directions: clockwise from south (matches hero-classes manifest + legacy unit sheets). */

@@ -1,15 +1,26 @@
 import { expect, test, type Page } from '@playwright/test';
 
 // Phase 0 isometric prototype (iso.html): real browser checks for 2:1 diamonds, ~3-heroes tile scale,
-// 16-direction row mapping under real movement input, y-sort behind/in front of the oak, and the
-// top-down comparison toggle. The main game page is never touched by this scene.
+// the hero-height scale standard, 16-direction row mapping under real movement input, y-sort behind
+// and in front of the oak, and the top-down comparison toggle. The main game page is never touched.
 test.use({ viewport: { width: 1280, height: 720 } });
 
 interface IsoState {
   mode: 'iso' | 'top';
   hero: { gx: number; gy: number; sector: number; sectorName: string; moving: boolean };
+  heroScreen: [number, number];
   hounds: { gx: number; gy: number; sector: number }[];
-  scale: { tileW: number; tileH: number; edgePx: number; heroFigurePx: number; edgeInHeroHeights: number };
+  scale: {
+    tileW: number;
+    tileH: number;
+    edgePx: number;
+    heroFigurePx: number;
+    edgeInHeroHeights: number;
+    treePx: number;
+    fencePx: number;
+    rockPx: number;
+    standard: { hero: number; house: number; tower: number; treeMin: number; treeMax: number; fence: number; barrel: number; rockMax: number };
+  };
   depth: { hero: number; oak: number; fenceSegments: number[] };
   props: number;
   mudSpots: number;
@@ -25,23 +36,57 @@ const holdKey = async (page: Page, key: string, ms: number) => {
   await page.waitForTimeout(120);
 };
 
-test('isometric Phase 0 prototype: 2:1 tiles, 16 dirs, y-sort, top-down toggle, 0 errors', async ({ page }) => {
-  test.setTimeout(90_000);
+// Real WASD steering with visual feedback: keeps pressing the keys that close the remaining on-screen
+// gap until the hero stands at (tx, ty) on the iso floor (tile 640x320 => half tiles 320x160).
+const keyWalk = async (page: Page, tx: number, ty: number) => {
+  for (let i = 0; i < 90; i++) {
+    const s = await readState(page);
+    const dx = (tx - ty - (s.hero.gx - s.hero.gy)) * 320;
+    const dy = (tx + ty - (s.hero.gx + s.hero.gy)) * 160;
+    if (Math.hypot(dx, dy) < 18) break;
+    const keys: string[] = [];
+    if (dy > 8) keys.push('KeyS');
+    else if (dy < -8) keys.push('KeyW');
+    if (dx > 8) keys.push('KeyD');
+    else if (dx < -8) keys.push('KeyA');
+    for (const k of keys) await page.keyboard.down(k);
+    await page.waitForTimeout(90);
+    for (const k of keys) await page.keyboard.up(k);
+    await page.waitForTimeout(30);
+  }
+  await page.waitForTimeout(250);
+};
+
+const boot = async (page: Page) => {
+  await page.goto('/thornvael/iso.html');
+  await page.waitForFunction(() => Boolean((window as unknown as { __iso?: unknown }).__iso), null, { timeout: 30_000 });
+  await page.waitForTimeout(500);
+};
+
+test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, top-down toggle, 0 errors', async ({ page }) => {
+  test.setTimeout(120_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(`console: ${m.text()}`);
   });
 
-  await page.goto('/thornvael/iso.html');
-  await page.waitForFunction(() => Boolean((window as unknown as { __iso?: unknown }).__iso), null, { timeout: 30_000 });
-  await page.waitForTimeout(500);
+  await boot(page);
 
   const st0 = await readState(page);
   expect(st0.mode).toBe('iso');
   expect(st0.scale.tileW / st0.scale.tileH).toBe(2);
-  expect(st0.scale.edgeInHeroHeights).toBeGreaterThan(2.9);
-  expect(st0.scale.edgeInHeroHeights).toBeLessThan(3.1);
+  expect(st0.scale.edgeInHeroHeights).toBeGreaterThan(2.95);
+  expect(st0.scale.edgeInHeroHeights).toBeLessThan(3.05);
+  // Hero at least 1.5x the old 72 px; world scale standard: tree 3-4x, fence 0.6x, rock <= 0.5x hero.
+  expect(st0.scale.heroFigurePx).toBeGreaterThanOrEqual(72 * 1.5);
+  expect(st0.scale.treePx).toBeGreaterThanOrEqual(st0.scale.heroFigurePx * 3);
+  expect(st0.scale.treePx).toBeLessThanOrEqual(st0.scale.heroFigurePx * 4);
+  expect(st0.scale.fencePx).toBeLessThan(st0.scale.heroFigurePx * 0.7);
+  expect(st0.scale.fencePx).toBeGreaterThan(st0.scale.heroFigurePx * 0.5);
+  expect(st0.scale.rockPx).toBeLessThanOrEqual(st0.scale.heroFigurePx * 0.5 + 1e-6);
+  expect(st0.scale.standard.house).toBe(2);
+  expect(st0.scale.standard.tower).toBe(3);
   expect(st0.props).toBeGreaterThanOrEqual(10);
   expect(st0.mudSpots).toBeGreaterThanOrEqual(3);
   expect(st0.hounds.length).toBeGreaterThanOrEqual(1);
@@ -69,7 +114,7 @@ test('isometric Phase 0 prototype: 2:1 tiles, 16 dirs, y-sort, top-down toggle, 
   // Real WASD movement along the iso axis: KeyS = screen south, sprite row 0 (S).
   const before = await readState(page);
   await page.keyboard.down('KeyS');
-  await page.waitForTimeout(280);
+  await page.waitForTimeout(300);
   const moving = await readState(page);
   await page.waitForTimeout(250);
   await page.keyboard.up('KeyS');
@@ -77,47 +122,42 @@ test('isometric Phase 0 prototype: 2:1 tiles, 16 dirs, y-sort, top-down toggle, 
   expect(moving.hero.moving).toBe(true);
   expect(moving.hero.sectorName).toBe('S');
   const afterS = await readState(page);
-  expect(afterS.hero.gx).toBeGreaterThan(before.hero.gx + 0.2);
-  expect(afterS.hero.gy).toBeGreaterThan(before.hero.gy + 0.2);
+  expect(afterS.hero.gx).toBeGreaterThan(before.hero.gx + 0.15);
+  expect(afterS.hero.gy).toBeGreaterThan(before.hero.gy + 0.15);
 
-  // Walk (real keys) to an open spot right of the fence/pine, then click 16 screen directions and read the 16 sprite rows.
-  await holdKey(page, 'KeyD', 4000);
-  await holdKey(page, 'KeyS', 1570);
+  // Walk (real keys) to an open spot south-east, then click 16 screen directions and read the 16 rows.
+  await keyWalk(page, 9.0, 9.0);
   const open = await readState(page);
-  expect(open.hero.gx).toBeGreaterThan(11.0);
-  expect(open.hero.gy).toBeGreaterThan(6.7);
-  const heroX = 640;
-  const heroY = 360 + 18; // camera focus is 18 px above the hero's feet on the iso floor
+  expect(open.hero.gx).toBeGreaterThan(8.6);
+  expect(open.hero.gy).toBeGreaterThan(8.6);
+  const heroX = open.heroScreen[0];
+  const heroY = open.heroScreen[1];
   const seen: string[] = [];
   for (let k = 0; k < 16; k++) {
     const angle = Math.PI / 2 + (k * Math.PI) / 8;
-    await page.mouse.click(heroX + Math.cos(angle) * 90, heroY + Math.sin(angle) * 90);
+    await page.mouse.click(heroX + Math.cos(angle) * 100, heroY + Math.sin(angle) * 100);
     await page.waitForTimeout(80);
     await page
-      .waitForFunction(() => !(window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.moving, null, { timeout: 1500 })
+      .waitForFunction(() => !(window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.moving, null, { timeout: 2000 })
       .catch(() => undefined);
-    await page.waitForTimeout(180);
+    await page.waitForTimeout(200);
     const s = await readState(page);
     seen.push(s.hero.sectorName);
   }
   expect(seen, `seen sectors: ${seen.join(',')}`).toHaveLength(16);
   expect(new Set(seen).size, `seen sectors: ${seen.join(',')}`).toBe(16);
   expect(seen).toEqual(['S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE']);
-  // The hero stayed in the open area (no teleport; no obstacle skip).
   const afterClicks = await readState(page);
-  expect(Math.hypot(afterClicks.hero.gx - open.hero.gx, afterClicks.hero.gy - open.hero.gy)).toBeLessThan(1.2);
+  expect(Math.hypot(afterClicks.hero.gx - open.hero.gx, afterClicks.hero.gy - open.hero.gy)).toBeLessThan(1.5);
 
-  // Y-sort with the big oak at (8.1, 9.3): reload, real keys behind the tree, then in front.
-  await page.reload();
-  await page.waitForFunction(() => Boolean((window as unknown as { __iso?: unknown }).__iso), null, { timeout: 30_000 });
-  await page.waitForTimeout(400);
-  await holdKey(page, 'KeyA', 900);
-  await holdKey(page, 'KeyS', 630);
+  // Y-sort with the big oak at (7.12, 7.94): reload, walk behind the tree, then in front.
+  await boot(page);
+  await keyWalk(page, 6.0, 6.83);
   const behind = await readState(page);
-  expect(behind.hero.gx).toBeGreaterThan(7.3);
-  expect(behind.hero.gx).toBeLessThan(7.9);
-  expect(behind.hero.gy).toBeGreaterThan(8.5);
-  expect(behind.hero.gy).toBeLessThan(9.1);
+  expect(behind.hero.gx).toBeGreaterThan(5.7);
+  expect(behind.hero.gx).toBeLessThan(6.3);
+  expect(behind.hero.gy).toBeGreaterThan(6.5);
+  expect(behind.hero.gy).toBeLessThan(7.1);
   expect(behind.depth.hero).toBeLessThan(behind.depth.oak); // drawn before the oak -> hidden behind it
 
   // Top-down comparison view of the same zone/state (toggled while standing in the open behind the oak).
@@ -137,13 +177,16 @@ test('isometric Phase 0 prototype: 2:1 tiles, 16 dirs, y-sort, top-down toggle, 
   await page.waitForTimeout(250);
   expect((await readState(page)).mode).toBe('iso');
 
-  // Walk in front of the oak: KeyD (right), then KeyS (down) into the foreground.
-  await holdKey(page, 'KeyD', 900);
-  await holdKey(page, 'KeyS', 900);
+  // Walk around the oak into the foreground: waypoint north-east of the trunk, then directly in front.
+  await boot(page);
+  await keyWalk(page, 7.6, 7.6);
+  await keyWalk(page, 7.5, 8.3);
   const front = await readState(page);
   expect(front.depth.hero).toBeGreaterThan(front.depth.oak); // drawn after the oak -> in front
-  expect(front.hero.gx).toBeGreaterThan(8.6);
-  expect(front.hero.gy).toBeGreaterThan(8.9);
+  expect(front.hero.gx).toBeGreaterThan(7.25);
+  expect(front.hero.gx).toBeLessThan(7.8);
+  expect(front.hero.gy).toBeGreaterThan(8.05);
+  expect(front.hero.gy).toBeLessThan(8.55);
 
   expect(errors).toEqual([]);
 });

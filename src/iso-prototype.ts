@@ -1,10 +1,13 @@
 /**
  * Phase 0 isometric prototype scene (separate page `iso.html`, never loaded by the main game).
  *
- * One Act 1 zone (Thornwick Outskirts): 2:1 diamond grass tiles with small mud patches, Lyra
- * (archer-f walk/idle 16-dir sheets), two briar hounds, props (oak/pine/dead tree, mossy rock,
+ * One Act 1 zone (Thornwick Outskirts): 2:1 diamond grass tiles with soft irregular mud patches,
+ * Lyra (archer-f walk/idle 16-dir sheets), two briar hounds, props (oak/pine/dead tree, mossy rock,
  * rock pile, fence) with soft shadows, painter's y-sort, iso-axis movement and a top-down
  * comparison view of the same zone. Existing art only; no gameplay, balance or map data touched.
+ *
+ * Scale (Ivan's standard, 31.12.2026; see SCALE_STANDARD in iso-projection.ts): 1 hero height
+ * H = 119 px; tree 3-4 H; fence 0.6 H (waist/chest); rock <= 0.5 H; diamond tile edge = 3 H.
  */
 import heroClassManifest from '../public/art/hero-classes/manifest.json' with { type: 'json' };
 import {
@@ -18,12 +21,14 @@ import {
   ISO_TILE_EDGE,
   ISO_TILE_H,
   ISO_TILE_W,
+  SCALE_STANDARD,
   TILE_EDGE_IN_HERO_HEIGHTS,
   TOP_TILE,
   gridToIso,
   gridToTop,
   isoDepth,
   isoToGrid,
+  scalePx,
   screenVelToGrid,
   sectorForScreenVector,
   topToGrid,
@@ -33,8 +38,9 @@ type Mode = 'iso' | 'top';
 
 const BASE = import.meta.env.BASE_URL;
 const GRID = 14;
-const SPEED = 220; // screen px per second (~one 215 px tile edge per second on the iso floor)
-const HOUND_SCALE = 0.62;
+const SPEED = 300; // screen px per second (~one 358 px tile edge per 1.2 s on the iso floor)
+const HOUND_SCALE = 0.8; // briar hound ~0.5 hero height
+const HERO_RADIUS = 0.15;
 
 const ASSET_PATHS = {
   lyraWalk: `${BASE}art/hero-classes/archer-f-walk.webp`,
@@ -58,40 +64,48 @@ interface PropDef {
   kind: PropKind;
   gx: number;
   gy: number;
-  scale: number;
+  /** Displayed sprite height in pixels, derived from the hero-height standard. */
+  heightPx: number;
   rot: number;
   shadowRx: number;
   shadowRy: number;
   collide: number;
 }
 
-// Fence segments share gx=9.4 and step 0.5 in gy: on the iso floor that is one straight line up-right,
-// each segment (134 px wide) meeting the next one at the same screen spacing.
-const FENCE_GX = 9.4;
-const FENCE_GYS = [9.9, 9.4, 8.9, 8.4, 7.9, 7.4];
+// Fence line along -gy (up-right iso axis): segment width ~82 px matches the 0.23 grid step so the
+// six segments meet as one continuous waist-high fence.
+const FENCE_GX = 8.0;
+const FENCE_GYS = [7.6, 7.37, 7.14, 6.91, 6.68, 6.45];
+const H = HERO_FIGURE_PX;
 const PROPS: PropDef[] = [
-  { kind: 'oak', gx: 8.1, gy: 9.3, scale: 0.31, rot: 0, shadowRx: 70, shadowRy: 26, collide: 0.26 },
-  { kind: 'oak', gx: 4.0, gy: 4.4, scale: 0.29, rot: 0, shadowRx: 64, shadowRy: 24, collide: 0.26 },
-  { kind: 'pine', gx: 10.8, gy: 5.2, scale: 0.305, rot: 0, shadowRx: 50, shadowRy: 19, collide: 0.2 },
-  { kind: 'pine', gx: 5.2, gy: 11.3, scale: 0.32, rot: 0, shadowRx: 52, shadowRy: 20, collide: 0.2 },
-  { kind: 'deadTree', gx: 11.8, gy: 10.6, scale: 0.3, rot: 0, shadowRx: 46, shadowRy: 17, collide: 0.22 },
-  { kind: 'mossyRock', gx: 6.6, gy: 5.9, scale: 0.255, rot: 0, shadowRx: 56, shadowRy: 21, collide: 0.42 },
-  { kind: 'mossyRock', gx: 3.3, gy: 9.9, scale: 0.23, rot: 0, shadowRx: 48, shadowRy: 18, collide: 0.38 },
-  { kind: 'rocksPile', gx: 10.2, gy: 11.8, scale: 0.28, rot: 0, shadowRx: 58, shadowRy: 21, collide: 0.46 },
+  { kind: 'oak', gx: 7.12, gy: 7.94, heightPx: scalePx(3.5), rot: 0, shadowRx: scalePx(3.5) * 0.36, shadowRy: scalePx(3.5) * 0.125, collide: 0.16 },
+  { kind: 'pine', gx: 7.71, gy: 6.55, heightPx: scalePx(3.3), rot: 0, shadowRx: scalePx(3.3) * 0.3, shadowRy: scalePx(3.3) * 0.11, collide: 0.12 },
+  { kind: 'deadTree', gx: 6.553, gy: 8.022, heightPx: scalePx(SCALE_STANDARD.treeMin), rot: 0, shadowRx: scalePx(3) * 0.34, shadowRy: scalePx(3) * 0.12, collide: 0.14 },
+  { kind: 'mossyRock', gx: 6.6, gy: 6.23, heightPx: scalePx(SCALE_STANDARD.rockMax), rot: 0, shadowRx: scalePx(0.5) * 0.55, shadowRy: scalePx(0.5) * 0.2, collide: 0.18 },
+  { kind: 'rocksPile', gx: 7.0, gy: 8.45, heightPx: scalePx(0.42), rot: 0, shadowRx: scalePx(0.42) * 0.6, shadowRy: scalePx(0.42) * 0.22, collide: 0.2 },
   ...FENCE_GYS.map((gy): PropDef => ({
-    kind: 'fence', gx: FENCE_GX, gy, scale: 0.34, rot: -0.17, shadowRx: 66, shadowRy: 14, collide: 0.3,
+    kind: 'fence',
+    gx: FENCE_GX,
+    gy,
+    heightPx: scalePx(SCALE_STANDARD.fence),
+    rot: -0.17,
+    shadowRx: scalePx(SCALE_STANDARD.fence) * 0.62,
+    shadowRy: scalePx(SCALE_STANDARD.fence) * 0.14,
+    collide: 0.18,
   })),
 ];
 
-// Small mud patches (radius in grid units): an ellipse of radius r on the floor is 2:1 on screen.
+// Small mud patches (radius in grid units, drawn as soft irregular blobs, never hard ovals).
 const MUD_SPOTS = [
-  { gx: 8.4, gy: 8.45, r: 0.3 },
-  { gx: 7.55, gy: 8.95, r: 0.24 },
-  { gx: 6.35, gy: 9.6, r: 0.28 },
-  { gx: 9.45, gy: 6.65, r: 0.26 },
-  { gx: 5.1, gy: 7.35, r: 0.23 },
-  { gx: 10.65, gy: 9.45, r: 0.27 },
-  { gx: 7.0, gy: 11.4, r: 0.25 },
+  { gx: 7.25, gy: 7.15, r: 0.19 },
+  { gx: 6.95, gy: 7.55, r: 0.15 },
+  { gx: 7.6, gy: 7.32, r: 0.15 },
+  { gx: 6.62, gy: 7.32, r: 0.14 },
+  { gx: 7.86, gy: 7.78, r: 0.14 },
+  { gx: 7.38, gy: 8.02, r: 0.16 },
+  { gx: 6.75, gy: 6.35, r: 0.14 },
+  { gx: 8.45, gy: 7.05, r: 0.13 },
+  { gx: 7.0, gy: 8.55, r: 0.15 },
 ];
 
 interface Obstacle {
@@ -178,11 +192,11 @@ async function start(): Promise<void> {
       actors: Record<string, { clips: Record<string, { file: string; cols: number; rows: number; frames: number; nativeBaseline: number }> }>;
     }
   ).actors['archer-f']!;
-  const lyraWalk = lyra.clips['walk']!;
-  const lyraIdle = lyra.clips['idle']!;
+  const lyraWalk = lyra.clips.walk!;
+  const lyraIdle = lyra.clips.idle!;
 
-  // Pre-scaled blit caches: big source sheets (hero 2560x5120, props, 512 ground tiles) are resampled
-  // once into small canvases so software renderers keep a smooth frame rate.
+  // Pre-scaled blit caches: big source sheets (hero sheets, props, ground tiles) are resampled once
+  // into small canvases so software renderers keep a smooth frame rate.
   const makeCanvas = (w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] => {
     const cv = document.createElement('canvas');
     cv.width = Math.max(1, Math.round(w));
@@ -199,35 +213,81 @@ async function start(): Promise<void> {
     c.drawImage(img, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
     return cv;
   };
-  const TILE_VARIANTS = 6;
-  const isoGrassVariants: Record<string, HTMLCanvasElement[]> = {};
-  const topGrassVariants: Record<string, HTMLCanvasElement[]> = {};
-  for (const key of ['grassDark', 'grassFlowers', 'grassStones'] as const) {
-    const img = images[key];
-    isoGrassVariants[key] = [];
-    topGrassVariants[key] = [];
-    for (let i = 0; i < TILE_VARIANTS; i++) {
-      const srcW = 400;
-      const sx = Math.floor(hash2(i * 13 + 1, i * 7 + 2) * (img.w - srcW));
-      const sy = Math.floor(hash2(i * 5 + 3, i * 11 + 4) * (img.h - srcW));
-      isoGrassVariants[key]!.push(scaleToCanvas(img.el, sx, sy, srcW, srcW, ISO_TILE_W, ISO_TILE_H, i % 2 === 1));
-      topGrassVariants[key]!.push(scaleToCanvas(img.el, sx, sy, srcW, srcW, TOP_TILE, TOP_TILE, i % 2 === 1));
+
+  // Soft irregular blob: texture fill cut by overlapping radial-gradient masks (no hard oval edge).
+  const makeBlobCanvas = (img: HTMLImageElement, w: number, h: number, seed: number, blobs: number, crop = 400): HTMLCanvasElement => {
+    const [cv, c] = makeCanvas(w, h);
+    const sx = Math.floor(hash2(seed + 3, seed + 11) * (img.naturalWidth - crop));
+    const sy = Math.floor(hash2(seed + 7, seed + 19) * (img.naturalHeight - crop));
+    c.drawImage(img, sx, sy, crop, crop, 0, 0, w, h);
+    c.globalCompositeOperation = 'destination-in';
+    for (let i = 0; i < blobs; i++) {
+      const rad = Math.max(w, h) * (0.24 + hash2(seed + i * 7 + 1, seed + i * 13 + 2) * 0.18);
+      const rx = rad * (0.85 + hash2(seed + i * 11 + 3, seed + i * 5 + 1) * 0.5);
+      const ry = rad * (0.85 + hash2(seed + i * 17 + 4, seed + i * 23 + 6) * 0.5);
+      const cx = w * (0.26 + hash2(seed + i * 3 + 5, seed + i * 17 + 9) * 0.48);
+      const cy = h * (0.26 + hash2(seed + i * 19 + 2, seed + i * 23 + 7) * 0.48);
+      const g = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(0.45, 'rgba(0,0,0,0.86)');
+      g.addColorStop(0.8, 'rgba(0,0,0,0.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.save();
+      c.translate(cx, cy);
+      c.scale(rx / rad, ry / rad);
+      c.translate(-cx, -cy);
+      c.fillStyle = g;
+      c.beginPath();
+      c.arc(cx, cy, rad, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
     }
-  }
-  const dirtIsoVariants: HTMLCanvasElement[] = [];
-  const dirtTopVariants: HTMLCanvasElement[] = [];
-  for (let i = 0; i < 4; i++) {
-    const img = images.dirtMuddy;
+    c.globalCompositeOperation = 'source-over';
+    return cv;
+  };
+
+  // Uniform grass tone: every tile comes from the same grass-dark texture (crops/flips vary the detail,
+  // never the tile brightness); flowers and small stones are soft decals placed over it.
+  const TILE_VARIANTS = 10;
+  const isoGrassVariants: HTMLCanvasElement[] = [];
+  const topGrassVariants: HTMLCanvasElement[] = [];
+  for (let i = 0; i < TILE_VARIANTS; i++) {
+    const img = images.grassDark;
     const srcW = 400;
-    const sx = Math.floor(hash2(i * 3 + 2, i * 9 + 1) * (img.w - srcW));
-    const sy = Math.floor(hash2(i * 7 + 5, i * 4 + 3) * (img.h - srcW));
-    dirtIsoVariants.push(scaleToCanvas(img.el, sx, sy, srcW, srcW, ISO_TILE_W, ISO_TILE_H));
-    dirtTopVariants.push(scaleToCanvas(img.el, sx, sy, srcW, srcW, TOP_TILE, TOP_TILE));
+    const sx = Math.floor(hash2(i * 13 + 1, i * 7 + 2) * (img.w - srcW));
+    const sy = Math.floor(hash2(i * 5 + 3, i * 11 + 4) * (img.h - srcW));
+    isoGrassVariants.push(scaleToCanvas(img.el, sx, sy, srcW, srcW, ISO_TILE_W, ISO_TILE_H, i % 2 === 1));
+    topGrassVariants.push(scaleToCanvas(img.el, sx, sy, srcW, srcW, TOP_TILE, TOP_TILE, i % 2 === 1));
   }
+  const mudBlobs: HTMLCanvasElement[] = [];
+  for (let i = 0; i < 5; i++) mudBlobs.push(makeBlobCanvas(images.dirtMuddy.el, 192, 108, 100 + i * 31, 6));
+  const flowerDecals: HTMLCanvasElement[] = [];
+  for (let i = 0; i < 4; i++) flowerDecals.push(makeBlobCanvas(images.grassFlowers.el, 128, 68, 700 + i * 37, 3));
+  const stoneDecals: HTMLCanvasElement[] = [];
+  for (let i = 0; i < 3; i++) stoneDecals.push(makeBlobCanvas(images.grassStones.el, 112, 60, 900 + i * 41, 3));
+  interface DecalDef {
+    gx: number;
+    gy: number;
+    kind: 'flower' | 'stone';
+    variant: number;
+  }
+  const DECALS: DecalDef[] = [];
+  for (let i = 0; i < 34; i++) {
+    DECALS.push({
+      gx: 0.5 + hash2(i * 7 + 1, i * 3 + 5) * (GRID - 1),
+      gy: 0.5 + hash2(i * 11 + 2, i * 5 + 9) * (GRID - 1),
+      kind: hash2(i * 13 + 4, i * 17 + 3) < 0.62 ? 'flower' : 'stone',
+      variant: i,
+    });
+  }
+
   const propCache = new Map<string, HTMLCanvasElement>();
   for (const p of PROPS) {
-    const key = `${p.kind}:${p.scale}`;
-    if (!propCache.has(key)) propCache.set(key, scaleToCanvas(images[p.kind].el, 0, 0, images[p.kind].w, images[p.kind].h, images[p.kind].w * p.scale, images[p.kind].h * p.scale));
+    const key = `${p.kind}:${p.heightPx}`;
+    if (propCache.has(key)) continue;
+    const img = images[p.kind];
+    const scale = p.heightPx / img.h;
+    propCache.set(key, scaleToCanvas(img.el, 0, 0, img.w, img.h, img.w * scale, img.h * scale));
   }
   const heroFrameCache = new Map<string, HTMLCanvasElement>();
   const heroFrameCanvas = (moving: boolean, frame: number, row: number): HTMLCanvasElement => {
@@ -274,10 +334,10 @@ async function start(): Promise<void> {
   }
 
   let mode: Mode = 'iso';
-  const hero: Actor = { gx: 7.4, gy: 7.6, sector: 0, moving: false, walkPhase: 0 };
+  const hero: Actor = { gx: 7.0, gy: 7.0, sector: 0, moving: false, walkPhase: 0 };
   const hounds: Hound[] = [
-    { gx: 8.0, gy: 6.6, sector: 12, moving: false, walkPhase: 0, a: [8.0, 6.6], b: [8.9, 7.5], t: 0, dir: 1, rest: 0 },
-    { gx: 6.2, gy: 6.6, sector: 4, moving: false, walkPhase: 0, a: [6.2, 6.6], b: [5.4, 7.4], t: 0, dir: 1, rest: 0 },
+    { gx: 7.6, gy: 8.1, sector: 12, moving: false, walkPhase: 0, a: [7.6, 8.1], b: [8.3, 7.4], t: 0, dir: 1, rest: 0 },
+    { gx: 6.5, gy: 6.6, sector: 4, moving: false, walkPhase: 0, a: [6.5, 6.6], b: [6.1, 7.0], t: 0, dir: 1, rest: 0 },
   ];
 
   let viewW = 1280;
@@ -292,7 +352,7 @@ async function start(): Promise<void> {
   const unproject = (x: number, y: number, m: Mode) => (m === 'iso' ? isoToGrid(x, y) : topToGrid(x, y));
   const focusPoint = (m: Mode) => {
     const w = project(hero.gx, hero.gy, m);
-    return { x: w.x, y: w.y - (m === 'iso' ? 18 : 10) };
+    return { x: w.x, y: w.y - (m === 'iso' ? 10 : 6) };
   };
 
   const resize = (): void => {
@@ -316,13 +376,13 @@ async function start(): Promise<void> {
     camX = f.x;
     camY = f.y;
     if (toggleBtn) toggleBtn.textContent = mode === 'iso' ? 'View: Isometric (2:1 diamonds)' : 'View: Top-down (comparison)';
-    document.body.dataset['isoView'] = mode;
+    document.body.dataset.isoView = mode;
   };
 
   const applyHeroStep = (dgx: number, dgy: number): boolean => {
     const walkable = (nx: number, ny: number): boolean => {
       if (nx < 0.45 || ny < 0.45 || nx > GRID - 0.45 || ny > GRID - 0.45) return false;
-      for (const o of OBSTACLES) if (Math.hypot(nx - o.gx, ny - o.gy) < o.r + 0.22) return false;
+      for (const o of OBSTACLES) if (Math.hypot(nx - o.gx, ny - o.gy) < o.r + HERO_RADIUS) return false;
       return true;
     };
     if (walkable(hero.gx + dgx, hero.gy + dgy)) {
@@ -376,7 +436,7 @@ async function start(): Promise<void> {
       const dgy = gd.dy * dt;
       const moved = applyHeroStep(dgx, dgy);
       if (moved) {
-        hero.walkPhase += screenDist(dgx, dgy, mode) / 13;
+        hero.walkPhase += screenDist(dgx, dgy, mode) / 18;
         hero.sector = sectorForScreenVector(vx, vy);
       } else {
         hero.moving = false;
@@ -387,14 +447,13 @@ async function start(): Promise<void> {
     for (const h of hounds) {
       if (h.rest > 0) {
         h.rest -= dt;
-        const hold: Actor = h;
-        hold.moving = false;
+        h.moving = false;
         continue;
       }
       const a = project(h.a[0], h.a[1], mode);
       const b = project(h.b[0], h.b[1], mode);
       const lenGrid = Math.hypot(h.b[0] - h.a[0], h.b[1] - h.a[1]);
-      const span = 1.6; // seconds for a full a->b pass
+      const span = 1.8; // seconds for a full a->b pass
       h.t += (dt / span) * h.dir * (1 / Math.max(0.001, lenGrid));
       if (h.t >= 1) {
         h.t = 1;
@@ -412,7 +471,7 @@ async function start(): Promise<void> {
       h.gy = ngy;
       h.moving = h.rest <= 0;
       if (h.moving) {
-        h.walkPhase += distPx / 8;
+        h.walkPhase += distPx / 10;
         h.sector = sectorForScreenVector((b.x - a.x) * h.dir, (b.y - a.y) * h.dir);
       }
     }
@@ -429,11 +488,23 @@ async function start(): Promise<void> {
     ctx.globalAlpha = 1;
   };
 
-  const grassKeyFor = (gx: number, gy: number): 'grassDark' | 'grassFlowers' | 'grassStones' => {
-    const pick = hash2(gx, gy);
-    return pick < 0.58 ? 'grassDark' : pick < 0.85 ? 'grassFlowers' : 'grassStones';
+  const drawDecals = (): void => {
+    const iso = mode === 'iso';
+    for (let i = 0; i < DECALS.length; i++) {
+      const d = DECALS[i]!;
+      const w = project(d.gx, d.gy, mode);
+      const sx = w.x - camX + viewW / 2;
+      const sy = w.y - camY + viewH / 2;
+      if (sx < -160 || sx > viewW + 160 || sy < -100 || sy > viewH + 100) continue;
+      const list = d.kind === 'flower' ? flowerDecals : stoneDecals;
+      const cv = list[Math.floor(hash2(d.variant + 11, d.variant + 29) * list.length) % list.length]!;
+      const dw = iso ? 128 : 120;
+      const dh = iso ? 66 : 70;
+      ctx.globalAlpha = 0.82;
+      ctx.drawImage(cv, sx - dw / 2, sy - dh / 2, dw, dh);
+      ctx.globalAlpha = 1;
+    }
   };
-  const tileVariantFor = (gx: number, gy: number): number => Math.floor(hash2(gx + 29, gy + 47) * TILE_VARIANTS) % TILE_VARIANTS;
 
   const drawIsoGround = (): void => {
     for (let gy = 0; gy < GRID; gy++) {
@@ -442,7 +513,7 @@ async function start(): Promise<void> {
         const sx = w.x - camX + viewW / 2;
         const sy = w.y - camY + viewH / 2;
         if (sx < -ISO_HALF_W - 4 || sx > viewW + ISO_HALF_W + 4 || sy < -ISO_HALF_H - 4 || sy > viewH + ISO_HALF_H + 4) continue;
-        const variant = isoGrassVariants[grassKeyFor(gx, gy)]![tileVariantFor(gx, gy)]!;
+        const variant = isoGrassVariants[Math.floor(hash2(gx + 29, gy + 47) * TILE_VARIANTS) % TILE_VARIANTS]!;
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(sx, sy - ISO_HALF_H - 1);
@@ -452,36 +523,23 @@ async function start(): Promise<void> {
         ctx.closePath();
         ctx.clip();
         ctx.drawImage(variant, sx - ISO_HALF_W - 1, sy - ISO_HALF_H - 1);
-        const shade = hash2(gx + 91, gy + 13) * 0.07;
-        if (shade > 0.004) {
-          ctx.fillStyle = `rgba(0,0,0,${shade.toFixed(3)})`;
-          ctx.fillRect(sx - ISO_HALF_W - 1, sy - ISO_HALF_H - 1, ISO_TILE_W + 2, ISO_TILE_H + 2);
-        }
         ctx.restore();
       }
     }
-    // Small mud patches (2:1 ellipses on the floor, only when near the view).
+    drawDecals();
+    // Small mud patches: soft irregular textured blobs (no hard oval edge).
     for (const spot of MUD_SPOTS) {
       const w = gridToIso(spot.gx, spot.gy);
       const sx = w.x - camX + viewW / 2;
       const sy = w.y - camY + viewH / 2;
       const rx = spot.r * Math.SQRT2 * ISO_HALF_W;
-      const ry = spot.r * Math.SQRT2 * ISO_HALF_H;
-      if (sx < -rx * 2 || sx > viewW + rx * 2 || sy < -ry * 2 || sy > viewH + ry * 2) continue;
-      const dirty = dirtIsoVariants[Math.floor(hash2(spot.gx * 10, spot.gy * 10) * dirtIsoVariants.length) % dirtIsoVariants.length]!;
-      for (const off of [{ dx: 0, dy: 0, s: 1 }, { dx: rx * 0.45, dy: -ry * 0.15, s: 0.62 }] as const) {
-        const px = sx + off.dx;
-        const py = sy + off.dy;
-        const erx = rx * off.s;
-        const ery = ry * off.s;
-        ctx.save();
-        ctx.globalAlpha = 0.88;
-        ctx.beginPath();
-        ctx.ellipse(px, py, erx, ery, 0, 0, Math.PI * 2);
-        ctx.clip();
-        ctx.drawImage(dirty, 0, 0, ISO_TILE_W, ISO_TILE_H, px - erx, py - ery, erx * 2, ery * 2);
-        ctx.restore();
-      }
+      const bw = rx * 2.6;
+      const bh = rx * 2.6 * (108 / 192);
+      if (sx < -bw || sx > viewW + bw || sy < -bh || sy > viewH + bh) continue;
+      const cv = mudBlobs[Math.floor(hash2(spot.gx * 10, spot.gy * 10) * mudBlobs.length) % mudBlobs.length]!;
+      ctx.globalAlpha = 0.9;
+      ctx.drawImage(cv, sx - bw / 2, sy - bh / 2, bw, bh);
+      ctx.globalAlpha = 1;
     }
   };
 
@@ -491,28 +549,22 @@ async function start(): Promise<void> {
         const sx = gx * TOP_TILE - camX + viewW / 2;
         const sy = gy * TOP_TILE - camY + viewH / 2;
         if (sx < -TOP_TILE || sx > viewW + TOP_TILE || sy < -TOP_TILE || sy > viewH + TOP_TILE) continue;
-        const variant = topGrassVariants[grassKeyFor(gx, gy)]![tileVariantFor(gx, gy)]!;
+        const variant = topGrassVariants[Math.floor(hash2(gx + 29, gy + 47) * TILE_VARIANTS) % TILE_VARIANTS]!;
         ctx.drawImage(variant, sx - 1, sy - 1);
-        const shade = hash2(gx + 91, gy + 13) * 0.07;
-        if (shade > 0.004) {
-          ctx.fillStyle = `rgba(0,0,0,${shade.toFixed(3)})`;
-          ctx.fillRect(sx - 1, sy - 1, TOP_TILE + 2, TOP_TILE + 2);
-        }
       }
     }
+    drawDecals();
     for (const spot of MUD_SPOTS) {
       const sx = spot.gx * TOP_TILE - camX + viewW / 2;
       const sy = spot.gy * TOP_TILE - camY + viewH / 2;
-      const rx = spot.r * TOP_TILE;
-      const ry = spot.r * TOP_TILE * 0.85;
-      const dirty = dirtTopVariants[Math.floor(hash2(spot.gx * 10, spot.gy * 10) * dirtTopVariants.length) % dirtTopVariants.length]!;
-      ctx.save();
-      ctx.globalAlpha = 0.88;
-      ctx.beginPath();
-      ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.drawImage(dirty, 0, 0, TOP_TILE, TOP_TILE, sx - rx, sy - ry, rx * 2, ry * 2);
-      ctx.restore();
+      const r = spot.r * TOP_TILE * 1.6;
+      const bw = r * 2.6;
+      const bh = bw * (108 / 192);
+      if (sx < -bw || sx > viewW + bw || sy < -bh || sy > viewH + bh) continue;
+      const cv = mudBlobs[Math.floor(hash2(spot.gx * 10, spot.gy * 10) * mudBlobs.length) % mudBlobs.length]!;
+      ctx.globalAlpha = 0.9;
+      ctx.drawImage(cv, sx - bw / 2, sy - bh / 2, bw, bh);
+      ctx.globalAlpha = 1;
     }
   };
 
@@ -563,12 +615,12 @@ async function start(): Promise<void> {
     for (const it of items) {
       if (it.type === 'prop' && it.prop) {
         const p = it.prop;
-        if (p.kind === 'fence') drawShadow(it.sx + 8, it.sy - 4, p.shadowRx, p.shadowRy, 0.36);
+        if (p.kind === 'fence') drawShadow(it.sx + 4, it.sy - 3, p.shadowRx, p.shadowRy, 0.34);
         else drawShadow(it.sx, it.sy - 4, p.shadowRx, p.shadowRy, 0.42);
       } else if (it.type === 'hero') {
-        drawShadow(it.sx, it.sy + 1, 22, 10, 0.46);
+        drawShadow(it.sx, it.sy + 1, H * 0.24, H * 0.11, 0.46);
       } else {
-        drawShadow(it.sx, it.sy + 1, 24, 11, 0.42);
+        drawShadow(it.sx, it.sy + 1, H * 0.27, H * 0.12, 0.42);
       }
     }
 
@@ -577,14 +629,14 @@ async function start(): Promise<void> {
     for (const it of items) {
       if (it.type === 'prop' && it.prop) {
         const p = it.prop;
-        const cv = propCache.get(`${p.kind}:${p.scale}`)!;
+        const cv = propCache.get(`${p.kind}:${p.heightPx}`)!;
         ctx.save();
         ctx.translate(it.sx, it.sy);
         if (mode === 'iso' && p.rot !== 0) ctx.rotate(p.rot);
         ctx.drawImage(cv, -cv.width / 2, -cv.height);
         ctx.restore();
       } else if (it.type === 'hero') {
-        const frameIdx = hero.moving ? Math.floor(hero.walkPhase) % lyraWalk.frames : 0;
+        const frameIdx = hero.moving ? Math.floor(hero.walkPhase) % lyraWalk.frames : 0 % lyraIdle.frames;
         const row = ((hero.sector % 16) + 16) % 16;
         const cv = heroFrameCanvas(hero.moving, frameIdx, row);
         ctx.drawImage(cv, it.sx - (HERO_CELL / 2) * HERO_SCALE, it.sy - HERO_BASELINE * HERO_SCALE, cv.width, cv.height);
@@ -608,7 +660,7 @@ async function start(): Promise<void> {
     const sector = ((hero.sector % 16) + 16) % 16;
     const name = DIR16_ORDER[sector] ?? 'S';
     const viewName = mode === 'iso' ? 'Isometric (2:1)' : 'Top-down';
-    const text = `${viewName} · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero height (${HERO_FIGURE_PX.toFixed(0)} px) · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
+    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
     if (infoEl.textContent !== text) infoEl.textContent = text;
   };
 
@@ -660,10 +712,14 @@ async function start(): Promise<void> {
         heroFigurePx: HERO_FIGURE_PX,
         edgeInHeroHeights: TILE_EDGE_IN_HERO_HEIGHTS,
         heroScale: HERO_SCALE,
+        treePx: scalePx(3.5),
+        fencePx: scalePx(SCALE_STANDARD.fence),
+        rockPx: scalePx(SCALE_STANDARD.rockMax),
+        standard: SCALE_STANDARD,
       },
       depth: {
         hero: isoDepth(hero.gx, hero.gy),
-        oak: isoDepth(8.1, 9.3),
+        oak: isoDepth(7.12, 7.94),
         fenceSegments: FENCE_GYS.map((gy) => isoDepth(FENCE_GX, gy)),
       },
       props: PROPS.length,
@@ -695,3 +751,7 @@ void start().catch((err: unknown) => {
   if (statusEl) statusEl.textContent = `Failed to start: ${err instanceof Error ? err.message : String(err)}`;
   console.error(err);
 });
+
+
+
+
