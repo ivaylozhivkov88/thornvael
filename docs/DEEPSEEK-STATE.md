@@ -1,5 +1,11 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 19:20 Sofia - ISO-2 props in the prototype zone (code, pending live shots)
+
+- **Направено:** в `src/iso-prototype.ts` добавени готовите предмети на Muse в отделна village/farmstead група: кладенец 1.15H, фенер-стълб 1.5H, сергия 1.15H, количка сено 0.8H, оръжейна стойка 0.9H, дъска за обяви 1.25H, указател 1.1H, бъчви 0.36H, щайги 0.4H, чували 0.38H, котел 0.75H, пън 0.35H, паднал дънер 0.35H, мостче 0.6H, храст 0.45H, сандък 0.32H (Muse paket 18 chest crop `public/art/iso-p0/chest-trimmed.webp`), плюс 6 огради 0.6H с rot -0.17; всичко с y-sort по gx+gy и меки сенки; двете топли point lights на ISO-1 преместени върху фенера и котлето (yOffPx), герой старт (7.20,7.20), гончета патрулират извън зоната на героя.
+- **Проверка:** `tsc` 0, `vitest tests/iso-projection.test.ts` 6/6, e2e `e2e/iso-prototype.spec.ts` 1/1 (реален Chrome 1280x720), `biome check` 0, `check-repo` OK.
+- **Следва:** live screenshots от Deploy-натия build + DONE ред в опашката.
+
 ## 2026-12-31 19:12 Sofia - ISO-1 lighting E5 DONE (live from deployed 84abfa9f)
 
 - **HEAD:** `84abfa9f` (CI 53000377232 success, Deploy 53000377099 success). Live `https://ivaylozhivkov88.github.io/thornvael/iso.html` serves `iso-BbtPLdJN.js`, state.lighting = {heroLightRadiusH 2.5, heroLightRadiusPx 298.08, lights 2, lightsPulse true, heroRim true, vignette true}, hero at (7.00,7.00), 0 console/page errors.

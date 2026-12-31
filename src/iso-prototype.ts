@@ -12,6 +12,8 @@
 import heroClassManifest from '../public/art/hero-classes/manifest.json' with { type: 'json' };
 import {
   DIR16_ORDER,
+  gridToIso,
+  gridToTop,
   HERO_BASELINE,
   HERO_CELL,
   HERO_FIGURE_PX,
@@ -23,16 +25,14 @@ import {
   ISO_TILE_EDGE,
   ISO_TILE_H,
   ISO_TILE_W,
-  SCALE_STANDARD,
-  TILE_EDGE_IN_HERO_HEIGHTS,
-  TOP_TILE,
-  gridToIso,
-  gridToTop,
   isoDepth,
   isoToGrid,
+  SCALE_STANDARD,
   scalePx,
   screenVelToGrid,
   sectorForScreenVector,
+  TILE_EDGE_IN_HERO_HEIGHTS,
+  TOP_TILE,
   topToGrid,
 } from './iso-projection';
 
@@ -54,6 +54,22 @@ const ASSET_PATHS = {
   mossyRock: `${BASE}art/sprites/nature-props/mossy-rock-trimmed.png`,
   rocksPile: `${BASE}art/sprites/nature-props/rocks-pile-trimmed.png`,
   fence: `${BASE}art/sprites/market-props/fence-trimmed.webp`,
+  well: `${BASE}art/sprites/market-props/well-trimmed.webp`,
+  hayCart: `${BASE}art/sprites/market-props/hay-cart-trimmed.webp`,
+  barrels: `${BASE}art/sprites/market-props/barrels-trimmed.webp`,
+  crates: `${BASE}art/sprites/market-props/apple-crates-trimmed.webp`,
+  sacks: `${BASE}art/sprites/market-props/grain-sacks-trimmed.webp`,
+  noticeBoard: `${BASE}art/sprites/market-props/notice-board-trimmed.webp`,
+  signpost: `${BASE}art/sprites/market-props/signpost-trimmed.webp`,
+  lanternPost: `${BASE}art/sprites/market-props/lantern-post-trimmed.webp`,
+  cauldron: `${BASE}art/sprites/market-props/cauldron-trimmed.webp`,
+  stall: `${BASE}art/sprites/market-props/market-stall-trimmed.webp`,
+  weaponRack: `${BASE}art/sprites/market-props/weapon-rack-trimmed.webp`,
+  fallenLog: `${BASE}art/sprites/nature-props/fallen-log-trimmed.png`,
+  bridge: `${BASE}art/sprites/nature-props/bridge-trimmed.png`,
+  stump: `${BASE}art/sprites/nature-props/tree-stump-trimmed.png`,
+  berryBush: `${BASE}art/sprites/nature-props/berry-bush-trimmed.png`,
+  chest: `${BASE}art/iso-p0/chest-trimmed.webp`,
   grassDark: `${BASE}art/sprites/ground-tiles/grass-dark.webp`,
   grassFlowers: `${BASE}art/sprites/ground-tiles/grass-flowers.webp`,
   grassStones: `${BASE}art/sprites/ground-tiles/grass-stones.webp`,
@@ -61,7 +77,29 @@ const ASSET_PATHS = {
 } as const;
 type AssetKey = keyof typeof ASSET_PATHS;
 
-type PropKind = 'oak' | 'pine' | 'deadTree' | 'mossyRock' | 'rocksPile' | 'fence';
+type PropKind =
+  | 'oak'
+  | 'pine'
+  | 'deadTree'
+  | 'mossyRock'
+  | 'rocksPile'
+  | 'fence'
+  | 'well'
+  | 'hayCart'
+  | 'barrels'
+  | 'crates'
+  | 'sacks'
+  | 'noticeBoard'
+  | 'signpost'
+  | 'lanternPost'
+  | 'cauldron'
+  | 'stall'
+  | 'weaponRack'
+  | 'fallenLog'
+  | 'bridge'
+  | 'stump'
+  | 'berryBush'
+  | 'chest';
 interface PropDef {
   kind: PropKind;
   gx: number;
@@ -74,28 +112,52 @@ interface PropDef {
   collide: number;
 }
 
-// Fence line along -gy (up-right iso axis): segment width ~82 px matches the 0.23 grid step so the
-// six segments meet as one continuous waist-high fence.
+// Village / farmstead group (ISO-2): fence line along -gy, market corner by the fence, well between
+// the future house and forge, cart and yard props behind the fence, plus the old oak / dead tree left.
 const FENCE_GX = 8.0;
 const FENCE_GYS = [7.6, 7.37, 7.14, 6.91, 6.68, 6.45];
 const H = HERO_FIGURE_PX;
-const PROPS: PropDef[] = [
-  { kind: 'oak', gx: 7.12, gy: 7.94, heightPx: scalePx(3.5), rot: 0, shadowRx: scalePx(3.5) * 0.36, shadowRy: scalePx(3.5) * 0.125, collide: 0.16 },
-  { kind: 'pine', gx: 7.71, gy: 6.55, heightPx: scalePx(3.3), rot: 0, shadowRx: scalePx(3.3) * 0.3, shadowRy: scalePx(3.3) * 0.11, collide: 0.12 },
-  { kind: 'deadTree', gx: 6.553, gy: 8.022, heightPx: scalePx(SCALE_STANDARD.treeMin), rot: 0, shadowRx: scalePx(3) * 0.34, shadowRy: scalePx(3) * 0.12, collide: 0.14 },
-  { kind: 'mossyRock', gx: 6.6, gy: 6.23, heightPx: scalePx(SCALE_STANDARD.rockMax), rot: 0, shadowRx: scalePx(0.5) * 0.55, shadowRy: scalePx(0.5) * 0.2, collide: 0.18 },
-  { kind: 'rocksPile', gx: 7.0, gy: 8.45, heightPx: scalePx(0.42), rot: 0, shadowRx: scalePx(0.42) * 0.6, shadowRy: scalePx(0.42) * 0.22, collide: 0.2 },
-  ...FENCE_GYS.map((gy): PropDef => ({
-    kind: 'fence',
-    gx: FENCE_GX,
-    gy,
-    heightPx: scalePx(SCALE_STANDARD.fence),
-    rot: -0.17,
-    shadowRx: scalePx(SCALE_STANDARD.fence) * 0.62,
-    shadowRy: scalePx(SCALE_STANDARD.fence) * 0.14,
-    collide: 0.18,
-  })),
+const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
+  { kind: 'oak', gx: 7.325, gy: 8.5125, heightPx: scalePx(3.5), rot: 0, collide: 0.16 },
+  { kind: 'deadTree', gx: 6.575, gy: 8.2, heightPx: scalePx(SCALE_STANDARD.treeMin), rot: 0, collide: 0.14 },
+  { kind: 'pine', gx: 8.18, gy: 6.84, heightPx: scalePx(3.3), rot: 0, collide: 0.12 },
+  { kind: 'mossyRock', gx: 8.6, gy: 7.15, heightPx: scalePx(SCALE_STANDARD.rockMax), rot: 0, collide: 0.16 },
+  { kind: 'rocksPile', gx: 6.95, gy: 9.15, heightPx: scalePx(0.42), rot: 0, collide: 0.14 },
+  { kind: 'well', gx: 6.7, gy: 6.7, heightPx: scalePx(1.15), rot: 0, collide: 0.22 },
+  { kind: 'barrels', gx: 8.34, gy: 7.95, heightPx: scalePx(SCALE_STANDARD.fence * 0.6), rot: 0, collide: 0.12 },
+  { kind: 'crates', gx: 7.95, gy: 7.74, heightPx: scalePx(0.4), rot: 0, collide: 0.14 },
+  { kind: 'sacks', gx: 8.3875, gy: 7.325, heightPx: scalePx(0.38), rot: 0, collide: 0.12 },
+  { kind: 'stall', gx: 8.31, gy: 7.53, heightPx: scalePx(1.15), rot: 0, collide: 0.2 },
+  { kind: 'hayCart', gx: 7.78, gy: 6.75, heightPx: scalePx(0.8), rot: 0, collide: 0.22 },
+  { kind: 'weaponRack', gx: 7.48, gy: 6.95, heightPx: scalePx(0.9), rot: 0, collide: 0.1 },
+  { kind: 'noticeBoard', gx: 6.2, gy: 6.88, heightPx: scalePx(1.25), rot: 0, collide: 0.1 },
+  { kind: 'signpost', gx: 8.02, gy: 8.5, heightPx: scalePx(1.1), rot: 0, collide: 0.06 },
+  { kind: 'lanternPost', gx: 6.75, gy: 8.35, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
+  { kind: 'cauldron', gx: 6.9, gy: 7.9, heightPx: scalePx(0.75), rot: 0, collide: 0.14 },
+  { kind: 'fallenLog', gx: 6.95, gy: 8.6, heightPx: scalePx(0.35), rot: 0, collide: 0.16 },
+  { kind: 'bridge', gx: 8.18, gy: 8.03, heightPx: scalePx(0.6), rot: 0, collide: 0.18 },
+  { kind: 'stump', gx: 7.2, gy: 8.85, heightPx: scalePx(0.35), rot: 0, collide: 0.14 },
+  { kind: 'berryBush', gx: 8.28, gy: 7.06, heightPx: scalePx(0.45), rot: 0, collide: 0.14 },
+  { kind: 'chest', gx: 8.62, gy: 7.47, heightPx: scalePx(0.32), rot: 0, collide: 0.1 },
+  ...FENCE_GYS.map(
+    (gy): Omit<PropDef, 'shadowRx' | 'shadowRy'> => ({
+      kind: 'fence',
+      gx: FENCE_GX,
+      gy,
+      heightPx: scalePx(SCALE_STANDARD.fence),
+      rot: -0.17,
+      collide: 0.18,
+    }),
+  ),
 ];
+const PROPS: PropDef[] = PROP_LIST.map((p) => {
+  const tall = p.kind === 'oak' || p.kind === 'pine' || p.kind === 'deadTree';
+  return {
+    ...p,
+    shadowRx: tall ? p.heightPx * 0.34 : p.heightPx * 0.55,
+    shadowRy: tall ? p.heightPx * 0.12 : p.heightPx * 0.2,
+  };
+});
 
 // Small mud patches (radius in grid units, drawn as soft irregular blobs, never hard ovals).
 const MUD_SPOTS = [
@@ -114,6 +176,7 @@ const MUD_SPOTS = [
 interface LightDef {
   gx: number;
   gy: number;
+  yOffPx: number;
   radiusPx: number;
   intensity: number;
   pulse: number;
@@ -121,8 +184,10 @@ interface LightDef {
   phase: number;
 }
 const LIGHTS: LightDef[] = [
-  { gx: 8.0, gy: 7.37, radiusPx: 205, intensity: 0.34, pulse: 0.13, speed: 2.2, phase: 0 },
-  { gx: 6.78, gy: 8.12, radiusPx: 185, intensity: 0.3, pulse: 0.14, speed: 2.7, phase: 1.7 },
+  // lantern-post flame
+  { gx: 6.75, gy: 8.35, yOffPx: -112, radiusPx: 215, intensity: 0.36, pulse: 0.13, speed: 2.2, phase: 0 },
+  // cauldron camp fire
+  { gx: 6.9, gy: 7.9, yOffPx: -30, radiusPx: 195, intensity: 0.34, pulse: 0.16, speed: 2.7, phase: 1.7 },
 ];
 
 interface Obstacle {
@@ -206,7 +271,10 @@ async function start(): Promise<void> {
 
   const lyra = (
     heroClassManifest as {
-      actors: Record<string, { clips: Record<string, { file: string; cols: number; rows: number; frames: number; nativeBaseline: number }> }>;
+      actors: Record<
+        string,
+        { clips: Record<string, { file: string; cols: number; rows: number; frames: number; nativeBaseline: number }> }
+      >;
     }
   ).actors['archer-f']!;
   const lyraWalk = lyra.clips.walk!;
@@ -220,7 +288,16 @@ async function start(): Promise<void> {
     cv.height = Math.max(1, Math.round(h));
     return [cv, cv.getContext('2d')!];
   };
-  const scaleToCanvas = (img: HTMLImageElement, sx: number, sy: number, sw: number, sh: number, dw: number, dh: number, flipX = false): HTMLCanvasElement => {
+  const scaleToCanvas = (
+    img: HTMLImageElement,
+    sx: number,
+    sy: number,
+    sw: number,
+    sh: number,
+    dw: number,
+    dh: number,
+    flipX = false,
+  ): HTMLCanvasElement => {
     const [cv, c] = makeCanvas(dw, dh);
     if (flipX) {
       c.translate(cv.width, 0);
@@ -232,7 +309,14 @@ async function start(): Promise<void> {
   };
 
   // Soft irregular blob: texture fill cut by overlapping radial-gradient masks (no hard oval edge).
-  const makeBlobCanvas = (img: HTMLImageElement, w: number, h: number, seed: number, blobs: number, crop = 400): HTMLCanvasElement => {
+  const makeBlobCanvas = (
+    img: HTMLImageElement,
+    w: number,
+    h: number,
+    seed: number,
+    blobs: number,
+    crop = 400,
+  ): HTMLCanvasElement => {
     const [cv, c] = makeCanvas(w, h);
     const sx = Math.floor(hash2(seed + 3, seed + 11) * (img.naturalWidth - crop));
     const sy = Math.floor(hash2(seed + 7, seed + 19) * (img.naturalHeight - crop));
@@ -312,7 +396,15 @@ async function start(): Promise<void> {
     let cv = heroFrameCache.get(key);
     if (!cv) {
       const sheet = moving ? images.lyraWalk.el : images.lyraIdle.el;
-      cv = scaleToCanvas(sheet, frame * HERO_CELL, row * HERO_CELL, HERO_CELL, HERO_CELL, HERO_CELL * HERO_SCALE, HERO_CELL * HERO_SCALE);
+      cv = scaleToCanvas(
+        sheet,
+        frame * HERO_CELL,
+        row * HERO_CELL,
+        HERO_CELL,
+        HERO_CELL,
+        HERO_CELL * HERO_SCALE,
+        HERO_CELL * HERO_SCALE,
+      );
       heroFrameCache.set(key, cv);
     }
     return cv;
@@ -338,10 +430,19 @@ async function start(): Promise<void> {
     const key = `${anim}:${row}:${frame}`;
     let entry = houndFrameCache.get(key);
     if (!entry) {
-      const f = houndSheet.frames[`briar-hound/${anim}/${String(row).padStart(2, '0')}/${String(frame).padStart(2, '0')}`];
+      const f =
+        houndSheet.frames[`briar-hound/${anim}/${String(row).padStart(2, '0')}/${String(frame).padStart(2, '0')}`];
       if (!f) return null;
       entry = {
-        canvas: scaleToCanvas(images.hound.el, f.frame.x, f.frame.y, f.frame.w, f.frame.h, f.frame.w * HOUND_SCALE, f.frame.h * HOUND_SCALE),
+        canvas: scaleToCanvas(
+          images.hound.el,
+          f.frame.x,
+          f.frame.y,
+          f.frame.w,
+          f.frame.h,
+          f.frame.w * HOUND_SCALE,
+          f.frame.h * HOUND_SCALE,
+        ),
         ax: f.anchor?.x ?? 0.5,
         ay: f.anchor?.y ?? 0.85,
       };
@@ -367,10 +468,10 @@ async function start(): Promise<void> {
   }
 
   let mode: Mode = 'iso';
-  const hero: Actor = { gx: 7.0, gy: 7.0, sector: 0, moving: false, walkPhase: 0 };
+  const hero: Actor = { gx: 7.2, gy: 7.2, sector: 0, moving: false, walkPhase: 0 };
   const hounds: Hound[] = [
-    { gx: 7.6, gy: 8.1, sector: 12, moving: false, walkPhase: 0, a: [7.6, 8.1], b: [8.3, 7.4], t: 0, dir: 1, rest: 0 },
-    { gx: 6.5, gy: 6.6, sector: 4, moving: false, walkPhase: 0, a: [6.5, 6.6], b: [6.1, 7.0], t: 0, dir: 1, rest: 0 },
+    { gx: 7.5, gy: 8.3, sector: 12, moving: false, walkPhase: 0, a: [7.5, 8.3], b: [8.2, 7.6], t: 0, dir: 1, rest: 0 },
+    { gx: 6.2, gy: 7.6, sector: 4, moving: false, walkPhase: 0, a: [6.2, 7.6], b: [6.9, 6.9], t: 0, dir: 1, rest: 0 },
   ];
 
   let viewW = 1280;
@@ -429,7 +530,8 @@ async function start(): Promise<void> {
     const f = focusPoint(mode);
     camX = f.x;
     camY = f.y;
-    if (toggleBtn) toggleBtn.textContent = mode === 'iso' ? 'View: Isometric (2:1 diamonds)' : 'View: Top-down (comparison)';
+    if (toggleBtn)
+      toggleBtn.textContent = mode === 'iso' ? 'View: Isometric (2:1 diamonds)' : 'View: Top-down (comparison)';
     document.body.dataset.isoView = mode;
   };
 
@@ -456,7 +558,9 @@ async function start(): Promise<void> {
   };
 
   const screenDist = (dgx: number, dgy: number, m: Mode): number =>
-    m === 'iso' ? Math.hypot((dgx - dgy) * ISO_HALF_W, (dgx + dgy) * ISO_HALF_H) : Math.hypot(dgx * TOP_TILE, dgy * TOP_TILE);
+    m === 'iso'
+      ? Math.hypot((dgx - dgy) * ISO_HALF_W, (dgx + dgy) * ISO_HALF_H)
+      : Math.hypot(dgx * TOP_TILE, dgy * TOP_TILE);
 
   const update = (dt: number): void => {
     // --- Lyra: real keys (WASD/arrows) and click-to-walk, both mapped through the active projection.
@@ -566,7 +670,8 @@ async function start(): Promise<void> {
         const w = gridToIso(gx, gy);
         const sx = w.x - camX + viewW / 2;
         const sy = w.y - camY + viewH / 2;
-        if (sx < -ISO_HALF_W - 4 || sx > viewW + ISO_HALF_W + 4 || sy < -ISO_HALF_H - 4 || sy > viewH + ISO_HALF_H + 4) continue;
+        if (sx < -ISO_HALF_W - 4 || sx > viewW + ISO_HALF_W + 4 || sy < -ISO_HALF_H - 4 || sy > viewH + ISO_HALF_H + 4)
+          continue;
         const variant = isoGrassVariants[Math.floor(hash2(gx + 29, gy + 47) * TILE_VARIANTS) % TILE_VARIANTS]!;
         ctx.save();
         ctx.beginPath();
@@ -728,7 +833,7 @@ async function start(): Promise<void> {
     for (const L of LIGHTS) {
       const w = project(L.gx, L.gy, mode);
       const lx = w.x - camX + viewW / 2;
-      const ly = w.y - camY + viewH / 2;
+      const ly = w.y - camY + viewH / 2 + L.yOffPx;
       const pulse = 1 + L.pulse * Math.sin(tSec * L.speed + L.phase);
       const rad = L.radiusPx * (0.97 + 0.03 * Math.sin(tSec * L.speed * 0.7 + L.phase));
       if (lx < -rad || lx > viewW + rad || ly < -rad || ly > viewH + rad) continue;
@@ -815,7 +920,7 @@ async function start(): Promise<void> {
       },
       depth: {
         hero: isoDepth(hero.gx, hero.gy),
-        oak: isoDepth(7.12, 7.94),
+        oak: isoDepth(7.325, 8.5125),
         fenceSegments: FENCE_GYS.map((gy) => isoDepth(FENCE_GX, gy)),
       },
       props: PROPS.length,
@@ -855,8 +960,3 @@ void start().catch((err: unknown) => {
   if (statusEl) statusEl.textContent = `Failed to start: ${err instanceof Error ? err.message : String(err)}`;
   console.error(err);
 });
-
-
-
-
-

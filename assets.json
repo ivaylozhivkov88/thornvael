@@ -10926,7 +10926,12 @@
       "license": "own",
       "source": "Ivan/Muse 24.12.2026 (paket 18 living world sheets)",
       "note": "Decoded from .webp.b64 (paket18); b64 removed"
+    },    {
+      "path": "public/art/iso-p0/chest-trimmed.webp",
+      "license": "own",
+      "source": "Crop of Ivan/Muse paket 18 sheet public/art/paket18/paket18-056-chests.webp (cell 0,0, wooden chest), trimmed; ISO prototype village prop"
     },
+
     {
       "path": "public/art/paket18/paket18-056-entrances.webp",
       "license": "own",

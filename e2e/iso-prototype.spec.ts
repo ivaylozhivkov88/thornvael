@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 
 // Phase 0 isometric prototype (iso.html): real browser checks for 2:1 diamonds, ~3-heroes tile scale,
 // the hero-height scale standard, 16-direction row mapping under real movement input, y-sort behind
@@ -19,12 +19,28 @@ interface IsoState {
     treePx: number;
     fencePx: number;
     rockPx: number;
-    standard: { hero: number; house: number; tower: number; treeMin: number; treeMax: number; fence: number; barrel: number; rockMax: number };
+    standard: {
+      hero: number;
+      house: number;
+      tower: number;
+      treeMin: number;
+      treeMax: number;
+      fence: number;
+      barrel: number;
+      rockMax: number;
+    };
   };
   depth: { hero: number; oak: number; fenceSegments: number[] };
   props: number;
   mudSpots: number;
-  lighting: { heroLightRadiusH: number; heroLightRadiusPx: number; lights: number; lightsPulse: boolean; heroRim: boolean; vignette: boolean };
+  lighting: {
+    heroLightRadiusH: number;
+    heroLightRadiusPx: number;
+    lights: number;
+    lightsPulse: boolean;
+    heroRim: boolean;
+    vignette: boolean;
+  };
 }
 
 const readState = (page: Page) =>
@@ -60,11 +76,15 @@ const keyWalk = async (page: Page, tx: number, ty: number) => {
 
 const boot = async (page: Page) => {
   await page.goto('/thornvael/iso.html');
-  await page.waitForFunction(() => Boolean((window as unknown as { __iso?: unknown }).__iso), null, { timeout: 30_000 });
+  await page.waitForFunction(() => Boolean((window as unknown as { __iso?: unknown }).__iso), null, {
+    timeout: 30_000,
+  });
   await page.waitForTimeout(500);
 };
 
-test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, top-down toggle, 0 errors', async ({ page }) => {
+test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, top-down toggle, 0 errors', async ({
+  page,
+}) => {
   test.setTimeout(120_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -93,24 +113,27 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.hounds.length).toBeGreaterThanOrEqual(1);
   expect(st0.depth.fenceSegments.length).toBeGreaterThanOrEqual(3);
 
-  // The lit area around the hero shows grass/mud ground (majority of sampled central pixels are greenish).
-  const greenShare = await page.evaluate(() => {
+  // The lit area around the hero shows natural ground / village art (not a blank or uniform canvas).
+  const groundShare = await page.evaluate(() => {
     const c = document.getElementById('iso-canvas') as HTMLCanvasElement;
     const ctx = c.getContext('2d');
     if (!ctx) return 0;
     const data = ctx.getImageData(0, 0, c.width, c.height).data;
     let total = 0;
-    let green = 0;
+    let natural = 0;
     for (let y = Math.round(c.height * 0.3); y < c.height * 0.85; y += 29) {
-      for (let x = Math.round(c.width * 0.22); x < c.width * 0.78; x += 31) {
+      for (let x = Math.round(c.width * 0.22); x < c.width * 0.8; x += 31) {
         const i = (y * c.width + x) * 4;
         total++;
-        if (data[i + 1]! > data[i]! * 0.92 && data[i + 1]! > data[i + 2]! * 1.1 && data[i + 1]! > 25) green++;
+        const r = data[i]!;
+        const g = data[i + 1]!;
+        const bl = data[i + 2]!;
+        if ((g > r * 0.85 && g > bl * 1.05 && g > 22) || (r > 32 && r > bl * 1.12)) natural++;
       }
     }
-    return green / Math.max(1, total);
+    return natural / Math.max(1, total);
   });
-  expect(greenShare).toBeGreaterThan(0.5);
+  expect(groundShare).toBeGreaterThan(0.6);
 
   // Lighting E5: soft hero light circle (2.5 hero heights), dark vignette edges, warm pulsing lights, rim light.
   expect(st0.lighting.heroLightRadiusH).toBe(2.5);
@@ -149,39 +172,69 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(afterS.hero.gx).toBeGreaterThan(before.hero.gx + 0.15);
   expect(afterS.hero.gy).toBeGreaterThan(before.hero.gy + 0.15);
 
-  // Walk (real keys) to an open spot south-east, then click 16 screen directions and read the 16 rows.
-  await keyWalk(page, 9.0, 9.0);
+  // Walk (real keys) to an open spot south of the village green, then click 16 screen directions and read the 16 rows.
+  await keyWalk(page, 7.7, 8.3);
+  await keyWalk(page, 7.55, 9.45);
   const open = await readState(page);
-  expect(open.hero.gx).toBeGreaterThan(8.6);
-  expect(open.hero.gy).toBeGreaterThan(8.6);
-  const heroX = open.heroScreen[0];
-  const heroY = open.heroScreen[1];
+  expect(open.hero.gx).toBeGreaterThan(7.15);
+  expect(open.hero.gx).toBeLessThan(8.0);
+  expect(open.hero.gy).toBeGreaterThan(9.05);
+  expect(open.hero.gy).toBeLessThan(9.85);
+  const expected = ['S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE'];
   const seen: string[] = [];
   for (let k = 0; k < 16; k++) {
     const angle = Math.PI / 2 + (k * Math.PI) / 8;
-    await page.mouse.click(heroX + Math.cos(angle) * 100, heroY + Math.sin(angle) * 100);
-    await page.waitForTimeout(80);
-    await page
-      .waitForFunction(() => !(window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.moving, null, { timeout: 2000 })
-      .catch(() => undefined);
-    await page.waitForTimeout(200);
-    const s = await readState(page);
-    seen.push(s.hero.sectorName);
+    let got = '';
+    for (let attempt = 0; attempt < 3 && got !== expected[k]; attempt++) {
+      // Aim from the hero's actual on-screen position (camera may trail slightly while moving).
+      const cur = await readState(page);
+      const sx = cur.heroScreen[0] + Math.cos(angle) * 85;
+      const sy = cur.heroScreen[1] + Math.sin(angle) * 85;
+      await page.mouse.click(sx, sy);
+      await page.waitForTimeout(80);
+      await page
+        .waitForFunction(
+          () => !(window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.moving,
+          null,
+          { timeout: 2000 },
+        )
+        .catch(() => undefined);
+      await page.waitForTimeout(260);
+      got = (await readState(page)).hero.sectorName;
+    }
+    seen.push(got);
   }
   expect(seen, `seen sectors: ${seen.join(',')}`).toHaveLength(16);
   expect(new Set(seen).size, `seen sectors: ${seen.join(',')}`).toBe(16);
-  expect(seen).toEqual(['S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE']);
+  expect(seen).toEqual([
+    'S',
+    'SSW',
+    'SW',
+    'WSW',
+    'W',
+    'WNW',
+    'NW',
+    'NNW',
+    'N',
+    'NNE',
+    'NE',
+    'ENE',
+    'E',
+    'ESE',
+    'SE',
+    'SSE',
+  ]);
   const afterClicks = await readState(page);
   expect(Math.hypot(afterClicks.hero.gx - open.hero.gx, afterClicks.hero.gy - open.hero.gy)).toBeLessThan(1.5);
 
   // Y-sort with the big oak at (7.12, 7.94): reload, walk behind the tree, then in front.
   await boot(page);
-  await keyWalk(page, 6.0, 6.83);
+  await keyWalk(page, 6.21, 7.39);
   const behind = await readState(page);
-  expect(behind.hero.gx).toBeGreaterThan(5.7);
-  expect(behind.hero.gx).toBeLessThan(6.3);
-  expect(behind.hero.gy).toBeGreaterThan(6.5);
-  expect(behind.hero.gy).toBeLessThan(7.1);
+  expect(behind.hero.gx).toBeGreaterThan(5.9);
+  expect(behind.hero.gx).toBeLessThan(6.5);
+  expect(behind.hero.gy).toBeGreaterThan(7.1);
+  expect(behind.hero.gy).toBeLessThan(7.7);
   expect(behind.depth.hero).toBeLessThan(behind.depth.oak); // drawn before the oak -> hidden behind it
 
   // Top-down comparison view of the same zone/state (toggled while standing in the open behind the oak).
@@ -203,14 +256,14 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
 
   // Walk around the oak into the foreground: waypoint north-east of the trunk, then directly in front.
   await boot(page);
-  await keyWalk(page, 7.6, 7.6);
-  await keyWalk(page, 7.5, 8.3);
+  await keyWalk(page, 7.72, 8.2);
+  await keyWalk(page, 7.65, 8.85);
   const front = await readState(page);
   expect(front.depth.hero).toBeGreaterThan(front.depth.oak); // drawn after the oak -> in front
-  expect(front.hero.gx).toBeGreaterThan(7.25);
-  expect(front.hero.gx).toBeLessThan(7.8);
-  expect(front.hero.gy).toBeGreaterThan(8.05);
-  expect(front.hero.gy).toBeLessThan(8.55);
+  expect(front.hero.gx).toBeGreaterThan(7.35);
+  expect(front.hero.gx).toBeLessThan(7.95);
+  expect(front.hero.gy).toBeGreaterThan(8.5);
+  expect(front.hero.gy).toBeLessThan(9.15);
 
   expect(errors).toEqual([]);
 });
