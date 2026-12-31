@@ -1,5 +1,9 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 22:20 Sofia - ISO-5 Фаза 1 начало (claim IN PROGRESS)
+
+- **Claim:** ISO-5 — пренасяне на изометричната камера (2:1 ромбове, y-sort, сенки, осветление E5, стандарт за мащаб) от прототипа в първата реална Акт 1 зона без промяна на куестове/логика/карта данни; скрийншоти преди/след от същата точка, реален браузър, 0 console грешки.
+
 ## 2026-12-31 22:10 Sofia - Q8-3 (Quest 3 Ford Warden + River Seal) DONE на Easy в реален браузър
 
 - **Как:** production build (preview :5341, app код = origin/main f0f0e4cd/15de4fb9), реален Chrome 1280x720, официалният `tools/playtest-drive.mjs` (копие с Easy + `--main-story`), истински DOM кликове/клавиши. 0 console/stderr грешки. Двата Easy пробега (bot-easy1 и bot-shot1) минаха Ford Warden (unit 72, HP 29) → River Seal взет → objective done (take) → Quest 4 Granary Strongbox отворен (objective done fetch).
