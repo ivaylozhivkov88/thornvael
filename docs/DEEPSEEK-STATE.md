@@ -1,5 +1,13 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 05:30 Sofia — push към main (одобрен от Ивайло): CI зелен, Deploy червен на e2e (Forge бутон)
+
+- **Push-нато в `origin/main`:** `e12c3f0f..f885518c` (rebase върху актуалния main, без конфликти; 3 commit-а: `7eac85f9` paket24 armor 004–007, `68372311` Forge UI, `f885518c` docs). Тестове преди push: 45/45 (paket21-23-guard + claim2 + hero-class + forge + Q150), `tsc` 0, check-repo 17516. Push мина от 2-ри опит (1-ви HTTP 408).
+- **CI (52890094244):** опит 1 — `validate` и `playwright-smoke (chromium)` success, `playwright-smoke (webkit)` cancelled от 8-мин job timeout (тест 11/13 iPhone PWA мина за 4.0 мин); rerun опит 2 → **success**.
+- **Deploy (52890094274):** build success, **e2e failure** — 1 failed / 86 passed: `e2e/town-fidelity.spec.ts:67` „shop lists the whole stock and pack in scroll boxes..." пада на ред 82 `expect(shop.locator(".trade-actions > button")).toHaveCount(7)` (сега 8, защото Forge бутонът е добавен в `.trade-actions`). Deploy job skipped → **не е live през Deploy** (само локалният preview `:5341`). Не поправям на сляпо — чака решение (вариант: 1 ред в теста 7→8 или изнасяне на Forge бутона извън `.trade-actions`).
+- **Q8 playtest 31.12 (реален Chrome, Warrior Male Easy, 0 page/console errors):** Quest 1 (Briar Matron, t≈88–100s) и Quest 2 (Whispering Willows, t≈195–209s) минати. **Quest 3 — Ford Warden (unit 72, mire wisp, Extra Strong Magic Resistant, HP 29/29) УМРЯ:** герой Lv4, Spiked Cudgel + Padded Jerkin + Sandals, при Q3 начало HP 72/120; първи удар 20 щета (29→9), босът падна за ~10 s след първия удар (Q3 t≈162–172s; общо ~6m07s от старта); герой HP 94/120 в момента на убийството. Целта обаче остана „Slay the Ford Warden and take the River Seal“ — шофьорът не взе loot-а (River Seal), а после останалите pack adds (69 quill-fiend 22 HP, 71 mire-wisp 19 HP) убиха героя (94→58→7→0) и той се върна в Thornwick. Извод: босът умира бързо (2 удара по 20), следващата стъпка е вдигане на River Seal и избягване на adds.
+- **Paket 22 икони:** BLOCKED по правило (всички предмети имат икона, Q150 16/16, 0 липсващи). **Paket 20 Act 2 props:** BLOCKED технически (3×16 клетки без placements в Act 2 карти; map data забранено).
+
 ## 2026-12-30 17:15 Sofia — одобрено от Ивайло: paket24 armor + Forge UI вързани и видяни в играта (локални commit-и, без push)
 
 - **HEAD локално:** `923ebcac` (върху `2d86acb2` върху `f2975c1d`), без push.
