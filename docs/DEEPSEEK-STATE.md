@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 00:40 Sofia - ISO-7 (хълмове/планини) + ISO-8 (пътна мрежа) + ISO-9 (пълно селище) код, готови локално
+
+- **ISO-7:** `buildBackdrop()` — 4 слоя далечни хребети (атмосферни градиенти, smooth-noise ридлайни, извити facet сенки, долинна мъгла) с различен паралакс (0.014/0.026/0.044/0.07) + 3 движещи се мъглени ленти; рисуват се като далечен фон след осветлението (не се винетясват); state.backdrop {ridges 4, mistBands 3, smoothNoise true}.
+- **ISO-8:** пътна мрежа — 5 routes (главен, запад, изток, 2 под-клона), 3 разклонения, 3 знака (`SIGN_POSTS`) на кръстовищата, 3 куест точки в края на клоновете (Old Oak Shrine, Reedwater Camp, Bridge East / Forge Road) с пулсиращ златен пръстен + лек духовен лъч (additive); state.path {routes 5, forks 3, signs 3, questPoints 3, questMarkers true}.
+- **ISO-9:** селище от `town-buildings` листа: хан 2.4H (4.7,7.9), магазин 2.0H (3.9,7.0), параклис 2.6H (6.35,5.7), стабил 1.8H (3.6,9.1), кула 3H (2.4,7.9 по стандарта tower=3H), къща 2H + ковачница 2.3H (от ISO-4), 3 фенерни стълба, 10 пулсиращи топли светлини (прозорци хан/параклис, фенери, бразиер на кулата, къща/ковачница), всичко y-sort по gx+gy; state.buildings.village.
+- **Проверка локално:** `tsc` 0, `biome check` 0, e2e `iso-prototype.spec.ts` 1/1 (34 s) с нови assertions за backdrop/пътна мрежа/селище; локални снимки: `iso7/ridges.png`, `iso8/camp.png`, `iso9/village.png`, `iso9/tower.png`; 0 console грешки.
+
 ## 2026-01-01 00:35 Sofia - ISO-6 Вода DONE (live from deployed 292f0a6a)
 
 - **HEAD:** `292f0a6a` — CI 53040982029 green (webkit timeout → rerun успешен), Deploy 53040981915 green (e2e 87+ мина, deploy success). Live `iso.html` = `iso-DU8R0t4E.js`; state.water {stream, pond, softShoreBlurPx 10, shimmer, flowSpeedPxPerSec 34, reeds 13, bridge (11.44,7.8), layer true}, 42 props; герой мина по моста до (12.14,7.68); 0 console errors.

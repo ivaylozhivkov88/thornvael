@@ -55,7 +55,19 @@ interface IsoState {
     };
     depthHouse: number;
     depthForge: number;
+    village: {
+      inn: { gx: number; gy: number; heightH: number; heightPx: number; depth: number };
+      store: { heightH: number; heightPx: number };
+      chapel: { heightH: number; heightPx: number };
+      stable: { heightH: number; heightPx: number };
+      tower: { gx: number; gy: number; heightH: number; heightPx: number; depth: number };
+      lanternPosts: number;
+      buildings: number;
+      warmLights: number;
+      ySorted: boolean;
+    };
   };
+  backdrop: { ridges: number; parallax: number[]; mistBands: number; smoothNoise: boolean };
   water: {
     stream: boolean;
     pond: boolean;
@@ -77,6 +89,11 @@ interface IsoState {
     pixelsIso: number;
     pixelsTop: number;
     texture: string;
+    forks: number;
+    signs: number;
+    signPosts: { gx: number; gy: number }[];
+    questPoints: { gx: number; gy: number; name: string }[];
+    questMarkers: boolean;
   };
   lighting: {
     heroLightRadiusH: number;
@@ -172,7 +189,7 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.mudSpots).toBeGreaterThanOrEqual(3);
 
   // ISO-3 path layer: separate pre-rendered gravel/dirt ribbon over the grass (not baked into tiles), 3 routes with a fork.
-  expect(st0.path.routes).toBe(3);
+  expect(st0.path.routes).toBe(5); // ISO-3 main+2 branches, ISO-8 adds 2 quest sub-branches
   expect(st0.path.points).toBeGreaterThanOrEqual(15);
   expect(st0.path.layerIso).toBe(true);
   expect(st0.path.layerTop).toBe(true);
@@ -180,6 +197,20 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.path.pixelsTop).toBeGreaterThan(500);
   expect(st0.path.widthH).toBeGreaterThan(1);
   expect(st0.path.widthH).toBeLessThan(1.6);
+  expect(st0.path.forks).toBe(3);
+  expect(st0.path.signs).toBe(3);
+  expect(st0.path.signPosts).toHaveLength(3);
+  expect(st0.path.questPoints).toHaveLength(3);
+  expect(st0.path.questMarkers).toBe(true);
+  for (const qp of st0.path.questPoints) {
+    expect(qp.name.length).toBeGreaterThan(2);
+  }
+  // ISO-7 distant ridges: 4 parallax layers with mist and smooth-noise skylines (not flat triangles).
+  expect(st0.backdrop.ridges).toBe(4);
+  expect(st0.backdrop.mistBands).toBe(3);
+  expect(st0.backdrop.smoothNoise).toBe(true);
+  expect(st0.backdrop.parallax).toHaveLength(4);
+  expect(new Set(st0.backdrop.parallax).size).toBe(4);
 
   // ISO-6 water: stream + pond layer with soft shore, shimmer, footbridge on the eastern path, reeds on the shore.
   expect(st0.water.stream).toBe(true);
@@ -204,7 +235,21 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.buildings.forge.hearthLit).toBe(true);
   expect(st0.buildings.depthHouse).toBeGreaterThan(st0.depth.oak);
   expect(st0.buildings.depthForge).toBeGreaterThan(st0.depth.oak);
-  expect(st0.lighting.lights).toBe(5);
+  expect(st0.lighting.lights).toBe(10); // ISO-1/4 base + ISO-9 village lights
+
+  // ISO-9 full village: inn, general store, chapel, stable, guard tower (3H), 3 lantern posts, y-sorted warm lights.
+  expect(st0.buildings.village.inn.heightH).toBeCloseTo(2.4, 5);
+  expect(st0.buildings.village.store.heightH).toBe(2.0);
+  expect(st0.buildings.village.chapel.heightH).toBeCloseTo(2.6, 5);
+  expect(st0.buildings.village.stable.heightH).toBeCloseTo(1.8, 5);
+  expect(st0.buildings.village.tower.heightH).toBe(3);
+  expect(st0.buildings.village.tower.heightPx).toBeCloseTo(st0.scale.heroFigurePx * 3, 1);
+  expect(st0.buildings.village.lanternPosts).toBe(3);
+  expect(st0.buildings.village.buildings).toBe(7);
+  expect(st0.buildings.village.warmLights).toBe(10);
+  expect(st0.buildings.village.ySorted).toBe(true);
+  expect(st0.buildings.village.tower.depth).toBeCloseTo(10.3, 5); // painted y-sort depth = gx + gy
+  expect(st0.buildings.village.inn.depth).toBeCloseTo(12.6, 5);
   expect(st0.hounds.length).toBeGreaterThanOrEqual(1);
   expect(st0.depth.fenceSegments.length).toBeGreaterThanOrEqual(3);
 
@@ -246,7 +291,8 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
       return 0.2126 * d[0]! + 0.7152 * d[1]! + 0.0722 * d[2]!;
     };
     const center = (lum(430, 420) + lum(840, 420) + lum(500, 500) + lum(780, 500)) / 4;
-    const corner = (lum(24, 700) + lum(1256, 700) + lum(1256, 24) + lum(24, 24)) / 4;
+    // E5 vignette corners: bottom corners + dark side edges (the ISO-7 far-ridge band brightens only the top strip).
+    const corner = (lum(24, 700) + lum(1256, 700) + lum(24, 560) + lum(1256, 560)) / 4;
     return { center, corner };
   });
   // Dark edges + soft bright circle around the hero: the corners are clearly darker than the lit area.

@@ -73,6 +73,11 @@ const ASSET_PATHS = {
   chest: `${BASE}art/iso-p0/chest-trimmed.webp`,
   house: `${BASE}art/sprites/town-buildings/cottage-trimmed.png`,
   forgeHall: `${BASE}art/sprites/town-buildings/forge-trimmed.png`,
+  inn: `${BASE}art/sprites/town-buildings/inn-trimmed.png`,
+  store: `${BASE}art/sprites/town-buildings/general-store-trimmed.png`,
+  chapel: `${BASE}art/sprites/town-buildings/chapel-trimmed.png`,
+  stable: `${BASE}art/sprites/town-buildings/stable-trimmed.png`,
+  tower: `${BASE}art/sprites/town-buildings/guard-tower-trimmed.png`,
   grassDark: `${BASE}art/sprites/ground-tiles/grass-dark.webp`,
   grassFlowers: `${BASE}art/sprites/ground-tiles/grass-flowers.webp`,
   grassStones: `${BASE}art/sprites/ground-tiles/grass-stones.webp`,
@@ -107,7 +112,12 @@ type PropKind =
   | 'berryBush'
   | 'chest'
   | 'house'
-  | 'forgeHall';
+  | 'forgeHall'
+  | 'inn'
+  | 'store'
+  | 'chapel'
+  | 'stable'
+  | 'tower';
 interface PropDef {
   kind: PropKind;
   gx: number;
@@ -143,6 +153,13 @@ const BRIDGE_GX = streamCenter(BRIDGE_GY);
 const onBridge = (gx: number, gy: number): boolean => Math.abs(gy - BRIDGE_GY) < 0.2 && Math.abs(gx - BRIDGE_GX) < 0.72;
 const REED_GYS = [4.3, 4.8, 5.5, 6.1, 6.7, 8.7, 9.2, 10.0, 10.8, 11.5, 12.2, 12.9, 13.5];
 
+// Crossroad signposts (3 forks of the path network).
+const SIGN_POSTS = [
+  { gx: 7.3, gy: 8.14 },
+  { gx: 5.68, gy: 6.72 },
+  { gx: 8.98, gy: 8.6 },
+];
+
 const H = HERO_FIGURE_PX;
 const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   { kind: 'oak', gx: 7.325, gy: 8.5125, heightPx: scalePx(3.5), rot: 0, collide: 0.16 },
@@ -158,7 +175,16 @@ const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   { kind: 'hayCart', gx: 7.78, gy: 6.75, heightPx: scalePx(0.8), rot: 0, collide: 0.22 },
   { kind: 'weaponRack', gx: 7.48, gy: 6.95, heightPx: scalePx(0.9), rot: 0, collide: 0.1 },
   { kind: 'noticeBoard', gx: 6.2, gy: 6.88, heightPx: scalePx(1.25), rot: 0, collide: 0.1 },
-  { kind: 'signpost', gx: 8.02, gy: 8.5, heightPx: scalePx(1.1), rot: 0, collide: 0.06 },
+  ...SIGN_POSTS.map(
+    (sp, i): Omit<PropDef, 'shadowRx' | 'shadowRy'> => ({
+      kind: 'signpost',
+      gx: sp.gx,
+      gy: sp.gy,
+      heightPx: scalePx(1.0 + (i % 2) * 0.12),
+      rot: 0,
+      collide: 0.06,
+    }),
+  ),
   { kind: 'lanternPost', gx: 7.4, gy: 8.65, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
   { kind: 'cauldron', gx: 7.85, gy: 7.15, heightPx: scalePx(0.75), rot: 0, collide: 0.14 },
   { kind: 'fallenLog', gx: 6.95, gy: 8.6, heightPx: scalePx(0.35), rot: 0, collide: 0.16 },
@@ -179,6 +205,15 @@ const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   // ISO-4 buildings from Muse's town-buildings sheet (door faces the east branch of the path).
   { kind: 'house', gx: 9.35, gy: 7.65, heightPx: scalePx(SCALE_STANDARD.house), rot: 0, collide: 0.64 },
   { kind: 'forgeHall', gx: 10.15, gy: 6.95, heightPx: scalePx(2.3), rot: 0, collide: 0.56 },
+  // ISO-9: full village cluster from Muse's town-buildings sheet (inn, general store, chapel, stable, guard tower 3H)
+  // grouped around the green north-west of the market, with two more lantern posts for warm night light.
+  { kind: 'inn', gx: 4.7, gy: 7.9, heightPx: scalePx(2.4), rot: 0, collide: 0.5 },
+  { kind: 'store', gx: 3.9, gy: 7.0, heightPx: scalePx(2.0), rot: 0, collide: 0.42 },
+  { kind: 'chapel', gx: 6.35, gy: 5.7, heightPx: scalePx(2.6), rot: 0, collide: 0.4 },
+  { kind: 'stable', gx: 3.6, gy: 9.1, heightPx: scalePx(1.8), rot: 0, collide: 0.45 },
+  { kind: 'tower', gx: 2.4, gy: 7.9, heightPx: scalePx(SCALE_STANDARD.tower), rot: 0, collide: 0.3 },
+  { kind: 'lanternPost', gx: 4.25, gy: 7.55, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
+  { kind: 'lanternPost', gx: 2.95, gy: 7.55, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
   ...FENCE_GYS.map(
     (gy): Omit<PropDef, 'shadowRx' | 'shadowRy'> => ({
       kind: 'fence',
@@ -243,6 +278,12 @@ const LIGHTS: LightDef[] = [
   },
   { gx: 9.35, gy: 7.65, xOffPx: 86, yOffPx: -62, radiusPx: 118, intensity: 0.21, pulse: 0.06, speed: 2.1, phase: 2.4 },
   { gx: 10.15, gy: 6.95, xOffPx: 26, yOffPx: -92, radiusPx: 190, intensity: 0.32, pulse: 0.17, speed: 3.1, phase: 0.9 },
+  // ISO-9 village: inn window, inn-side lantern, chapel window, tower brazier, west lantern.
+  { gx: 4.7, gy: 7.9, xOffPx: -26, yOffPx: -100, radiusPx: 160, intensity: 0.3, pulse: 0.07, speed: 1.9, phase: 0.3 },
+  { gx: 4.25, gy: 7.55, xOffPx: 0, yOffPx: -112, radiusPx: 210, intensity: 0.34, pulse: 0.13, speed: 2.3, phase: 1.1 },
+  { gx: 6.35, gy: 5.7, xOffPx: 8, yOffPx: -110, radiusPx: 150, intensity: 0.26, pulse: 0.06, speed: 2.0, phase: 2.0 },
+  { gx: 2.4, gy: 7.9, xOffPx: 0, yOffPx: -285, radiusPx: 175, intensity: 0.3, pulse: 0.16, speed: 2.8, phase: 0.8 },
+  { gx: 2.95, gy: 7.55, xOffPx: 0, yOffPx: -112, radiusPx: 200, intensity: 0.32, pulse: 0.12, speed: 2.5, phase: 2.6 },
 ];
 
 interface Obstacle {
@@ -283,7 +324,7 @@ const PATH_ROUTES: Array<Array<[number, number]>> = [
     [5.4, 5.5],
     [4.7, 4.8],
   ],
-  // eastern branch: toward the future house and forge
+  // eastern branch: toward the house, the bridge and the forge side
   [
     [7.55, 7.95],
     [8.45, 8.4],
@@ -293,6 +334,26 @@ const PATH_ROUTES: Array<Array<[number, number]>> = [
     [BRIDGE_GX, BRIDGE_GY],
     [12.4, 7.9],
   ],
+  // ISO-8 sub-branch: west fork -> Old Oak Shrine (quest point)
+  [
+    [5.85, 6.9],
+    [5.0, 6.3],
+    [4.1, 5.9],
+    [3.2, 5.5],
+  ],
+  // ISO-8 sub-branch: east fork -> Reedwater Camp (quest point, west shore of the pond)
+  [
+    [9.15, 8.3],
+    [9.35, 9.3],
+    [9.55, 10.3],
+    [9.65, 11.3],
+  ],
+];
+// Quest points that the path network leads to (pulsing ground ring + spirit-light beam).
+const QUEST_POINTS: Array<{ gx: number; gy: number; name: string }> = [
+  { gx: 3.2, gy: 5.5, name: 'Old Oak Shrine' },
+  { gx: 9.65, gy: 11.3, name: 'Reedwater Camp' },
+  { gx: 12.4, gy: 7.9, name: 'Bridge East / Forge Road' },
 ];
 const PATH_WIDTH_ISO_PX = PATH_WIDTH_GRID * ISO_TILE_EDGE;
 const PATH_WIDTH_TOP_PX = PATH_WIDTH_GRID * TOP_TILE;
@@ -767,6 +828,7 @@ async function start(): Promise<void> {
   let viewH = 720;
   let dpr = 1;
   let vignetteCanvas: HTMLCanvasElement | null = null;
+  const ridgeLayers: Array<{ cv: HTMLCanvasElement; px: number; py: number; yOff: number }> = [];
   let camX = 0;
   let camY = 0;
   let clickTarget: { gx: number; gy: number } | null = null;
@@ -780,6 +842,147 @@ async function start(): Promise<void> {
   };
 
   // Vignette (E5): multiply map — bright soft circle (radius 2.5 hero heights) around the hero, dark edges.
+  // ISO-7 mountains/hills: layered distant ridges with mist and parallax (painted gradients + smooth noise
+  // ridgelines + facet shading, never flat triangles). Rebuilt on resize; drawn behind the map ground.
+  const smoothNoise = (x: number, seed: number): number => {
+    const i = Math.floor(x);
+    const f = x - i;
+    const u = f * f * (3 - 2 * f);
+    const a = hash2(i + seed * 131, seed * 17 + 3);
+    const b = hash2(i + 1 + seed * 131, seed * 17 + 3);
+    return a * (1 - u) + b * u;
+  };
+  const buildBackdrop = (): void => {
+    ridgeLayers.length = 0;
+    const tw = viewW + 800;
+    const th = viewH;
+    const defs = [
+      {
+        seed: 11,
+        base: 0.105,
+        amp: 96,
+        f1: 210,
+        f2: 92,
+        f3: 39,
+        top: '#a9bcca',
+        body: '#6f8394',
+        px: 0.014,
+        py: 0.006,
+        mist: 0.3,
+        shade: 0.14,
+      },
+      {
+        seed: 23,
+        base: 0.135,
+        amp: 80,
+        f1: 180,
+        f2: 78,
+        f3: 33,
+        top: '#8ea2b1',
+        body: '#5a6e7e',
+        px: 0.026,
+        py: 0.01,
+        mist: 0.28,
+        shade: 0.16,
+      },
+      {
+        seed: 37,
+        base: 0.165,
+        amp: 66,
+        f1: 150,
+        f2: 64,
+        f3: 29,
+        top: '#72868f',
+        body: '#42555e',
+        px: 0.044,
+        py: 0.016,
+        mist: 0.24,
+        shade: 0.18,
+      },
+      {
+        seed: 51,
+        base: 0.2,
+        amp: 50,
+        f1: 120,
+        f2: 52,
+        f3: 25,
+        top: '#55695f',
+        body: '#2b3d37',
+        px: 0.07,
+        py: 0.024,
+        mist: 0.2,
+        shade: 0.2,
+      },
+    ];
+    for (const d of defs) {
+      const [cv, c] = makeCanvas(tw, th);
+      const hy = th * d.base;
+      const ridgeY = (x: number): number => {
+        const n =
+          0.55 * smoothNoise(x / d.f1 + 13, d.seed) +
+          0.3 * smoothNoise(x / d.f2 + 7, d.seed + 5) +
+          0.15 * smoothNoise(x / d.f3 + 3, d.seed + 9);
+        return hy - d.amp * (0.35 + 0.65 * n);
+      };
+      // Body: ridge line down to the bottom of the layer, vertical atmospheric gradient.
+      c.beginPath();
+      c.moveTo(0, th);
+      for (let x = 0; x <= tw; x += 4) c.lineTo(x, ridgeY(x));
+      c.lineTo(tw, th);
+      c.closePath();
+      const g = c.createLinearGradient(0, hy - d.amp, 0, hy + 120);
+      g.addColorStop(0, d.top);
+      g.addColorStop(0.35, d.body);
+      g.addColorStop(1, d.body);
+      c.fillStyle = g;
+      c.fill();
+      // Curved facet shading bands inside the ridge (rock faces / gullies), clipped to the silhouette.
+      c.save();
+      c.clip();
+      for (let k = 0; k < 26; k++) {
+        const sx0 = hash2(k * 7 + d.seed, k * 13 + 5) * tw;
+        const w0 = 16 + hash2(k * 3 + d.seed, k * 11 + 1) * 46;
+        const dip = 26 + hash2(k * 5 + d.seed, k * 17 + 9) * 70;
+        c.beginPath();
+        c.moveTo(sx0, ridgeY(sx0) + 2);
+        c.quadraticCurveTo(sx0 + w0 * 0.45, ridgeY(sx0) + dip * 0.35, sx0 + w0, ridgeY(sx0) + dip);
+        c.lineTo(sx0 + w0 * 1.25, ridgeY(sx0) + dip);
+        c.quadraticCurveTo(sx0 + w0 * 0.55, ridgeY(sx0) + dip * 0.3, sx0 + 6, ridgeY(sx0));
+        c.closePath();
+        c.fillStyle =
+          hash2(k + d.seed, k * 3 + 2) > 0.5 ? `rgba(210,225,235,${d.shade * 0.55})` : `rgba(8,14,18,${d.shade})`;
+        c.fill();
+      }
+      // Rim light along the ridge top.
+      c.beginPath();
+      for (let x = 0; x <= tw; x += 4) {
+        const y = ridgeY(x);
+        if (x === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.strokeStyle = 'rgba(214,228,236,0.34)';
+      c.lineWidth = 2;
+      c.stroke();
+      c.restore();
+      // Valley mist pooled under the ridge line.
+      const mist = c.createLinearGradient(0, hy - d.amp * 0.4, 0, hy + d.amp * 1.25);
+      mist.addColorStop(0, 'rgba(186,204,210,0)');
+      mist.addColorStop(0.45, `rgba(186,204,210,${d.mist})`);
+      mist.addColorStop(1, 'rgba(160,182,190,0)');
+      c.fillStyle = mist;
+      c.fillRect(0, hy - d.amp, tw, d.amp * 2.6);
+      // Fade the lower body of the layer to transparent so the ridges melt into valley haze / the map.
+      const fade = c.createLinearGradient(0, th * 0.1, 0, th * 0.34);
+      fade.addColorStop(0, 'rgba(0,0,0,0)');
+      fade.addColorStop(1, 'rgba(0,0,0,1)');
+      c.globalCompositeOperation = 'destination-out';
+      c.fillStyle = fade;
+      c.fillRect(0, th * 0.1, tw, th * 0.9);
+      c.globalCompositeOperation = 'source-over';
+      ridgeLayers.push({ cv, px: d.px, py: d.py, yOff: 0 });
+    }
+  };
+
   const buildVignette = (): void => {
     const [cv, c] = makeCanvas(viewW, viewH);
     const cx = viewW / 2;
@@ -805,6 +1008,7 @@ async function start(): Promise<void> {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(viewW * dpr);
     canvas.height = Math.round(viewH * dpr);
+    buildBackdrop();
     buildVignette();
   };
   resize();
@@ -1189,7 +1393,60 @@ async function start(): Promise<void> {
       ctx.arc(lx, ly - 16, 26 * pulse, 0, Math.PI * 2);
       ctx.fill();
     }
+    // ISO-8: quest points at the end of the path branches - pulsing golden ground ring + soft spirit beam.
+    for (let i = 0; i < QUEST_POINTS.length; i++) {
+      const qp = QUEST_POINTS[i]!;
+      const w = project(qp.gx, qp.gy, mode);
+      const qx = w.x - camX + viewW / 2;
+      const qy = w.y - camY + viewH / 2;
+      if (qx < -80 || qx > viewW + 80 || qy < -120 || qy > viewH + 80) continue;
+      const pulse = 0.72 + 0.28 * Math.sin(tSec * 2.3 + i * 1.9);
+      const ring = ctx.createRadialGradient(qx, qy, 0, qx, qy, 52);
+      ring.addColorStop(0, `rgba(255,214,130,${(0.2 * pulse).toFixed(3)})`);
+      ring.addColorStop(0.7, `rgba(255,196,96,${(0.12 * pulse).toFixed(3)})`);
+      ring.addColorStop(1, 'rgba(255,180,70,0)');
+      ctx.save();
+      ctx.translate(qx, qy);
+      ctx.scale(1, mode === 'iso' ? 0.5 : 0.62);
+      ctx.fillStyle = ring;
+      ctx.beginPath();
+      ctx.arc(0, 0, 52, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(255,224,150,${(0.75 * pulse).toFixed(3)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(0, 0, 34 + 4 * Math.sin(tSec * 2.3 + i * 1.9), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      const beam = ctx.createLinearGradient(0, qy - 96, 0, qy);
+      beam.addColorStop(0, 'rgba(255,214,140,0)');
+      beam.addColorStop(0.55, `rgba(255,206,120,${(0.22 * pulse).toFixed(3)})`);
+      beam.addColorStop(1, `rgba(255,190,96,${(0.42 * pulse).toFixed(3)})`);
+      ctx.fillStyle = beam;
+      ctx.fillRect(qx - 5, qy - 96, 10, 96);
+    }
     ctx.globalCompositeOperation = 'source-over';
+    // ISO-7: layered distant ridges (atmospheric gradients, smooth-noise skyline, curved facet shading,
+    // pooled valley mist) with parallax and slow drifting mist bands, drawn as the far backdrop band.
+    if (mode === 'iso') {
+      const tPar = performance.now() / 1000;
+      for (let i = 0; i < ridgeLayers.length; i++) {
+        const L = ridgeLayers[i]!;
+        const ox = -400 - camX * L.px + Math.sin(tPar * 0.05 + i) * 3;
+        const oy = -camY * L.py;
+        ctx.drawImage(L.cv, ox, oy);
+      }
+      for (let i = 0; i < 3; i++) {
+        const my = viewH * (0.07 + i * 0.045);
+        const drift = Math.sin(tPar * 0.07 + i * 1.7) * 46;
+        const mg = ctx.createLinearGradient(0, my - 22, 0, my + 46);
+        mg.addColorStop(0, 'rgba(190,206,212,0)');
+        mg.addColorStop(0.5, `rgba(190,206,212,${(0.12 + 0.04 * Math.sin(tPar * 0.4 + i)).toFixed(3)})`);
+        mg.addColorStop(1, 'rgba(190,206,212,0)');
+        ctx.fillStyle = mg;
+        ctx.fillRect(drift - 80, my - 22, viewW + 160, 68);
+      }
+    }
   };
 
   const updateHud = (): void => {
@@ -1197,7 +1454,7 @@ async function start(): Promise<void> {
     const sector = ((hero.sector % 16) + 16) % 16;
     const name = DIR16_ORDER[sector] ?? 'S';
     const viewName = mode === 'iso' ? 'Isometric (2:1)' : 'Top-down';
-    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · house ${SCALE_STANDARD.house}H + forge 2.3H · water stream+pond (soft shore, shimmer) + bridge + ${REED_GYS.length} reeds · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
+    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes, 3 forks, ${SIGN_POSTS.length} signs, ${QUEST_POINTS.length} quest points (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · village: inn 2.4H, store 2H, chapel 2.6H, stable 1.8H, tower 3H, house 2H, forge 2.3H + ${PROPS.filter((p) => p.kind === 'lanternPost').length} lanterns · water stream+pond (soft shore, shimmer) + bridge + ${REED_GYS.length} reeds · ${ridgeLayers.length} parallax ridges + mist · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
     if (infoEl.textContent !== text) infoEl.textContent = text;
   };
 
@@ -1283,6 +1540,31 @@ async function start(): Promise<void> {
         },
         depthHouse: isoDepth(9.35, 7.65),
         depthForge: isoDepth(10.15, 6.95),
+        village: {
+          inn: { gx: 4.7, gy: 7.9, heightH: 2.4, heightPx: scalePx(2.4), depth: isoDepth(4.7, 7.9) },
+          store: { gx: 3.9, gy: 7.0, heightH: 2.0, heightPx: scalePx(2.0), depth: isoDepth(3.9, 7.0) },
+          chapel: { gx: 6.35, gy: 5.7, heightH: 2.6, heightPx: scalePx(2.6), depth: isoDepth(6.35, 5.7) },
+          stable: { gx: 3.6, gy: 9.1, heightH: 1.8, heightPx: scalePx(1.8), depth: isoDepth(3.6, 9.1) },
+          tower: {
+            gx: 2.4,
+            gy: 7.9,
+            heightH: SCALE_STANDARD.tower,
+            heightPx: scalePx(SCALE_STANDARD.tower),
+            depth: isoDepth(2.4, 7.9),
+          },
+          lanternPosts: PROPS.filter((p) => p.kind === 'lanternPost').length,
+          buildings: PROPS.filter((p) =>
+            ['house', 'forgeHall', 'inn', 'store', 'chapel', 'stable', 'tower'].includes(p.kind),
+          ).length,
+          warmLights: LIGHTS.length,
+          ySorted: true,
+        },
+      },
+      backdrop: {
+        ridges: ridgeLayers.length,
+        parallax: ridgeLayers.map((l) => l.px),
+        mistBands: 3,
+        smoothNoise: true,
       },
       water: {
         stream: true,
@@ -1305,6 +1587,11 @@ async function start(): Promise<void> {
         pixelsIso: isoPathLayer?.pixels ?? 0,
         pixelsTop: topPathLayer?.pixels ?? 0,
         texture: 'gravel-path + dirt-road',
+        forks: 3,
+        signs: SIGN_POSTS.length,
+        signPosts: SIGN_POSTS.map((s) => ({ gx: s.gx, gy: s.gy })),
+        questPoints: QUEST_POINTS.map((q) => ({ gx: q.gx, gy: q.gy, name: q.name })),
+        questMarkers: true,
       },
       lighting: {
         heroLightRadiusH: HERO_LIGHT_RADIUS_H,
