@@ -74340,6 +74340,26 @@
       "path": "docs/screenshots/2026-12-31-iso6-water-bridge.png",
       "license": "own",
       "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53040981915, commit 292f0a6a, iso-DU8R0t4E.js) - ISO-6: hero crossed the Muse footbridge (bridge-trimmed.png) over the stream to the east bank at (12.14,7.68), reeds at the shore, path continues; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2027-01-01-iso7-ridges.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53049566145, commit 1aecb09c, iso-C-sueFpT.js) - ISO-7: 4 layered distant parallax ridges with atmospheric gradients, smooth-noise skyline, curved facet shading and drifting valley mist above the map; hero at (1.67,1.70); Chrome 1280x720, 01.01.2027"
+    },
+    {
+      "path": "docs/screenshots/2027-01-01-iso8-path-network.png",
+      "license": "own",
+      "source": "Live deployed build (Deploy 53049566145, commit 1aecb09c, iso-C-sueFpT.js) - ISO-8: path network (5 routes, 3 forks, 3 signposts, 3 quest points) - east sub-branch leading to Reedwater Camp quest point (pulsing golden ring + spirit beam) beside the pond, soft shore and reeds; hero at (9.31,9.97); Chrome 1280x720, 01.01.2027"
+    },
+    {
+      "path": "docs/screenshots/2027-01-01-iso9-village.png",
+      "license": "own",
+      "source": "Live deployed build (Deploy 53049566145, commit 1aecb09c, iso-C-sueFpT.js) - ISO-9: full village from Muse town-buildings (inn with warm windows, notice board, well, signpost, lantern with warm light, oak, path), 10 pulsing warm lights, y-sort; hero at (5.84,7.33); Chrome 1280x720, 01.01.2027"
+    },
+    {
+      "path": "docs/screenshots/2027-01-01-iso9-tower.png",
+      "license": "own",
+      "source": "Live deployed build (Deploy 53049566145, commit 1aecb09c, iso-C-sueFpT.js) - ISO-9: guard tower at the standard tower height 3H (358 px) with warm brazier light at the top, lantern post with warm light, inn corner; hero at (1.94,7.32); Chrome 1280x720, 01.01.2027"
     }
   ],
   "townart/portrait-necromancer.png": {

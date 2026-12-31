@@ -1,5 +1,13 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 01:20 Sofia - ISO-7, ISO-8, ISO-9 DONE (live from deployed 1aecb09c) + PERF-1 DONE + Q8-5 числа
+
+- **HEAD:** `1aecb09c` — CI 53049566190 green, Deploy 53049566145 green (e2e успешно). Live `iso.html` = `iso-C-sueFpT.js`: backdrop 4 ridges/mist 3/smoothNoise, path 5 routes/3 forks/3 signs/3 quest points, village inn 2.4H/store 2H/chapel 2.6H/stable 1.8H/tower 3H/3 lanterns/7 buildings/10 warm lights; 0 console errors.
+- **Живи снимки:** `docs/screenshots/2027-01-01-iso7-ridges.png`, `2027-01-01-iso8-path-network.png`, `2027-01-01-iso9-village.png`, `2027-01-01-iso9-tower.png` + assets.json.
+- **PERF-1:** `docs/PERF-1-REPORT.md` — GPU Intel Iris Xe 60.1 fps (цел ≥30 изпълнена), SwiftShader 9.1 fps; начален download 8.95–13.72 MB / 250 заявки; без промени по арт/код.
+- **Q8-5:** `docs/Q8-PLAYTEST.md` Сесия 5 — Thornmaw the Ironroot (SU tier 5, extra_strong+stone_skin+cursed, HP 591 Easy) не пада на Lv 4 в двата Easy пробега (0 смърти); BFS: достъпен е (535 плочки); предложение без промяна на баланс: Lv 5–6 преди Bluff или по-нисък Easy HP.
+- **Остават:** BUG-HUNT-1, Q8-5 (след решение за баланс/ниво), Q8-6..Q8-11, Q8-край.
+
 ## 2026-01-01 00:40 Sofia - ISO-7 (хълмове/планини) + ISO-8 (пътна мрежа) + ISO-9 (пълно селище) код, готови локално
 
 - **ISO-7:** `buildBackdrop()` — 4 слоя далечни хребети (атмосферни градиенти, smooth-noise ридлайни, извити facet сенки, долинна мъгла) с различен паралакс (0.014/0.026/0.044/0.07) + 3 движещи се мъглени ленти; рисуват се като далечен фон след осветлението (не се винетясват); state.backdrop {ridges 4, mistBands 3, smoothNoise true}.
