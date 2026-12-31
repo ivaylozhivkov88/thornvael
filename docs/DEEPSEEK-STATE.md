@@ -1,5 +1,10 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 23:12 Sofia - ISO-6 Вода (claim IN PROGRESS, код готов локално)
+
+- **Claim:** ISO-6 в `docs/MUSE-QUEUE.md` — вода в прототипната зона: поток север-юг по източния край (gx≈11.25), разширяващ се в езерце при gy≈10.7, с мек бряг (blur 10px маск), тъмна вода (#12303c градиент), живо блещукане (8 движещи се светли ивици + glint, clipped към брега), мостче от готовия лист (`bridge-trimmed.png` 1.25H) на източното разклонение на пътеката (пътят продължава отвъд потока), 13 тръстики (`reeds-trimmed.png`, 0.5–0.62H) по двата бряга; водата блокира движението освен по моста.
+- **Локално:** `tsc` 0, `e2e/iso-prototype.spec.ts` 1/1 (36.6 s, с нови water assertions), скрийншоти `iso6/stream.png` (поток + тръстики) и `iso6/east-bank.png` (мостче + далечен бряг), 0 console грешки.
+
 ## 2026-12-31 22:45 Sofia - Q8-4 (Quest 4 Granary Strongbox) DONE на Easy
 
 - **Как:** официалният драйвер на Easy (bot-shot1 22 мин, bot-easy1 40 мин), реален Chrome, production build; Quest 4 минат в двата пробега (35 s / 58 s), 0 смърти, 0 console грешки; toast „Zone cleared: The Burned Granary & Ruined Farmsteads“, лут „Granary Strongbox“, нов обектив Quest 5 (Thornmaw the Ironroot).
