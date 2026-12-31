@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 23:05 Sofia - ISO-5 код: изометрична камера върху реалната първа Акт 1 зона m01-outskirts (Phase 1 начало)
+
+- **Направено:** нови `src/iso-zone-data.ts` (чете реалния `src/worlds/act1-world.map.json`: RLE терен, objects, zones; реже зоната `m01-outskirts` 157x142 логически плочки; 1 изо диамант 640x320 = 7x7 логически плочки, за да съвпадне мащабът 3H=edge с реалната плътност на зоната → 23x21 изо клетки: 414 трева / 69 кал; 275 реални обекта → Muse изо предмети: 2 къщи 2H, 6 бъчви 0.35H, 267 дървета 3.1–3.9H oak/pine/deadTree; blocked клетки за вода/скала; спаун в реалната входна точка от town door (world 66.5,21.5)). Нов `src/iso-zone.ts` + `iso-zone.html` (отделна страница, не пипа main играта): 2:1 diamond tiles от реалния терен (grass-dark / dirt-road варианти), y-sort по gx+gy, меки сенки, осветление E5 (винетка, hero светлинен кръг 2.5H=298 px, топъл rim, 4 топли пулсиращи светлини за прозорците на 2-те реални къщи), мащаб по SCALE_STANDARD, WASD/клик движение с реална колизия (терен + кръгове на предметите), `?at=ix,iy` за гледна точка, HUD с реални координати, `window.__isoZone.state()`.
+- **Vite:** `isoZone: 'iso-zone.html'` вход + PWA globIgnores `iso-zone.html`.
+- **Тестове локално:** `tests/iso-zone.test.ts` 6/6 (зона 157x142→23x21, терен 19466 grass/2828 dirt, 275 props по вид/височина, клетъчни граници, спаун walkable, колизия, spawn override); `e2e/iso-zone.spec.ts` 1/1 в реален Chrome (3.0 s): state, реални данни, E5 luma (тъмни ъгли), реален KeyS → S ред, click-to-walk E, village view; 0 console/page errors; `tsc` 0; `biome check` 0; `check-repo` OK.
+- **Следва:** push, чакане CI+Deploy, живи снимки преди (top-down live, реалната игра в Thornwick Outskirts start (66.5,21.5)) / след (live iso-zone.html в същата зона), docs DONE.
+
 ## 2026-12-31 22:20 Sofia - ISO-5 Фаза 1 начало (claim IN PROGRESS)
 
 - **Claim:** ISO-5 — пренасяне на изометричната камера (2:1 ромбове, y-sort, сенки, осветление E5, стандарт за мащаб) от прототипа в първата реална Акт 1 зона без промяна на куестове/логика/карта данни; скрийншоти преди/след от същата точка, реален браузър, 0 console грешки.

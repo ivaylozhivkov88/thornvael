@@ -9,7 +9,7 @@ export default defineConfig({
   build: {
     target: 'safari16',
     rolldownOptions: {
-      input: { main: 'index.html', editor: 'editor.html', wiki: 'wiki.html', iso: 'iso.html' },
+      input: { main: 'index.html', editor: 'editor.html', wiki: 'wiki.html', iso: 'iso.html', isoZone: 'iso-zone.html' },
       output: {
         strictExecutionOrder: true,
         codeSplitting: {
@@ -87,6 +87,7 @@ export default defineConfig({
           'editor.html',
           'wiki.html',
           'iso.html',
+          'iso-zone.html',
           'assets/editor*',
           'assets/wiki*',
           'assets/iso*',

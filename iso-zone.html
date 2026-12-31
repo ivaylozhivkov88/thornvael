@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14100c">
+<meta name="robots" content="noindex">
+<link rel="icon" href="./icons/icon-192.png">
+<title>Thornvael - Isometric camera (Phase 1, real Act 1 zone)</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0c100b; color: #ecdcb8; font: 13px/1.35 Georgia, serif; }
+  #iso-zone-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  #iso-zone-hud { position: fixed; left: 12px; top: 12px; max-width: min(820px, calc(100vw - 24px)); padding: 10px 12px; background: rgba(18, 14, 10, 0.82); border: 1px solid #8a6b3a; border-radius: 4px; pointer-events: none; }
+  #iso-zone-hud h1 { margin: 0 0 4px; font-size: 15px; color: #e8c877; letter-spacing: 0.02em; }
+  #iso-zone-hud p { margin: 0 0 6px; color: #cdbb97; }
+  #iso-zone-info { color: #b7d59a; font-size: 12px; }
+  #iso-zone-status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 14px; background: rgba(18, 14, 10, 0.9); border: 1px solid #8a6b3a; border-radius: 4px; color: #e8c877; }
+</style>
+</head>
+<body>
+<canvas id="iso-zone-canvas" aria-label="Isometric camera on the real Act 1 zone"></canvas>
+<div id="iso-zone-hud">
+  <h1>Thornwick Outskirts - isometric camera (Phase 1, real Act 1 zone)</h1>
+  <p>WASD / arrows: move along the floor axes &middot; click: walk toward a point (any of 16 screen directions). Real zone data from the Act 1 world map.</p>
+  <div id="iso-zone-info">Loading...</div>
+</div>
+<div id="iso-zone-status">Loading real zone data and art...</div>
+<script type="module" src="/src/iso-zone.ts"></script>
+</body>
+</html>
