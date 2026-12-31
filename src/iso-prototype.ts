@@ -74,6 +74,8 @@ const ASSET_PATHS = {
   grassFlowers: `${BASE}art/sprites/ground-tiles/grass-flowers.webp`,
   grassStones: `${BASE}art/sprites/ground-tiles/grass-stones.webp`,
   dirtMuddy: `${BASE}art/sprites/ground-tiles/dirt-muddy.webp`,
+  gravelPath: `${BASE}art/sprites/ground-tiles/gravel-path.webp`,
+  dirtRoad: `${BASE}art/sprites/ground-tiles/dirt-road.webp`,
 } as const;
 type AssetKey = keyof typeof ASSET_PATHS;
 
@@ -132,8 +134,8 @@ const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   { kind: 'weaponRack', gx: 7.48, gy: 6.95, heightPx: scalePx(0.9), rot: 0, collide: 0.1 },
   { kind: 'noticeBoard', gx: 6.2, gy: 6.88, heightPx: scalePx(1.25), rot: 0, collide: 0.1 },
   { kind: 'signpost', gx: 8.02, gy: 8.5, heightPx: scalePx(1.1), rot: 0, collide: 0.06 },
-  { kind: 'lanternPost', gx: 6.75, gy: 8.35, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
-  { kind: 'cauldron', gx: 6.9, gy: 7.9, heightPx: scalePx(0.75), rot: 0, collide: 0.14 },
+  { kind: 'lanternPost', gx: 7.4, gy: 8.65, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
+  { kind: 'cauldron', gx: 7.85, gy: 7.15, heightPx: scalePx(0.75), rot: 0, collide: 0.14 },
   { kind: 'fallenLog', gx: 6.95, gy: 8.6, heightPx: scalePx(0.35), rot: 0, collide: 0.16 },
   { kind: 'bridge', gx: 8.18, gy: 8.03, heightPx: scalePx(0.6), rot: 0, collide: 0.18 },
   { kind: 'stump', gx: 7.2, gy: 8.85, heightPx: scalePx(0.35), rot: 0, collide: 0.14 },
@@ -185,9 +187,9 @@ interface LightDef {
 }
 const LIGHTS: LightDef[] = [
   // lantern-post flame
-  { gx: 6.75, gy: 8.35, yOffPx: -112, radiusPx: 215, intensity: 0.36, pulse: 0.13, speed: 2.2, phase: 0 },
+  { gx: 7.4, gy: 8.65, yOffPx: -112, radiusPx: 215, intensity: 0.36, pulse: 0.13, speed: 2.2, phase: 0 },
   // cauldron camp fire
-  { gx: 6.9, gy: 7.9, yOffPx: -30, radiusPx: 195, intensity: 0.34, pulse: 0.16, speed: 2.7, phase: 1.7 },
+  { gx: 7.85, gy: 7.15, yOffPx: -30, radiusPx: 195, intensity: 0.34, pulse: 0.16, speed: 2.7, phase: 1.7 },
 ];
 
 interface Obstacle {
@@ -202,6 +204,43 @@ interface Img {
   w: number;
   h: number;
 }
+
+// Path layer (ISO-3): separate gravel/dirt ribbon layer in grid coords (not baked into the grass tiles),
+// drawn over the grass tiles with soft feathered edges, under decals/mud/props. One main road forks into
+// a western branch to the green/orchard and an eastern branch toward the future house & forge.
+const PATH_WIDTH_GRID = 0.42;
+const PATH_ROUTES: Array<Array<[number, number]>> = [
+  // main road from the southern edge up to the fork south of the village green
+  [
+    [4.4, 13.75],
+    [4.95, 12.6],
+    [5.65, 11.45],
+    [6.4, 10.4],
+    [7.1, 9.5],
+    [7.55, 8.75],
+    [7.55, 7.95],
+  ],
+  // western branch: village green / well / orchard
+  [
+    [7.55, 7.95],
+    [6.9, 7.45],
+    [6.35, 7.35],
+    [5.85, 6.9],
+    [5.75, 6.2],
+    [5.4, 5.5],
+    [4.7, 4.8],
+  ],
+  // eastern branch: toward the future house and forge
+  [
+    [7.55, 7.95],
+    [8.45, 8.4],
+    [9.15, 8.3],
+    [9.9, 8.15],
+    [10.5, 7.7],
+  ],
+];
+const PATH_WIDTH_ISO_PX = PATH_WIDTH_GRID * ISO_TILE_EDGE;
+const PATH_WIDTH_TOP_PX = PATH_WIDTH_GRID * TOP_TILE;
 
 function loadImage(path: string): Promise<Img> {
   return new Promise((resolve, reject) => {
@@ -366,6 +405,125 @@ async function start(): Promise<void> {
   for (let i = 0; i < 4; i++) flowerDecals.push(makeBlobCanvas(images.grassFlowers.el, 128, 68, 700 + i * 37, 3));
   const stoneDecals: HTMLCanvasElement[] = [];
   for (let i = 0; i < 3; i++) stoneDecals.push(makeBlobCanvas(images.grassStones.el, 112, 60, 900 + i * 41, 3));
+
+  // ISO-3 path layer: pre-rendered in world pixels for both views (iso + top-down). Each layer is a textured
+  // ribbon (dirt edge + gravel core) masked with a blurred stroke so edges feather into the grass.
+  interface PathLayer {
+    canvas: HTMLCanvasElement;
+    x0: number;
+    y0: number;
+    pixels: number;
+  }
+  const strokeRoutes = (
+    c: CanvasRenderingContext2D,
+    pt: (gx: number, gy: number) => { x: number; y: number },
+    ox: number,
+    oy: number,
+  ): void => {
+    for (const route of PATH_ROUTES) {
+      const pts = route.map(([gx, gy]) => {
+        const w = pt(gx, gy);
+        return { x: w.x - ox, y: w.y - oy };
+      });
+      if (pts.length < 2) continue;
+      const first = pts[0]!;
+      const last = pts[pts.length - 1]!;
+      c.beginPath();
+      c.moveTo(first.x, first.y);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const a = pts[i]!;
+        const b = pts[i + 1]!;
+        c.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      }
+      c.lineTo(last.x, last.y);
+      c.stroke();
+    }
+  };
+  const buildPathLayer = (m: Mode): PathLayer | null => {
+    const iso = m === 'iso';
+    const pt = iso ? gridToIso : gridToTop;
+    const widthPx = iso ? PATH_WIDTH_ISO_PX : PATH_WIDTH_TOP_PX;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const route of PATH_ROUTES) {
+      for (const [gx, gy] of route) {
+        const w = pt(gx, gy);
+        minX = Math.min(minX, w.x);
+        minY = Math.min(minY, w.y);
+        maxX = Math.max(maxX, w.x);
+        maxY = Math.max(maxY, w.y);
+      }
+    }
+    const pad = widthPx + 36;
+    const x0 = Math.floor(minX - pad);
+    const y0 = Math.floor(minY - pad);
+    const w = Math.ceil(maxX - minX + pad * 2);
+    const h = Math.ceil(maxY - minY + pad * 2);
+    const [cv, c] = makeCanvas(w, h);
+    const [mask, mc] = makeCanvas(w, h);
+
+    const textureFill = (
+      img: Img,
+      lineWidth: number,
+      blur: number,
+      alpha: number,
+      scaleX: number,
+      scaleY: number,
+    ): void => {
+      mc.setTransform(1, 0, 0, 1, 0, 0);
+      mc.clearRect(0, 0, w, h);
+      mc.save();
+      mc.lineCap = 'round';
+      mc.lineJoin = 'round';
+      mc.lineWidth = lineWidth;
+      mc.strokeStyle = '#ffffff';
+      mc.globalAlpha = alpha;
+      const canFilter = 'filter' in mc;
+      if (canFilter) mc.filter = `blur(${blur}px)`;
+      strokeRoutes(mc, pt, x0, y0);
+      mc.restore();
+      // Payload canvas: tile texture with a repeat pattern, then keep only the masked area.
+      const [tex, tc] = makeCanvas(w, h);
+      const pat = tc.createPattern(img.el, 'repeat');
+      if (pat) {
+        try {
+          pat.setTransform(new DOMMatrix().scale(scaleX, scaleY));
+        } catch {
+          // Older engines: unscaled repeat still works.
+        }
+        tc.fillStyle = pat;
+        tc.fillRect(0, 0, w, h);
+      }
+      tc.globalCompositeOperation = 'destination-in';
+      tc.drawImage(mask, 0, 0);
+      c.save();
+      c.globalAlpha = alpha;
+      c.drawImage(tex, 0, 0);
+      c.restore();
+    };
+
+    if (iso) {
+      // dirt shoulder, then a narrower gravel core on top
+      textureFill(images.dirtRoad, widthPx * 1.06, 10, 0.62, 0.8, 0.48);
+      textureFill(images.gravelPath, widthPx * 0.68, 7, 0.94, 0.9, 0.55);
+    } else {
+      textureFill(images.dirtRoad, widthPx * 1.06, 9, 0.62, 0.45, 0.45);
+      textureFill(images.gravelPath, widthPx * 0.68, 6, 0.94, 0.5, 0.5);
+    }
+    // Count visible path pixels once for the debug/read-only state (verifies the layer is non-empty).
+    let pixels = 0;
+    try {
+      const d = c.getImageData(0, 0, w, h).data;
+      for (let i = 3; i < d.length; i += 4 * 37) if (d[i]! > 24) pixels++;
+    } catch {
+      pixels = 0;
+    }
+    return { canvas: cv, x0, y0, pixels };
+  };
+  const isoPathLayer = buildPathLayer('iso');
+  const topPathLayer = buildPathLayer('top');
   interface DecalDef {
     gx: number;
     gy: number;
@@ -685,6 +843,9 @@ async function start(): Promise<void> {
         ctx.restore();
       }
     }
+    if (isoPathLayer) {
+      ctx.drawImage(isoPathLayer.canvas, isoPathLayer.x0 - camX + viewW / 2, isoPathLayer.y0 - camY + viewH / 2);
+    }
     drawDecals();
     // Small mud patches: soft irregular textured blobs (no hard oval edge).
     for (const spot of MUD_SPOTS) {
@@ -711,6 +872,9 @@ async function start(): Promise<void> {
         const variant = topGrassVariants[Math.floor(hash2(gx + 29, gy + 47) * TILE_VARIANTS) % TILE_VARIANTS]!;
         ctx.drawImage(variant, sx - 1, sy - 1);
       }
+    }
+    if (topPathLayer) {
+      ctx.drawImage(topPathLayer.canvas, topPathLayer.x0 - camX + viewW / 2, topPathLayer.y0 - camY + viewH / 2);
     }
     drawDecals();
     for (const spot of MUD_SPOTS) {
@@ -861,7 +1025,7 @@ async function start(): Promise<void> {
     const sector = ((hero.sector % 16) + 16) % 16;
     const name = DIR16_ORDER[sector] ?? 'S';
     const viewName = mode === 'iso' ? 'Isometric (2:1)' : 'Top-down';
-    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
+    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
     if (infoEl.textContent !== text) infoEl.textContent = text;
   };
 
@@ -925,6 +1089,18 @@ async function start(): Promise<void> {
       },
       props: PROPS.length,
       mudSpots: MUD_SPOTS.length,
+      path: {
+        routes: PATH_ROUTES.length,
+        points: PATH_ROUTES.reduce((n, r) => n + r.length, 0),
+        widthGrid: PATH_WIDTH_GRID,
+        widthPx: PATH_WIDTH_ISO_PX,
+        widthH: PATH_WIDTH_ISO_PX / H,
+        layerIso: Boolean(isoPathLayer),
+        layerTop: Boolean(topPathLayer),
+        pixelsIso: isoPathLayer?.pixels ?? 0,
+        pixelsTop: topPathLayer?.pixels ?? 0,
+        texture: 'gravel-path + dirt-road',
+      },
       lighting: {
         heroLightRadiusH: HERO_LIGHT_RADIUS_H,
         heroLightRadiusPx: HERO_LIGHT_RADIUS_PX,

@@ -33,6 +33,18 @@ interface IsoState {
   depth: { hero: number; oak: number; fenceSegments: number[] };
   props: number;
   mudSpots: number;
+  path: {
+    routes: number;
+    points: number;
+    widthGrid: number;
+    widthPx: number;
+    widthH: number;
+    layerIso: boolean;
+    layerTop: boolean;
+    pixelsIso: number;
+    pixelsTop: number;
+    texture: string;
+  };
   lighting: {
     heroLightRadiusH: number;
     heroLightRadiusPx: number;
@@ -108,8 +120,18 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.scale.rockPx).toBeLessThanOrEqual(st0.scale.heroFigurePx * 0.5 + 1e-6);
   expect(st0.scale.standard.house).toBe(2);
   expect(st0.scale.standard.tower).toBe(3);
-  expect(st0.props).toBeGreaterThanOrEqual(10);
+  expect(st0.props).toBeGreaterThanOrEqual(25);
   expect(st0.mudSpots).toBeGreaterThanOrEqual(3);
+
+  // ISO-3 path layer: separate pre-rendered gravel/dirt ribbon over the grass (not baked into tiles), 3 routes with a fork.
+  expect(st0.path.routes).toBe(3);
+  expect(st0.path.points).toBeGreaterThanOrEqual(15);
+  expect(st0.path.layerIso).toBe(true);
+  expect(st0.path.layerTop).toBe(true);
+  expect(st0.path.pixelsIso).toBeGreaterThan(500);
+  expect(st0.path.pixelsTop).toBeGreaterThan(500);
+  expect(st0.path.widthH).toBeGreaterThan(1);
+  expect(st0.path.widthH).toBeLessThan(1.6);
   expect(st0.hounds.length).toBeGreaterThanOrEqual(1);
   expect(st0.depth.fenceSegments.length).toBeGreaterThanOrEqual(3);
 
