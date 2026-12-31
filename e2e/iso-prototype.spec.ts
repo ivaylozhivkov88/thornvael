@@ -56,6 +56,16 @@ interface IsoState {
     depthHouse: number;
     depthForge: number;
   };
+  water: {
+    stream: boolean;
+    pond: boolean;
+    softShoreBlurPx: number;
+    shimmer: boolean;
+    flowSpeedPxPerSec: number;
+    reeds: number;
+    bridge: { gx: number; gy: number };
+    layer: boolean;
+  };
   path: {
     routes: number;
     points: number;
@@ -170,6 +180,19 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.path.pixelsTop).toBeGreaterThan(500);
   expect(st0.path.widthH).toBeGreaterThan(1);
   expect(st0.path.widthH).toBeLessThan(1.6);
+
+  // ISO-6 water: stream + pond layer with soft shore, shimmer, footbridge on the eastern path, reeds on the shore.
+  expect(st0.water.stream).toBe(true);
+  expect(st0.water.pond).toBe(true);
+  expect(st0.water.softShoreBlurPx).toBeGreaterThanOrEqual(6);
+  expect(st0.water.shimmer).toBe(true);
+  expect(st0.water.flowSpeedPxPerSec).toBeGreaterThan(0);
+  expect(st0.water.reeds).toBeGreaterThanOrEqual(8);
+  expect(st0.water.layer).toBe(true);
+  expect(st0.water.bridge.gx).toBeGreaterThan(10.5);
+  expect(st0.water.bridge.gx).toBeLessThan(12.5);
+  expect(st0.water.bridge.gy).toBeGreaterThan(7);
+  expect(st0.water.bridge.gy).toBeLessThan(9);
 
   // ISO-4 buildings: Muse's cottage (house ~2H, doorway = 1 hero) + forge hall with lit windows/hearth, y-sorted in front.
   expect(st0.buildings.house.kind).toBe('house');

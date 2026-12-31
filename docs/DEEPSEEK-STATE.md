@@ -1,5 +1,10 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 23:35 Sofia - ISO-6 код (вода в прототипната зона)
+
+- **Направено:** в `src/iso-prototype.ts`: поток север-юг по източния край (gx≈11.25), езерце при gy≈10.7, мек бряг (blur 10px alpha маск), тъмна вода (градиент #1b3a45→#0b202a, светъл плитък ръб, тъмно ядро), живо блещукане (8 движещи се светли ивици + glint, clipped към брега, скорост 34 px/s), мостче (`bridge-trimmed.png`, 1.25H) на източното разклонение на пътеката (пътят продължава отвъд потока до (12.4,7.9)), 13 тръстника (`reeds-trimmed.png`, 0.5–0.62H) по двата бряга; водата блокира движението освен по моста; state.water + HUD ред.
+- **Проверка локално:** `tsc` 0, `biome check` 0, e2e `e2e/iso-prototype.spec.ts` 1/1 (36.6 s, нови water assertions), реални скрийншоти в `iso6/stream.png` и `iso6/east-bank.png` (герой минава по моста до (12.21,7.66)), 0 console/page грешки.
+
 ## 2026-12-31 23:30 Sofia - ISO-5 DONE (live from deployed 81903cd8)
 
 - **HEAD:** `81903cd8` — CI 53033274823 green, Deploy 53033274675 green. Live `https://ivaylozhivkov88.github.io/thornvael/iso-zone.html` сервира `isoZone-D_AQ9ZdN.js`; state: zone m01-outskirts, 23x21 iso diamonds (157x142 logical / 7), 414 трева/69 кал, 275 props (2 къщи, 6 бъчви, 267 дървета), спаун world (69.5,21.5), lighting 4 топли светлини + vignette/rim/2.5H, 0 console/page errors.

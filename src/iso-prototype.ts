@@ -67,6 +67,7 @@ const ASSET_PATHS = {
   weaponRack: `${BASE}art/sprites/market-props/weapon-rack-trimmed.webp`,
   fallenLog: `${BASE}art/sprites/nature-props/fallen-log-trimmed.png`,
   bridge: `${BASE}art/sprites/nature-props/bridge-trimmed.png`,
+  reeds: `${BASE}art/sprites/nature-props/reeds-trimmed.png`,
   stump: `${BASE}art/sprites/nature-props/tree-stump-trimmed.png`,
   berryBush: `${BASE}art/sprites/nature-props/berry-bush-trimmed.png`,
   chest: `${BASE}art/iso-p0/chest-trimmed.webp`,
@@ -101,6 +102,7 @@ type PropKind =
   | 'weaponRack'
   | 'fallenLog'
   | 'bridge'
+  | 'reeds'
   | 'stump'
   | 'berryBush'
   | 'chest'
@@ -122,6 +124,25 @@ interface PropDef {
 // the future house and forge, cart and yard props behind the fence, plus the old oak / dead tree left.
 const FENCE_GX = 8.0;
 const FENCE_GYS = [7.6, 7.37, 7.14, 6.91, 6.68, 6.45];
+// ISO-6 water: a stream running north-south along the east edge, widening into a pond around gy 10.7,
+// crossed by the footbridge on the eastern path branch. Soft analytic shoreline (feathered in the layer).
+const STREAM_GY0 = 3.4;
+const STREAM_GY1 = 13.9;
+const BRIDGE_GY = 7.8;
+const streamCenter = (gy: number): number => 11.25 + 0.28 * Math.sin(gy * 0.85 + 0.4);
+const streamHalf = (gy: number): number => {
+  const base = 0.44 + 0.1 * Math.sin(gy * 0.65 + 1.2);
+  const pond = 0.85 * Math.exp(-(((gy - 10.7) / 0.95) ** 2));
+  const narrowAtBridge = 1 - 0.35 * Math.exp(-(((gy - BRIDGE_GY) / 0.7) ** 2));
+  const taper = Math.min(1, Math.max(0, (gy - STREAM_GY0) / 0.5)) * Math.min(1, Math.max(0, (STREAM_GY1 - gy) / 0.5));
+  return (base + pond) * narrowAtBridge * taper;
+};
+const waterAt = (gx: number, gy: number): boolean =>
+  gy > STREAM_GY0 && gy < STREAM_GY1 && Math.abs(gx - streamCenter(gy)) < streamHalf(gy);
+const BRIDGE_GX = streamCenter(BRIDGE_GY);
+const onBridge = (gx: number, gy: number): boolean => Math.abs(gy - BRIDGE_GY) < 0.2 && Math.abs(gx - BRIDGE_GX) < 0.72;
+const REED_GYS = [4.3, 4.8, 5.5, 6.1, 6.7, 8.7, 9.2, 10.0, 10.8, 11.5, 12.2, 12.9, 13.5];
+
 const H = HERO_FIGURE_PX;
 const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   { kind: 'oak', gx: 7.325, gy: 8.5125, heightPx: scalePx(3.5), rot: 0, collide: 0.16 },
@@ -141,7 +162,17 @@ const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   { kind: 'lanternPost', gx: 7.4, gy: 8.65, heightPx: scalePx(1.5), rot: 0, collide: 0.06 },
   { kind: 'cauldron', gx: 7.85, gy: 7.15, heightPx: scalePx(0.75), rot: 0, collide: 0.14 },
   { kind: 'fallenLog', gx: 6.95, gy: 8.6, heightPx: scalePx(0.35), rot: 0, collide: 0.16 },
-  { kind: 'bridge', gx: 8.18, gy: 8.03, heightPx: scalePx(0.6), rot: 0, collide: 0.18 },
+  { kind: 'bridge', gx: BRIDGE_GX, gy: BRIDGE_GY, heightPx: scalePx(1.25), rot: 0, collide: 0 },
+  ...REED_GYS.map(
+    (gy, i): Omit<PropDef, 'shadowRx' | 'shadowRy'> => ({
+      kind: 'reeds',
+      gx: streamCenter(gy) + (i % 2 === 0 ? -1 : 1) * (streamHalf(gy) + 0.05),
+      gy,
+      heightPx: scalePx(0.5 + hash2(i + 3, i + 7) * 0.12),
+      rot: 0,
+      collide: 0,
+    }),
+  ),
   { kind: 'stump', gx: 7.2, gy: 8.85, heightPx: scalePx(0.35), rot: 0, collide: 0.14 },
   { kind: 'berryBush', gx: 8.28, gy: 7.06, heightPx: scalePx(0.45), rot: 0, collide: 0.14 },
   { kind: 'chest', gx: 8.62, gy: 7.47, heightPx: scalePx(0.32), rot: 0, collide: 0.1 },
@@ -258,7 +289,9 @@ const PATH_ROUTES: Array<Array<[number, number]>> = [
     [8.45, 8.4],
     [9.15, 8.3],
     [9.9, 8.15],
-    [10.5, 7.7],
+    [10.5, 7.65],
+    [BRIDGE_GX, BRIDGE_GY],
+    [12.4, 7.9],
   ],
 ];
 const PATH_WIDTH_ISO_PX = PATH_WIDTH_GRID * ISO_TILE_EDGE;
@@ -546,6 +579,82 @@ async function start(): Promise<void> {
   };
   const isoPathLayer = buildPathLayer('iso');
   const topPathLayer = buildPathLayer('top');
+
+  // ISO-6 water layer: dark stream + pond in iso world pixels, soft feathered shore mask, shimmer drawn live.
+  interface WaterLayer {
+    canvas: HTMLCanvasElement;
+    path: Path2D;
+    x0: number;
+    y0: number;
+    w: number;
+    h: number;
+  }
+  const buildWaterLayer = (): WaterLayer => {
+    const left: Array<{ x: number; y: number }> = [];
+    const right: Array<{ x: number; y: number }> = [];
+    for (let gy = STREAM_GY0; gy <= STREAM_GY1 + 1e-6; gy += 0.06) {
+      const c = streamCenter(gy);
+      const hw = Math.max(0.001, streamHalf(gy));
+      left.push(gridToIso(c - hw, gy));
+      right.push(gridToIso(c + hw, gy));
+    }
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const pt of [...left, ...right]) {
+      minX = Math.min(minX, pt.x);
+      minY = Math.min(minY, pt.y);
+      maxX = Math.max(maxX, pt.x);
+      maxY = Math.max(maxY, pt.y);
+    }
+    const pad = 48;
+    const x0 = Math.floor(minX - pad);
+    const y0 = Math.floor(minY - pad);
+    const w = Math.ceil(maxX - minX + pad * 2);
+    const h = Math.ceil(maxY - minY + pad * 2);
+    const path = new Path2D();
+    left.forEach((pt, i) => {
+      const x = pt.x - x0;
+      const y = pt.y - y0;
+      if (i === 0) path.moveTo(x, y);
+      else path.lineTo(x, y);
+    });
+    for (let i = right.length - 1; i >= 0; i--) {
+      const pt = right[i]!;
+      path.lineTo(pt.x - x0, pt.y - y0);
+    }
+    path.closePath();
+    // Feathered alpha mask of the shore (blurred fill).
+    const [maskCanvas, mc] = makeCanvas(w, h);
+    mc.save();
+    mc.filter = 'blur(10px)';
+    mc.fillStyle = '#ffffff';
+    mc.fill(path);
+    mc.restore();
+    // Dark water body with a shallow lighter rim.
+    const [cv, c] = makeCanvas(w, h);
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#1b3a45');
+    g.addColorStop(0.5, '#12303c');
+    g.addColorStop(1, '#0b202a');
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+    c.save();
+    c.filter = 'blur(7px)';
+    c.strokeStyle = 'rgba(150,190,175,0.42)';
+    c.lineWidth = 16;
+    c.stroke(path);
+    c.filter = 'blur(18px)';
+    c.strokeStyle = 'rgba(12,34,44,0.7)';
+    c.lineWidth = 26;
+    c.stroke(path);
+    c.restore();
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(maskCanvas, 0, 0);
+    return { canvas: cv, path, x0, y0, w, h };
+  };
+  const waterLayer = buildWaterLayer();
   interface DecalDef {
     gx: number;
     gy: number;
@@ -718,6 +827,7 @@ async function start(): Promise<void> {
   const applyHeroStep = (dgx: number, dgy: number): boolean => {
     const walkable = (nx: number, ny: number): boolean => {
       if (nx < 0.45 || ny < 0.45 || nx > GRID - 0.45 || ny > GRID - 0.45) return false;
+      if (waterAt(nx, ny) && !onBridge(nx, ny)) return false;
       for (const o of OBSTACLES) if (Math.hypot(nx - o.gx, ny - o.gy) < o.r + HERO_RADIUS) return false;
       return true;
     };
@@ -883,6 +993,46 @@ async function start(): Promise<void> {
       ctx.drawImage(cv, sx - bw / 2, sy - bh / 2, bw, bh);
       ctx.globalAlpha = 1;
     }
+    // ISO-6: water over the ground (soft shore mask), dark teal body + live shimmer clipped to the shore.
+    {
+      const lx = waterLayer.x0 - camX + viewW / 2;
+      const ly = waterLayer.y0 - camY + viewH / 2;
+      ctx.drawImage(waterLayer.canvas, lx, ly);
+      const t = performance.now() / 1000;
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.clip(waterLayer.path);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 8; i++) {
+        const sp = 24 + (i % 3) * 10;
+        const xx = ((t * sp + i * 197) % (waterLayer.w + 180)) - 90;
+        const yy = waterLayer.h * (0.1 + 0.8 * ((i * 0.37 + 0.11) % 1));
+        const len = 44 + (i % 4) * 20;
+        const grd = ctx.createLinearGradient(xx - len, yy, xx + len, yy);
+        grd.addColorStop(0, 'rgba(170,215,220,0)');
+        grd.addColorStop(0.5, `rgba(190,230,235,${(0.09 + 0.05 * Math.sin(t * 1.7 + i)).toFixed(3)})`);
+        grd.addColorStop(1, 'rgba(170,215,220,0)');
+        ctx.strokeStyle = grd;
+        ctx.lineWidth = 2 + (i % 2);
+        ctx.beginPath();
+        ctx.moveTo(xx - len, yy);
+        ctx.quadraticCurveTo(xx, yy - 6 - (i % 3) * 3, xx + len, yy);
+        ctx.stroke();
+      }
+      ctx.fillStyle = `rgba(150,200,210,${(0.05 + 0.03 * Math.sin(t * 1.1)).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(
+        waterLayer.w * 0.52,
+        waterLayer.h * 0.68,
+        waterLayer.w * 0.28,
+        waterLayer.h * 0.07,
+        -0.35,
+        0,
+        Math.PI * 2,
+      );
+      ctx.fill();
+      ctx.restore();
+    }
   };
 
   const drawTopGround = (): void => {
@@ -1047,7 +1197,7 @@ async function start(): Promise<void> {
     const sector = ((hero.sector % 16) + 16) % 16;
     const name = DIR16_ORDER[sector] ?? 'S';
     const viewName = mode === 'iso' ? 'Isometric (2:1)' : 'Top-down';
-    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · house ${SCALE_STANDARD.house}H + forge 2.3H · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
+    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · house ${SCALE_STANDARD.house}H + forge 2.3H · water stream+pond (soft shore, shimmer) + bridge + ${REED_GYS.length} reeds · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
     if (infoEl.textContent !== text) infoEl.textContent = text;
   };
 
@@ -1133,6 +1283,16 @@ async function start(): Promise<void> {
         },
         depthHouse: isoDepth(9.35, 7.65),
         depthForge: isoDepth(10.15, 6.95),
+      },
+      water: {
+        stream: true,
+        pond: true,
+        softShoreBlurPx: 10,
+        shimmer: true,
+        flowSpeedPxPerSec: 34,
+        reeds: REED_GYS.length,
+        bridge: { gx: BRIDGE_GX, gy: BRIDGE_GY },
+        layer: Boolean(waterLayer.canvas),
       },
       path: {
         routes: PATH_ROUTES.length,
