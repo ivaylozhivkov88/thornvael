@@ -74330,6 +74330,16 @@
       "path": "docs/screenshots/2026-12-31-iso5-act1-after-village.png",
       "license": "own",
       "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso-zone.html?at=8.3,9.3, Deploy 53033274675, commit 81903cd8, isoZone-D_AQ9ZdN.js) AFTER ISO-5: isometric camera at the real house object of m01-outskirts (house 2H=238 px with 2 warm lit windows, pine, dead tree, hero 119 px, E5 vignette); Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso6-water-stream.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53040981915, commit 292f0a6a, iso-DU8R0t4E.js) - ISO-6 water in the prototype zone: dark teal stream/pond with soft feathered shore, live shimmer streaks, 13 reeds on both banks, gravel path leading to the footbridge; hero at (10.34,8.66); Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso6-water-bridge.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53040981915, commit 292f0a6a, iso-DU8R0t4E.js) - ISO-6: hero crossed the Muse footbridge (bridge-trimmed.png) over the stream to the east bank at (12.14,7.68), reeds at the shore, path continues; Chrome 1280x720, 31.12.2026"
     }
   ],
   "townart/portrait-necromancer.png": {

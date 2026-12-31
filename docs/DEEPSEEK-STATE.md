@@ -1,5 +1,11 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 00:35 Sofia - ISO-6 Вода DONE (live from deployed 292f0a6a)
+
+- **HEAD:** `292f0a6a` — CI 53040982029 green (webkit timeout → rerun успешен), Deploy 53040981915 green (e2e 87+ мина, deploy success). Live `iso.html` = `iso-DU8R0t4E.js`; state.water {stream, pond, softShoreBlurPx 10, shimmer, flowSpeedPxPerSec 34, reeds 13, bridge (11.44,7.8), layer true}, 42 props; герой мина по моста до (12.14,7.68); 0 console errors.
+- **Живи снимки:** `docs/screenshots/2026-12-31-iso6-water-stream.png` (поток+езерце+тръстики+път), `-water-bridge.png` (мостче, далечен бряг) + assets.json.
+- **Следва:** commit+push на ISO-7 (4 паралакс хребета + мъгла, код готов локално), ISO-8 (пътна мрежа 5 routes/3 forks/3 знака/3 куест точки, готов локално) и ISO-9 (селище: хан, магазин, параклис, стабил, кула 3H, 3 фенера, 10 топли светлини, готово локално) → CI+Deploy → живи снимки.
+
 ## 2026-12-31 23:35 Sofia - ISO-6 код (вода в прототипната зона)
 
 - **Направено:** в `src/iso-prototype.ts`: поток север-юг по източния край (gx≈11.25), езерце при gy≈10.7, мек бряг (blur 10px alpha маск), тъмна вода (градиент #1b3a45→#0b202a, светъл плитък ръб, тъмно ядро), живо блещукане (8 движещи се светли ивици + glint, clipped към брега, скорост 34 px/s), мостче (`bridge-trimmed.png`, 1.25H) на източното разклонение на пътеката (пътят продължава отвъд потока до (12.4,7.9)), 13 тръстника (`reeds-trimmed.png`, 0.5–0.62H) по двата бряга; водата блокира движението освен по моста; state.water + HUD ред.
