@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 22:10 Sofia - Q8-3 (Quest 3 Ford Warden + River Seal) DONE на Easy в реален браузър
+
+- **Как:** production build (preview :5341, app код = origin/main f0f0e4cd/15de4fb9), реален Chrome 1280x720, официалният `tools/playtest-drive.mjs` (копие с Easy + `--main-story`), истински DOM кликове/клавиши. 0 console/stderr грешки. Двата Easy пробега (bot-easy1 и bot-shot1) минаха Ford Warden (unit 72, HP 29) → River Seal взет → objective done (take) → Quest 4 Granary Strongbox отворен (objective done fetch).
+- **Скрийншот:** `docs/screenshots/2026-12-31-q8-quest3-ford-warden.png` (нов обектив Quest 4, toast „Zone cleared: The Broad River Crossing“, River Seal в лут лога). Доклад: `docs/Q8-PLAYTEST.md` Сесия 3.
+- **Забележка:** Custom q3 драйвер (q8-q3c) умря до adds, защото F-sweep не взе River Seal навреме — официалният bot го прави с smart-click до loot и минава чисто; ползвам него за Q8-4..Q8-11.
+- **Следва:** ISO-5 (Фаза 1 начало) после Q8-4 (Granary — вече минат в пробега, чака снимка/доклад), редуване с Q8-5..Q8-11.
+
 ## 2026-12-31 21:30 Sofia - Q8-3 Ford Warden (claim IN PROGRESS)
 
 - **Claim:** Q8-3 в `docs/MUSE-QUEUE.md` — реален браузър playtest на Quest 3 (The Broad River Crossing: Slay the Ford Warden and take the River Seal), най-малка трудност. Ще ползвам официалния `tools/playtest-drive.mjs` (реален Chrome, WASD/мишка/playtest bridge) или подобрен q8 драйвер; целта е босът убит + River Seal взет + Quest 3 DONE, скрийншот и доклад с числа.

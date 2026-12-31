@@ -74305,6 +74305,11 @@
       "path": "docs/screenshots/2026-12-31-iso-buildings.png",
       "license": "own",
       "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53016205378, commit f0f0e4cd, iso-DCIbsfCz.js) - ISO-4 buildings from Muse town-buildings: thatched cottage (house 2H = 238 px, door = 1H standard, 2 warm lit windows) and forge hall (2.3H = 274 px, lit hearth fire + chimney), y-sorted in front of the oak; hero at (8.73,6.31); Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-q8-quest3-ford-warden.png",
+      "license": "own",
+      "source": "Real Chrome 1280x720 playtest of the production build (preview :5341, app code = origin/main f0f0e4cd) via tools/playtest-drive.mjs on Easy (main-story): Quest 3 done - Ford Warden (unit 72, mire wisp, HP 29) slain, River Seal in loot feed, objective advanced to Clear The Burned Granary & Ruined Farmsteads: Open the Granary Strongbox, toast Zone cleared: The Broad River Crossing; 31.12.2026"
     }
   ],
   "townart/portrait-necromancer.png": {

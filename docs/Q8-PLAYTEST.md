@@ -17,3 +17,12 @@
 - **Игранo (~75 s до целта, после бой):** WASD на изток до (191, 85), LMB атака; убит Briar Matron (+ pack), взети **Ford Ledger** и **Blood-Marked Coin**, +10 gold; Lv 2→4, HP 120/120 (пил е Healing Draught), Gold 751. В 0:01:16 целта се смени на `Clear The Whispering Willows & Marshes: Recover the Drowned Reliquary` → **Quest 1 DONE**. 0 page/console errors. Скрийншот: `docs/screenshots/q8-play-q1-cleared.png` (виждат се Lv 4, Gold 751, Ford Ledger в лут лога, новата цел и репликата на Fenwick Ferryman).
 - **Наблюдения:** бой/лут/XP/carry работят; боса е паднал за ~15 s на Easy с Warrior Lv2 + наемник; няма блокер.
 - **Къде спря:** Quest 2 (The Whispering Willows & Marshes — Recover the Drowned Reliquary) е следващ; играта продължава от същата сесия/билд.
+
+## Сесия 3 — 31.12.2026 21:45–22:05 Sofia — Quest 3 (Ford Warden + River Seal) ЗАВЪРШЕН на Easy
+
+- **Среда:** реален Chrome headless 1280×720, production build (`dist`, preview `:5341`, app код = `origin/main` `f0f0e4cd`/`15de4fb9`), официалният драйвер `tools/playtest-drive.mjs` (копие `q8-easy-shot.mjs` с избор **Easy** и `--main-story`): истински DOM бутони/кликове/клавиши, без инжектирани състояния. 0 stderr/console грешки.
+- **Герой:** Warrior (Botrick), Easy, соло (Squad 1), Lv 4 към Quest 3, Body +5 на ниво (x3), Heavy Edge rank 3; след боя HP 155/295 по HUD (HP 76% в началото на боя).
+- **Quest 3 (The Broad River Crossing):** цел `Slay the Ford Warden and take the River Seal @498,222`, unit 72 (mire wisp, Extra Strong + Magic Resistant, HP 29). Босът е убит в реален бой (LMB атака), след което River Seal е взет (лог ред „· River Seal“ долу вляво) → **objective done (take)**; toast `Zone cleared: The Broad River Crossing`; целта напредна към Quest 4 `Clear The Burned Granary & Ruined Farmsteads: Open the Granary Strongbox` (221 m).
+- **Втори независим Easy пробег (bot-easy1, същият build):** Ford Warden убит, River Seal взет, `objective done (take)`, после Granary Strongbox отворен (`objective done (fetch)` — Quest 4), после продължи към m01-bluff (Quest 5, Thornmaw the Ironroot). Двата пробега потвърждават, че Quest 3 не е блокер на Easy.
+- **Скрийншот:** `docs/screenshots/2026-12-31-q8-quest3-ford-warden.png` (нов обектив Quest 4, toast „Zone cleared: The Broad River Crossing“, River Seal в лут лога, Botrick Lv 4).
+- **Къде спря:** Quest 3 DONE; Quest 4 (Granary Strongbox) също е минат в пробега; следва Quest 5 (Thornmaw the Ironroot, m01-bluff) в реален браузър.
