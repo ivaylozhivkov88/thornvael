@@ -74275,6 +74275,16 @@
       "license": "own",
       "source": "Live 1280x720 browser verification screenshot of archer-f Batch 4 (2026-12-29)",
       "note": "Live SSE walk frame of archer-f-walk.webp (15/16)"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-lighting-before.png",
+      "license": "own",
+      "source": "Live pre-ISO-1 build (https://ivaylozhivkov88.github.io/thornvael/iso.html, commit 686530d5 era, state.lighting undefined) - isometric prototype start view before lighting E5: flat light, no vignette/point lights/rim; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-lighting-after.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 53000377099, commit 84abfa9f) - isometric prototype start view after lighting E5: warm vignette with ~2.5H (298 px) hero light radius, 2 pulsing warm point lights (lantern post, cauldron fire), warm rim silhouette behind hero; Chrome 1280x720, 31.12.2026"
     }
   ],
   "townart/portrait-necromancer.png": {

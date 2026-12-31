@@ -1,5 +1,11 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 19:12 Sofia - ISO-1 lighting E5 DONE (live from deployed 84abfa9f)
+
+- **HEAD:** `84abfa9f` (CI 53000377232 success, Deploy 53000377099 success). Live `https://ivaylozhivkov88.github.io/thornvael/iso.html` serves `iso-BbtPLdJN.js`, state.lighting = {heroLightRadiusH 2.5, heroLightRadiusPx 298.08, lights 2, lightsPulse true, heroRim true, vignette true}, hero at (7.00,7.00), 0 console/page errors.
+- **Направено:** vignette multiply canvas (ярък център ~2.5H около героя, тъмни краища), 2 пулсиращи топли point lights (фенер-стълб и котел/огън), топъл rim силует зад спрайта на героя. Screenshots от живия build: `docs/screenshots/2026-12-31-iso-lighting-before.png` (преди, без lighting) и `docs/screenshots/2026-12-31-iso-lighting-after.png` (след, от Deploy 53000377099) + `assets.json` записи.
+- **Следва:** ISO-2 предмети в прототипната зона (в ход в работното дърво).
+
 ## 2026-12-31 18:35 Sofia — ISO-1 осветление E5 (прототип `iso.html`)
 
 - **Винетка + светъл кръг около героя:** multiply overlay (предварително рендериран на resize): топъл светъл център около героя с радиус **2.5H = 298 px** (плавен спад), тъмни ръбове (ъглите ~30% яркост); в двата режима (iso/top-down).
