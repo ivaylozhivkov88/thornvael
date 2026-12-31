@@ -15,6 +15,8 @@ import {
   HERO_BASELINE,
   HERO_CELL,
   HERO_FIGURE_PX,
+  HERO_LIGHT_RADIUS_H,
+  HERO_LIGHT_RADIUS_PX,
   HERO_SCALE,
   ISO_HALF_H,
   ISO_HALF_W,
@@ -106,6 +108,21 @@ const MUD_SPOTS = [
   { gx: 6.75, gy: 6.35, r: 0.14 },
   { gx: 8.45, gy: 7.05, r: 0.13 },
   { gx: 7.0, gy: 8.55, r: 0.15 },
+];
+
+/** Warm point lights (fence brazier / yard lantern spots) with a slight pulse. */
+interface LightDef {
+  gx: number;
+  gy: number;
+  radiusPx: number;
+  intensity: number;
+  pulse: number;
+  speed: number;
+  phase: number;
+}
+const LIGHTS: LightDef[] = [
+  { gx: 8.0, gy: 7.37, radiusPx: 205, intensity: 0.34, pulse: 0.13, speed: 2.2, phase: 0 },
+  { gx: 6.78, gy: 8.12, radiusPx: 185, intensity: 0.3, pulse: 0.14, speed: 2.7, phase: 1.7 },
 ];
 
 interface Obstacle {
@@ -300,6 +317,22 @@ async function start(): Promise<void> {
     }
     return cv;
   };
+  const heroTintCache = new Map<string, HTMLCanvasElement>();
+  const heroTintCanvas = (moving: boolean, frame: number, row: number): HTMLCanvasElement => {
+    const key = `${moving ? 'w' : 'i'}:${row}:${frame}`;
+    let cv = heroTintCache.get(key);
+    if (!cv) {
+      const src = heroFrameCanvas(moving, frame, row);
+      const [tc, tctx] = makeCanvas(src.width, src.height);
+      tctx.drawImage(src, 0, 0);
+      tctx.globalCompositeOperation = 'source-in';
+      tctx.fillStyle = 'rgb(255,206,132)';
+      tctx.fillRect(0, 0, tc.width, tc.height);
+      heroTintCache.set(key, tc);
+      cv = tc;
+    }
+    return cv;
+  };
   const houndFrameCache = new Map<string, { canvas: HTMLCanvasElement; ax: number; ay: number }>();
   const houndFrameCanvas = (anim: 'walk' | 'stand', row: number, frame: number) => {
     const key = `${anim}:${row}:${frame}`;
@@ -343,6 +376,7 @@ async function start(): Promise<void> {
   let viewW = 1280;
   let viewH = 720;
   let dpr = 1;
+  let vignetteCanvas: HTMLCanvasElement | null = null;
   let camX = 0;
   let camY = 0;
   let clickTarget: { gx: number; gy: number } | null = null;
@@ -355,6 +389,25 @@ async function start(): Promise<void> {
     return { x: w.x, y: w.y - (m === 'iso' ? 10 : 6) };
   };
 
+  // Vignette (E5): multiply map — bright soft circle (radius 2.5 hero heights) around the hero, dark edges.
+  const buildVignette = (): void => {
+    const [cv, c] = makeCanvas(viewW, viewH);
+    const cx = viewW / 2;
+    const cy = viewH / 2 + 8;
+    const rmax = Math.hypot(Math.max(cx, viewW - cx), Math.max(cy, viewH - cy));
+    const edge = Math.min(1, HERO_LIGHT_RADIUS_PX / rmax);
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, rmax);
+    g.addColorStop(0, 'rgb(255,250,240)');
+    g.addColorStop(edge * 0.55, 'rgb(255,247,234)');
+    g.addColorStop(edge, 'rgb(214,208,202)');
+    g.addColorStop(Math.min(1, edge + 0.16), 'rgb(150,150,158)');
+    g.addColorStop(Math.min(1, edge + 0.36), 'rgb(88,92,108)');
+    g.addColorStop(1, 'rgb(46,50,66)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, viewW, viewH);
+    vignetteCanvas = cv;
+  };
+
   const resize = (): void => {
     const rect = canvas.getBoundingClientRect();
     viewW = Math.max(320, rect.width);
@@ -362,6 +415,7 @@ async function start(): Promise<void> {
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(viewW * dpr);
     canvas.height = Math.round(viewH * dpr);
+    buildVignette();
   };
   resize();
   window.addEventListener('resize', resize);
@@ -639,7 +693,16 @@ async function start(): Promise<void> {
         const frameIdx = hero.moving ? Math.floor(hero.walkPhase) % lyraWalk.frames : 0 % lyraIdle.frames;
         const row = ((hero.sector % 16) + 16) % 16;
         const cv = heroFrameCanvas(hero.moving, frameIdx, row);
-        ctx.drawImage(cv, it.sx - (HERO_CELL / 2) * HERO_SCALE, it.sy - HERO_BASELINE * HERO_SCALE, cv.width, cv.height);
+        const hx = it.sx - (HERO_CELL / 2) * HERO_SCALE;
+        const hy = it.sy - HERO_BASELINE * HERO_SCALE;
+        // Rim light (E5): warm silhouette behind the sprite, without touching the model.
+        const tint = heroTintCanvas(hero.moving, frameIdx, row);
+        ctx.save();
+        ctx.globalAlpha = 0.62;
+        ctx.drawImage(tint, hx - 1.5, hy - 3.5, tint.width, tint.height);
+        ctx.drawImage(tint, hx + 1.5, hy - 2.5, tint.width, tint.height);
+        ctx.restore();
+        ctx.drawImage(cv, hx, hy, cv.width, cv.height);
       } else if (it.hound) {
         const h = it.hound;
         const row = ((h.sector % 16) + 16) % 16;
@@ -653,6 +716,39 @@ async function start(): Promise<void> {
         }
       }
     }
+
+    // Lighting E5: vignette (multiply) with a soft bright circle around the hero, then warm pulsing pools.
+    if (vignetteCanvas) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(vignetteCanvas, 0, 0, viewW, viewH);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    const tSec = performance.now() / 1000;
+    ctx.globalCompositeOperation = 'lighter';
+    for (const L of LIGHTS) {
+      const w = project(L.gx, L.gy, mode);
+      const lx = w.x - camX + viewW / 2;
+      const ly = w.y - camY + viewH / 2;
+      const pulse = 1 + L.pulse * Math.sin(tSec * L.speed + L.phase);
+      const rad = L.radiusPx * (0.97 + 0.03 * Math.sin(tSec * L.speed * 0.7 + L.phase));
+      if (lx < -rad || lx > viewW + rad || ly < -rad || ly > viewH + rad) continue;
+      const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, rad);
+      g.addColorStop(0, `rgba(255,206,138,${(L.intensity * pulse).toFixed(3)})`);
+      g.addColorStop(0.35, `rgba(255,176,96,${(L.intensity * pulse * 0.5).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255,150,70,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(lx, ly, rad, 0, Math.PI * 2);
+      ctx.fill();
+      const core = ctx.createRadialGradient(lx, ly - 16, 0, lx, ly - 16, 26 * pulse);
+      core.addColorStop(0, 'rgba(255,226,170,0.85)');
+      core.addColorStop(1, 'rgba(255,180,90,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(lx, ly - 16, 26 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
   };
 
   const updateHud = (): void => {
@@ -660,7 +756,7 @@ async function start(): Promise<void> {
     const sector = ((hero.sector % 16) + 16) % 16;
     const name = DIR16_ORDER[sector] ?? 'S';
     const viewName = mode === 'iso' ? 'Isometric (2:1)' : 'Top-down';
-    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
+    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
     if (infoEl.textContent !== text) infoEl.textContent = text;
   };
 
@@ -724,6 +820,14 @@ async function start(): Promise<void> {
       },
       props: PROPS.length,
       mudSpots: MUD_SPOTS.length,
+      lighting: {
+        heroLightRadiusH: HERO_LIGHT_RADIUS_H,
+        heroLightRadiusPx: HERO_LIGHT_RADIUS_PX,
+        lights: LIGHTS.length,
+        lightsPulse: LIGHTS.every((l) => l.pulse > 0),
+        heroRim: true,
+        vignette: Boolean(vignetteCanvas),
+      },
     };
   };
   (window as unknown as { __iso?: unknown }).__iso = { state };
@@ -751,6 +855,7 @@ void start().catch((err: unknown) => {
   if (statusEl) statusEl.textContent = `Failed to start: ${err instanceof Error ? err.message : String(err)}`;
   console.error(err);
 });
+
 
 
 

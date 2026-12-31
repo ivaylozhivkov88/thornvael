@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   DIR16_ORDER,
   HERO_FIGURE_PX,
+  HERO_LIGHT_RADIUS_H,
+  HERO_LIGHT_RADIUS_PX,
   ISO_TILE_EDGE,
   ISO_TILE_H,
   ISO_TILE_W,
@@ -66,6 +68,10 @@ describe('isometric prototype math (Phase 0)', () => {
     expect(scalePx(SCALE_STANDARD.fence)).toBeLessThan(HERO_FIGURE_PX * 0.7);
     expect(scalePx(3.5)).toBeGreaterThan(HERO_FIGURE_PX * 3);
     expect(scalePx(SCALE_STANDARD.rockMax)).toBeLessThanOrEqual(HERO_FIGURE_PX * 0.5 + 1e-9);
+    // Lighting E5: the soft light circle around the hero has radius 2.5 hero heights.
+    expect(HERO_LIGHT_RADIUS_H).toBe(2.5);
+    expect(HERO_LIGHT_RADIUS_PX).toBeCloseTo(2.5 * HERO_FIGURE_PX, 6);
+    expect(HERO_LIGHT_RADIUS_PX).toBeGreaterThan(250);
   });
 
   it('maps 16 screen movement directions to the right sprite sheet rows', () => {

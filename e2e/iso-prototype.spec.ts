@@ -24,6 +24,7 @@ interface IsoState {
   depth: { hero: number; oak: number; fenceSegments: number[] };
   props: number;
   mudSpots: number;
+  lighting: { heroLightRadiusH: number; heroLightRadiusPx: number; lights: number; lightsPulse: boolean; heroRim: boolean; vignette: boolean };
 }
 
 const readState = (page: Page) =>
@@ -92,7 +93,7 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.hounds.length).toBeGreaterThanOrEqual(1);
   expect(st0.depth.fenceSegments.length).toBeGreaterThanOrEqual(3);
 
-  // The canvas shows grass/mud ground (majority of sampled pixels are greenish, not blank/dark).
+  // The lit area around the hero shows grass/mud ground (majority of sampled central pixels are greenish).
   const greenShare = await page.evaluate(() => {
     const c = document.getElementById('iso-canvas') as HTMLCanvasElement;
     const ctx = c.getContext('2d');
@@ -100,8 +101,8 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
     const data = ctx.getImageData(0, 0, c.width, c.height).data;
     let total = 0;
     let green = 0;
-    for (let y = 40; y < c.height - 40; y += 37) {
-      for (let x = 40; x < c.width - 40; x += 41) {
+    for (let y = Math.round(c.height * 0.3); y < c.height * 0.85; y += 29) {
+      for (let x = Math.round(c.width * 0.22); x < c.width * 0.78; x += 31) {
         const i = (y * c.width + x) * 4;
         total++;
         if (data[i + 1]! > data[i]! * 0.92 && data[i + 1]! > data[i + 2]! * 1.1 && data[i + 1]! > 25) green++;
@@ -110,6 +111,29 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
     return green / Math.max(1, total);
   });
   expect(greenShare).toBeGreaterThan(0.5);
+
+  // Lighting E5: soft hero light circle (2.5 hero heights), dark vignette edges, warm pulsing lights, rim light.
+  expect(st0.lighting.heroLightRadiusH).toBe(2.5);
+  expect(st0.lighting.heroLightRadiusPx).toBeGreaterThan(250);
+  expect(st0.lighting.lights).toBeGreaterThanOrEqual(1);
+  expect(st0.lighting.lightsPulse).toBe(true);
+  expect(st0.lighting.heroRim).toBe(true);
+  expect(st0.lighting.vignette).toBe(true);
+  const luma = await page.evaluate(() => {
+    const c = document.getElementById('iso-canvas') as HTMLCanvasElement;
+    const ctx = c.getContext('2d');
+    if (!ctx) return { center: 0, corner: 1 };
+    const lum = (x: number, y: number) => {
+      const d = ctx.getImageData(Math.round(x * (c.width / 1280)), Math.round(y * (c.height / 720)), 1, 1).data;
+      return 0.2126 * d[0]! + 0.7152 * d[1]! + 0.0722 * d[2]!;
+    };
+    const center = (lum(430, 420) + lum(840, 420) + lum(500, 500) + lum(780, 500)) / 4;
+    const corner = (lum(24, 700) + lum(1256, 700) + lum(1256, 24) + lum(24, 24)) / 4;
+    return { center, corner };
+  });
+  // Dark edges + soft bright circle around the hero: the corners are clearly darker than the lit area.
+  expect(luma.center).toBeGreaterThan(25);
+  expect(luma.corner).toBeLessThan(luma.center * 0.75);
 
   // Real WASD movement along the iso axis: KeyS = screen south, sprite row 0 (S).
   const before = await readState(page);

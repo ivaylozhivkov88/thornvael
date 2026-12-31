@@ -40,6 +40,10 @@ export const SCALE_STANDARD = {
 /** World height in pixels for a size given in hero heights. */
 export const scalePx = (heroHeights: number): number => heroHeights * HERO_FIGURE_PX;
 
+/** Lighting E5: soft light circle around the hero, radius 2.5 hero heights (Ivan, 31.12.2026). */
+export const HERO_LIGHT_RADIUS_H = 2.5;
+export const HERO_LIGHT_RADIUS_PX = HERO_LIGHT_RADIUS_H * HERO_FIGURE_PX;
+
 /** Diamond edge length in pixels: sqrt(320^2 + 160^2) = 357.77 px. */
 export const ISO_TILE_EDGE = Math.hypot(ISO_HALF_W, ISO_HALF_H);
 /** Tile edge in hero heights: 357.77 / 119.23 = 3.001 (~3 hero heights). */
