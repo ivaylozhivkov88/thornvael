@@ -74315,6 +74315,21 @@
       "path": "docs/screenshots/2026-12-31-q8-quest4-granary.png",
       "license": "own",
       "source": "Real Chrome 1280x720 playtest of the production build (preview :5341, app code = origin/main f0f0e4cd) via tools/playtest-drive.mjs on Easy (main-story): Quest 4 done - Granary Strongbox picked (loot feed), toast Zone cleared: The Burned Granary & Ruined Farmsteads, objective advanced to Clear The High Bluff Ridge: Slay Thornmaw the Ironroot; Botrick Lv 4, 0 deaths, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso5-act1-before-topdown.png",
+      "license": "own",
+      "source": "Live top-down main game (https://ivaylozhivkov88.github.io/thornvael/?menu=hub&playtest=1) BEFORE ISO-5: real Thornwick Outskirts entry at world (66.5,21.5) - hero Kael Lv2, quest pill Clear Thornwick Outskirts, fogged top-down tiles, tree nearby; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso5-act1-after-start.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso-zone.html, Deploy 53033274675, commit 81903cd8, isoZone-D_AQ9ZdN.js) AFTER ISO-5: isometric camera on the real Act 1 zone m01-outskirts at the same zone entry (world 69.5,21.5) - real map 157x142 logical tiles = 23x21 iso diamonds, real 275 objects as Muse props, y-sort, shadows, E5 lighting; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso5-act1-after-village.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso-zone.html?at=8.3,9.3, Deploy 53033274675, commit 81903cd8, isoZone-D_AQ9ZdN.js) AFTER ISO-5: isometric camera at the real house object of m01-outskirts (house 2H=238 px with 2 warm lit windows, pine, dead tree, hero 119 px, E5 vignette); Chrome 1280x720, 31.12.2026"
     }
   ],
   "townart/portrait-necromancer.png": {

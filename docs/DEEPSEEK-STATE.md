@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 23:30 Sofia - ISO-5 DONE (live from deployed 81903cd8)
+
+- **HEAD:** `81903cd8` — CI 53033274823 green, Deploy 53033274675 green. Live `https://ivaylozhivkov88.github.io/thornvael/iso-zone.html` сервира `isoZone-D_AQ9ZdN.js`; state: zone m01-outskirts, 23x21 iso diamonds (157x142 logical / 7), 414 трева/69 кал, 275 props (2 къщи, 6 бъчви, 267 дървета), спаун world (69.5,21.5), lighting 4 топли светлини + vignette/rim/2.5H, 0 console/page errors.
+- **Живи снимки:** `docs/screenshots/2026-12-31-iso5-act1-before-topdown.png` (преди: реалната top-down игра в Thornwick Outskirts вход world 66.5,21.5, hero Kael Lv2), `-after-start.png` (след: изо камера в същата зона вход), `-after-village.png` (след: реалната къща с топли прозорци, дървета, герой) + assets.json.
+- **Бележка за мащаба:** 1 изо диамант 640x320 (edge 3H) = 7x7 логически плочки от реалната карта, за да съвпадне стандартът 3H=edge с реалното съотношение герой:плочка в играта; зона 157x142 → 23x21 диаманта.
+- **Следва:** ISO-6 вода (код готов локално, claim 1e738cdf) → push, CI+Deploy, живи снимки; после ISO-7/8/9, PERF-1, BUG-HUNT-1, редувани с Q8-5..Q8-11.
+
 ## 2026-12-31 23:12 Sofia - ISO-6 Вода (claim IN PROGRESS, код готов локално)
 
 - **Claim:** ISO-6 в `docs/MUSE-QUEUE.md` — вода в прототипната зона: поток север-юг по източния край (gx≈11.25), разширяващ се в езерце при gy≈10.7, с мек бряг (blur 10px маск), тъмна вода (#12303c градиент), живо блещукане (8 движещи се светли ивици + glint, clipped към брега), мостче от готовия лист (`bridge-trimmed.png` 1.25H) на източното разклонение на пътеката (пътят продължава отвъд потока), 13 тръстики (`reeds-trimmed.png`, 0.5–0.62H) по двата бряга; водата блокира движението освен по моста.
