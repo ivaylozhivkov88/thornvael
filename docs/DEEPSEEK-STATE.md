@@ -1,5 +1,9 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 21:30 Sofia - Q8-3 Ford Warden (claim IN PROGRESS)
+
+- **Claim:** Q8-3 в `docs/MUSE-QUEUE.md` — реален браузър playtest на Quest 3 (The Broad River Crossing: Slay the Ford Warden and take the River Seal), най-малка трудност. Ще ползвам официалния `tools/playtest-drive.mjs` (реален Chrome, WASD/мишка/playtest bridge) или подобрен q8 драйвер; целта е босът убит + River Seal взет + Quest 3 DONE, скрийншот и доклад с числа.
+
 ## 2026-12-31 21:10 Sofia - ISO-2, ISO-3, ISO-4 DONE (live from deployed f0f0e4cd)
 
 - **HEAD:** `f0f0e4cd` — CI 53016205427 green, Deploy 53016205378 green. Live `https://ivaylozhivkov88.github.io/thornvael/iso.html` сервира `iso-DCIbsfCz.js`; state: props 29, lighting 5 пулсиращи светлини (vignette, rim, heroLightRadius 2.5H=298 px), path 3 routes (layerIso true, 24854 sampled px, width 1.26H), buildings house 2H (2 прозореца), forge 2.3H (огнище). 0 console/page errors.
