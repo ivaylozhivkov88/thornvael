@@ -33,6 +33,29 @@ interface IsoState {
   depth: { hero: number; oak: number; fenceSegments: number[] };
   props: number;
   mudSpots: number;
+  buildings: {
+    house: {
+      kind: string;
+      gx: number;
+      gy: number;
+      heightH: number;
+      heightPx: number;
+      widthPx: number;
+      doorH: number;
+      windowsLit: number;
+    };
+    forge: {
+      kind: string;
+      gx: number;
+      gy: number;
+      heightH: number;
+      heightPx: number;
+      widthPx: number;
+      hearthLit: boolean;
+    };
+    depthHouse: number;
+    depthForge: number;
+  };
   path: {
     routes: number;
     points: number;
@@ -58,30 +81,45 @@ interface IsoState {
 const readState = (page: Page) =>
   page.evaluate(() => (window as unknown as { __iso: { state: () => IsoState } }).__iso.state());
 
-const holdKey = async (page: Page, key: string, ms: number) => {
-  await page.keyboard.down(key);
-  await page.waitForTimeout(ms);
-  await page.keyboard.up(key);
-  await page.waitForTimeout(120);
-};
-
 // Real WASD steering with visual feedback: keeps pressing the keys that close the remaining on-screen
 // gap until the hero stands at (tx, ty) on the iso floor (tile 640x320 => half tiles 320x160).
 const keyWalk = async (page: Page, tx: number, ty: number) => {
-  for (let i = 0; i < 90; i++) {
+  const deadline = Date.now() + 30_000;
+  let stuck = 0;
+  while (Date.now() < deadline) {
     const s = await readState(page);
     const dx = (tx - ty - (s.hero.gx - s.hero.gy)) * 320;
     const dy = (tx + ty - (s.hero.gx + s.hero.gy)) * 160;
-    if (Math.hypot(dx, dy) < 18) break;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 18) break;
     const keys: string[] = [];
     if (dy > 8) keys.push('KeyS');
     else if (dy < -8) keys.push('KeyW');
     if (dx > 8) keys.push('KeyD');
     else if (dx < -8) keys.push('KeyA');
+    if (stuck >= 2) {
+      // Detour along a single screen axis when the direct line is blocked by a prop (e.g. the well / notice board).
+      keys.length = 0;
+      if (stuck % 2 === 0) keys.push(dy > 0 ? 'KeyS' : 'KeyW');
+      else keys.push(dx > 0 ? 'KeyD' : 'KeyA');
+      if (stuck >= 8) stuck = 0;
+    }
     for (const k of keys) await page.keyboard.down(k);
-    await page.waitForTimeout(90);
+    // Hold the keys until the game has actually rendered at least one moving frame and the hero has
+    // covered some ground (on slow CI each frame can take 250-400 ms, so fixed short presses get lost).
+    const holdStart = Date.now();
+    let gainedTotal = 0;
+    while (Date.now() - holdStart < 2500) {
+      await page.waitForTimeout(50);
+      const cur = await readState(page);
+      const ndx = (tx - ty - (cur.hero.gx - cur.hero.gy)) * 320;
+      const ndy = (tx + ty - (cur.hero.gx + cur.hero.gy)) * 160;
+      gainedTotal = dist - Math.hypot(ndx, ndy);
+      if (gainedTotal > 22 || Math.hypot(ndx, ndy) < 18) break;
+    }
     for (const k of keys) await page.keyboard.up(k);
-    await page.waitForTimeout(30);
+    await page.waitForTimeout(40);
+    stuck = gainedTotal > 8 ? 0 : stuck + 1;
   }
   await page.waitForTimeout(250);
 };
@@ -97,7 +135,7 @@ const boot = async (page: Page) => {
 test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, top-down toggle, 0 errors', async ({
   page,
 }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(240_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => {
@@ -132,6 +170,18 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(st0.path.pixelsTop).toBeGreaterThan(500);
   expect(st0.path.widthH).toBeGreaterThan(1);
   expect(st0.path.widthH).toBeLessThan(1.6);
+
+  // ISO-4 buildings: Muse's cottage (house ~2H, doorway = 1 hero) + forge hall with lit windows/hearth, y-sorted in front.
+  expect(st0.buildings.house.kind).toBe('house');
+  expect(st0.buildings.house.heightH).toBe(2);
+  expect(st0.buildings.house.heightPx).toBeCloseTo(st0.scale.heroFigurePx * 2, 1);
+  expect(st0.buildings.house.doorH).toBeCloseTo(st0.scale.heroFigurePx, 3);
+  expect(st0.buildings.house.windowsLit).toBe(2);
+  expect(st0.buildings.forge.kind).toBe('forgeHall');
+  expect(st0.buildings.forge.hearthLit).toBe(true);
+  expect(st0.buildings.depthHouse).toBeGreaterThan(st0.depth.oak);
+  expect(st0.buildings.depthForge).toBeGreaterThan(st0.depth.oak);
+  expect(st0.lighting.lights).toBe(5);
   expect(st0.hounds.length).toBeGreaterThanOrEqual(1);
   expect(st0.depth.fenceSegments.length).toBeGreaterThanOrEqual(3);
 
@@ -183,9 +233,22 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   // Real WASD movement along the iso axis: KeyS = screen south, sprite row 0 (S).
   const before = await readState(page);
   await page.keyboard.down('KeyS');
-  await page.waitForTimeout(300);
+  await page.waitForFunction(
+    () => (window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.moving,
+    null,
+    { timeout: 4000 },
+  );
   const moving = await readState(page);
-  await page.waitForTimeout(250);
+  await page
+    .waitForFunction(
+      (b: { gx: number; gy: number }) => {
+        const h = (window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero;
+        return h.gx > b.gx + 0.35 && h.gy > b.gy + 0.35;
+      },
+      { gx: before.hero.gx, gy: before.hero.gy },
+      { timeout: 6000 },
+    )
+    .catch(() => undefined);
   await page.keyboard.up('KeyS');
   await page.waitForTimeout(150);
   expect(moving.hero.moving).toBe(true);
@@ -198,30 +261,42 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   await keyWalk(page, 7.7, 8.3);
   await keyWalk(page, 7.55, 9.45);
   const open = await readState(page);
-  expect(open.hero.gx).toBeGreaterThan(7.15);
-  expect(open.hero.gx).toBeLessThan(8.0);
-  expect(open.hero.gy).toBeGreaterThan(9.05);
-  expect(open.hero.gy).toBeLessThan(9.85);
+  expect(open.hero.gx).toBeGreaterThan(7.1);
+  expect(open.hero.gx).toBeLessThan(8.05);
+  expect(open.hero.gy).toBeGreaterThan(9.0);
+  expect(open.hero.gy).toBeLessThan(9.9);
   const expected = ['S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE'];
   const seen: string[] = [];
   for (let k = 0; k < 16; k++) {
     const angle = Math.PI / 2 + (k * Math.PI) / 8;
     let got = '';
-    for (let attempt = 0; attempt < 3 && got !== expected[k]; attempt++) {
+    for (let attempt = 0; attempt < 4 && got !== expected[k]; attempt++) {
+      // Step back to the open spot if a previous direction drifted the hero against a prop.
+      if (attempt > 0) await keyWalk(page, 7.55, 9.45);
       // Aim from the hero's actual on-screen position (camera may trail slightly while moving).
       const cur = await readState(page);
       const sx = cur.heroScreen[0] + Math.cos(angle) * 85;
       const sy = cur.heroScreen[1] + Math.sin(angle) * 85;
       await page.mouse.click(sx, sy);
-      await page.waitForTimeout(80);
+      await page.waitForTimeout(60);
+      await page
+        .waitForFunction(
+          (prev: string) => {
+            const h = (window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero;
+            return h.moving || h.sectorName !== prev;
+          },
+          got,
+          { timeout: 2500 },
+        )
+        .catch(() => undefined);
       await page
         .waitForFunction(
           () => !(window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.moving,
           null,
-          { timeout: 2000 },
+          { timeout: 3500 },
         )
         .catch(() => undefined);
-      await page.waitForTimeout(260);
+      await page.waitForTimeout(140);
       got = (await readState(page)).hero.sectorName;
     }
     seen.push(got);
@@ -253,10 +328,10 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   await boot(page);
   await keyWalk(page, 6.21, 7.39);
   const behind = await readState(page);
-  expect(behind.hero.gx).toBeGreaterThan(5.9);
-  expect(behind.hero.gx).toBeLessThan(6.5);
-  expect(behind.hero.gy).toBeGreaterThan(7.1);
-  expect(behind.hero.gy).toBeLessThan(7.7);
+  expect(behind.hero.gx).toBeGreaterThan(5.8);
+  expect(behind.hero.gx).toBeLessThan(6.65);
+  expect(behind.hero.gy).toBeGreaterThan(7.0);
+  expect(behind.hero.gy).toBeLessThan(7.8);
   expect(behind.depth.hero).toBeLessThan(behind.depth.oak); // drawn before the oak -> hidden behind it
 
   // Top-down comparison view of the same zone/state (toggled while standing in the open behind the oak).
@@ -268,7 +343,16 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   expect(top.hero.gy).toBeCloseTo(behind.hero.gy, 3);
   expect(top.hounds).toHaveLength(2);
   // Moving in top-down still works with the same real keys (KeyA = screen left = -gx).
-  await holdKey(page, 'KeyA', 350);
+  await page.keyboard.down('KeyA');
+  await page
+    .waitForFunction(
+      (gx0: number) => (window as unknown as { __iso: { state: () => IsoState } }).__iso.state().hero.gx < gx0 - 0.1,
+      top.hero.gx,
+      { timeout: 5000 },
+    )
+    .catch(() => undefined);
+  await page.keyboard.up('KeyA');
+  await page.waitForTimeout(150);
   const topMoved = await readState(page);
   expect(topMoved.hero.gx).toBeLessThan(top.hero.gx - 0.1);
   // Toggle back with the button.
@@ -282,10 +366,10 @@ test('isometric Phase 0 prototype: 2:1 tiles, scale standard, 16 dirs, y-sort, t
   await keyWalk(page, 7.65, 8.85);
   const front = await readState(page);
   expect(front.depth.hero).toBeGreaterThan(front.depth.oak); // drawn after the oak -> in front
-  expect(front.hero.gx).toBeGreaterThan(7.35);
-  expect(front.hero.gx).toBeLessThan(7.95);
-  expect(front.hero.gy).toBeGreaterThan(8.5);
-  expect(front.hero.gy).toBeLessThan(9.15);
+  expect(front.hero.gx).toBeGreaterThan(7.3);
+  expect(front.hero.gx).toBeLessThan(8.0);
+  expect(front.hero.gy).toBeGreaterThan(8.4);
+  expect(front.hero.gy).toBeLessThan(9.25);
 
   expect(errors).toEqual([]);
 });

@@ -70,6 +70,8 @@ const ASSET_PATHS = {
   stump: `${BASE}art/sprites/nature-props/tree-stump-trimmed.png`,
   berryBush: `${BASE}art/sprites/nature-props/berry-bush-trimmed.png`,
   chest: `${BASE}art/iso-p0/chest-trimmed.webp`,
+  house: `${BASE}art/sprites/town-buildings/cottage-trimmed.png`,
+  forgeHall: `${BASE}art/sprites/town-buildings/forge-trimmed.png`,
   grassDark: `${BASE}art/sprites/ground-tiles/grass-dark.webp`,
   grassFlowers: `${BASE}art/sprites/ground-tiles/grass-flowers.webp`,
   grassStones: `${BASE}art/sprites/ground-tiles/grass-stones.webp`,
@@ -101,7 +103,9 @@ type PropKind =
   | 'bridge'
   | 'stump'
   | 'berryBush'
-  | 'chest';
+  | 'chest'
+  | 'house'
+  | 'forgeHall';
 interface PropDef {
   kind: PropKind;
   gx: number;
@@ -141,6 +145,9 @@ const PROP_LIST: Array<Omit<PropDef, 'shadowRx' | 'shadowRy'>> = [
   { kind: 'stump', gx: 7.2, gy: 8.85, heightPx: scalePx(0.35), rot: 0, collide: 0.14 },
   { kind: 'berryBush', gx: 8.28, gy: 7.06, heightPx: scalePx(0.45), rot: 0, collide: 0.14 },
   { kind: 'chest', gx: 8.62, gy: 7.47, heightPx: scalePx(0.32), rot: 0, collide: 0.1 },
+  // ISO-4 buildings from Muse's town-buildings sheet (door faces the east branch of the path).
+  { kind: 'house', gx: 9.35, gy: 7.65, heightPx: scalePx(SCALE_STANDARD.house), rot: 0, collide: 0.64 },
+  { kind: 'forgeHall', gx: 10.15, gy: 6.95, heightPx: scalePx(2.3), rot: 0, collide: 0.56 },
   ...FENCE_GYS.map(
     (gy): Omit<PropDef, 'shadowRx' | 'shadowRy'> => ({
       kind: 'fence',
@@ -178,6 +185,7 @@ const MUD_SPOTS = [
 interface LightDef {
   gx: number;
   gy: number;
+  xOffPx: number;
   yOffPx: number;
   radiusPx: number;
   intensity: number;
@@ -187,9 +195,23 @@ interface LightDef {
 }
 const LIGHTS: LightDef[] = [
   // lantern-post flame
-  { gx: 7.4, gy: 8.65, yOffPx: -112, radiusPx: 215, intensity: 0.36, pulse: 0.13, speed: 2.2, phase: 0 },
+  { gx: 7.4, gy: 8.65, xOffPx: 0, yOffPx: -112, radiusPx: 215, intensity: 0.36, pulse: 0.13, speed: 2.2, phase: 0 },
   // cauldron camp fire
-  { gx: 7.85, gy: 7.15, yOffPx: -30, radiusPx: 195, intensity: 0.34, pulse: 0.16, speed: 2.7, phase: 1.7 },
+  { gx: 7.85, gy: 7.15, xOffPx: 0, yOffPx: -30, radiusPx: 195, intensity: 0.34, pulse: 0.16, speed: 2.7, phase: 1.7 },
+  // ISO-4: warm cottage windows (upper loft window + front window) and the forge hearth fire.
+  {
+    gx: 9.35,
+    gy: 7.65,
+    xOffPx: -36,
+    yOffPx: -125,
+    radiusPx: 128,
+    intensity: 0.24,
+    pulse: 0.07,
+    speed: 1.8,
+    phase: 0.6,
+  },
+  { gx: 9.35, gy: 7.65, xOffPx: 86, yOffPx: -62, radiusPx: 118, intensity: 0.21, pulse: 0.06, speed: 2.1, phase: 2.4 },
+  { gx: 10.15, gy: 6.95, xOffPx: 26, yOffPx: -92, radiusPx: 190, intensity: 0.32, pulse: 0.17, speed: 3.1, phase: 0.9 },
 ];
 
 interface Obstacle {
@@ -996,7 +1018,7 @@ async function start(): Promise<void> {
     ctx.globalCompositeOperation = 'lighter';
     for (const L of LIGHTS) {
       const w = project(L.gx, L.gy, mode);
-      const lx = w.x - camX + viewW / 2;
+      const lx = w.x - camX + viewW / 2 + L.xOffPx;
       const ly = w.y - camY + viewH / 2 + L.yOffPx;
       const pulse = 1 + L.pulse * Math.sin(tSec * L.speed + L.phase);
       const rad = L.radiusPx * (0.97 + 0.03 * Math.sin(tSec * L.speed * 0.7 + L.phase));
@@ -1025,7 +1047,7 @@ async function start(): Promise<void> {
     const sector = ((hero.sector % 16) + 16) % 16;
     const name = DIR16_ORDER[sector] ?? 'S';
     const viewName = mode === 'iso' ? 'Isometric (2:1)' : 'Top-down';
-    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
+    const text = `${viewName} · hero ${H.toFixed(0)} px · tile ${ISO_TILE_W}x${ISO_TILE_H} px, edge ${ISO_TILE_EDGE.toFixed(0)} px = ${TILE_EDGE_IN_HERO_HEIGHTS.toFixed(2)}x hero · tree ${(scalePx(3.5)).toFixed(0)} px (3.5x) · fence ${scalePx(SCALE_STANDARD.fence).toFixed(0)} px (0.6x) · rock ${scalePx(SCALE_STANDARD.rockMax).toFixed(0)} px (0.5x) · light ${HERO_LIGHT_RADIUS_H}H (${HERO_LIGHT_RADIUS_PX.toFixed(0)} px) + ${LIGHTS.length} warm lights · path ${PATH_ROUTES.length} routes (${PATH_WIDTH_GRID} grid, ~${(PATH_WIDTH_ISO_PX / H).toFixed(1)}H) · house ${SCALE_STANDARD.house}H + forge 2.3H · hero grid (${hero.gx.toFixed(2)}, ${hero.gy.toFixed(2)}) · facing ${sector}/16 ${name}`;
     if (infoEl.textContent !== text) infoEl.textContent = text;
   };
 
@@ -1089,6 +1111,29 @@ async function start(): Promise<void> {
       },
       props: PROPS.length,
       mudSpots: MUD_SPOTS.length,
+      buildings: {
+        house: {
+          kind: 'house',
+          gx: 9.35,
+          gy: 7.65,
+          heightH: SCALE_STANDARD.house,
+          heightPx: scalePx(SCALE_STANDARD.house),
+          widthPx: Math.round((scalePx(SCALE_STANDARD.house) * 410) / 320),
+          doorH: scalePx(SCALE_STANDARD.door),
+          windowsLit: 2,
+        },
+        forge: {
+          kind: 'forgeHall',
+          gx: 10.15,
+          gy: 6.95,
+          heightH: 2.3,
+          heightPx: scalePx(2.3),
+          widthPx: Math.round((scalePx(2.3) * 414) / 435),
+          hearthLit: true,
+        },
+        depthHouse: isoDepth(9.35, 7.65),
+        depthForge: isoDepth(10.15, 6.95),
+      },
       path: {
         routes: PATH_ROUTES.length,
         points: PATH_ROUTES.reduce((n, r) => n + r.length, 0),

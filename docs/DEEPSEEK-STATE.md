@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 20:35 Sofia - ISO-4 сгради (къща + ковачница) + стабилен e2e keyWalk (code, pending live shots)
+
+- **Направено (ISO-4):** в `src/iso-prototype.ts` добавени готовите сгради от Muse `town-buildings`: `house` (`cottage-trimmed.png`, височина `SCALE_STANDARD.house` = 2H = 238 px, ширина 306 px, врата по стандарт = 1H) на (9.35, 7.65) и `forgeHall` (`forge-trimmed.png`, 2.3H = 274 px, ширина 261 px) на (10.15, 6.95) — y-sort по gx+gy (depth 17.0/17.1, пред дъба), меки сенки, сблъсък; 3 нови топли светлини в `LIGHTS` (2 прозореца на къщата + огнище на ковачницата, с `xOffPx`) → общо 5 пулсиращи светлини; state.buildings за проверки; HUD ред.
+- **e2e стабилност (фикс за червения Deploy на 6414c0fd/4fb6840b):** `e2e/iso-prototype.spec.ts` — `keyWalk` вече държи клавишите, докато играта реално отчете движение (на бавния CI runner кадърът е 250–400 ms и 90 ms натискане се губеше), с detour при блокиран директен път (кладенец/дъска); WASD/16-посоки/top-down проверките чакат state вместо фиксирани ms; retry в 16-посочния цикъл се връща на откритата точка; timeout 240 s; толеранси ±0.15.
+- **Проверка locale:** `tsc` 0, `vitest tests/iso-projection.test.ts` 6/6, `playwright e2e/iso-prototype.spec.ts` 1/1 (44 s, реален Chrome), `biome check` 0, `check-repo` OK. ISO-2/ISO-3 локални стъпки: unit 6/6, e2e 1/1 (виж по-горе).
+- **CI забележка:** `6414c0fd` (ISO-2) CI 53005749420 green, но Deploy 53005749374 падна в e2e стъпката (iso-prototype behind-oak, бавен runner) → deploy пропуснат; `4fb6840b` (ISO-3) CI 53011775501 green, Deploy 53011775470 чака/същият флейк. Фиксът е в ISO-4 commit-а; live снимки за ISO-2/3/4 ще се вземат от неговия зелен Deploy.
+
 ## 2026-12-31 19:50 Sofia - ISO-3 path layer (code, pending push/live shots)
 
 - **Направено:** в `src/iso-prototype.ts` добавен отделен слой пътека (ISO-3) — предварително рендирани за двата изгледа (`isoPathLayer`/`topPathLayer`) ленти от `ground-tiles/dirt-road.webp` (мек глинест ръб) + `ground-tiles/gravel-path.webp` (чакълено ядро) с размазан alpha-маск ръб (blur stroke), рисувани върху тревните плочки и под decals/mud/предмети. 3 маршрута с едно разклонение южно от героя: главен път от южния край до fork (7.55,7.95), западен клон през селото/кладенеца към овощната градина, източен клон към бъдещата къща и ковачница. Ширина 0.42 grid (~150 px, ~1.3H). Също: фенерът и котелът (и двете топли светлини от ISO-1) преместени извън сенника на дъба — фенер (7.4,8.65), котел (7.85,7.15), за да се виждат и светят на открито.
