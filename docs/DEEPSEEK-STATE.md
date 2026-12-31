@@ -1,5 +1,10 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 17:45 Sofia — периодични скрийншоти от живия build (правило от Ивайло)
+
+- Правило: след всяка видима промяна — скрийншот от живия build (след зелен Deploy) в `docs/screenshots/YYYY-MM-DD-тема.png` + provenance в `assets.json`, commit заедно/веднага след промяната (named add, без `git add -A`), доклад с линк към GitHub, commit, CI/Deploy номера.
+- Качени живи скрийншоти за `686530d5` (Deploy `52987334039` green, `https://ivaylozhivkov88.github.io/thornvael/iso.html`): `docs/screenshots/2026-12-31-iso-scale-start.png`, `2026-12-31-iso-scale-behind.png`, `2026-12-31-iso-scale-front.png` (реален Chrome 1280×720, 0 console/page errors; мащаб: hero 119 px, oak 417 px, fence 72 px, rock 60 px, tile 640×320 = 3.0× hero).
+
 ## 2026-12-31 17:05 Sofia — Фаза 0, поправка на мащабите (само прототипът `iso.html`)
 
 - **Стандарт за мащаб (в `SCALE_STANDARD`, `src/iso-projection.ts`):** 1 H = височина на герой = **119 px** (беше 72 px, +65%); врата = 1 H; къща ≈ 2 H; кула ≈ 3 H; дърво 3–4 H; ограда до кръста/гърдите = 0.6 H; бъчва до коляното = 0.35 H; камък до кръста най-много = 0.5 H. Плочката следва героя: ромб 2:1 **640×320 px**, ръб 358 px = **3.00 H**.

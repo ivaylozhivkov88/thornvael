@@ -73952,6 +73952,21 @@
       "source": "Phase 0 isometric prototype top-down comparison view of the same zone/state after the scale fix (square 320 px tiles, upright props, hero 119 px) via the in-page toggle; Chrome 1280x720, 31.12.2026"
     },
     {
+      "path": "docs/screenshots/2026-12-31-iso-scale-start.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/iso.html, Deploy 52987334039, commit 686530d5) - isometric prototype after the approved scale pass: hero 119 px, oak 417 px (3.5x), fence 72 px (0.6x), rock 60 px (0.5x), tile 640x320 = 3.0x hero; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-scale-behind.png",
+      "license": "own",
+      "source": "Live deployed build (Deploy 52987334039, commit 686530d5) - same point as before: Lyra behind the oak, depth 12.87 < oak 15.06, lower body hidden by canopy; real WASD keys; Chrome 1280x720, 31.12.2026"
+    },
+    {
+      "path": "docs/screenshots/2026-12-31-iso-scale-front.png",
+      "license": "own",
+      "source": "Live deployed build (Deploy 52987334039, commit 686530d5) - same point as before: Lyra in front of the oak, depth 15.85 > oak 15.06, drawn over the tree; real WASD keys; Chrome 1280x720, 31.12.2026"
+    },
+    {
       "path": "docs/screenshots/q17-live-2026-12-27/q17-combat-2.png",
       "license": "own",
       "source": "Q17 live browser verification screenshot (2026-12-27, build 2346a9bf)"
