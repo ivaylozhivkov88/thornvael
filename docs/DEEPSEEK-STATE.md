@@ -1,5 +1,11 @@
 # DEEPSEEK-STATE
 
+## 2026-12-31 22:45 Sofia - Q8-4 (Quest 4 Granary Strongbox) DONE на Easy
+
+- **Как:** официалният драйвер на Easy (bot-shot1 22 мин, bot-easy1 40 мин), реален Chrome, production build; Quest 4 минат в двата пробега (35 s / 58 s), 0 смърти, 0 console грешки; toast „Zone cleared: The Burned Granary & Ruined Farmsteads“, лут „Granary Strongbox“, нов обектив Quest 5 (Thornmaw the Ironroot).
+- **Скрийншот:** `docs/screenshots/2026-12-31-q8-quest4-granary.png`; доклад `docs/Q8-PLAYTEST.md` Сесия 4.
+- **Q8-5 бележка:** Thornmaw the Ironroot (SU tier 5, extra_strong + stone_skin + cursed, HP 591–788 на Easy) не пада на Lv 4 с basic gear за 10–30 мин; двата бота се биха 573 s / 1838 s без смърт. Следва Q8-5 с по-високо ниво/по-добро оръжие или по-дълъг пробег.
+
 ## 2026-12-31 23:05 Sofia - ISO-5 код: изометрична камера върху реалната първа Акт 1 зона m01-outskirts (Phase 1 начало)
 
 - **Направено:** нови `src/iso-zone-data.ts` (чете реалния `src/worlds/act1-world.map.json`: RLE терен, objects, zones; реже зоната `m01-outskirts` 157x142 логически плочки; 1 изо диамант 640x320 = 7x7 логически плочки, за да съвпадне мащабът 3H=edge с реалната плътност на зоната → 23x21 изо клетки: 414 трева / 69 кал; 275 реални обекта → Muse изо предмети: 2 къщи 2H, 6 бъчви 0.35H, 267 дървета 3.1–3.9H oak/pine/deadTree; blocked клетки за вода/скала; спаун в реалната входна точка от town door (world 66.5,21.5)). Нов `src/iso-zone.ts` + `iso-zone.html` (отделна страница, не пипа main играта): 2:1 diamond tiles от реалния терен (grass-dark / dirt-road варианти), y-sort по gx+gy, меки сенки, осветление E5 (винетка, hero светлинен кръг 2.5H=298 px, топъл rim, 4 топли пулсиращи светлини за прозорците на 2-те реални къщи), мащаб по SCALE_STANDARD, WASD/клик движение с реална колизия (терен + кръгове на предметите), `?at=ix,iy` за гледна точка, HUD с реални координати, `window.__isoZone.state()`.

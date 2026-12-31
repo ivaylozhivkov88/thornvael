@@ -26,3 +26,11 @@
 - **Втори независим Easy пробег (bot-easy1, същият build):** Ford Warden убит, River Seal взет, `objective done (take)`, после Granary Strongbox отворен (`objective done (fetch)` — Quest 4), после продължи към m01-bluff (Quest 5, Thornmaw the Ironroot). Двата пробега потвърждават, че Quest 3 не е блокер на Easy.
 - **Скрийншот:** `docs/screenshots/2026-12-31-q8-quest3-ford-warden.png` (нов обектив Quest 4, toast „Zone cleared: The Broad River Crossing“, River Seal в лут лога, Botrick Lv 4).
 - **Къде спря:** Quest 3 DONE; Quest 4 (Granary Strongbox) също е минат в пробега; следва Quest 5 (Thornmaw the Ironroot, m01-bluff) в реален браузър.
+
+## Сесия 4 — 31.12.2026 22:00–22:35 Sofia — Quest 4 (Granary Strongbox) ЗАВЪРШЕН на Easy
+
+- **Среда:** същите два Easy пробега на официалния драйвер (`bot-shot1` 22 мин и `bot-easy1` 40 мин), production build (preview `:5341`), реален Chrome 1280×720, 0 console/stderr грешки, 0 смърти, 32 убийства, Botrick Lv 4.
+- **Quest 4 (Clear The Burned Granary & Ruined Farmsteads):** цел `Open the Granary Strongbox @680,103` (fetch). И двата пробега: `objective item picked` → `objective done (fetch)` (35 s в bot-easy1, 58 s в bot-shot1); toast `Zone cleared: The Burned Granary & Ruined Farmsteads`; лут ред `Granary Strongbox`; целта напредна към Quest 5 `Clear The High Bluff Ridge: Slay Thornmaw the Ironroot` (390 m).
+- **Скрийншот:** `docs/screenshots/2026-12-31-q8-quest4-granary.png` (Granary Strongbox в лут лога, toast за изчистена зона, нов обектив Quest 5, Botrick Lv 4).
+- **Quest 5 (m01-bluff, Thornmaw the Ironroot, SU tier 5, mods extra_strong + stone_skin + cursed, retinue 3 rootbound, HP 591–788):** и двата пробега стигнаха боса и се биха дълго (573 s / 1838 s в зоната) без да го убият на Lv 4 с basic gear (0 смърти); пробегът свърши по време. Нужен е по-висок Lv (5–6 според бележката в `super-uniques.ts`) или по-дълъг пробег / по-добро оръжие — за Q8-5.
+- **Къде спря:** Quest 1–4 DONE на Easy; Quest 5 отворен (босът е на ~HP 591–788, не е убит в този пробег); следва Q8-5 с повече време/ниво.
