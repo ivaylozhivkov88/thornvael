@@ -325,6 +325,7 @@ import {
 } from "./gamepad";
 import { VirtualStick } from "./virtualstick";
 import { getHubEvolutionStage } from "./data/hub-evolution";
+import { IsoMainRenderer } from "./iso-main";
 import "./style.css";
 import "./styles/q149b-no-scroll.css";
 import "./styles/look-addendum.css";
@@ -6462,6 +6463,52 @@ let lastPlaytestGold = 0;
 let lastPlaytestXp = 0;
 let lastPlaytestLevel = 0;
 let lastCutsceneMsgs = 0;
+let isoWorld: IsoMainRenderer | null = null;
+let isoBound = false;
+let isoDocBound: unknown = null;
+/** CAM-1: the Act 1 world (all 17 zones) is drawn with the isometric camera in the main game. */
+function syncIsoWorld(): void {
+  const doc = loadedMission?.doc;
+  const isAct1 = Boolean(doc?.zones?.some((z) => z.id === "m01-outskirts"));
+  if (isAct1 && doc) {
+    if (!isoWorld) isoWorld = new IsoMainRenderer();
+    if (isoDocBound !== doc) {
+      isoDocBound = doc;
+      isoWorld.setDoc(doc);
+    }
+    isoWorld.activate(doc);
+    if (!isoBound) {
+      renderer.setViewAdapter(isoWorld.adapter);
+      isoBound = true;
+    }
+  } else {
+    if (isoWorld) isoWorld.deactivate();
+    if (isoBound) {
+      renderer.setViewAdapter(undefined);
+      isoBound = false;
+    }
+    isoDocBound = null;
+  }
+}
+function drawIsoWorld(alpha: number): void {
+  const doc = loadedMission?.doc;
+  if (!isoWorld || !isoWorld.isActive || !doc) return;
+  isoWorld.draw({
+    sim,
+    map,
+    doc,
+    prevX,
+    prevY,
+    alpha,
+    camX: renderer.camX,
+    camY: renderer.camY,
+    zoom: renderer.zoom,
+    viewW: renderer.viewW,
+    viewH: renderer.viewH,
+    zoneId: currentZoneId(),
+    goal: questGoal,
+  });
+}
 function currentZoneId(): string | undefined {
   const zones = loadedMission?.doc.zones;
   if (!zones?.length || !sim.hero) return undefined;
@@ -7552,7 +7599,10 @@ function frame(): void {
     renderViewScratch.hoverUnit = hoveredUnit;
     renderViewScratch.aim = armed === "spell" ? aimView : null;
     renderViewScratch.paused = isSimPaused();
-    renderer.draw(sim, prevX, prevY, isSimPaused() ? 1 : acc / STEP_MS, renderViewScratch);
+    syncIsoWorld();
+    const drawAlpha = isSimPaused() ? 1 : acc / STEP_MS;
+    renderer.draw(sim, prevX, prevY, drawAlpha, renderViewScratch);
+    drawIsoWorld(drawAlpha);
     lastPauseSig = pauseSig;
     modalFrameDirty = false;
     automap.draw(sim, map, renderer);
@@ -8117,7 +8167,9 @@ void renderer
     renderViewScratch.hoverUnit = hoveredUnit;
     renderViewScratch.aim = armed === "spell" ? aimView : null;
     renderViewScratch.paused = isSimPaused();
+    syncIsoWorld();
     renderer.draw(sim, prevX, prevY, 1, renderViewScratch);
+    drawIsoWorld(1);
     if (miniCanvas.classList.contains("large")) minimap.draw(sim, renderer.viewTiles(), selected);
     loadingScreen?.setStatus("Summoning all cohorts & attire...", 94);
     // The loading screen must not vanish while unit sheets, portraits or the loading art
@@ -8211,10 +8263,10 @@ void renderer
         graphics: graphicsInfoText(),
         paused: hidden || userPause,
       }),
-      tile: (x: number, y: number) => [
-        Math.round(x * TILE * renderer.zoom - renderer.camX),
-        Math.round(y * TILE * renderer.zoom - renderer.camY),
-      ],
+      tile: (x: number, y: number) => {
+        const [sx, sy] = renderer.tileScreen(x, y);
+        return [Math.round(sx), Math.round(sy)];
+      },
       posTiles: (i: number) => [sim.x[i] / FP, sim.y[i] / FP],
       zoom: () => renderer.zoom,
       groups,

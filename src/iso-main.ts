@@ -1,0 +1,1359 @@
+import { Terrain, TILE, type GameMap } from './map';
+import type { MapDoc } from './mapdoc';
+import { FP, type Sim } from './sim/sim';
+
+// Local copy of the approved Phase 0/1 projection + scale standard math (pure constants). Kept
+// inside this module on purpose: a shared chunk with the separate iso.html entries would be named
+// assets/iso-* which the service worker ignores, and the main game must stay fully offline-capable.
+const ISO_TILE_W = 640;
+const ISO_TILE_H = 320;
+const ISO_HALF_W = ISO_TILE_W / 2;
+const ISO_HALF_H = ISO_TILE_H / 2;
+const HERO_CELL = 320;
+const HERO_BASELINE = 306;
+const HERO_SCALE = 0.432;
+const HERO_FIGURE_PX = 276 * HERO_SCALE; // 119.23 px
+const SCALE_STANDARD = {
+  hero: 1,
+  door: 1,
+  house: 2,
+  tower: 3,
+  treeMin: 3,
+  treeMax: 4,
+  fence: 0.6,
+  barrel: 0.35,
+  rockMax: 0.5,
+} as const;
+const scalePx = (heroHeights: number): number => heroHeights * HERO_FIGURE_PX;
+const HERO_LIGHT_RADIUS_PX = 2.5 * HERO_FIGURE_PX;
+interface ScreenPos {
+  x: number;
+  y: number;
+}
+function gridToIso(gx: number, gy: number): ScreenPos {
+  return { x: (gx - gy) * ISO_HALF_W, y: (gx + gy) * ISO_HALF_H };
+}
+function isoToGrid(x: number, y: number): { gx: number; gy: number } {
+  return {
+    gx: (x / ISO_HALF_W + y / ISO_HALF_H) / 2,
+    gy: (-x / ISO_HALF_W + y / ISO_HALF_H) / 2,
+  };
+}
+function sectorForScreenVector(vx: number, vy: number): number {
+  if (vx === 0 && vy === 0) return 0;
+  const angle = Math.atan2(vy, vx);
+  return ((Math.round((angle - Math.PI / 2) / (Math.PI / 8)) % 16) + 16) % 16;
+}
+function isoDepth(gx: number, gy: number): number {
+  return gx + gy;
+}
+const ARCHER_CLIPS = {
+  idle: { file: 'art/hero-classes/archer-f-idle.webp', cols: 1, rows: 16, frames: 1 },
+  walk: { file: 'art/hero-classes/archer-f-walk.webp', cols: 8, rows: 16, frames: 8 },
+} as const;
+
+
+const CELL = 7;
+const TILE_VARIANTS = 10;
+const H = HERO_FIGURE_PX;
+
+export interface IsoZoneRect {
+  id: string;
+  name?: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface IsoDocLike {
+  w: number;
+  h: number;
+  zones?: readonly IsoZoneRect[];
+  objects?: ReadonlyArray<{ kind: number; x: number; y: number; frame?: string }>;
+}
+
+export interface IsoFrame {
+  sim: Sim;
+  map: GameMap;
+  doc: IsoDocLike;
+  prevX: Int32Array;
+  prevY: Int32Array;
+  alpha: number;
+  camX: number;
+  camY: number;
+  zoom: number;
+  viewW: number;
+  viewH: number;
+  zoneId?: string;
+  goal?: { x: number; y: number } | null;
+}
+
+export interface IsoViewAdapter {
+  toTile(sx: number, sy: number): [number, number];
+  pointScreen(fx: number, fy: number): [number, number];
+  pointScreenInto(fx: number, fy: number, out: [number, number]): [number, number];
+  tileScreen(tx: number, ty: number): [number, number];
+  viewTiles(): { x0: number; y0: number; x1: number; y1: number };
+  unitScreen(i: number): [number, number] | null;
+}
+
+interface Img {
+  el: HTMLImageElement;
+  ready: boolean;
+  w: number;
+  h: number;
+}
+
+interface PropDef {
+  mapIndex: number;
+  wx: number;
+  wy: number;
+  depth: number;
+  sprite: string;
+  heightPx: number;
+  shadowRx: number;
+  shadowRy: number;
+  light?: { xOffPx: number; yOffPx: number; radiusPx: number; intensity: number; phase: number };
+  light2?: { xOffPx: number; yOffPx: number; radiusPx: number; intensity: number; phase: number };
+}
+
+interface LightDef {
+  wx: number;
+  wy: number;
+  xOffPx: number;
+  yOffPx: number;
+  radiusPx: number;
+  intensity: number;
+  pulse: number;
+  speed: number;
+  phase: number;
+}
+
+interface DrawItem {
+  depth: number;
+  order: number;
+  type: 'prop' | 'hero' | 'enemy' | 'npc' | 'loot' | 'chest';
+  sx: number;
+  sy: number;
+  wx?: number;
+  wy?: number;
+  prop?: PropDef;
+  idx?: number;
+  unit?: number;
+  moving?: boolean;
+  vx?: number;
+  vy?: number;
+  npcSprite?: string;
+  label?: string;
+  hp?: number;
+  hpMax?: number;
+  heightPx?: number;
+  sneak?: boolean;
+}
+
+const BASE = import.meta.env.BASE_URL;
+
+const TERRAIN_FILES: Record<string, string> = {
+  grassDark: 'art/sprites/ground-tiles/grass-dark.webp',
+  grassFlowers: 'art/sprites/ground-tiles/grass-flowers.webp',
+  grassStones: 'art/sprites/ground-tiles/grass-stones.webp',
+  dirtRoad: 'art/sprites/ground-tiles/dirt-road.webp',
+  dirtMuddy: 'art/sprites/ground-tiles/dirt-muddy.webp',
+  gravel: 'art/sprites/ground-tiles/gravel-path.webp',
+  cobbleWorn: 'art/sprites/ground-tiles/cobblestone-worn.webp',
+  cobbleMoss: 'art/sprites/ground-tiles/cobblestone-moss.webp',
+  cobbleClean: 'art/sprites/ground-tiles/cobblestone-clean.webp',
+  ash: 'art/sprites/ground-tiles/ash-ground.webp',
+  stoneSlabs: 'art/sprites/ground-tiles/stone-slabs.webp',
+};
+
+const PROP_FILES: Record<string, string> = {
+  oak: 'art/sprites/nature-props/oak-tree-trimmed.png',
+  pine: 'art/sprites/nature-props/pine-tree-trimmed.png',
+  deadTree: 'art/sprites/nature-props/dead-tree-trimmed.png',
+  birch: 'art/sprites/nature-props/birch-tree-trimmed.png',
+  bramble: 'art/sprites/nature-props/bramble-trimmed.png',
+  fern: 'art/sprites/nature-props/fern-trimmed.png',
+  mossyRock: 'art/sprites/nature-props/mossy-rock-trimmed.png',
+  fallenLog: 'art/sprites/nature-props/fallen-log-trimmed.png',
+  inn: 'art/sprites/town-buildings/inn-trimmed.png',
+  generalStore: 'art/sprites/town-buildings/general-store-trimmed.png',
+  chapel: 'art/sprites/town-buildings/chapel-trimmed.png',
+  stable: 'art/sprites/town-buildings/stable-trimmed.png',
+  guardTower: 'art/sprites/town-buildings/guard-tower-trimmed.png',
+  cottage: 'art/sprites/town-buildings/cottage-trimmed.png',
+  timberHouse: 'art/sprites/town-buildings/timber-house-trimmed.png',
+  forge: 'art/sprites/town-buildings/forge-trimmed.png',
+  bakery: 'art/sprites/town-buildings/bakery-trimmed.png',
+  ruinedHouse: 'art/sprites/town-buildings/ruined-house-trimmed.png',
+  watchtower: 'art/sprites/town-buildings/watchtower-trimmed.png',
+  gatehouse: 'art/sprites/town-buildings/gatehouse-trimmed.png',
+  warehouse: 'art/sprites/town-buildings/warehouse-trimmed.png',
+  barrels: 'art/sprites/market-props/barrels-trimmed.webp',
+  crates: 'art/sprites/market-props/apple-crates-trimmed.webp',
+  fence: 'art/sprites/market-props/fence-trimmed.webp',
+  well: 'art/sprites/market-props/well-trimmed.webp',
+  stall: 'art/sprites/market-props/market-stall-trimmed.webp',
+  lantern: 'art/sprites/market-props/lantern-post-trimmed.webp',
+  signpost: 'art/sprites/market-props/signpost-trimmed.webp',
+  hayCart: 'art/sprites/market-props/hay-cart-trimmed.webp',
+  weaponRack: 'art/sprites/market-props/weapon-rack-trimmed.webp',
+  noticeBoard: 'art/sprites/market-props/notice-board-trimmed.webp',
+  cauldron: 'art/sprites/market-props/cauldron-trimmed.webp',
+  grainSacks: 'art/sprites/market-props/grain-sacks-trimmed.webp',
+  bench: 'art/sprites/market-props/bench-trimmed.webp',
+  fountain: 'art/sprites/market-props/fountain-trimmed.webp',
+  chest: 'art/iso-p0/chest-trimmed.webp',
+};
+
+const TOWNSFOLK = [
+  'baker',
+  'beggar',
+  'blacksmith',
+  'fisher',
+  'grandmother',
+  'guard',
+  'herbalist',
+  'hunter',
+  'innkeeper',
+  'merchant',
+  'miner',
+  'noble',
+  'priest',
+  'scribe',
+  'stable-boy',
+  'tailor',
+] as const;
+
+const ENEMY_NAMES = [
+  'briar-hound',
+  'cinderling',
+  'claw-viper',
+  'fallen-shaman',
+  'gloom-stag',
+  'gnoll',
+  'hollow-knight',
+  'imp',
+  'mire-wisp',
+  'pale-burrower',
+  'quill-fiend',
+  'rootbound',
+  'skeleton',
+  'spore-matron',
+  'thorn-boar',
+  'zombie',
+] as const;
+
+const FAMILY_ALIAS: Record<string, string> = {
+  'bramblefist-oakhulk': 'rootbound',
+  'grok-tar': 'gnoll',
+  'pyre-chanter-malgath': 'fallen-shaman',
+  'krag-ironhide': 'thorn-boar',
+  morvessa: 'fallen-shaman',
+  'mordred-the-ashen': 'hollow-knight',
+  velen: 'hollow-knight',
+  'frostquill-skara': 'gloom-stag',
+  'volt-stalker-krazak': 'imp',
+  flintback: 'thorn-boar',
+  'bog-leech': 'claw-viper',
+  'ruin-mite': 'imp',
+  'ash-weaver': 'cinderling',
+  'cinder-shaman': 'cinderling',
+  'cultist-warden': 'hollow-knight',
+  glasswing: 'imp',
+};
+
+const BOSS_FAMILIES = new Set([
+  'bramblefist-oakhulk',
+  'grok-tar',
+  'pyre-chanter-malgath',
+  'krag-ironhide',
+  'morvessa',
+  'mordred-the-ashen',
+  'velen',
+  'frostquill-skara',
+  'volt-stalker-krazak',
+]);
+
+const TOWN_ROLES: ReadonlyArray<{ sprite: string; heightH: number }> = [
+  { sprite: 'inn', heightH: 2.4 },
+  { sprite: 'generalStore', heightH: 2.0 },
+  { sprite: 'chapel', heightH: 2.6 },
+  { sprite: 'guardTower', heightH: 3.0 },
+  { sprite: 'timberHouse', heightH: 2.0 },
+  { sprite: 'stable', heightH: 1.8 },
+  { sprite: 'forge', heightH: 2.2 },
+  { sprite: 'bakery', heightH: 2.0 },
+  { sprite: 'cottage', heightH: 2.0 },
+];
+
+const BUILDING_HEIGHT: Record<string, number> = {
+  inn: 2.4,
+  generalStore: 2.0,
+  chapel: 2.6,
+  stable: 1.8,
+  guardTower: 3.0,
+  watchtower: 3.0,
+  cottage: 2.0,
+  timberHouse: 2.0,
+  forge: 2.2,
+  bakery: 2.0,
+  ruinedHouse: 1.8,
+  gatehouse: 2.4,
+  warehouse: 2.0,
+};
+
+const SPRITE_HEIGHT_H: Record<string, number> = {
+  barrels: SCALE_STANDARD.barrel,
+  crates: 0.45,
+  fence: SCALE_STANDARD.fence,
+  well: 0.95,
+  stall: 1.15,
+  lantern: 1.15,
+  signpost: 1.0,
+  hayCart: 0.9,
+  weaponRack: 1.1,
+  noticeBoard: 1.1,
+  cauldron: 0.5,
+  grainSacks: 0.45,
+  bench: 0.4,
+  fountain: 1.0,
+  chest: 0.35,
+  bramble: 1.1,
+  fern: 0.5,
+  mossyRock: 0.45,
+  fallenLog: 0.45,
+};
+
+function hash2(gx: number, gy: number): number {
+  let h = Math.imul(gx + 374761393, 668265263) ^ Math.imul(gy + 1274126177, 2246822519);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+function strHash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return (h >>> 0) / 4294967296;
+}
+
+function clamp(v: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+export class IsoMainRenderer {
+  private readonly canvas: HTMLCanvasElement;
+  private readonly ctx: CanvasRenderingContext2D;
+  private active = false;
+  private doc: IsoDocLike | null = null;
+  private zones: readonly IsoZoneRect[] = [];
+  private props: PropDef[] = [];
+  private townSet = new Set<number>();
+
+  private readonly imgs = new Map<string, Img>();
+  private readonly variants = new Map<string, HTMLCanvasElement[]>();
+  private readonly propCanvas = new Map<string, HTMLCanvasElement>();
+  private readonly heroFrameCache = new Map<string, HTMLCanvasElement>();
+  private readonly heroTintCache = new Map<string, HTMLCanvasElement>();
+  private readonly enemyImgs = new Map<string, Img>();
+  private readonly enemyFetching = new Set<string>();
+  private readonly npcCache = new Map<string, HTMLCanvasElement>();
+  private shadowCanvas!: HTMLCanvasElement;
+  private vignetteCanvas: HTMLCanvasElement | null = null;
+  private viewW = 1280;
+  private viewH = 720;
+  private dpr = 1;
+
+  // last frame camera/state for view adapter queries
+  private lastSim: Sim | null = null;
+  private camIsoX = 0;
+  private camIsoY = 0;
+  private isoZoom = 1;
+  private lastViewW = 1280;
+  private lastViewH = 720;
+  private lastCamTileX = 0;
+  private lastCamTileY = 0;
+  private heroRow = 0;
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, zoneId: '' as string | undefined };
+  private lastTileCount = 0;
+
+  readonly adapter: IsoViewAdapter;
+
+  constructor() {
+    this.canvas = document.createElement('canvas');
+    this.canvas.id = 'iso-world';
+    this.canvas.setAttribute('aria-hidden', 'true');
+    this.canvas.style.cssText =
+      'position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none;background:#0c100b;';
+    document.body.appendChild(this.canvas);
+    const ctx = this.canvas.getContext('2d', { alpha: false });
+    if (!ctx) throw new Error('iso-main: 2d context unavailable');
+    this.ctx = ctx;
+    this.buildShadow();
+    this.loadFixedArt();
+    window.addEventListener('resize', () => this.resize());
+    (globalThis as unknown as { __isoMain?: unknown }).__isoMain = { state: () => this.state() };
+    this.adapter = {
+      toTile: (sx, sy) => this.toTile(sx, sy),
+      pointScreen: (fx, fy) => this.pointScreen(fx, fy),
+      pointScreenInto: (fx, fy, out) => this.pointScreenInto(fx, fy, out),
+      tileScreen: (tx, ty) => this.tileScreen(tx, ty),
+      viewTiles: () => this.viewTiles(),
+      unitScreen: (i) => this.unitScreen(i),
+    };
+  }
+
+  get isActive(): boolean {
+    return this.active;
+  }
+
+  /** Show the iso layer and bind it to the loaded Act 1 world document. */
+  activate(doc: IsoDocLike | null): void {
+    if (doc && doc !== this.doc) this.setDoc(doc);
+    if (!this.active) {
+      this.active = true;
+      this.canvas.style.display = 'block';
+      this.resize();
+    }
+  }
+
+  deactivate(): void {
+    if (!this.active) return;
+    this.active = false;
+    this.canvas.style.display = 'none';
+  }
+
+  setDoc(doc: IsoDocLike): void {
+    this.doc = doc;
+    this.zones = doc.zones ?? [];
+    this.buildProps(doc);
+  }
+
+  private resize(): void {
+    const w = Math.max(320, window.innerWidth);
+    const h = Math.max(240, window.innerHeight);
+    this.viewW = w;
+    this.viewH = h;
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.canvas.width = Math.round(w * this.dpr);
+    this.canvas.height = Math.round(h * this.dpr);
+    this.buildVignette();
+  }
+
+  // ---------------------------------------------------------------- art loading
+
+  private img(path: string): Img {
+    const url = `${BASE}${path}`;
+    let rec = this.imgs.get(url);
+    if (!rec) {
+      const el = new Image();
+      rec = { el, ready: false, w: 0, h: 0 };
+      el.onload = () => {
+        rec!.ready = true;
+        rec!.w = el.naturalWidth;
+        rec!.h = el.naturalHeight;
+      };
+      el.src = url;
+      this.imgs.set(url, rec);
+    }
+    return rec;
+  }
+
+  private loadFixedArt(): void {
+    for (const p of Object.values(TERRAIN_FILES)) this.img(p);
+    for (const p of Object.values(PROP_FILES)) this.img(p);
+  }
+
+  private enemyImg(name: string): Img | null {
+    const file = ENEMY_NAMES.includes(name as (typeof ENEMY_NAMES)[number]) ? name : '';
+    if (!file || this.enemyFetching.has(name)) return this.enemyImgs.get(name) ?? null;
+    this.enemyFetching.add(name);
+    void fetch(`${BASE}art/sprites/enemies-act1/b64/${file}-trimmed.png.b64`)
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`enemy art ${file}`))))
+      .then((b64) => {
+        const el = new Image();
+        el.onload = () => {
+          this.enemyImgs.set(name, { el, ready: true, w: el.naturalWidth, h: el.naturalHeight });
+        };
+        el.src = `data:image/png;base64,${b64.trim()}`;
+      })
+      .catch(() => {
+        /* fall back to a placeholder silhouette */
+      });
+    return this.enemyImgs.get(name) ?? null;
+  }
+
+  private makeCanvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w));
+    cv.height = Math.max(1, Math.round(h));
+    return [cv, cv.getContext('2d')!];
+  }
+
+  private scaleToCanvas(img: HTMLImageElement, dw: number, dh: number): HTMLCanvasElement {
+    const [cv, c] = this.makeCanvas(dw, dh);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(img, 0, 0, cv.width, cv.height);
+    return cv;
+  }
+
+  private buildShadow(): void {
+    const [cv, c] = this.makeCanvas(128, 64);
+    const g = c.createRadialGradient(64, 32, 0, 64, 32, 62);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.6, 'rgba(0,0,0,0.72)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.save();
+    c.translate(64, 32);
+    c.scale(1, 0.5);
+    c.translate(-64, -32);
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(64, 32, 62, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+    this.shadowCanvas = cv;
+  }
+
+  private buildVignette(): void {
+    const [cv, c] = this.makeCanvas(this.viewW, this.viewH);
+    const cx = this.viewW / 2;
+    const cy = this.viewH / 2 + 8;
+    const rmax = Math.hypot(Math.max(cx, this.viewW - cx), Math.max(cy, this.viewH - cy));
+    const edge = Math.min(1, (HERO_LIGHT_RADIUS_PX * clamp(this.isoZoom, 0.7, 1.6)) / rmax);
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, rmax);
+    g.addColorStop(0, 'rgb(255,250,240)');
+    g.addColorStop(edge * 0.55, 'rgb(255,247,234)');
+    g.addColorStop(edge, 'rgb(214,208,202)');
+    g.addColorStop(Math.min(1, edge + 0.16), 'rgb(150,150,158)');
+    g.addColorStop(Math.min(1, edge + 0.36), 'rgb(88,92,108)');
+    g.addColorStop(1, 'rgb(46,50,66)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, this.viewW, this.viewH);
+    this.vignetteCanvas = cv;
+  }
+
+  private terrainVariants(key: string): HTMLCanvasElement[] | null {
+    const cached = this.variants.get(key);
+    if (cached) return cached;
+    const rec = this.img(TERRAIN_FILES[key] ?? TERRAIN_FILES.grassDark!);
+    if (!rec.ready || rec.w < 16 || rec.h < 16) return null;
+    const out: HTMLCanvasElement[] = [];
+    const srcW = Math.min(400, rec.w, rec.h);
+    for (let i = 0; i < TILE_VARIANTS; i++) {
+      const sx = Math.floor(hash2(i * 13 + 1, i * 7 + 2) * Math.max(1, rec.w - srcW));
+      const sy = Math.floor(hash2(i * 5 + 3, i * 11 + 4) * Math.max(1, rec.h - srcW));
+      const [cv, c] = this.makeCanvas(ISO_TILE_W, ISO_TILE_H);
+      c.imageSmoothingQuality = 'high';
+      if (i % 2 === 1) {
+        c.translate(cv.width, 0);
+        c.scale(-1, 1);
+      }
+      c.drawImage(rec.el, sx, sy, srcW, srcW, 0, 0, cv.width, cv.height);
+      out.push(cv);
+    }
+    this.variants.set(key, out);
+    return out;
+  }
+
+  private propSprite(sprite: string, heightPx: number): HTMLCanvasElement | null {
+    const rec = this.img(PROP_FILES[sprite] ?? PROP_FILES.oak!);
+    if (!rec.ready || rec.h <= 0) return null;
+    const key = `${sprite}:${Math.round(heightPx)}`;
+    let cv = this.propCanvas.get(key);
+    if (!cv) {
+      const scale = heightPx / rec.h;
+      cv = this.scaleToCanvas(rec.el, Math.max(1, rec.w * scale), heightPx);
+      this.propCanvas.set(key, cv);
+    }
+    return cv;
+  }
+
+  private heroClip(moving: boolean): { file: string; cols: number; rows: number; frames: number } {
+    return moving ? ARCHER_CLIPS.walk : ARCHER_CLIPS.idle;
+  }
+
+  private heroFrameCanvas(moving: boolean, frame: number, row: number): HTMLCanvasElement | null {
+    const clip = this.heroClip(moving);
+    const key = `${moving ? 'w' : 'i'}:${row}:${frame}`;
+    let cv = this.heroFrameCache.get(key);
+    if (cv) return cv;
+    const rec = this.img(clip.file);
+    if (!rec.ready) return null;
+    const cell = HERO_CELL * HERO_SCALE;
+    const [out, c] = this.makeCanvas(cell, cell);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(rec.el, frame * HERO_CELL, row * HERO_CELL, HERO_CELL, HERO_CELL, 0, 0, out.width, out.height);
+    this.heroFrameCache.set(key, out);
+    cv = out;
+    return cv;
+  }
+
+  private heroTintCanvas(moving: boolean, frame: number, row: number): HTMLCanvasElement | null {
+    const key = `${moving ? 'w' : 'i'}:${row}:${frame}`;
+    const cached = this.heroTintCache.get(key);
+    if (cached) return cached;
+    const src = this.heroFrameCanvas(moving, frame, row);
+    if (!src) return null;
+    const [tc, tctx] = this.makeCanvas(src.width, src.height);
+    tctx.drawImage(src, 0, 0);
+    tctx.globalCompositeOperation = 'source-in';
+    tctx.fillStyle = 'rgb(255,206,132)';
+    tctx.fillRect(0, 0, tc.width, tc.height);
+    this.heroTintCache.set(key, tc);
+    return tc;
+  }
+
+  private npcSprite(sprite: string): HTMLCanvasElement | null {
+    const cached = this.npcCache.get(sprite);
+    if (cached) return cached;
+    const rec = this.img(`art/sprites/townsfolk-npcs/${sprite}-trimmed.webp`);
+    if (!rec.ready) return null;
+    const h = Math.round(H * 0.95);
+    const scale = h / rec.h;
+    const cv = this.scaleToCanvas(rec.el, Math.max(1, rec.w * scale), h);
+    this.npcCache.set(sprite, cv);
+    return cv;
+  }
+
+  // ---------------------------------------------------------------- doc props
+
+  private zoneAt(wx: number, wy: number): string | undefined {
+    for (const z of this.zones) {
+      if (wx >= z.x && wx < z.x + z.w && wy >= z.y && wy < z.y + z.h) return z.id;
+    }
+    return undefined;
+  }
+
+  private buildProps(doc: IsoDocLike): void {
+    this.props = [];
+    this.townSet.clear();
+    const objs = doc.objects ?? [];
+    const town = this.zones.find((z) => z.id === 'town');
+    const townHouses: number[] = [];
+    for (let i = 0; i < objs.length; i++) {
+      const o = objs[i]!;
+      if (o.kind === 1 && town && o.x >= town.x && o.x < town.x + town.w && o.y >= town.y && o.y < town.y + town.h) {
+        townHouses.push(i);
+      }
+    }
+    townHouses.sort((a, b) => objs[a]!.y - objs[b]!.y || objs[a]!.x - objs[b]!.x);
+    const townRole = new Map<number, { sprite: string; heightH: number }>();
+    townHouses.forEach((idx, n) => townRole.set(idx, TOWN_ROLES[Math.min(n, TOWN_ROLES.length - 1)]!));
+
+    for (let i = 0; i < objs.length; i++) {
+      const o = objs[i]!;
+      const zoneId = this.zoneAt(o.x, o.y);
+      const hash = hash2(o.x + 11, o.y + 23);
+      let sprite: string | null = null;
+      let heightH = 2;
+      let light: PropDef['light'];
+      let light2: PropDef['light2'];
+      let isTree = false;
+
+      if (o.kind === 1) {
+        if (zoneId === 'town' && townRole.has(i)) {
+          const role = townRole.get(i)!;
+          sprite = role.sprite;
+          heightH = role.heightH;
+        } else {
+          sprite = this.buildingForZone(zoneId, hash);
+          heightH = BUILDING_HEIGHT[sprite] ?? 2;
+        }
+        const hp = scalePx(heightH);
+        const fl = hp / 238;
+        light = { xOffPx: -36 * fl, yOffPx: -125 * fl, radiusPx: 150 * Math.max(0.8, fl), intensity: 0.3, phase: hash * 3 };
+        light2 = { xOffPx: 78 * fl, yOffPx: -62 * fl, radiusPx: 132 * Math.max(0.8, fl), intensity: 0.26, phase: hash * 3 + 1.3 };
+      } else if (o.kind === 2) {
+        sprite = 'barrels';
+        heightH = SPRITE_HEIGHT_H.barrels ?? 0.35;
+      } else if (o.kind === 3) {
+        sprite = 'crates';
+        heightH = SPRITE_HEIGHT_H.crates ?? 0.45;
+      } else if (o.kind === 4) {
+        sprite = 'cauldron';
+        heightH = SPRITE_HEIGHT_H.cauldron ?? 0.5;
+      } else if (o.kind === 0 && o.frame) {
+        const mapped = this.frameProp(o.frame, zoneId, hash);
+        sprite = mapped.sprite;
+        heightH = mapped.heightH;
+        isTree = mapped.isTree;
+        if (mapped.light) light = mapped.light;
+      } else if (o.kind === 0) {
+        const pick = this.treeForZone(zoneId, hash);
+        sprite = pick.sprite;
+        heightH = pick.heightH;
+        isTree = true;
+      }
+      if (!sprite) continue;
+      const heightPx = scalePx(heightH);
+      const depth = (o.x + o.y) / CELL;
+      const tall = isTree;
+      const rx = tall ? heightPx * 0.34 : sprite === 'inn' || sprite.includes('ouse') || sprite === 'chapel' || sprite === 'guardTower' || sprite === 'generalStore' || sprite === 'stable' || sprite === 'forge' || sprite === 'bakery' || sprite === 'watchtower' || sprite === 'gatehouse' || sprite === 'warehouse' || sprite === 'ruinedHouse' || sprite === 'cottage' || sprite === 'timberHouse' ? heightPx * 0.62 : heightPx * 0.5;
+      const ry = tall ? heightPx * 0.12 : rx * 0.39;
+      this.props.push({
+        mapIndex: i,
+        wx: o.x + 0.5,
+        wy: o.y + 0.5,
+        depth: depth + 0.5 / CELL + 0.5 / CELL,
+        sprite,
+        heightPx,
+        shadowRx: rx,
+        shadowRy: ry,
+        light,
+        light2,
+      });
+    }
+  }
+
+  private buildingForZone(zoneId: string | undefined, hash: number): string {
+    const z = zoneId ?? '';
+    if (z === 'm01-willows' || z === 'm02' || z === 'm03') return hash < 0.55 ? 'cottage' : hash < 0.82 ? 'timberHouse' : 'ruinedHouse';
+    if (z === 'm01-granary' || z === 'm11') return hash < 0.6 ? 'ruinedHouse' : hash < 0.85 ? 'cottage' : 'timberHouse';
+    if (z === 'm01-bluff' || z === 'm05') return hash < 0.55 ? 'watchtower' : 'cottage';
+    if (z === 'm01-ford' || z === 'm08') return hash < 0.5 ? 'timberHouse' : 'cottage';
+    if (z === 'm04' || z === 'm10') return 'ruinedHouse';
+    if (z === 'm07' || z === 'm01-warcamp') return hash < 0.5 ? 'timberHouse' : 'warehouse';
+    return hash < 0.4 ? 'cottage' : hash < 0.7 ? 'timberHouse' : hash < 0.88 ? 'bakery' : 'ruinedHouse';
+  }
+
+  private treeForZone(zoneId: string | undefined, hash: number): { sprite: string; heightH: number } {
+    const z = zoneId ?? '';
+    let sprite = 'oak';
+    if (z === 'm01-willows' || z === 'm02') sprite = hash < 0.38 ? 'deadTree' : hash < 0.62 ? 'birch' : hash < 0.82 ? 'oak' : 'bramble';
+    else if (z === 'm01-bluff' || z === 'm05') sprite = hash < 0.68 ? 'pine' : hash < 0.86 ? 'deadTree' : 'oak';
+    else if (z === 'm01-granary' || z === 'm11') sprite = hash < 0.55 ? 'deadTree' : hash < 0.75 ? 'bramble' : 'oak';
+    else if (z === 'm03') sprite = hash < 0.42 ? 'pine' : hash < 0.78 ? 'deadTree' : 'oak';
+    else if (z === 'm06' || z === 'm09' || z === 'm07') sprite = hash < 0.5 ? 'oak' : hash < 0.86 ? 'pine' : 'birch';
+    else sprite = hash < 0.42 ? 'oak' : hash < 0.74 ? 'pine' : hash < 0.88 ? 'deadTree' : hash < 0.94 ? 'birch' : 'bramble';
+    const base = sprite === 'bramble' ? 0.9 + hash * 0.3 : SCALE_STANDARD.treeMin + (hash2(Math.floor(hash * 1000) + 7, 13) * 0.8);
+    return { sprite, heightH: Math.min(SCALE_STANDARD.treeMax, Math.max(SCALE_STANDARD.treeMin, base)) };
+  }
+
+  private frameProp(frame: string, zoneId: string | undefined, hash: number): { sprite: string; heightH: number; isTree: boolean; light?: PropDef['light'] } {
+    if (frame === 'camp/palisade') return { sprite: 'fence', heightH: SCALE_STANDARD.fence, isTree: false };
+    if (frame === 'camp/banner') return { sprite: 'signpost', heightH: 1.0, isTree: false };
+    if (frame === 'camp/fire') {
+      return {
+        sprite: 'lantern',
+        heightH: 0.8,
+        isTree: false,
+        light: { xOffPx: 0, yOffPx: -40, radiusPx: 150, intensity: 0.34, phase: hash * 4 },
+      };
+    }
+    if (frame === 'camp/crates') return { sprite: 'crates', heightH: 0.45, isTree: false };
+    if (frame.startsWith('rocks/')) return { sprite: 'mossyRock', heightH: SCALE_STANDARD.rockMax, isTree: false };
+    if (frame === 'highland/log') return { sprite: 'fallenLog', heightH: 0.45, isTree: false };
+    if (frame === 'highland/oak') return { sprite: 'oak', heightH: 3.4, isTree: true };
+    if (frame === 'highland/pine-a') return { sprite: 'pine', heightH: 3.5, isTree: true };
+    if (frame === 'bones/tombstone') return { sprite: 'mossyRock', heightH: 0.4, isTree: false };
+    const pick = this.treeForZone(zoneId, hash);
+    return { sprite: pick.sprite, heightH: pick.heightH, isTree: true };
+  }
+
+  /** Read-only state for tests/screenshots (no mutation helpers). */
+  state(): Record<string, unknown> {
+    const sim = this.lastSim;
+    const hero = sim?.hero ?? null;
+    const heroS = hero ? this.toScreen(sim!.x[hero.id]! / FP, sim!.y[hero.id]! / FP) : null;
+    return {
+      active: this.active,
+      mode: 'iso-main',
+      zoneId: this.lastDrawn.zoneId,
+      camTile: [Math.round(this.lastCamTileX * 100) / 100, Math.round(this.lastCamTileY * 100) / 100],
+      isoZoom: this.isoZoom,
+      projection: { tileW: ISO_TILE_W, tileH: ISO_TILE_H, cellTiles: CELL, ratio: '2:1' },
+      scale: {
+        heroPx: Math.round(H * 10) / 10,
+        doorPx: Math.round(H * 10) / 10,
+        house2HPx: Math.round(scalePx(SCALE_STANDARD.house)),
+        tower3HPx: Math.round(scalePx(SCALE_STANDARD.tower)),
+        treeMinPx: Math.round(scalePx(SCALE_STANDARD.treeMin)),
+        treeMaxPx: Math.round(scalePx(SCALE_STANDARD.treeMax)),
+        fencePx: Math.round(scalePx(SCALE_STANDARD.fence)),
+        barrelPx: Math.round(scalePx(SCALE_STANDARD.barrel)),
+        standard: SCALE_STANDARD,
+      },
+      hero: hero ? { tile: [Math.round((sim!.x[hero.id]! / FP) * 100) / 100, Math.round((sim!.y[hero.id]! / FP) * 100) / 100], screen: heroS ? [Math.round(heroS.x), Math.round(heroS.y)] : null, art: 'archer-f', cls: hero.cls, female: hero.female } : null,
+      ySort: true,
+      shadows: true,
+      lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
+      drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
+    };
+  }
+
+  // ---------------------------------------------------------------- projection
+
+  private updateCamera(frame: IsoFrame): void {
+    const zoom = clamp(frame.zoom, 0.7, 2.4);
+    this.isoZoom = zoom;
+    this.lastViewW = frame.viewW;
+    this.lastViewH = frame.viewH;
+    const cx = (frame.camX + frame.viewW / 2) / (frame.zoom * TILE);
+    const cy = (frame.camY + frame.viewH / 2) / (frame.zoom * TILE);
+    this.lastCamTileX = cx;
+    this.lastCamTileY = cy;
+    const camIso = gridToIso(cx / CELL, cy / CELL);
+    this.camIsoX = camIso.x;
+    this.camIsoY = camIso.y;
+  }
+
+  private toScreen(wx: number, wy: number): { x: number; y: number } {
+    const iso = gridToIso(wx / CELL, wy / CELL);
+    return {
+      x: (iso.x - this.camIsoX) * this.isoZoom + this.lastViewW / 2,
+      y: (iso.y - this.camIsoY) * this.isoZoom + this.lastViewH / 2,
+    };
+  }
+
+  private toTile(sx: number, sy: number): [number, number] {
+    const ix = (sx - this.lastViewW / 2) / this.isoZoom + this.camIsoX;
+    const iy = (sy - this.lastViewH / 2) / this.isoZoom + this.camIsoY;
+    const g = isoToGrid(ix, iy);
+    return [g.gx * CELL, g.gy * CELL];
+  }
+
+  private tileScreen(tx: number, ty: number): [number, number] {
+    const s = this.toScreen(tx, ty);
+    return [s.x, s.y];
+  }
+
+  private pointScreenInto(fx: number, fy: number, out: [number, number]): [number, number] {
+    const s = this.toScreen(fx / FP, fy / FP);
+    out[0] = s.x;
+    out[1] = s.y;
+    return out;
+  }
+
+  private pointScreen(fx: number, fy: number): [number, number] {
+    return this.pointScreenInto(fx, fy, [0, 0]);
+  }
+
+  private unitScreen(i: number): [number, number] | null {
+    const sim = this.lastSim;
+    if (!sim || i < 0 || i >= sim.count) return null;
+    const s = this.toScreen(sim.x[i]! / FP, sim.y[i]! / FP);
+    const pad = 80;
+    if (s.x < -pad || s.y < -pad || s.x > this.lastViewW + pad || s.y > this.lastViewH + pad) return null;
+    return [s.x, s.y];
+  }
+
+  private viewTiles(): { x0: number; y0: number; x1: number; y1: number } {
+    const corners: Array<[number, number]> = [
+      [0, 0],
+      [this.lastViewW, 0],
+      [this.lastViewW, this.lastViewH],
+      [0, this.lastViewH],
+    ];
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const [sx, sy] of corners) {
+      const [tx, ty] = this.toTile(sx, sy);
+      x0 = Math.min(x0, tx);
+      y0 = Math.min(y0, ty);
+      x1 = Math.max(x1, tx);
+      y1 = Math.max(y1, ty);
+    }
+    return { x0, y0, x1, y1 };
+  }
+
+  // ---------------------------------------------------------------- frame draw
+
+  draw(frame: IsoFrame): void {
+    if (!this.active || !this.doc) return;
+    const { sim, map } = frame;
+    const ctx = this.ctx;
+    this.lastSim = sim;
+    this.updateCamera(frame);
+    if (!this.vignetteCanvas || this.vignetteCanvas.width !== Math.round(this.viewW * this.dpr)) this.buildVignette();
+    const W = this.viewW;
+    const Hh = this.viewH;
+    const z = this.isoZoom;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.fillStyle = '#0c100b';
+    ctx.fillRect(0, 0, W, Hh);
+    this.drawTerrain(map, ctx);
+
+    const tSec = performance.now() / 1000;
+    const lights: LightDef[] = [];
+    const items: DrawItem[] = [];
+    let order = 0;
+    const marginX = 460;
+    const marginTop = 560;
+    const marginBot = 380;
+
+    // --- props in view
+    const mapObjs = map.objects;
+    for (const p of this.props) {
+      const s = this.toScreen(p.wx, p.wy);
+      if (s.x < -marginX || s.x > W + marginX || s.y < -marginTop || s.y > Hh + marginBot) continue;
+      const mo = mapObjs[p.mapIndex];
+      if (mo?.destroyed) continue;
+      items.push({ depth: p.depth, order: order++, type: 'prop', sx: s.x, sy: s.y, prop: p });
+      const fl = z;
+      if (p.light) {
+        const l = p.light;
+        lights.push({ wx: p.wx, wy: p.wy, xOffPx: l.xOffPx * fl, yOffPx: l.yOffPx * fl, radiusPx: l.radiusPx * fl, intensity: l.intensity, pulse: 0.08, speed: 1.8, phase: l.phase });
+      }
+      if (p.light2) {
+        const l = p.light2;
+        lights.push({ wx: p.wx, wy: p.wy, xOffPx: l.xOffPx * fl, yOffPx: l.yOffPx * fl, radiusPx: l.radiusPx * fl, intensity: l.intensity, pulse: 0.07, speed: 2.2, phase: l.phase });
+      }
+    }
+
+    // --- units: hero, enemies, town NPCs
+    const k = FP;
+    const ix = frame.prevX;
+    const iy = frame.prevY;
+    const posX = (i: number): number => {
+      const cur = sim.x[i]!;
+      const prev = ix[i] ?? cur;
+      const d = Math.abs(cur - prev);
+      const v = d > 12 * k ? cur : prev + (cur - prev) * frame.alpha;
+      return v;
+    };
+    const posY = (i: number): number => {
+      const cur = sim.y[i]!;
+      const prev = iy[i] ?? cur;
+      const d = Math.abs(cur - prev);
+      const v = d > 12 * k ? cur : prev + (cur - prev) * frame.alpha;
+      return v;
+    };
+
+    for (let i = 1; i < sim.count; i++) {
+      if (sim.team[i] === 0) continue;
+      if (sim.cb.hp[i]! <= 0) continue;
+      if (sim.hidden[i] === 1) continue;
+      const px = posX(i) / k;
+      const py = posY(i) / k;
+      const s = this.toScreen(px, py);
+      if (s.x < -marginX || s.x > W + marginX || s.y < -marginTop || s.y > Hh + marginBot) continue;
+      const fam = sim.cb.family[i] || '';
+      const art = this.enemyArtFor(fam);
+      const img = this.enemyImg(art);
+      const boss = BOSS_FAMILIES.has(fam);
+      const elite = (sim.cb.bossMods?.[i]?.length ?? 0) > 0 || (sim.cb.tier?.[i] ?? 1) >= 3;
+      const heightPx = H * (boss ? 1.75 : elite ? 1.28 : 1.04);
+      items.push({
+        depth: isoDepth(px / CELL, py / CELL),
+        order: order++,
+        type: 'enemy',
+        sx: s.x,
+        sy: s.y,
+        unit: i,
+        heightPx,
+        hp: sim.cb.hp[i]!,
+        hpMax: sim.cb.hpMax[i]!,
+        sneak: !img?.ready,
+      });
+    }
+
+    const heroWx = sim.hero ? posX(sim.hero.id) / k : NaN;
+    const heroWy = sim.hero ? posY(sim.hero.id) / k : NaN;
+    // town NPCs
+    for (const town of sim.towns) {
+      for (const npc of town.def.npcs ?? []) {
+        const s = this.toScreen(npc.x + 0.5, npc.y + 0.5);
+        if (s.x < -240 || s.x > W + 240 || s.y < -380 || s.y > Hh + 280) continue;
+        const sprite = this.npcSpriteFor(npc.id ?? '', npc.name ?? '');
+        items.push({
+          depth: isoDepth((npc.x + 0.5) / CELL, (npc.y + 0.5) / CELL),
+          order: order++,
+          type: 'npc',
+          sx: s.x,
+          sy: s.y,
+          npcSprite: sprite,
+          label: npc.name,
+          wx: npc.x + 0.5,
+          wy: npc.y + 0.5,
+        });
+      }
+    }
+
+    // loot bags + gold piles
+    const cb = sim.cb;
+    for (let b = 0; b < cb.bI.length; b++) {
+      if (!cb.bI[b]) continue;
+      const wx = cb.bX[b]! / k;
+      const wy = cb.bY[b]! / k;
+      const s = this.toScreen(wx, wy);
+      if (s.x < -120 || s.x > W + 120 || s.y < -160 || s.y > Hh + 120) continue;
+      items.push({ depth: isoDepth(wx / CELL, wy / CELL), order: order++, type: 'chest', sx: s.x, sy: s.y });
+    }
+    for (let g = 0; g < cb.sG.length; g++) {
+      if (!cb.sG[g]) continue;
+      const wx = cb.sX[g]! / k;
+      const wy = cb.sY[g]! / k;
+      const s = this.toScreen(wx, wy);
+      if (s.x < -80 || s.x > W + 80 || s.y < -120 || s.y > Hh + 80) continue;
+      items.push({ depth: isoDepth(wx / CELL, wy / CELL), order: order++, type: 'loot', sx: s.x, sy: s.y });
+    }
+
+    // hero
+    const hero = sim.hero;
+    if (hero) {
+      const hid = hero.id;
+      const px = posX(hid) / k;
+      const py = posY(hid) / k;
+      const ddx = (posX(hid) - (ix[hid] ?? sim.x[hid]!)) / k;
+      const ddy = (posY(hid) - (iy[hid] ?? sim.y[hid]!)) / k;
+      const moving = sim.moving?.[hid] === 1 || Math.hypot(ddx, ddy) > 0.004;
+      const s = this.toScreen(px, py);
+      items.push({
+        depth: isoDepth(px / CELL, py / CELL),
+        order: order++,
+        type: 'hero',
+        sx: s.x,
+        sy: s.y,
+        moving,
+        vx: ddx,
+        vy: ddy,
+      });
+    }
+
+    // --- ground shadows first
+    for (const it of items) {
+      if (it.type === 'prop' && it.prop) {
+        const p = it.prop;
+        this.drawShadow(it.sx, it.sy - 4 * z, p.shadowRx * z, p.shadowRy * z, 0.42);
+      } else if (it.type === 'enemy' || it.type === 'npc' || it.type === 'hero') {
+        const hh = it.type === 'hero' ? H : (it.heightPx ?? H);
+        this.drawShadow(it.sx, it.sy + 1, hh * 0.24 * z, hh * 0.11 * z, 0.46);
+      } else if (it.type === 'chest' || it.type === 'loot') {
+        this.drawShadow(it.sx, it.sy, 12 * z, 6 * z, 0.4);
+      }
+    }
+
+    items.sort((a, b) => a.depth - b.depth || a.order - b.order);
+
+    for (const it of items) {
+      if (it.type === 'prop' && it.prop) {
+        const p = it.prop;
+        const cv = this.propSprite(p.sprite, p.heightPx);
+        if (cv) {
+          const w = cv.width * z;
+          const h = cv.height * z;
+          ctx.drawImage(cv, it.sx - w / 2, it.sy - h, w, h);
+        }
+      } else if (it.type === 'hero') {
+        const moving = Boolean(it.moving);
+        const vx = it.vx ?? 0;
+        const vy = it.vy ?? 0;
+        const svx = vx - vy;
+        const svy = (vx + vy) * 0.5;
+        if (moving) this.heroRow = sectorForScreenVector(svx, svy);
+        const row = this.heroRow;
+        const phase = ((sim.tick + frame.alpha) / 2) % 8;
+        const frameIdx = moving ? Math.floor(phase) % 8 : 0;
+        const cv = this.heroFrameCanvas(moving, frameIdx, row);
+        if (cv) {
+          const cell = HERO_CELL * HERO_SCALE * z;
+          const hx = it.sx - cell / 2;
+          const hy = it.sy - HERO_BASELINE * HERO_SCALE * z;
+          const tint = this.heroTintCanvas(moving, frameIdx, row);
+          if (tint) {
+            ctx.save();
+            ctx.globalAlpha = 0.62;
+            ctx.drawImage(tint, hx - 1.5 * z, hy - 3.5 * z, cell, cell);
+            ctx.drawImage(tint, hx + 1.5 * z, hy - 2.5 * z, cell, cell);
+            ctx.restore();
+          }
+          ctx.drawImage(cv, hx, hy, cell, cell);
+        }
+      } else if (it.type === 'enemy') {
+        const fam = sim.cb.family[it.unit!] || '';
+        const art = this.enemyArtFor(fam);
+        const img = this.enemyImg(art);
+        const hh = (it.heightPx ?? H) * z;
+        if (img?.ready) {
+          const w = hh * (img.w / img.h);
+          // face the hero by flipping when the hero is to the left
+          const flip = it.sx > W / 2 + 40 && sim.hero && sim.x[sim.hero.id]! < sim.x[it.unit!]!;
+          if (flip) {
+            ctx.save();
+            ctx.translate(it.sx, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(img.el, -w / 2, it.sy - hh, w, hh);
+            ctx.restore();
+          } else {
+            ctx.drawImage(img.el, it.sx - w / 2, it.sy - hh, w, hh);
+          }
+        } else {
+          // placeholder silhouette while the Muse sprite decodes
+          ctx.fillStyle = 'rgba(54,34,30,0.85)';
+          ctx.beginPath();
+          ctx.ellipse(it.sx, it.sy - hh * 0.45, hh * 0.16, hh * 0.4, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const hp = it.hp ?? 0;
+        const hpMax = it.hpMax ?? 1;
+        const boss = BOSS_FAMILIES.has(fam);
+        if (hp < hpMax || boss) {
+          const bw = boss ? 86 * z : 46 * z;
+          const by = it.sy - hh - 12 * z;
+          ctx.fillStyle = 'rgba(12,8,6,0.8)';
+          ctx.fillRect(it.sx - bw / 2, by, bw, 5);
+          ctx.fillStyle = boss ? '#c2452d' : '#a83a2a';
+          ctx.fillRect(it.sx - bw / 2 + 1, by + 1, (bw - 2) * clamp(hp / hpMax, 0, 1), 3);
+        }
+      } else if (it.type === 'npc') {
+        const cv = this.npcSprite(it.npcSprite ?? 'guard');
+        const hh = H * 0.95 * z;
+        if (cv) {
+          const w = cv.width * (hh / cv.height);
+          ctx.drawImage(cv, it.sx - w / 2, it.sy - hh, w, hh);
+        }
+        if (it.label && Number.isFinite(heroWx) && Math.hypot(heroWx - (it.wx ?? 0), heroWy - (it.wy ?? 0)) < 7) {
+          ctx.font = `${Math.round(11 * Math.min(1.3, z))}px Georgia, serif`;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(10,8,6,0.75)';
+          ctx.fillText(it.label, it.sx + 1, it.sy - hh - 7);
+          ctx.fillStyle = '#ecdcb8';
+          ctx.fillText(it.label, it.sx, it.sy - hh - 8);
+        }
+      } else if (it.type === 'chest') {
+        const cv = this.propSprite('chest', scalePx(0.35));
+        if (cv) {
+          const w = cv.width * z;
+          const h = cv.height * z;
+          ctx.drawImage(cv, it.sx - w / 2, it.sy - h, w, h);
+        }
+      } else if (it.type === 'loot') {
+        ctx.fillStyle = '#e8b13a';
+        ctx.beginPath();
+        ctx.ellipse(it.sx, it.sy, 7 * z, 4 * z, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff2b0';
+        ctx.beginPath();
+        ctx.ellipse(it.sx - 2 * z, it.sy - 1 * z, 2.5 * z, 1.4 * z, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // quest goal marker: pulsing golden ring + faint spirit beam
+    if (frame.goal) {
+      const gs = this.toScreen(frame.goal.x, frame.goal.y);
+      if (gs.x > -80 && gs.x < W + 80 && gs.y > -160 && gs.y < Hh + 80) {
+        const pulse = 0.5 + 0.5 * Math.sin(tSec * 3.4);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = `rgba(255,214,110,${0.55 + 0.35 * pulse})`;
+        ctx.lineWidth = 2.5 * z;
+        ctx.beginPath();
+        ctx.ellipse(gs.x, gs.y, (26 + 4 * pulse) * z, (13 + 2 * pulse) * z, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        const beam = ctx.createLinearGradient(gs.x, gs.y - 120 * z, gs.x, gs.y);
+        beam.addColorStop(0, 'rgba(255,214,110,0)');
+        beam.addColorStop(1, `rgba(255,214,110,${0.18 + 0.1 * pulse})`);
+        ctx.fillStyle = beam;
+        ctx.fillRect(gs.x - 7 * z, gs.y - 120 * z, 14 * z, 120 * z);
+        ctx.restore();
+      }
+    }
+
+    this.lastDrawn = {
+      tiles: this.lastTileCount,
+      props: items.filter((it) => it.type === 'prop').length,
+      enemies: items.filter((it) => it.type === 'enemy').length,
+      npcs: items.filter((it) => it.type === 'npc').length,
+      lights: lights.length,
+      zoneId: frame.zoneId,
+    };
+    // E5 lighting: multiply vignette (hero light circle 2.5H), then additive warm pools.
+    if (this.vignetteCanvas) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.drawImage(this.vignetteCanvas, 0, 0, W, Hh);
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    for (const L of lights) {
+      const s = this.toScreen(L.wx, L.wy);
+      const lx = s.x + L.xOffPx;
+      const ly = s.y + L.yOffPx;
+      const pulse = 1 + L.pulse * Math.sin(tSec * L.speed + L.phase);
+      const rad = L.radiusPx * (0.97 + 0.03 * Math.sin(tSec * L.speed * 0.7 + L.phase));
+      if (lx < -rad || lx > W + rad || ly < -rad || ly > Hh + rad) continue;
+      const g = ctx.createRadialGradient(lx, ly, 0, lx, ly, rad);
+      g.addColorStop(0, `rgba(255,206,138,${(L.intensity * pulse).toFixed(3)})`);
+      g.addColorStop(0.35, `rgba(255,176,96,${(L.intensity * pulse * 0.5).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255,150,70,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(lx, ly, rad, 0, Math.PI * 2);
+      ctx.fill();
+      const core = ctx.createRadialGradient(lx, ly - 8, 0, lx, ly - 8, 22 * pulse);
+      core.addColorStop(0, 'rgba(255,226,170,0.8)');
+      core.addColorStop(1, 'rgba(255,180,90,0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(lx, ly - 8, 22 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  private enemyArtFor(family: string): string {
+    if (FAMILY_ALIAS[family]) return FAMILY_ALIAS[family]!;
+    if (ENEMY_NAMES.includes(family as (typeof ENEMY_NAMES)[number])) return family;
+    const idx = Math.floor(strHash(family) * ENEMY_NAMES.length) % ENEMY_NAMES.length;
+    return ENEMY_NAMES[idx]!;
+  }
+
+  private npcSpriteFor(id: string, name: string): string {
+    const s = `${id} ${name}`.toLowerCase();
+    const rules: Array<[RegExp, string]> = [
+      [/innkeeper|tavern|hostler/, 'innkeeper'],
+      [/merchant|peddler|trader|cooper|shop/, 'merchant'],
+      [/blacksmith|smith|armor|forge/, 'blacksmith'],
+      [/guard|watch|sergeant|captain|knight/, 'guard'],
+      [/priest|cleric|chaplain|warden|monk/, 'priest'],
+      [/herbalist|alchemist|healer/, 'herbalist'],
+      [/baker|miller|brewer/, 'baker'],
+      [/fisher|ferry|boat/, 'fisher'],
+      [/hunter|tanner|trapper/, 'hunter'],
+      [/stable|ostler/, 'stable-boy'],
+      [/scribe|reeve|clerk/, 'scribe'],
+      [/tailor|weaver/, 'tailor'],
+      [/noble|mayor|lord|lady/, 'noble'],
+      [/miner/, 'miner'],
+      [/beggar/, 'beggar'],
+      [/grandmother|elder|crone/, 'grandmother'],
+    ];
+    for (const [re, sprite] of rules) if (re.test(s)) return sprite;
+    const idx = Math.floor(strHash(id || name || 'npc') * TOWNSFOLK.length) % TOWNSFOLK.length;
+    return TOWNSFOLK[idx]!;
+  }
+
+  private drawShadow(sx: number, sy: number, rx: number, ry: number, alpha: number): void {
+    const { ctx } = this;
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(this.shadowCanvas, sx - rx, sy - ry, rx * 2, ry * 2);
+    ctx.globalAlpha = 1;
+  }
+
+  private cellTerrain(map: GameMap, cx: number, cy: number, zoneId: string | undefined, hash: number): { key: string; water: boolean; rock: boolean; marsh: boolean } {
+    const x0 = cx * CELL;
+    const y0 = cy * CELL;
+    let water = 0;
+    let rock = 0;
+    let marsh = 0;
+    let dirt = 0;
+    let total = 0;
+    for (let ly = y0; ly < y0 + CELL; ly++) {
+      if (ly < 0 || ly >= map.h) continue;
+      for (let lx = x0; lx < x0 + CELL; lx++) {
+        if (lx < 0 || lx >= map.w) continue;
+        const t = map.terrain[ly * map.w + lx]!;
+        total++;
+        if (t === Terrain.Water) water++;
+        else if (t === Terrain.Rock) rock++;
+        else if (t === Terrain.Marsh) marsh++;
+        else if (t === Terrain.Dirt) dirt++;
+      }
+    }
+    const n = Math.max(1, total);
+    const wf = water / n;
+    const rf = rock / n;
+    const mf = marsh / n;
+    const df = dirt / n;
+    const vi = Math.floor(hash * TILE_VARIANTS) % TILE_VARIANTS;
+    const pick = (keys: string[]): string => keys[vi % keys.length]!;
+    if (wf >= 0.45) return { key: 'dirtMuddy', water: true, rock: false, marsh: false };
+    if (rf >= 0.5) return { key: pick(['gravel', 'dirtMuddy']), water: false, rock: true, marsh: false };
+    const z = zoneId ?? '';
+    if (z === 'town' && df < 0.72) {
+      return { key: pick(['cobbleWorn', 'cobbleMoss', 'cobbleClean']), water: false, rock: false, marsh: false };
+    }
+    if (mf >= 0.3) return { key: pick(['dirtMuddy', 'grassDark']), water: false, rock: false, marsh: true };
+    if (z === 'm04' || z === 'm10') return { key: df >= 0.45 ? 'stoneSlabs' : pick(['stoneSlabs', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
+    if (z === 'm01-granary' || z === 'm11') return { key: df >= 0.45 ? pick(['ash', 'dirtMuddy']) : pick(['ash', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
+    if (df >= 0.45) return { key: pick(['dirtRoad', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
+    if (z === 'm01-bluff' || z === 'm05') return { key: pick(['grassStones', 'grassDark']), water: false, rock: false, marsh: false };
+    return { key: pick(['grassDark', 'grassDark', 'grassFlowers', 'grassStones']), water: false, rock: false, marsh: false };
+  }
+
+  private drawTerrain(map: GameMap, ctx: CanvasRenderingContext2D): void {
+    const z = this.isoZoom;
+    const W = this.lastViewW;
+    const Hh = this.lastViewH;
+    const corners: Array<[number, number]> = [
+      [0, 0],
+      [W, 0],
+      [W, Hh],
+      [0, Hh],
+    ];
+    let gx0 = Infinity;
+    let gx1 = -Infinity;
+    let gy0 = Infinity;
+    let gy1 = -Infinity;
+    for (const [sx, sy] of corners) {
+      const [tx, ty] = this.toTile(sx, sy);
+      const gx = tx / CELL;
+      const gy = ty / CELL;
+      gx0 = Math.min(gx0, gx);
+      gx1 = Math.max(gx1, gx);
+      gy0 = Math.min(gy0, gy);
+      gy1 = Math.max(gy1, gy);
+    }
+    const cx0 = Math.max(0, Math.floor(gx0) - 1);
+    const cx1 = Math.min(Math.ceil(map.w / CELL), Math.ceil(gx1) + 1);
+    const cy0 = Math.max(0, Math.floor(gy0) - 1);
+    const cy1 = Math.min(Math.ceil(map.h / CELL), Math.ceil(gy1) + 1);
+    const tSec = performance.now() / 1000;
+    this.lastTileCount = Math.max(0, cx1 - cx0) * Math.max(0, cy1 - cy0);
+    for (let cy = cy0; cy < cy1; cy++) {
+      for (let cx = cx0; cx < cx1; cx++) {
+        const centerWx = (cx + 0.5) * CELL;
+        const centerWy = (cy + 0.5) * CELL;
+        const sc = this.toScreen(centerWx, centerWy);
+        if (sc.x < -ISO_HALF_W * z - 8 || sc.x > W + ISO_HALF_W * z + 8 || sc.y < -ISO_HALF_H * z - 8 || sc.y > Hh + ISO_HALF_H * z + 8) continue;
+        const zoneId = this.zoneAt(centerWx, centerWy);
+        const h = hash2(cx + 29, cy + 47);
+        const t = this.cellTerrain(map, cx, cy, zoneId, h);
+        const vars = this.terrainVariants(t.key);
+        const ov = 1.5;
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(sc.x, sc.y - ISO_HALF_H * z - ov);
+        ctx.lineTo(sc.x + ISO_HALF_W * z + ov, sc.y);
+        ctx.lineTo(sc.x, sc.y + ISO_HALF_H * z + ov);
+        ctx.lineTo(sc.x - ISO_HALF_W * z - ov, sc.y);
+        ctx.closePath();
+        ctx.clip();
+        if (vars) {
+          const v = vars[Math.floor(h * TILE_VARIANTS) % TILE_VARIANTS]!;
+          ctx.drawImage(v, sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
+        } else {
+          ctx.fillStyle = t.key === 'dirtMuddy' || t.key === 'ash' ? '#3a3228' : '#2c3a22';
+          ctx.fillRect(sc.x - ISO_HALF_W * z, sc.y - ISO_HALF_H * z, ISO_TILE_W * z, ISO_TILE_H * z);
+        }
+        if (t.water) {
+          ctx.fillStyle = 'rgba(18,44,66,0.72)';
+          ctx.fillRect(sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
+          // live shimmer streaks (dark water with movement)
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.strokeStyle = `rgba(150,200,225,${(0.08 + 0.05 * Math.sin(tSec * 1.7 + cx * 0.7 + cy * 1.3)).toFixed(3)})`;
+          ctx.lineWidth = 2 * z;
+          for (let sIdx = 0; sIdx < 2; sIdx++) {
+            const off = ((tSec * 14 + sIdx * 60 + cx * 31 + cy * 47) % 120) - 60;
+            ctx.beginPath();
+            ctx.moveTo(sc.x - 80 * z + off * z, sc.y + (sIdx === 0 ? -18 : 20) * z);
+            ctx.lineTo(sc.x - 20 * z + off * z, sc.y + (sIdx === 0 ? -18 : 20) * z);
+            ctx.stroke();
+          }
+          ctx.globalCompositeOperation = 'source-over';
+        } else if (t.rock) {
+          ctx.fillStyle = 'rgba(40,38,36,0.45)';
+          ctx.fillRect(sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
+        } else if (t.marsh) {
+          ctx.fillStyle = 'rgba(24,42,32,0.35)';
+          ctx.fillRect(sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
+        }
+        ctx.restore();
+      }
+    }
+  }
+}

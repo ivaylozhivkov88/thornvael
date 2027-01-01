@@ -358,6 +358,16 @@ function unitTexture(): Texture {
 
 export type View = WorldViewOverlay;
 
+/** CAM-1: optional isometric view adapter (the main game runs in the iso camera for Act 1). */
+export interface RenderViewAdapter {
+  toTile(sx: number, sy: number): [number, number];
+  pointScreen(fx: number, fy: number): [number, number];
+  pointScreenInto(fx: number, fy: number, out: [number, number]): [number, number];
+  tileScreen(tx: number, ty: number): [number, number];
+  viewTiles(): { x0: number; y0: number; x1: number; y1: number };
+  unitScreen(i: number): [number, number] | null;
+}
+
 export class Renderer {
   readonly app = new Application();
   readonly world = new Container();
@@ -2060,13 +2070,22 @@ export class Renderer {
     if (this.bursts.length < 40) this.bursts.push({ x, y, born: now, r, ms, color, fill, el });
   }
 
+  private viewAdapter?: RenderViewAdapter;
+
+  /** CAM-1: switch the public view math (toTile/pointScreen/unitScreen/viewTiles) to the iso layer. */
+  setViewAdapter(adapter?: RenderViewAdapter): void {
+    this.viewAdapter = adapter;
+  }
+
   /** Screen position of a fixed-point world point. */
   pointScreen(fx: number, fy: number): [number, number] {
+    if (this.viewAdapter) return this.viewAdapter.pointScreen(fx, fy);
     return this.ensureCamera().pointScreen(fx, fy);
   }
 
   /** Zero-allocation screen position of a fixed-point world point. */
   pointScreenInto(fx: number, fy: number, out: [number, number]): [number, number] {
+    if (this.viewAdapter) return this.viewAdapter.pointScreenInto(fx, fy, out);
     return this.ensureCamera().pointScreenInto(fx, fy, out);
   }
 
@@ -2308,6 +2327,10 @@ export class Renderer {
   }
 
   clamp(): void {
+    // CAM-1: the isometric camera centres on the hero near map edges too (the 2:1 view sees far
+    // fewer tiles than the top-down clamp assumes), so the top-down edge clamp is skipped while
+    // the iso view adapter is active.
+    if (this.viewAdapter) return;
     this.ensureCamera().clamp();
   }
 
@@ -2366,11 +2389,19 @@ export class Renderer {
 
   /** World point in tiles for a screen point. */
   toTile(sx: number, sy: number): [number, number] {
+    if (this.viewAdapter) return this.viewAdapter.toTile(sx, sy);
     return this.ensureCamera().toTile(sx, sy);
+  }
+
+  /** Screen position of a world tile (top-left corner), matching the active view. */
+  tileScreen(tx: number, ty: number): [number, number] {
+    if (this.viewAdapter) return this.viewAdapter.tileScreen(tx, ty);
+    return [tx * TILE * this.zoom - this.camX, ty * TILE * this.zoom - this.camY];
   }
 
   /** Screen position of unit i using the last drawn interpolated position, or null when off-screen. */
   unitScreen(i: number): [number, number] | null {
+    if (this.viewAdapter) return this.viewAdapter.unitScreen(i);
     const s = this.sprites[i];
     if (!s || !s.visible) return null;
     const x = s.x * this.zoom - this.camX;
@@ -2484,6 +2515,7 @@ export class Renderer {
 
   /** Camera rectangle in tiles. */
   viewTiles(): { x0: number; y0: number; x1: number; y1: number } {
+    if (this.viewAdapter) return this.viewAdapter.viewTiles();
     return this.ensureCamera().viewTiles();
   }
 
