@@ -1402,6 +1402,65 @@ export class IsoMainRenderer {
         this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
       }
     }
+    // ZONE-16: Ashbrook Retreat - ash ruins around the three houses and the ring arena of Morvessa (standing stones + braziers)
+    const ash = this.zones.find((z) => z.id === 'm11');
+    if (ash) {
+      const ab: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= ash.x && o.x < ash.x + ash.w && o.y >= ash.y && o.y < ash.y + ash.h) ab.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      let hi = 0;
+      for (const b of ab) {
+        const side = hi % 2 === 0 ? -1 : 1;
+        const extra: Array<[string, number, number, number]> = [
+          ['burntBeams', b.x + side * 2.8, b.y + 2.4, 0.5],
+          ['burntFence', b.x - side * 3.6, b.y + 1.0, 0.6],
+          ['burntFence', b.x - side * 4.8, b.y + 1.0, 0.6],
+          ['burntAshLarge', b.x + side * 1.2, b.y + 3.0, 0.35],
+          ['burntTreeLarge', b.x - side * 5.6, b.y - 2.2, 3.6],
+          ['burntTreeSmall', b.x + side * 5.4, b.y - 2.6, 2.4],
+          ['templeRubble', b.x + side * 4.2, b.y + 2.8, 1.1],
+        ];
+        for (const [sprite, wx, wy, heightH] of extra) {
+          const heightPx = scalePx(heightH);
+          const tall = sprite === 'burntTreeLarge' || sprite === 'burntTreeSmall';
+          const rx = heightPx * (tall ? 0.34 : 0.46);
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39 });
+        }
+        hi++;
+      }
+      // Morvessa's arena: ring of standing stones and braziers
+      const ax = ash.x + ash.w / 2;
+      const ay = ash.y + ash.h / 2 - 2;
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2 + 0.35;
+        const wx = ax + Math.cos(ang) * 8.4;
+        const wy = ay + Math.sin(ang) * 6.2;
+        const sprite = i % 2 === 0 ? 'templeColumn' : 'rockyPeak';
+        const heightH = sprite === 'templeColumn' ? 2.3 : 1.8;
+        const heightPx = scalePx(heightH);
+        const rx = heightPx * 0.46;
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39 });
+      }
+      for (let i = 0; i < 4; i++) {
+        const ang = (i / 4) * Math.PI * 2 + 0.9;
+        const wx = ax + Math.cos(ang) * 4.2;
+        const wy = ay + Math.sin(ang) * 3.1;
+        const hp = scalePx(1.35);
+        this.props.push({
+          mapIndex: -1,
+          wx,
+          wy,
+          depth: (wx + wy) / CELL,
+          sprite: 'templeBrazier',
+          heightPx: hp,
+          shadowRx: hp * 0.46,
+          shadowRy: hp * 0.46 * 0.39,
+          light: { xOffPx: 0, yOffPx: -58, radiusPx: 190, intensity: 0.4, phase: i * 1.5 },
+        });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
