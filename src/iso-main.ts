@@ -1302,6 +1302,38 @@ export class IsoMainRenderer {
         this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
       }
     }
+    // ZONE-13: Alder Bridge - bridgehead hamlet: signposts, lanterns, boards, reeds, willows, barrels and crates by the two bridge houses
+    const alder = this.zones.find((z) => z.id === 'm08');
+    if (alder) {
+      const ab: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= alder.x && o.x < alder.x + alder.w && o.y >= alder.y && o.y < alder.y + alder.h) ab.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      let ai = 0;
+      for (const b of ab) {
+        const side = ai % 2 === 0 ? -1 : 1;
+        const lamp: PropDef['light'] = { xOffPx: 0, yOffPx: -46, radiusPx: 165, intensity: 0.35, phase: ai * 1.6 };
+        const extra: Array<[string, number, number, number, PropDef['light']?]> = [
+          ['signpost', b.x + side * 3.8, b.y + 2.2, 1.0],
+          ['lantern', b.x - side * 3.2, b.y + 2.4, 1.15, lamp],
+          ['swampDock', b.x + side * 4.8, b.y + 0.6, 0.5],
+          ['swampDock', b.x + side * 6.0, b.y + 0.2, 0.5],
+          ['swampReeds', b.x - side * 5.2, b.y - 1.8, 1.05],
+          ['swampReeds', b.x + side * 7.0, b.y - 2.2, 1.05],
+          ['swampWillow', b.x - side * 6.4, b.y + 3.2, 3.5],
+          ['barrels', b.x - side * 1.8, b.y + 2.6, 0.35],
+          ['crates', b.x + side * 1.8, b.y + 2.8, 0.45],
+        ];
+        for (const [sprite, wx, wy, heightH, light] of extra) {
+          const heightPx = scalePx(heightH);
+          const tall = sprite === 'swampWillow';
+          const rx = heightPx * (tall ? 0.34 : 0.46);
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+        }
+        ai++;
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
