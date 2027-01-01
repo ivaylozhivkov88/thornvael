@@ -28,12 +28,18 @@ interface IsoMainState {
   shadows: boolean;
   lighting: { vignette: boolean; heroLightRadiusPx: number; warmLights: number; heroRim: boolean };
   drawn: { tiles: number; props: number; enemies: number; npcs: number };
+  art0101: { sprites: number; textures: number; props: number; used: string[] };
 }
 
 interface IsoWindow {
   __isoMain?: { state: () => IsoMainState };
   __playtest?: { snapshot: () => { hero?: unknown; scene?: string } };
-  __game?: { posTiles: (i: number) => [number, number]; tile: (x: number, y: number) => [number, number] };
+  __game?: {
+    posTiles: (i: number) => [number, number];
+    tile: (x: number, y: number) => [number, number];
+    setCameraFollow: (on: boolean) => void;
+    centerOn: (x: number, y: number) => void;
+  };
 }
 
 const stateOf = (page: Page): Promise<IsoMainState> =>
@@ -204,6 +210,39 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
     expect(st.drawn.props).toBeGreaterThan(10);
     expect(st.drawn.enemies).toBeGreaterThan(0);
     await expect(page.locator('#iso-world')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('Muse 01.01 sheets wired in the iso main layer: swamp, burnt, temple, camp and rocky zones', async ({ page }) => {
+    const errors = await bootAct1(page, 'town-thornwick', 'sheets');
+    const town = await stateOf(page);
+    expect(town.art0101.sprites).toBe(42);
+    expect(town.art0101.textures).toBe(4);
+    // Look at each themed zone through the real iso camera (camera follow off + centerOn debug bridge).
+    const checks: Array<{ id: string; x: number; y: number; expect: string[] }> = [
+      { id: 'm01-willows', x: 342, y: 134, expect: ['swampWillow', 'swampReeds'] },
+      { id: 'm01-granary', x: 721, y: 86, expect: ['burntHouse', 'burntTreeLarge'] },
+      { id: 'm04', x: 146, y: 429, expect: ['templeColumn', 'templeArch'] },
+      { id: 'm07', x: 155, y: 570, expect: ['campPalisade'] },
+      { id: 'm01-bluff', x: 593, y: 466, expect: ['rockyPine', 'rockyPeak'] },
+    ];
+    const seen = new Set<string>();
+    for (const c of checks) {
+      await page.evaluate(([x, y]) => {
+        const w = window as unknown as IsoWindow;
+        w.__game!.setCameraFollow(false);
+        w.__game!.centerOn(x, y);
+      }, [c.x, c.y]);
+      await page.waitForTimeout(1300);
+      const st = await stateOf(page);
+      expect(st.art0101.props, `${c.id} uses 01.01 props`).toBeGreaterThan(2);
+      for (const name of c.expect) expect(st.art0101.used, `${c.id} should draw ${name}`).toContain(name);
+      for (const name of st.art0101.used) seen.add(name);
+    }
+    // across the five themed zones every 01.01 sheet family is represented
+    for (const fam of ['swamp', 'burnt', 'temple', 'camp', 'rocky']) {
+      expect([...seen].some((n) => n.startsWith(fam)), `${fam} sheet wired`).toBe(true);
+    }
     expect(errors).toEqual([]);
   });
 });

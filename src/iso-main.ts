@@ -165,6 +165,11 @@ const TERRAIN_FILES: Record<string, string> = {
   cobbleClean: 'art/sprites/ground-tiles/cobblestone-clean.webp',
   ash: 'art/sprites/ground-tiles/ash-ground.webp',
   stoneSlabs: 'art/sprites/ground-tiles/stone-slabs.webp',
+  // Muse sheets 01.01.2027 (seamless textures decoded from docs/art-sheets-2027-01-01)
+  ashSeamless: 'art/sprites/ground-tiles/ash-seamless.webp',
+  swampTerrain: 'art/sprites/ground-tiles/swamp-terrain.webp',
+  rockyTerrain: 'art/sprites/ground-tiles/rocky-terrain.webp',
+  riverSand: 'art/sprites/ground-tiles/river-sand.webp',
 };
 
 const PROP_FILES: Record<string, string> = {
@@ -204,6 +209,49 @@ const PROP_FILES: Record<string, string> = {
   bench: 'art/sprites/market-props/bench-trimmed.webp',
   fountain: 'art/sprites/market-props/fountain-trimmed.webp',
   chest: 'art/iso-p0/chest-trimmed.webp',
+  // Muse iso sheets 01.01.2027 (trimmed from docs/art-sheets-2027-01-01, magenta keyed out)
+  campTentLarge: 'art/sprites/iso-0101/campTentLarge.webp',
+  campTentSmall: 'art/sprites/iso-0101/campTentSmall.webp',
+  campPalisade: 'art/sprites/iso-0101/campPalisade.webp',
+  campFire: 'art/sprites/iso-0101/campFire.webp',
+  campBanner: 'art/sprites/iso-0101/campBanner.webp',
+  campBarricade: 'art/sprites/iso-0101/campBarricade.webp',
+  campWeaponRack: 'art/sprites/iso-0101/campWeaponRack.webp',
+  campBarrels: 'art/sprites/iso-0101/campBarrels.webp',
+  campCrates: 'art/sprites/iso-0101/campCrates.webp',
+  burntHouse: 'art/sprites/iso-0101/burntHouse.webp',
+  burntTreeLarge: 'art/sprites/iso-0101/burntTreeLarge.webp',
+  burntTreeSmall: 'art/sprites/iso-0101/burntTreeSmall.webp',
+  burntBeams: 'art/sprites/iso-0101/burntBeams.webp',
+  burntAshLarge: 'art/sprites/iso-0101/burntAshLarge.webp',
+  burntAshSmall: 'art/sprites/iso-0101/burntAshSmall.webp',
+  burntFence: 'art/sprites/iso-0101/burntFence.webp',
+  burntCart: 'art/sprites/iso-0101/burntCart.webp',
+  burntBarrels: 'art/sprites/iso-0101/burntBarrels.webp',
+  templeSarcophagus: 'art/sprites/iso-0101/templeSarcophagus.webp',
+  templeStatue: 'art/sprites/iso-0101/templeStatue.webp',
+  templeColumn: 'art/sprites/iso-0101/templeColumn.webp',
+  templeBrokenColumn: 'art/sprites/iso-0101/templeBrokenColumn.webp',
+  templeArch: 'art/sprites/iso-0101/templeArch.webp',
+  templeRubble: 'art/sprites/iso-0101/templeRubble.webp',
+  templeBrazier: 'art/sprites/iso-0101/templeBrazier.webp',
+  templeTorch: 'art/sprites/iso-0101/templeTorch.webp',
+  templeSlab: 'art/sprites/iso-0101/templeSlab.webp',
+  templeBasin: 'art/sprites/iso-0101/templeBasin.webp',
+  swampReeds: 'art/sprites/iso-0101/swampReeds.webp',
+  swampWillow: 'art/sprites/iso-0101/swampWillow.webp',
+  swampDock: 'art/sprites/iso-0101/swampDock.webp',
+  swampLantern: 'art/sprites/iso-0101/swampLantern.webp',
+  swampLilies: 'art/sprites/iso-0101/swampLilies.webp',
+  swampLog: 'art/sprites/iso-0101/swampLog.webp',
+  rockyArch: 'art/sprites/iso-0101/rockyArch.webp',
+  rockyPeak: 'art/sprites/iso-0101/rockyPeak.webp',
+  rockyRidge: 'art/sprites/iso-0101/rockyRidge.webp',
+  rockyBoulderLarge: 'art/sprites/iso-0101/rockyBoulderLarge.webp',
+  rockyBoulder: 'art/sprites/iso-0101/rockyBoulder.webp',
+  rockyPine: 'art/sprites/iso-0101/rockyPine.webp',
+  rockyTwistedPine: 'art/sprites/iso-0101/rockyTwistedPine.webp',
+  rockyOutcrop: 'art/sprites/iso-0101/rockyOutcrop.webp',
 };
 
 const TOWNSFOLK = [
@@ -301,6 +349,8 @@ const BUILDING_HEIGHT: Record<string, number> = {
   ruinedHouse: 1.8,
   gatehouse: 2.4,
   warehouse: 2.0,
+  burntHouse: 2.0,
+  campTentLarge: 2.2,
 };
 
 const SPRITE_HEIGHT_H: Record<string, number> = {
@@ -323,7 +373,97 @@ const SPRITE_HEIGHT_H: Record<string, number> = {
   fern: 0.5,
   mossyRock: 0.45,
   fallenLog: 0.45,
+  // Muse sheets 01.01.2027
+  campTentLarge: 2.2,
+  campTentSmall: 1.5,
+  campPalisade: 1.15,
+  campFire: 0.75,
+  campBanner: 1.7,
+  campBarricade: 0.8,
+  campWeaponRack: 1.15,
+  campBarrels: 0.35,
+  campCrates: 0.45,
+  burntHouse: 2.0,
+  burntTreeLarge: 3.4,
+  burntTreeSmall: 2.4,
+  burntBeams: 0.5,
+  burntAshLarge: 0.35,
+  burntAshSmall: 0.22,
+  burntFence: 0.6,
+  burntCart: 1.0,
+  burntBarrels: 0.4,
+  templeSarcophagus: 0.85,
+  templeStatue: 1.8,
+  templeColumn: 2.2,
+  templeBrokenColumn: 1.0,
+  templeArch: 2.0,
+  templeRubble: 1.1,
+  templeBrazier: 1.35,
+  templeTorch: 1.0,
+  templeSlab: 0.35,
+  templeBasin: 0.55,
+  swampReeds: 1.05,
+  swampWillow: 3.5,
+  swampDock: 0.5,
+  swampLantern: 1.35,
+  swampLilies: 0.2,
+  swampLog: 0.5,
+  rockyArch: 2.0,
+  rockyPeak: 2.4,
+  rockyRidge: 1.3,
+  rockyBoulderLarge: 0.5,
+  rockyBoulder: 0.4,
+  rockyPine: 3.6,
+  rockyTwistedPine: 2.2,
+  rockyOutcrop: 0.5,
 };
+
+const ART_0101 = new Set([
+  'campTentLarge',
+  'campTentSmall',
+  'campPalisade',
+  'campFire',
+  'campBanner',
+  'campBarricade',
+  'campWeaponRack',
+  'campBarrels',
+  'campCrates',
+  'burntHouse',
+  'burntTreeLarge',
+  'burntTreeSmall',
+  'burntBeams',
+  'burntAshLarge',
+  'burntAshSmall',
+  'burntFence',
+  'burntCart',
+  'burntBarrels',
+  'templeSarcophagus',
+  'templeStatue',
+  'templeColumn',
+  'templeBrokenColumn',
+  'templeArch',
+  'templeRubble',
+  'templeBrazier',
+  'templeTorch',
+  'templeSlab',
+  'templeBasin',
+  'swampReeds',
+  'swampWillow',
+  'swampDock',
+  'swampLantern',
+  'swampLilies',
+  'swampLog',
+  'rockyArch',
+  'rockyPeak',
+  'rockyRidge',
+  'rockyBoulderLarge',
+  'rockyBoulder',
+  'rockyPine',
+  'rockyTwistedPine',
+  'rockyOutcrop',
+]);
+const NO_WINDOW_LIGHT = new Set(['burntHouse', 'campTentLarge', 'ruinedHouse']);
+const ART_0101_TEXTURES = ['ashSeamless', 'swampTerrain', 'rockyTerrain', 'riverSand'];
 
 function hash2(gx: number, gy: number): number {
   let h = Math.imul(gx + 374761393, 668265263) ^ Math.imul(gy + 1274126177, 2246822519);
@@ -374,7 +514,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, art0101Props: 0, art0101Sprites: [] as string[], zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -662,8 +802,10 @@ export class IsoMainRenderer {
         }
         const hp = scalePx(heightH);
         const fl = hp / 238;
-        light = { xOffPx: -36 * fl, yOffPx: -125 * fl, radiusPx: 150 * Math.max(0.8, fl), intensity: 0.3, phase: hash * 3 };
-        light2 = { xOffPx: 78 * fl, yOffPx: -62 * fl, radiusPx: 132 * Math.max(0.8, fl), intensity: 0.26, phase: hash * 3 + 1.3 };
+        if (!NO_WINDOW_LIGHT.has(sprite)) {
+          light = { xOffPx: -36 * fl, yOffPx: -125 * fl, radiusPx: 150 * Math.max(0.8, fl), intensity: 0.3, phase: hash * 3 };
+          light2 = { xOffPx: 78 * fl, yOffPx: -62 * fl, radiusPx: 132 * Math.max(0.8, fl), intensity: 0.26, phase: hash * 3 + 1.3 };
+        }
       } else if (o.kind === 2) {
         sprite = 'barrels';
         heightH = SPRITE_HEIGHT_H.barrels ?? 0.35;
@@ -683,13 +825,15 @@ export class IsoMainRenderer {
         const pick = this.treeForZone(zoneId, hash);
         sprite = pick.sprite;
         heightH = pick.heightH;
-        isTree = true;
+        isTree = pick.isTree ?? true;
+        if (pick.light) light = pick.light;
       }
       if (!sprite) continue;
       const heightPx = scalePx(heightH);
       const depth = (o.x + o.y) / CELL;
       const tall = isTree;
-      const rx = tall ? heightPx * 0.34 : sprite === 'inn' || sprite.includes('ouse') || sprite === 'chapel' || sprite === 'guardTower' || sprite === 'generalStore' || sprite === 'stable' || sprite === 'forge' || sprite === 'bakery' || sprite === 'watchtower' || sprite === 'gatehouse' || sprite === 'warehouse' || sprite === 'ruinedHouse' || sprite === 'cottage' || sprite === 'timberHouse' ? heightPx * 0.62 : heightPx * 0.5;
+      const buildingSprite = sprite in BUILDING_HEIGHT;
+      const rx = tall ? heightPx * 0.34 : buildingSprite ? heightPx * 0.62 : heightPx * 0.5;
       const ry = tall ? heightPx * 0.12 : rx * 0.39;
       this.props.push({
         mapIndex: i,
@@ -708,47 +852,153 @@ export class IsoMainRenderer {
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
     const z = zoneId ?? '';
-    if (z === 'm01-willows' || z === 'm02' || z === 'm03') return hash < 0.55 ? 'cottage' : hash < 0.82 ? 'timberHouse' : 'ruinedHouse';
-    if (z === 'm01-granary' || z === 'm11') return hash < 0.6 ? 'ruinedHouse' : hash < 0.85 ? 'cottage' : 'timberHouse';
+    if (z === 'm01-warcamp' || z === 'm07') return 'campTentLarge';
+    if (z === 'm01-willows' || z === 'm02') return hash < 0.55 ? 'cottage' : hash < 0.82 ? 'timberHouse' : 'ruinedHouse';
+    if (z === 'm01-granary' || z === 'm11') return hash < 0.6 ? 'burntHouse' : hash < 0.85 ? 'ruinedHouse' : 'cottage';
     if (z === 'm01-bluff' || z === 'm05') return hash < 0.55 ? 'watchtower' : 'cottage';
     if (z === 'm01-ford' || z === 'm08') return hash < 0.5 ? 'timberHouse' : 'cottage';
     if (z === 'm04' || z === 'm10') return 'ruinedHouse';
-    if (z === 'm07' || z === 'm01-warcamp') return hash < 0.5 ? 'timberHouse' : 'warehouse';
+    if (z === 'm03') return hash < 0.5 ? 'watchtower' : hash < 0.8 ? 'cottage' : 'ruinedHouse';
+    if (z === 'm06' || z === 'm09') return hash < 0.45 ? 'warehouse' : hash < 0.8 ? 'timberHouse' : 'cottage';
     return hash < 0.4 ? 'cottage' : hash < 0.7 ? 'timberHouse' : hash < 0.88 ? 'bakery' : 'ruinedHouse';
   }
 
-  private treeForZone(zoneId: string | undefined, hash: number): { sprite: string; heightH: number } {
+  private treeForZone(
+    zoneId: string | undefined,
+    hash: number,
+  ): { sprite: string; heightH: number; isTree?: boolean; light?: PropDef['light'] } {
     const z = zoneId ?? '';
-    let sprite = 'oak';
-    if (z === 'm01-willows' || z === 'm02') sprite = hash < 0.38 ? 'deadTree' : hash < 0.62 ? 'birch' : hash < 0.82 ? 'oak' : 'bramble';
-    else if (z === 'm01-bluff' || z === 'm05') sprite = hash < 0.68 ? 'pine' : hash < 0.86 ? 'deadTree' : 'oak';
-    else if (z === 'm01-granary' || z === 'm11') sprite = hash < 0.55 ? 'deadTree' : hash < 0.75 ? 'bramble' : 'oak';
-    else if (z === 'm03') sprite = hash < 0.42 ? 'pine' : hash < 0.78 ? 'deadTree' : 'oak';
-    else if (z === 'm06' || z === 'm09' || z === 'm07') sprite = hash < 0.5 ? 'oak' : hash < 0.86 ? 'pine' : 'birch';
-    else sprite = hash < 0.42 ? 'oak' : hash < 0.74 ? 'pine' : hash < 0.88 ? 'deadTree' : hash < 0.94 ? 'birch' : 'bramble';
-    const base = sprite === 'bramble' ? 0.9 + hash * 0.3 : SCALE_STANDARD.treeMin + (hash2(Math.floor(hash * 1000) + 7, 13) * 0.8);
-    return { sprite, heightH: Math.min(SCALE_STANDARD.treeMax, Math.max(SCALE_STANDARD.treeMin, base)) };
+    const h2 = hash2(Math.floor(hash * 1000) + 7, 13);
+    const treeH = Math.min(SCALE_STANDARD.treeMax, Math.max(SCALE_STANDARD.treeMin, SCALE_STANDARD.treeMin + h2 * 0.8));
+    const fireLight = (phase: number, y: number, r: number, i: number): PropDef['light'] => ({ xOffPx: 0, yOffPx: y, radiusPx: r, intensity: i, phase });
+    if (z === 'm01-willows' || z === 'm02') {
+      if (hash < 0.34) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
+      if (hash < 0.46) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
+      if (hash < 0.52) return { sprite: 'swampLilies', heightH: 0.2, isTree: false };
+      if (hash < 0.62) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
+      if (hash < 0.72) return { sprite: 'swampLantern', heightH: 1.35, isTree: false, light: fireLight(hash * 5, -44, 160, 0.34) };
+      if (hash < 0.86) return { sprite: 'deadTree', heightH: treeH, isTree: true };
+      if (hash < 0.94) return { sprite: 'birch', heightH: treeH, isTree: true };
+      return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
+    }
+    if (z === 'm01-ford' || z === 'm08') {
+      if (hash < 0.16) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
+      if (hash < 0.22) return { sprite: 'swampDock', heightH: 0.5, isTree: false };
+      if (hash < 0.3) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
+      if (hash < 0.5) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
+      if (hash < 0.76) return { sprite: 'oak', heightH: treeH, isTree: true };
+      if (hash < 0.92) return { sprite: 'birch', heightH: treeH, isTree: true };
+      return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
+    }
+    if (z === 'm01-granary' || z === 'm11') {
+      if (hash < 0.36) return { sprite: 'burntTreeLarge', heightH: 3.2 + h2 * 0.8, isTree: true };
+      if (hash < 0.58) return { sprite: 'burntTreeSmall', heightH: 2.2 + h2 * 0.5, isTree: true };
+      if (hash < 0.66) return { sprite: 'burntBeams', heightH: 0.5, isTree: false };
+      if (hash < 0.74) return { sprite: 'burntAshLarge', heightH: 0.35, isTree: false };
+      if (hash < 0.8) return { sprite: 'burntAshSmall', heightH: 0.22, isTree: false };
+      if (hash < 0.86) return { sprite: 'burntFence', heightH: 0.6, isTree: false };
+      if (hash < 0.91) return { sprite: 'burntCart', heightH: 1.0, isTree: false };
+      if (hash < 0.95) return { sprite: 'burntBarrels', heightH: 0.4, isTree: false };
+      return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
+    }
+    if (z === 'm01-bluff' || z === 'm05') {
+      if (hash < 0.3) return { sprite: 'rockyPine', heightH: 3.4 + h2 * 0.6, isTree: true };
+      if (hash < 0.46) return { sprite: 'rockyTwistedPine', heightH: 2.0 + h2 * 0.6, isTree: true };
+      if (hash < 0.52) return { sprite: 'rockyArch', heightH: 2.0, isTree: false };
+      if (hash < 0.64) return { sprite: 'rockyPeak', heightH: 2.2 + h2 * 0.6, isTree: false };
+      if (hash < 0.78) return { sprite: 'rockyRidge', heightH: 1.3, isTree: false };
+      if (hash < 0.86) return { sprite: 'rockyBoulderLarge', heightH: SCALE_STANDARD.rockMax, isTree: false };
+      if (hash < 0.93) return { sprite: 'rockyBoulder', heightH: 0.4, isTree: false };
+      if (z === 'm05' && hash < 0.97) return { sprite: 'swampLantern', heightH: 1.35, isTree: false, light: fireLight(hash * 5, -44, 165, 0.36) };
+      return { sprite: 'rockyOutcrop', heightH: 0.5, isTree: false };
+    }
+    if (z === 'm01-warcamp' || z === 'm07') {
+      if (hash < 0.26) return { sprite: 'campPalisade', heightH: 1.15, isTree: false };
+      if (hash < 0.4) return { sprite: 'campBarricade', heightH: 0.8, isTree: false };
+      if (hash < 0.5) return { sprite: 'campTentSmall', heightH: 1.5, isTree: false };
+      if (hash < 0.57) return { sprite: 'campTentLarge', heightH: 2.2, isTree: false };
+      if (hash < 0.66) return { sprite: 'campBanner', heightH: 1.7, isTree: true };
+      if (hash < 0.72) return { sprite: 'campFire', heightH: 0.75, isTree: false, light: fireLight(hash * 6, -40, 180, 0.38) };
+      if (hash < 0.77) return { sprite: 'campWeaponRack', heightH: 1.15, isTree: false };
+      if (hash < 0.87) return { sprite: 'campBarrels', heightH: 0.35, isTree: false };
+      if (hash < 0.96) return { sprite: 'campCrates', heightH: 0.45, isTree: false };
+      return { sprite: 'oak', heightH: treeH, isTree: true };
+    }
+    if (z === 'm04' || z === 'm10') {
+      if (hash < 0.12) return { sprite: 'templeSarcophagus', heightH: 0.85, isTree: false };
+      if (hash < 0.26) return { sprite: 'templeStatue', heightH: 1.8 + h2 * 0.3, isTree: false };
+      if (hash < 0.44) return { sprite: 'templeColumn', heightH: 2.0 + h2 * 0.4, isTree: false };
+      if (hash < 0.54) return { sprite: 'templeBrokenColumn', heightH: 1.0, isTree: false };
+      if (hash < 0.6) return { sprite: 'templeArch', heightH: 2.0, isTree: false };
+      if (hash < 0.74) return { sprite: 'templeRubble', heightH: 1.1, isTree: false };
+      if (hash < 0.82) return { sprite: 'templeBrazier', heightH: 1.35, isTree: false, light: fireLight(hash * 6, -58, 190, 0.4) };
+      if (hash < 0.88) return { sprite: 'templeTorch', heightH: 1.0, isTree: false, light: fireLight(hash * 6, -50, 150, 0.34) };
+      if (hash < 0.94) return { sprite: 'templeBasin', heightH: 0.55, isTree: false };
+      return { sprite: 'templeSlab', heightH: 0.35, isTree: false };
+    }
+    if (z === 'm03') {
+      if (hash < 0.36) return { sprite: 'rockyPine', heightH: 3.4 + h2 * 0.6, isTree: true };
+      if (hash < 0.6) return { sprite: 'deadTree', heightH: treeH, isTree: true };
+      if (hash < 0.76) return { sprite: 'oak', heightH: treeH, isTree: true };
+      if (hash < 0.88) return { sprite: 'rockyBoulderLarge', heightH: SCALE_STANDARD.rockMax, isTree: false };
+      return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
+    }
+    if (z === 'm06' || z === 'm09') {
+      if (hash < 0.24) return { sprite: 'rockyPine', heightH: 3.4 + h2 * 0.6, isTree: true };
+      if (hash < 0.38) return { sprite: 'rockyTwistedPine', heightH: 2.0 + h2 * 0.6, isTree: true };
+      if (hash < 0.52) return { sprite: 'oak', heightH: treeH, isTree: true };
+      if (hash < 0.62) return { sprite: 'birch', heightH: treeH, isTree: true };
+      if (hash < 0.7) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
+      if (hash < 0.78) return { sprite: 'campBarricade', heightH: 0.8, isTree: false };
+      if (hash < 0.86) return { sprite: 'campCrates', heightH: 0.45, isTree: false };
+      if (hash < 0.94) return { sprite: 'rockyRidge', heightH: 1.3, isTree: false };
+      return { sprite: 'rockyBoulder', heightH: 0.4, isTree: false };
+    }
+    if (hash < 0.42) return { sprite: 'oak', heightH: treeH, isTree: true };
+    if (hash < 0.74) return { sprite: 'pine', heightH: treeH, isTree: true };
+    if (hash < 0.88) return { sprite: 'deadTree', heightH: treeH, isTree: true };
+    if (hash < 0.94) return { sprite: 'birch', heightH: treeH, isTree: true };
+    return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
   }
 
   private frameProp(frame: string, zoneId: string | undefined, hash: number): { sprite: string; heightH: number; isTree: boolean; light?: PropDef['light'] } {
-    if (frame === 'camp/palisade') return { sprite: 'fence', heightH: SCALE_STANDARD.fence, isTree: false };
-    if (frame === 'camp/banner') return { sprite: 'signpost', heightH: 1.0, isTree: false };
+    if (frame === 'camp/palisade') return { sprite: 'campPalisade', heightH: 1.15, isTree: false };
+    if (frame === 'camp/banner') return { sprite: 'campBanner', heightH: 1.7, isTree: true };
     if (frame === 'camp/fire') {
       return {
-        sprite: 'lantern',
-        heightH: 0.8,
+        sprite: 'campFire',
+        heightH: 0.75,
         isTree: false,
-        light: { xOffPx: 0, yOffPx: -40, radiusPx: 150, intensity: 0.34, phase: hash * 4 },
+        light: { xOffPx: 0, yOffPx: -44, radiusPx: 190, intensity: 0.4, phase: hash * 4 },
       };
     }
-    if (frame === 'camp/crates') return { sprite: 'crates', heightH: 0.45, isTree: false };
-    if (frame.startsWith('rocks/')) return { sprite: 'mossyRock', heightH: SCALE_STANDARD.rockMax, isTree: false };
-    if (frame === 'highland/log') return { sprite: 'fallenLog', heightH: 0.45, isTree: false };
+    if (frame === 'camp/crates') return { sprite: 'campCrates', heightH: 0.45, isTree: false };
+    if (frame === 'camp/tent') return hash < 0.5 ? { sprite: 'campTentLarge', heightH: 2.2, isTree: false } : { sprite: 'campTentSmall', heightH: 1.5, isTree: false };
+    if (frame === 'camp/rack') return { sprite: 'campWeaponRack', heightH: 1.15, isTree: false };
+    if (frame === 'bones/sarcophagus') return { sprite: 'templeSarcophagus', heightH: 0.85, isTree: false };
+    if (frame === 'bones/candles') {
+      return { sprite: 'templeBrazier', heightH: 1.35, isTree: false, light: { xOffPx: 0, yOffPx: -60, radiusPx: 200, intensity: 0.42, phase: hash * 5 } };
+    }
+    if (frame === 'bones/skullspike') {
+      if (zoneId === 'm04' || zoneId === 'm10') return { sprite: 'templeBrokenColumn', heightH: 1.0, isTree: false };
+      return { sprite: 'campBanner', heightH: 1.7, isTree: true };
+    }
+    if (frame === 'bones/tombstone') return { sprite: 'rockyBoulder', heightH: 0.4, isTree: false };
+    if (frame === 'ruins/wall') return { sprite: 'templeRubble', heightH: 1.15, isTree: false };
+    if (frame === 'ruins/arch') return { sprite: 'templeArch', heightH: 2.0, isTree: false };
+    if (frame === 'ruins/column-broken') return { sprite: 'templeBrokenColumn', heightH: 1.0, isTree: false };
+    if (frame === 'rocks/spire') return { sprite: 'rockyPeak', heightH: 2.4, isTree: false };
+    if (frame === 'rocks/crystal') return { sprite: 'rockyPeak', heightH: 1.8, isTree: false };
+    if (frame === 'rocks/boulder-m') return { sprite: 'rockyBoulderLarge', heightH: SCALE_STANDARD.rockMax, isTree: false };
+    if (frame === 'rocks/slab') return { sprite: 'templeSlab', heightH: 0.35, isTree: false };
+    if (frame.startsWith('rocks/')) return { sprite: 'rockyBoulder', heightH: SCALE_STANDARD.rockMax, isTree: false };
+    if (frame === 'highland/log') return { sprite: 'swampLog', heightH: 0.5, isTree: false };
+    if (frame === 'highland/standing-stone') return { sprite: 'templeColumn', heightH: 2.2, isTree: false };
     if (frame === 'highland/oak') return { sprite: 'oak', heightH: 3.4, isTree: true };
-    if (frame === 'highland/pine-a') return { sprite: 'pine', heightH: 3.5, isTree: true };
-    if (frame === 'bones/tombstone') return { sprite: 'mossyRock', heightH: 0.4, isTree: false };
+    if (frame === 'highland/pine-a' || frame === 'highland/pine-b') return { sprite: 'rockyPine', heightH: 3.6, isTree: true };
+    if (frame === 'highland/gorse') return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
     const pick = this.treeForZone(zoneId, hash);
-    return { sprite: pick.sprite, heightH: pick.heightH, isTree: true };
+    return { sprite: pick.sprite, heightH: pick.heightH, isTree: pick.isTree ?? true, light: pick.light };
   }
 
   /** Read-only state for tests/screenshots (no mutation helpers). */
@@ -779,6 +1029,17 @@ export class IsoMainRenderer {
       shadows: true,
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
+      art0101: {
+        sprites: ART_0101.size,
+        textures: ART_0101_TEXTURES.length,
+        props: this.lastDrawn.art0101Props,
+        used: this.lastDrawn.art0101Sprites,
+      },
+      art: (() => {
+        let ready = 0;
+        for (const rec of this.imgs.values()) if (rec.ready) ready++;
+        return { ready, total: this.imgs.size };
+      })(),
     };
   }
 
@@ -1153,12 +1414,17 @@ export class IsoMainRenderer {
       }
     }
 
+    const drawnProps = items.filter((it) => it.type === 'prop');
+    const used0101 = new Set<string>();
+    for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
     this.lastDrawn = {
       tiles: this.lastTileCount,
-      props: items.filter((it) => it.type === 'prop').length,
+      props: drawnProps.length,
       enemies: items.filter((it) => it.type === 'enemy').length,
       npcs: items.filter((it) => it.type === 'npc').length,
       lights: lights.length,
+      art0101Props: drawnProps.filter((it) => it.prop && ART_0101.has(it.prop.sprite)).length,
+      art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
     };
     // E5 lighting: multiply vignette (hero light circle 2.5H), then additive warm pools.
@@ -1261,16 +1527,21 @@ export class IsoMainRenderer {
     const vi = Math.floor(hash * TILE_VARIANTS) % TILE_VARIANTS;
     const pick = (keys: string[]): string => keys[vi % keys.length]!;
     if (wf >= 0.45) return { key: 'dirtMuddy', water: true, rock: false, marsh: false };
-    if (rf >= 0.5) return { key: pick(['gravel', 'dirtMuddy']), water: false, rock: true, marsh: false };
+    if (rf >= 0.5) return { key: pick(['rockyTerrain', 'rockyTerrain', 'gravel', 'dirtMuddy']), water: false, rock: true, marsh: false };
     const z = zoneId ?? '';
     if (z === 'town' && df < 0.72) {
       return { key: pick(['cobbleWorn', 'cobbleMoss', 'cobbleClean']), water: false, rock: false, marsh: false };
     }
-    if (mf >= 0.3) return { key: pick(['dirtMuddy', 'grassDark']), water: false, rock: false, marsh: true };
+    if (mf >= 0.3) return { key: pick(['swampTerrain', 'swampTerrain', 'dirtMuddy', 'grassDark']), water: false, rock: false, marsh: true };
     if (z === 'm04' || z === 'm10') return { key: df >= 0.45 ? 'stoneSlabs' : pick(['stoneSlabs', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
-    if (z === 'm01-granary' || z === 'm11') return { key: df >= 0.45 ? pick(['ash', 'dirtMuddy']) : pick(['ash', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
-    if (df >= 0.45) return { key: pick(['dirtRoad', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
-    if (z === 'm01-bluff' || z === 'm05') return { key: pick(['grassStones', 'grassDark']), water: false, rock: false, marsh: false };
+    if (z === 'm01-granary' || z === 'm11') return { key: df >= 0.45 ? pick(['ashSeamless', 'dirtMuddy', 'ashSeamless']) : pick(['ashSeamless', 'ashSeamless', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
+    if (df >= 0.45) {
+      if (z === 'm01-ford' || z === 'm08') return { key: pick(['riverSand', 'riverSand', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
+      if (z === 'm01-willows' || z === 'm02') return { key: pick(['dirtMuddy', 'swampTerrain']), water: false, rock: false, marsh: false };
+      return { key: pick(['dirtRoad', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
+    }
+    if (z === 'm01-bluff' || z === 'm05') return { key: pick(['rockyTerrain', 'grassStones', 'rockyTerrain', 'grassDark']), water: false, rock: false, marsh: false };
+    if (z === 'm01-willows' || z === 'm02') return { key: pick(['grassDark', 'swampTerrain', 'grassDark', 'grassFlowers']), water: false, rock: false, marsh: false };
     return { key: pick(['grassDark', 'grassDark', 'grassFlowers', 'grassStones']), water: false, rock: false, marsh: false };
   }
 
@@ -1326,7 +1597,14 @@ export class IsoMainRenderer {
           const v = vars[Math.floor(h * TILE_VARIANTS) % TILE_VARIANTS]!;
           ctx.drawImage(v, sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
         } else {
-          ctx.fillStyle = t.key === 'dirtMuddy' || t.key === 'ash' ? '#3a3228' : '#2c3a22';
+          ctx.fillStyle =
+            t.key === 'dirtMuddy' || t.key === 'ash' || t.key === 'ashSeamless'
+              ? '#3a3228'
+              : t.key === 'swampTerrain'
+                ? '#2a3024'
+                : t.key === 'riverSand'
+                  ? '#5a5040'
+                  : '#2c3a22';
           ctx.fillRect(sc.x - ISO_HALF_W * z, sc.y - ISO_HALF_H * z, ISO_TILE_W * z, ISO_TILE_H * z);
         }
         if (t.water) {
