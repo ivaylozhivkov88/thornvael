@@ -492,6 +492,10 @@ export class IsoMainRenderer {
 
   private readonly imgs = new Map<string, Img>();
   private readonly variants = new Map<string, HTMLCanvasElement[]>();
+  private readonly edgeMasks: HTMLCanvasElement[] = [];
+  private readonly tintMasks: Record<string, HTMLCanvasElement[]> = {};
+  private static readonly EDGE_MASK_COUNT = 8;
+  private static readonly EDGE_STRETCH = 1.16;
   private readonly propCanvas = new Map<string, HTMLCanvasElement>();
   private readonly heroFrameCache = new Map<string, HTMLCanvasElement>();
   private readonly heroTintCache = new Map<string, HTMLCanvasElement>();
@@ -530,6 +534,7 @@ export class IsoMainRenderer {
     if (!ctx) throw new Error('iso-main: 2d context unavailable');
     this.ctx = ctx;
     this.buildShadow();
+    this.buildEdgeMasks();
     this.loadFixedArt();
     window.addEventListener('resize', () => this.resize());
     (globalThis as unknown as { __isoMain?: unknown }).__isoMain = { state: () => this.state() };
@@ -655,6 +660,65 @@ export class IsoMainRenderer {
     this.shadowCanvas = cv;
   }
 
+  // EDGE-1: soft, irregular alpha masks for terrain cells (no straight tile borders).
+  // Each mask is a 2:1 diamond whose opaque core reaches past the cell edge (stretched by
+  // EDGE_STRETCH) with a noisy threshold, so adjacent cells interlock and different surfaces
+  // bleed into each other with organic Diablo-style transitions.
+  private buildEdgeMasks(): void {
+    const W = ISO_TILE_W;
+    const Ht = ISO_TILE_H;
+    const noise = (x: number, y: number, k: number): number => {
+      const a = Math.sin(x * 0.029 + k * 1.9 + Math.sin(y * 0.021 + k) * 1.7);
+      const b = Math.sin(y * 0.043 - k * 0.7 + Math.sin(x * 0.019 - k) * 1.3);
+      const c = Math.sin((x + y) * 0.017 + k * 2.1);
+      const d = Math.sin(x * 0.083 - y * 0.061 + k * 3.3);
+      return clamp(0.5 + 0.5 * (a * 0.4 + b * 0.3 + c * 0.18 + d * 0.12), 0, 1);
+    };
+    for (let k = 0; k < IsoMainRenderer.EDGE_MASK_COUNT; k++) {
+      const [cv, c] = this.makeCanvas(W, Ht);
+      const img = c.createImageData(W, Ht);
+      const px = img.data;
+      for (let y = 0; y < Ht; y++) {
+        for (let x = 0; x < W; x++) {
+          const u = (x + 0.5 - ISO_HALF_W) / ISO_HALF_W;
+          const v = (y + 0.5 - ISO_HALF_H) / ISO_HALF_H;
+          const dist = Math.abs(u) + Math.abs(v);
+          const e0 = 0.842 + 0.058 * noise(x, y, k);
+          let alpha = 0;
+          if (dist <= e0) alpha = 1;
+          else if (dist < 1) {
+            const t = clamp((1 - dist) / (1 - e0), 0, 1);
+            alpha = t * t * (3 - 2 * t);
+          }
+          const i = (y * W + x) * 4;
+          px[i] = 255;
+          px[i + 1] = 255;
+          px[i + 2] = 255;
+          px[i + 3] = Math.round(alpha * 255);
+        }
+      }
+      c.putImageData(img, 0, 0);
+      this.edgeMasks.push(cv);
+    }
+    const tints: Record<string, string> = { water: '18,44,66', rock: '40,38,36', marsh: '24,42,32' };
+    for (const [name, rgb] of Object.entries(tints)) {
+      const arr: HTMLCanvasElement[] = [];
+      for (const mask of this.edgeMasks) {
+        const [cv, c] = this.makeCanvas(W, Ht);
+        c.drawImage(mask, 0, 0);
+        c.globalCompositeOperation = 'source-in';
+        c.fillStyle = `rgb(${rgb})`;
+        c.fillRect(0, 0, W, Ht);
+        arr.push(cv);
+      }
+      this.tintMasks[name] = arr;
+    }
+  }
+
+  private maskIndex(variant: number, key: string): number {
+    return (variant * 3 + key.length * 5 + 1) % IsoMainRenderer.EDGE_MASK_COUNT;
+  }
+
   private buildVignette(): void {
     const [cv, c] = this.makeCanvas(this.viewW, this.viewH);
     const cx = this.viewW / 2;
@@ -690,6 +754,13 @@ export class IsoMainRenderer {
         c.scale(-1, 1);
       }
       c.drawImage(rec.el, sx, sy, srcW, srcW, 0, 0, cv.width, cv.height);
+      // EDGE-1: cut the tile with the soft irregular edge mask instead of a hard diamond clip
+      const mask = this.edgeMasks[this.maskIndex(i, key)];
+      if (mask) {
+        c.globalCompositeOperation = 'destination-in';
+        c.drawImage(mask, 0, 0, cv.width, cv.height);
+        c.globalCompositeOperation = 'source-over';
+      }
       out.push(cv);
     }
     this.variants.set(key, out);
@@ -962,6 +1033,17 @@ export class IsoMainRenderer {
   }
 
   private frameProp(frame: string, zoneId: string | undefined, hash: number): { sprite: string; heightH: number; isTree: boolean; light?: PropDef['light'] } {
+    // Town keeps its civilian market dressing for the camp/* frames (war-camp sheets stay in the war zones)
+    if (zoneId === 'town' && frame.startsWith('camp/')) {
+      if (frame === 'camp/palisade') return { sprite: 'fence', heightH: SCALE_STANDARD.fence, isTree: false };
+      if (frame === 'camp/banner') return { sprite: 'signpost', heightH: 1.0, isTree: false };
+      if (frame === 'camp/fire') {
+        return { sprite: 'lantern', heightH: 0.8, isTree: false, light: { xOffPx: 0, yOffPx: -40, radiusPx: 150, intensity: 0.34, phase: hash * 4 } };
+      }
+      if (frame === 'camp/crates') return { sprite: 'crates', heightH: 0.45, isTree: false };
+      if (frame === 'camp/tent') return { sprite: 'stall', heightH: 1.15, isTree: false };
+      if (frame === 'camp/rack') return { sprite: 'weaponRack', heightH: 1.1, isTree: false };
+    }
     if (frame === 'camp/palisade') return { sprite: 'campPalisade', heightH: 1.15, isTree: false };
     if (frame === 'camp/banner') return { sprite: 'campBanner', heightH: 1.7, isTree: true };
     if (frame === 'camp/fire') {
@@ -1027,6 +1109,7 @@ export class IsoMainRenderer {
       hero: hero ? { tile: [Math.round((sim!.x[hero.id]! / FP) * 100) / 100, Math.round((sim!.y[hero.id]! / FP) * 100) / 100], screen: heroS ? [Math.round(heroS.x), Math.round(heroS.y)] : null, art: 'archer-f', cls: hero.cls, female: hero.female } : null,
       ySort: true,
       shadows: true,
+      softEdges: this.edgeMasks.length > 0,
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1574,62 +1657,92 @@ export class IsoMainRenderer {
     const cy1 = Math.min(Math.ceil(map.h / CELL), Math.ceil(gy1) + 1);
     const tSec = performance.now() / 1000;
     this.lastTileCount = Math.max(0, cx1 - cx0) * Math.max(0, cy1 - cy0);
+    // EDGE-1: collect visible cells, then draw base surfaces first and paths/cobbles/water after,
+    // each with a soft irregular alpha mask so transitions are organic (no hard tile borders).
+    type CellDraw = { sc: ScreenPos; key: string; water: boolean; rock: boolean; marsh: boolean; vi: number; prio: number; cx: number; cy: number };
+    const cells: CellDraw[] = [];
     for (let cy = cy0; cy < cy1; cy++) {
       for (let cx = cx0; cx < cx1; cx++) {
         const centerWx = (cx + 0.5) * CELL;
         const centerWy = (cy + 0.5) * CELL;
         const sc = this.toScreen(centerWx, centerWy);
-        if (sc.x < -ISO_HALF_W * z - 8 || sc.x > W + ISO_HALF_W * z + 8 || sc.y < -ISO_HALF_H * z - 8 || sc.y > Hh + ISO_HALF_H * z + 8) continue;
+        const pad = ISO_HALF_W * z * IsoMainRenderer.EDGE_STRETCH + 4;
+        if (sc.x < -pad || sc.x > W + pad || sc.y < -pad * 0.55 || sc.y > Hh + pad * 0.55) continue;
         const zoneId = this.zoneAt(centerWx, centerWy);
         const h = hash2(cx + 29, cy + 47);
         const t = this.cellTerrain(map, cx, cy, zoneId, h);
-        const vars = this.terrainVariants(t.key);
-        const ov = 1.5;
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(sc.x, sc.y - ISO_HALF_H * z - ov);
-        ctx.lineTo(sc.x + ISO_HALF_W * z + ov, sc.y);
-        ctx.lineTo(sc.x, sc.y + ISO_HALF_H * z + ov);
-        ctx.lineTo(sc.x - ISO_HALF_W * z - ov, sc.y);
-        ctx.closePath();
-        ctx.clip();
-        if (vars) {
-          const v = vars[Math.floor(h * TILE_VARIANTS) % TILE_VARIANTS]!;
-          ctx.drawImage(v, sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
-        } else {
-          ctx.fillStyle =
-            t.key === 'dirtMuddy' || t.key === 'ash' || t.key === 'ashSeamless'
-              ? '#3a3228'
-              : t.key === 'swampTerrain'
-                ? '#2a3024'
-                : t.key === 'riverSand'
-                  ? '#5a5040'
-                  : '#2c3a22';
-          ctx.fillRect(sc.x - ISO_HALF_W * z, sc.y - ISO_HALF_H * z, ISO_TILE_W * z, ISO_TILE_H * z);
+        const vi = Math.floor(h * TILE_VARIANTS) % TILE_VARIANTS;
+        let prio = 0;
+        if (t.water) prio = 4;
+        else if (t.key.startsWith('cobble')) prio = 3;
+        else if (t.key === 'dirtRoad' || t.key === 'dirtMuddy' || t.key === 'gravel' || t.key === 'riverSand') prio = 2;
+        else if (t.key === 'rockyTerrain' || t.key === 'ashSeamless' || t.key === 'ash' || t.key === 'swampTerrain' || t.key === 'stoneSlabs') prio = 1;
+        cells.push({ sc, key: t.key, water: t.water, rock: t.rock, marsh: t.marsh, vi, prio, cx, cy });
+      }
+    }
+    cells.sort((a, b) => a.prio - b.prio || a.cy - b.cy || a.cx - b.cx);
+    const S = IsoMainRenderer.EDGE_STRETCH;
+    const dw = ISO_TILE_W * z * S;
+    const dh = ISO_TILE_H * z * S;
+    for (const cell of cells) {
+      const { sc, key, vi, cx, cy } = cell;
+      const vars = this.terrainVariants(key);
+      const maskIdx = this.maskIndex(vi, key);
+      if (vars) {
+        const v = vars[vi % vars.length]!;
+        ctx.drawImage(v, sc.x - dw / 2, sc.y - dh / 2, dw, dh);
+      } else {
+        const fill =
+          key === 'dirtMuddy' || key === 'ash' || key === 'ashSeamless'
+            ? '#3a3228'
+            : key === 'swampTerrain'
+              ? '#2a3024'
+              : key === 'riverSand'
+                ? '#5a5040'
+                : '#2c3a22';
+        const mask = this.edgeMasks[maskIdx];
+        if (mask) {
+          const [cv, c] = this.makeCanvas(ISO_TILE_W, ISO_TILE_H);
+          c.drawImage(mask, 0, 0);
+          c.globalCompositeOperation = 'source-in';
+          c.fillStyle = fill;
+          c.fillRect(0, 0, ISO_TILE_W, ISO_TILE_H);
+          ctx.drawImage(cv, sc.x - dw / 2, sc.y - dh / 2, dw, dh);
         }
-        if (t.water) {
-          ctx.fillStyle = 'rgba(18,44,66,0.72)';
-          ctx.fillRect(sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
-          // live shimmer streaks (dark water with movement)
-          ctx.globalCompositeOperation = 'lighter';
-          ctx.strokeStyle = `rgba(150,200,225,${(0.08 + 0.05 * Math.sin(tSec * 1.7 + cx * 0.7 + cy * 1.3)).toFixed(3)})`;
-          ctx.lineWidth = 2 * z;
-          for (let sIdx = 0; sIdx < 2; sIdx++) {
-            const off = ((tSec * 14 + sIdx * 60 + cx * 31 + cy * 47) % 120) - 60;
-            ctx.beginPath();
-            ctx.moveTo(sc.x - 80 * z + off * z, sc.y + (sIdx === 0 ? -18 : 20) * z);
-            ctx.lineTo(sc.x - 20 * z + off * z, sc.y + (sIdx === 0 ? -18 : 20) * z);
-            ctx.stroke();
-          }
-          ctx.globalCompositeOperation = 'source-over';
-        } else if (t.rock) {
-          ctx.fillStyle = 'rgba(40,38,36,0.45)';
-          ctx.fillRect(sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
-        } else if (t.marsh) {
-          ctx.fillStyle = 'rgba(24,42,32,0.35)';
-          ctx.fillRect(sc.x - ISO_HALF_W * z - ov, sc.y - ISO_HALF_H * z - ov, ISO_TILE_W * z + ov * 2, ISO_TILE_H * z + ov * 2);
+      }
+      if (cell.water) {
+        const tint = this.tintMasks.water?.[maskIdx];
+        if (tint) {
+          ctx.globalAlpha = 0.8;
+          ctx.drawImage(tint, sc.x - dw / 2, sc.y - dh / 2, dw, dh);
+          ctx.globalAlpha = 1;
         }
-        ctx.restore();
+        // live shimmer streaks (soft, short lines kept inside the cell)
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = `rgba(150,200,225,${(0.07 + 0.05 * Math.sin(tSec * 1.7 + cx * 0.7 + cy * 1.3)).toFixed(3)})`;
+        ctx.lineWidth = 2 * z;
+        for (let sIdx = 0; sIdx < 2; sIdx++) {
+          const off = ((tSec * 14 + sIdx * 60 + cx * 31 + cy * 47) % 110) - 55;
+          ctx.beginPath();
+          ctx.moveTo(sc.x - 66 * z + off * z, sc.y + (sIdx === 0 ? -14 : 16) * z);
+          ctx.lineTo(sc.x - 14 * z + off * z, sc.y + (sIdx === 0 ? -14 : 16) * z);
+          ctx.stroke();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+      } else if (cell.rock) {
+        const tint = this.tintMasks.rock?.[maskIdx];
+        if (tint) {
+          ctx.globalAlpha = 0.5;
+          ctx.drawImage(tint, sc.x - dw / 2, sc.y - dh / 2, dw, dh);
+          ctx.globalAlpha = 1;
+        }
+      } else if (cell.marsh) {
+        const tint = this.tintMasks.marsh?.[maskIdx];
+        if (tint) {
+          ctx.globalAlpha = 0.4;
+          ctx.drawImage(tint, sc.x - dw / 2, sc.y - dh / 2, dw, dh);
+          ctx.globalAlpha = 1;
+        }
       }
     }
   }

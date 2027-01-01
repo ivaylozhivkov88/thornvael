@@ -26,6 +26,7 @@ interface IsoMainState {
   hero: { tile: [number, number]; screen: [number, number] | null; art: string; cls: number; female: boolean } | null;
   ySort: boolean;
   shadows: boolean;
+  softEdges: boolean;
   lighting: { vignette: boolean; heroLightRadiusPx: number; warmLights: number; heroRim: boolean };
   drawn: { tiles: number; props: number; enemies: number; npcs: number };
   art0101: { sprites: number; textures: number; props: number; used: string[] };
@@ -143,6 +144,7 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
     expect(st.scale.barrelPx).toBe(42);
     expect(st.ySort).toBe(true);
     expect(st.shadows).toBe(true);
+    expect(st.softEdges).toBe(true);
     expect(st.lighting.vignette).toBe(true);
     expect(st.lighting.heroRim).toBe(true);
     expect(st.lighting.heroLightRadiusPx).toBe(298);
