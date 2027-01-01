@@ -1233,6 +1233,38 @@ export class IsoMainRenderer {
         }
       }
     }
+    // ZONE-11: Greywood Supply - woodcutter camp: log stacks, fire, tents, crates, barrels and tall pines around the three cabins
+    const grey = this.zones.find((z) => z.id === 'm06');
+    if (grey) {
+      const gb: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= grey.x && o.x < grey.x + grey.w && o.y >= grey.y && o.y < grey.y + grey.h) gb.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      let gi = 0;
+      for (const b of gb) {
+        const side = gi % 2 === 0 ? -1 : 1;
+        const fireLamp: PropDef['light'] = { xOffPx: 0, yOffPx: -44, radiusPx: 185, intensity: 0.38, phase: gi * 2.2 };
+        const extra: Array<[string, number, number, number, PropDef['light']?]> = [
+          ['swampLog', b.x + side * 3.4, b.y + 2.2, 0.5],
+          ['swampLog', b.x + side * 4.6, b.y + 2.6, 0.5],
+          ['swampLog', b.x + side * 3.8, b.y - 2.4, 0.5],
+          ['campFire', b.x - side * 2.6, b.y + 3.0, 0.75, fireLamp],
+          ['campTentSmall', b.x - side * 4.8, b.y - 1.6, 1.5],
+          ['campCrates', b.x + side * 1.8, b.y + 3.4, 0.45],
+          ['barrels', b.x - side * 1.4, b.y - 2.8, 0.35],
+          ['rockyPine', b.x + side * 6.2, b.y - 3.0, 3.6],
+          ['rockyPine', b.x - side * 6.6, b.y + 2.8, 3.4],
+        ];
+        for (const [sprite, wx, wy, heightH, light] of extra) {
+          const heightPx = scalePx(heightH);
+          const tall = sprite === 'rockyPine';
+          const rx = heightPx * (tall ? 0.34 : 0.46);
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+        }
+        gi++;
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
