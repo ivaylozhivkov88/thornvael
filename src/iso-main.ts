@@ -663,7 +663,7 @@ export class IsoMainRenderer {
   // EDGE-1: soft, irregular alpha masks for terrain cells (no straight tile borders).
   // Each mask is a 2:1 diamond whose opaque core reaches past the cell edge (stretched by
   // EDGE_STRETCH) with a noisy threshold, so adjacent cells interlock and different surfaces
-  // bleed into each other with organic Diablo-style transitions.
+  // bleed into each other with organic dark-fantasy ARPG transitions.
   private buildEdgeMasks(): void {
     const W = ISO_TILE_W;
     const Ht = ISO_TILE_H;
