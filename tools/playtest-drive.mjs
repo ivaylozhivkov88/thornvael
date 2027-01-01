@@ -2461,9 +2461,20 @@ async function main() {
               label: dead ? `objective:${zoneId}:loot` : `objective:${zoneId}`,
             };
             if (dead && Array.isArray(snapshot.loot) && snapshot.loot.length > 0) {
-              // `take` after the kill: the prize lies in a bag on the ground. Walk to the bag
-              // itself, not to the authored marker, when the game reports one.
-              const nearBag = snapshot.loot.reduce((best, b) => (best && best.dist <= b.dist ? best : b), null);
+              // `take` after the kill: the prize lies in a bag on the ground at the last living
+              // spot of the marked unit (the fallback marker when it died before this session).
+              // Pick the unskipped bag closest to that spot, not simply the bag nearest the hero:
+              // a trash bag the hero cannot pick up must not pin the objective for the whole zone.
+              const anchorX = Number.isFinite(obj.unitX) ? obj.unitX : objectiveGoal.x;
+              const anchorY = Number.isFinite(obj.unitY) ? obj.unitY : objectiveGoal.y;
+              const aliveBags = snapshot.loot.filter((b) => !skippedBags.has(`${Math.round(b.x)},${Math.round(b.y)}`));
+              const pool = aliveBags.length > 0 ? aliveBags : snapshot.loot;
+              const nearBag = pool.reduce((best, b) => {
+                if (!best) return b;
+                const db = Math.hypot(b.x - anchorX, b.y - anchorY);
+                const dBest = Math.hypot(best.x - anchorX, best.y - anchorY);
+                return db < dBest - 0.01 ? b : best;
+              }, null);
               if (nearBag && Number.isFinite(nearBag.x) && Number.isFinite(nearBag.y)) {
                 objectiveGoal = { x: nearBag.x, y: nearBag.y, label: `objective:${zoneId}:loot` };
               }

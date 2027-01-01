@@ -6836,6 +6836,9 @@ function authorZoneObjectives(): void {
   }
 }
 
+/** Last living spot of each `take` elite, so its quest item falls where it actually died. */
+const takeUnitLastPos = new Map<string, { x: number; y: number }>();
+
 /** Drop a `take` elite's quest item where it fell, once. Runs every quest tick. */
 function stepZoneObjectives(): void {
   const doc = loadedMission?.doc;
@@ -6848,8 +6851,19 @@ function stepZoneObjectives(): void {
     const unit = doc.units[o.unit];
     if (id < 0 || !unit) continue;
     const alive = o.unit < sim.count && sim.cb.hp[o.unit] > 0;
-    if (alive || heroCarriesQuestItem(id) || bagHoldsItem(id)) continue;
-    spawnBagAt(sim, id, unit.x, unit.y);
+    if (alive) {
+      takeUnitLastPos.set(zone.id, { x: sim.x[o.unit] / FP, y: sim.y[o.unit] / FP });
+      continue;
+    }
+    if (heroCarriesQuestItem(id) || bagHoldsItem(id)) {
+      takeUnitLastPos.delete(zone.id);
+      continue;
+    }
+    // The elite can die well away from its authored anchor; the prize falls at its last living
+    // spot, falling back to the authored anchor only when the death predates this session (save).
+    const fell = takeUnitLastPos.get(zone.id) ?? { x: unit.x, y: unit.y };
+    takeUnitLastPos.delete(zone.id);
+    spawnBagAt(sim, id, fell.x, fell.y);
     if (telemetry.enabled) {
       telemetry.event("objective_drop", {
         zone: zone.id,
