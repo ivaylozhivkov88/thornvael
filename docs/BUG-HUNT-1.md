@@ -28,8 +28,9 @@
 
 ## Проверка
 
-- `npx tsc --noEmit` 0; `npx biome check src/main.ts tools/playtest-drive.mjs` чисто; `npx vitest run tests/hero.test.ts tests/loot.test.ts tests/zone-objectives.test.ts` 65/65; `node tools/check-repo.mjs` минава.
-- Жива проверка на Deploy-а: повторен кратък пробег на официалния драйвер срещу live build (виж MUSE-QUEUE / DEEPSEEK-STATE за номерата на CI/Deploy и снимката).
+- `npx tsc --noEmit` 0; `npx biome check src/main.ts tools/playtest-drive.mjs` чисто; `npx vitest run tests/hero.test.ts tests/loot.test.ts tests/zone-objectives.test.ts` 65/65; `node tools/check-repo.mjs` минава (17552 файла).
+- **Жива проверка (Deploy 53063649099 green, commit 511bf2b8, CI 53063649069 green):** официалният драйвер срещу live build, реален Chrome, Normal, 8 мин — 29 kills, 0 deaths, Lv 4; `m01-outskirts`: `objective item picked (Slay Briar Matron and take the Ford Ledger)` → `objective done (take)` → `m01-outskirts taken after 13 kills` (3.6 мин, без 10-мин stuck/skip); след това m01-willows `taken (fetch objective)` за 2.4 мин; m01-ford започнат. Жива снимка: `docs/screenshots/2027-01-01-bughunt-outskirts-clear.png` + `assets.json`.
+- **Забележка:** живият пробег срещна само визуален бъг в самия временен драйвер (твърде кратък timeout за първо зареждане на live build), не в играта; поправен само в локалното копие за проверка.
 
 ## Остава
 

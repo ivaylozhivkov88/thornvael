@@ -74360,6 +74360,11 @@
       "path": "docs/screenshots/2027-01-01-iso9-tower.png",
       "license": "own",
       "source": "Live deployed build (Deploy 53049566145, commit 1aecb09c, iso-C-sueFpT.js) - ISO-9: guard tower at the standard tower height 3H (358 px) with warm brazier light at the top, lantern post with warm light, inn corner; hero at (1.94,7.32); Chrome 1280x720, 01.01.2027"
+    },
+    {
+      "path": "docs/screenshots/2027-01-01-bughunt-outskirts-clear.png",
+      "license": "own",
+      "source": "Live deployed build (https://ivaylozhivkov88.github.io/thornvael/, Deploy 53063649099, commit 511bf2b8) - BUG-HUNT-1 live verification: official playtest driver (real Chrome, Normal, 8 min) cleared m01-outskirts on the live build after the BUG-1/BUG-2 fix (Ford Ledger dropped where unit 36 fell and picked up; zone taken after 3.6 min, 0 deaths); Chrome 1280x800, 01.01.2027"
     }
   ],
   "townart/portrait-necromancer.png": {

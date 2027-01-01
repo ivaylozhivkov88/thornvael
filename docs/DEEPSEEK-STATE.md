@@ -1,5 +1,11 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 03:40 Sofia - BUG-HUNT-1: BUG-1/BUG-2 live-потвърдени на Deploy 53063649099
+
+- **Deploy:** 511bf2b8 — CI 53063649069 green, Deploy 53063649099 green (e2e успешно). Жив пробег срещу https://ivaylozhivkov88.github.io/thornvael/ (официален драйвер, реален Chrome, Normal, 8 мин): 29 kills, 0 deaths, Lv 4; m01-outskirts взета за 3.6 мин (Ford Ledger падна където умря unit 36 и бе вдигнат), m01-willows взета за 2.4 мин, m01-ford започнат; преди поправката outskirts висеше 10 мин и се пропускаше.
+- **Снимка:** docs/screenshots/2027-01-01-bughunt-outskirts-clear.png + assets.json.
+- **Остава BUG-HUNT-1:** проход към m01-bluff → m01-warcamp → m02..m11 (играта е спирана от Thornmaw/Q8-5 на Normal Lv 4; чака решение за баланс/ниво или отделни пробези по зони).
+
 ## 2026-01-01 02:45 Sofia - BUG-HUNT-1: BUG-1 (take предмет пада където е умрял елитът) + BUG-2 (драйвер deadlock на невзета торба) поправени
 
 - **Пробег:** официален драйвер, реален Chrome, preview :5341, Normal, 50 мин — 39 kills, 0 deaths, Lv 4; зони: town, m01-outskirts (stuck 10 мин → skip), m01-willows, m01-ford, m01-granary, m01-bluff. Пълен доклад: docs/BUG-HUNT-1.md.
