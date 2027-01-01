@@ -1107,6 +1107,41 @@ export class IsoMainRenderer {
         wi++;
       }
     }
+    // ZONE-7: Whispers in the Fen - lantern posts, duckboards, willows and lilies around the fen hut
+    const fen = this.zones.find((z) => z.id === 'm02');
+    if (fen) {
+      const fb2: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= fen.x && o.x < fen.x + fen.w && o.y >= fen.y && o.y < fen.y + fen.h) fb2.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      let fi = 0;
+      for (const b of fb2) {
+        const extra: Array<[string, number, number, number, boolean?]> = [
+          ['swampLantern', b.x - 3.0, b.y + 2.2, 1.35, true],
+          ['swampLantern', b.x + 3.2, b.y + 2.6, 1.35, true],
+          ['swampLantern', b.x + 5.6, b.y - 0.4, 1.35, true],
+          ['swampLantern', b.x - 5.8, b.y - 1.0, 1.35, true],
+          ['swampDock', b.x - 2.4, b.y + 3.6, 0.5],
+          ['swampDock', b.x + 1.6, b.y + 4.0, 0.5],
+          ['swampWillow', b.x - 4.8, b.y - 2.8, 3.7],
+          ['swampWillow', b.x + 4.8, b.y - 2.4, 3.5],
+          ['swampReeds', b.x - 4.2, b.y + 3.0, 1.05],
+          ['swampReeds', b.x + 4.4, b.y + 3.2, 1.05],
+          ['swampLilies', b.x - 1.2, b.y + 4.2, 0.2],
+          ['swampLilies', b.x + 3.4, b.y + 4.0, 0.2],
+          ['swampLog', b.x - 2.6, b.y - 2.6, 0.5],
+        ];
+        for (const [sprite, wx, wy, heightH, lit] of extra) {
+          const heightPx = scalePx(heightH);
+          const tree = sprite === 'swampWillow';
+          const rx = heightPx * (tree ? 0.34 : 0.46);
+          const light: PropDef['light'] | undefined = lit ? { xOffPx: 0, yOffPx: -44, radiusPx: 165, intensity: 0.36, phase: fi * 1.3 + wx * 0.1 } : undefined;
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+        }
+        fi++;
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -1132,12 +1167,13 @@ export class IsoMainRenderer {
     const treeH = Math.min(SCALE_STANDARD.treeMax, Math.max(SCALE_STANDARD.treeMin, SCALE_STANDARD.treeMin + h2 * 0.8));
     const fireLight = (phase: number, y: number, r: number, i: number): PropDef['light'] => ({ xOffPx: 0, yOffPx: y, radiusPx: r, intensity: i, phase });
     if (z === 'm01-willows' || z === 'm02') {
-      if (hash < 0.36) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
-      if (hash < 0.48) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
-      if (hash < 0.55) return { sprite: 'swampDock', heightH: 0.5, isTree: false };
-      if (hash < 0.61) return { sprite: 'swampLilies', heightH: 0.2, isTree: false };
-      if (hash < 0.7) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
-      if (hash < 0.79) return { sprite: 'swampLantern', heightH: 1.35, isTree: false, light: fireLight(hash * 5, -44, 160, 0.34) };
+      const fenBias = z === 'm02';
+      if (hash < (fenBias ? 0.28 : 0.36)) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
+      if (hash < (fenBias ? 0.4 : 0.48)) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
+      if (hash < (fenBias ? 0.5 : 0.55)) return { sprite: 'swampDock', heightH: 0.5, isTree: false };
+      if (hash < (fenBias ? 0.55 : 0.61)) return { sprite: 'swampLilies', heightH: 0.2, isTree: false };
+      if (hash < (fenBias ? 0.61 : 0.7)) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
+      if (hash < (fenBias ? 0.8 : 0.79)) return { sprite: 'swampLantern', heightH: 1.35, isTree: false, light: fireLight(hash * 5, -44, 160, 0.34) };
       if (hash < 0.89) return { sprite: 'deadTree', heightH: treeH, isTree: true };
       if (hash < 0.95) return { sprite: 'birch', heightH: treeH, isTree: true };
       return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
