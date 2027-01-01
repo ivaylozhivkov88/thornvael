@@ -463,6 +463,7 @@ const ART_0101 = new Set([
   'rockyOutcrop',
 ]);
 const NO_WINDOW_LIGHT = new Set(['burntHouse', 'campTentLarge', 'ruinedHouse']);
+const TWN_SMOKE = new Set(['inn', 'bakery', 'forge', 'cottage', 'timberHouse', 'generalStore']);
 const ART_0101_TEXTURES = ['ashSeamless', 'swampTerrain', 'rockyTerrain', 'riverSand'];
 
 function hash2(gx: number, gy: number): number {
@@ -518,7 +519,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, art0101Props: 0, art0101Sprites: [] as string[], zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -919,6 +920,50 @@ export class IsoMainRenderer {
         light2,
       });
     }
+    // ZONE-0: civilian town dressing in Thornwick (visual only, uses ready market props; no map/sim changes)
+    const tz = this.zones.find((z) => z.id === 'town');
+    if (tz) {
+      const lamp = (phase: number): PropDef['light'] => ({ xOffPx: 0, yOffPx: -62, radiusPx: 165, intensity: 0.32, phase });
+      const dressing: Array<[string, number, number, number, PropDef['light']?]> = [
+        ['stall', 18.5, 11.3, 1.15],
+        ['stall', 24.5, 11.3, 1.15],
+        ['stall', 31.5, 11.3, 1.15],
+        ['stall', 36.5, 11.3, 1.15],
+        ['well', 26.0, 19.4, 0.95],
+        ['noticeBoard', 21.8, 20.2, 1.1],
+        ['bench', 24.2, 20.7, 0.4],
+        ['bench', 27.9, 20.6, 0.4],
+        ['hayCart', 12.6, 23.8, 0.9],
+        ['grainSacks', 16.6, 11.2, 0.45],
+        ['grainSacks', 34.8, 23.7, 0.45],
+        ['barrels', 12.5, 11.3, 0.35],
+        ['barrels', 19.4, 10.3, 0.35],
+        ['barrels', 38.6, 10.4, 0.35],
+        ['crates', 23.4, 12.4, 0.45],
+        ['crates', 33.5, 12.3, 0.45],
+        ['lantern', 20.4, 18.3, 1.15, lamp(0.4)],
+        ['lantern', 31.2, 18.2, 1.15, lamp(1.7)],
+        ['lantern', 27.6, 14.6, 1.15, lamp(2.6)],
+        ['lantern', 26.1, 22.9, 1.15, lamp(3.9)],
+        ['lantern', 11.5, 17.6, 1.15, lamp(5.1)],
+        ['lantern', 40.5, 17.6, 1.15, lamp(6.2)],
+      ];
+      for (const [sprite, wx, wy, heightH, light] of dressing) {
+        const heightPx = scalePx(heightH);
+        const rx = heightPx * (sprite === 'well' || sprite === 'stall' ? 0.5 : 0.42);
+        this.props.push({
+          mapIndex: -1,
+          wx,
+          wy,
+          depth: (wx + wy) / CELL,
+          sprite,
+          heightPx,
+          shadowRx: rx,
+          shadowRy: rx * 0.39,
+          light,
+        });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -1110,6 +1155,7 @@ export class IsoMainRenderer {
       ySort: true,
       shadows: true,
       softEdges: this.edgeMasks.length > 0,
+      town: { dressing: this.lastDrawn.townDressing, smoke: this.lastDrawn.smoke },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1371,6 +1417,7 @@ export class IsoMainRenderer {
     }
 
     items.sort((a, b) => a.depth - b.depth || a.order - b.order);
+    const smokes: Array<{ x: number; yTop: number; seed: number }> = [];
 
     for (const it of items) {
       if (it.type === 'prop' && it.prop) {
@@ -1380,6 +1427,7 @@ export class IsoMainRenderer {
           const w = cv.width * z;
           const h = cv.height * z;
           ctx.drawImage(cv, it.sx - w / 2, it.sy - h, w, h);
+          if (TWN_SMOKE.has(p.sprite)) smokes.push({ x: it.sx, yTop: it.sy - h + 6 * z, seed: p.wx * 0.37 + p.wy * 0.53 });
         }
       } else if (it.type === 'hero') {
         const moving = Boolean(it.moving);
@@ -1476,6 +1524,9 @@ export class IsoMainRenderer {
       }
     }
 
+    // ZONE-0: soft chimney smoke above Thornwick houses
+    for (const sm of smokes) this.drawSmoke(sm.x, sm.yTop, z, sm.seed, tSec);
+
     // quest goal marker: pulsing golden ring + faint spirit beam
     if (frame.goal) {
       const gs = this.toScreen(frame.goal.x, frame.goal.y);
@@ -1507,6 +1558,8 @@ export class IsoMainRenderer {
       npcs: items.filter((it) => it.type === 'npc').length,
       lights: lights.length,
       art0101Props: drawnProps.filter((it) => it.prop && ART_0101.has(it.prop.sprite)).length,
+      smoke: smokes.length,
+      townDressing: drawnProps.filter((it) => it.prop && it.prop.mapIndex < 0).length,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
     };
@@ -1573,6 +1626,26 @@ export class IsoMainRenderer {
     for (const [re, sprite] of rules) if (re.test(s)) return sprite;
     const idx = Math.floor(strHash(id || name || 'npc') * TOWNSFOLK.length) % TOWNSFOLK.length;
     return TOWNSFOLK[idx]!;
+  }
+
+  private drawSmoke(x: number, yTop: number, z: number, seed: number, t: number): void {
+    const ctx = this.ctx;
+    ctx.save();
+    for (let i = 0; i < 5; i++) {
+      const ph = (t * 0.15 + i * 0.2 + seed * 0.37) % 1;
+      const px = x + (Math.sin(seed * 7 + i * 2.1 + ph * 3) * 14 + ph * 34) * z;
+      const py = yTop - ph * 76 * z;
+      const rad = (8 + ph * 26) * z;
+      const a = (1 - ph) * 0.2 * Math.min(1, ph * 5);
+      const g = ctx.createRadialGradient(px, py, 0, px, py, rad);
+      g.addColorStop(0, `rgba(190,184,172,${a.toFixed(3)})`);
+      g.addColorStop(1, 'rgba(150,146,138,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   private drawShadow(sx: number, sy: number, rx: number, ry: number, alpha: number): void {

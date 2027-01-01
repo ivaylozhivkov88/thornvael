@@ -27,6 +27,7 @@ interface IsoMainState {
   ySort: boolean;
   shadows: boolean;
   softEdges: boolean;
+  town: { dressing: number; smoke: number };
   lighting: { vignette: boolean; heroLightRadiusPx: number; warmLights: number; heroRim: boolean };
   drawn: { tiles: number; props: number; enemies: number; npcs: number };
   art0101: { sprites: number; textures: number; props: number; used: string[] };
@@ -145,6 +146,9 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
     expect(st.ySort).toBe(true);
     expect(st.shadows).toBe(true);
     expect(st.softEdges).toBe(true);
+    // ZONE-0: full town dressing (well, stalls, notice board, benches, lanterns, crates...) + chimney smoke
+    expect(st.town.dressing).toBeGreaterThanOrEqual(18);
+    expect(st.town.smoke).toBeGreaterThan(0);
     expect(st.lighting.vignette).toBe(true);
     expect(st.lighting.heroRim).toBe(true);
     expect(st.lighting.heroLightRadiusPx).toBe(298);
