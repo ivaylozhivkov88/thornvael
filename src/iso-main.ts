@@ -1,5 +1,4 @@
 import { Terrain, TILE, type GameMap } from './map';
-import type { MapDoc } from './mapdoc';
 import { FP, type Sim } from './sim/sim';
 
 // Local copy of the approved Phase 0/1 projection + scale standard math (pure constants). Kept
