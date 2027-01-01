@@ -235,6 +235,7 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
       { id: 'm04', x: 146, y: 429, expect: ['templeColumn', 'templeArch'] },
       { id: 'm07', x: 155, y: 570, expect: ['campPalisade'] },
       { id: 'm01-bluff', x: 593, y: 466, expect: ['rockyPine', 'rockyPeak'] },
+      { id: 'm01-ford', x: 498, y: 193, expect: ['swampDock', 'swampReeds'] },
     ];
     const seen = new Set<string>();
     for (const c of checks) {

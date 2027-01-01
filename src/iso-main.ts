@@ -171,6 +171,7 @@ const TERRAIN_FILES: Record<string, string> = {
   rockyTerrain: 'art/sprites/ground-tiles/rocky-terrain.webp',
   riverSand: 'art/sprites/ground-tiles/river-sand.webp',
   strawFloor: 'art/sprites/ground-tiles/straw-floor.webp',
+  woodenPlanks: 'art/sprites/ground-tiles/wooden-planks.webp',
 };
 
 const PROP_FILES: Record<string, string> = {
@@ -995,6 +996,34 @@ export class IsoMainRenderer {
         this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39 });
       }
     }
+    // ZONE-3: River Crossing ferry cottages - docks, moored boards, lanterns, reeds (visual only)
+    const ford = this.zones.find((z) => z.id === 'm01-ford');
+    if (ford) {
+      const fb: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= ford.x && o.x < ford.x + ford.w && o.y >= ford.y && o.y < ford.y + ford.h) fb.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      let fIdx = 0;
+      for (const b of fb) {
+        const lamp: PropDef['light'] = { xOffPx: 0, yOffPx: -46, radiusPx: 165, intensity: 0.34, phase: fIdx * 1.7 };
+        const extra: Array<[string, number, number, number, PropDef['light']?]> = [
+          ['swampDock', b.x + 3.2, b.y + 1.8, 0.5],
+          ['swampDock', b.x - 3.4, b.y + 2.4, 0.5],
+          ['swampLantern', b.x - 2.4, b.y + 2.2, 1.35, lamp],
+          ['swampReeds', b.x - 3.6, b.y - 1.4, 1.05],
+          ['swampReeds', b.x + 3.8, b.y + 0.6, 1.05],
+          ['barrels', b.x + 1.8, b.y + 2.4, 0.35],
+          ['crates', b.x - 1.6, b.y + 2.6, 0.45],
+        ];
+        for (const [sprite, wx, wy, heightH, light] of extra) {
+          const heightPx = scalePx(heightH);
+          const rx = heightPx * 0.46;
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+        }
+        fIdx++;
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -1031,8 +1060,8 @@ export class IsoMainRenderer {
       return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
     }
     if (z === 'm01-ford' || z === 'm08') {
-      if (hash < 0.16) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
-      if (hash < 0.22) return { sprite: 'swampDock', heightH: 0.5, isTree: false };
+      if (hash < 0.2) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
+      if (hash < 0.25) return { sprite: 'swampDock', heightH: 0.5, isTree: false };
       if (hash < 0.3) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
       if (hash < 0.5) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
       if (hash < 0.76) return { sprite: 'oak', heightH: treeH, isTree: true };
@@ -1725,6 +1754,25 @@ export class IsoMainRenderer {
     ctx.globalAlpha = 1;
   }
 
+  private nearWater(map: GameMap, cx: number, cy: number): number {
+    let count = 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = (cx + dx) * CELL;
+      const ny = (cy + dy) * CELL;
+      if (nx < 0 || ny < 0 || nx + CELL > map.w || ny + CELL > map.h) continue;
+      let w = 0;
+      let n = 0;
+      for (let ly = ny; ly < ny + CELL; ly++) {
+        for (let lx = nx; lx < nx + CELL; lx++) {
+          n++;
+          if (map.terrain[ly * map.w + lx] === Terrain.Water) w++;
+        }
+      }
+      if (w / Math.max(1, n) > 0.35) count++;
+    }
+    return count;
+  }
+
   private cellTerrain(map: GameMap, cx: number, cy: number, zoneId: string | undefined, hash: number): { key: string; water: boolean; rock: boolean; marsh: boolean } {
     const x0 = cx * CELL;
     const y0 = cy * CELL;
@@ -1757,6 +1805,15 @@ export class IsoMainRenderer {
     const z = zoneId ?? '';
     if (z === 'town' && df < 0.72) {
       return { key: pick(['cobbleWorn', 'cobbleMoss', 'cobbleClean']), water: false, rock: false, marsh: false };
+    }
+    if (z === 'm01-ford' || z === 'm08') {
+      if (wf >= 0.45) return { key: 'dirtMuddy', water: true, rock: false, marsh: false };
+      const nw = this.nearWater(map, cx, cy);
+      if (df >= 0.35 && nw >= 2) return { key: 'woodenPlanks', water: false, rock: false, marsh: false };
+      if (nw >= 1) return { key: pick(['riverSand', 'riverSand', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
+      if (df >= 0.45) return { key: pick(['riverSand', 'riverSand', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
+      if (mf >= 0.3) return { key: pick(['swampTerrain', 'dirtMuddy', 'riverSand']), water: false, rock: false, marsh: false };
+      return { key: pick(['grassDark', 'grassDark', 'grassFlowers', 'riverSand']), water: false, rock: false, marsh: false };
     }
     if (mf >= 0.3) return { key: pick(['swampTerrain', 'swampTerrain', 'dirtMuddy', 'grassDark']), water: false, rock: false, marsh: true };
     if (z === 'm04' || z === 'm10') return { key: df >= 0.45 ? 'stoneSlabs' : pick(['stoneSlabs', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
