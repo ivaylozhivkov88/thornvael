@@ -1175,6 +1175,39 @@ export class IsoMainRenderer {
         this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light, light2 });
       }
     }
+    // ZONE-9: The Sunken Sanctum - half-drowned temple: columns standing in water, arch, statue, sarcophagus, braziers and altar basin
+    const sanct = this.zones.find((z) => z.id === 'm04');
+    if (sanct) {
+      const sx = sanct.x + sanct.w / 2;
+      const sy = sanct.y + sanct.h / 2;
+      const braz1: PropDef['light'] = { xOffPx: 0, yOffPx: -58, radiusPx: 190, intensity: 0.4, phase: 0.7 };
+      const braz2: PropDef['light'] = { xOffPx: 0, yOffPx: -58, radiusPx: 190, intensity: 0.4, phase: 2.4 };
+      const torch: PropDef['light'] = { xOffPx: 0, yOffPx: -50, radiusPx: 150, intensity: 0.34, phase: 3.9 };
+      const m04Props: Array<[string, number, number, number, PropDef['light']?]> = [
+        ['templeArch', sx, sy - 5.5, 2.0],
+        ['templeStatue', sx - 6.0, sy - 2.4, 1.9],
+        ['templeStatue', sx + 6.2, sy - 2.4, 1.9],
+        ['templeColumn', sx - 9.2, sy - 0.2, 2.2],
+        ['templeColumn', sx + 9.4, sy - 0.2, 2.2],
+        ['templeColumn', sx - 3.4, sy + 2.2, 2.1],
+        ['templeColumn', sx + 3.6, sy + 2.2, 2.1],
+        ['templeBrokenColumn', sx + 12.0, sy + 2.8, 1.0],
+        ['templeSarcophagus', sx - 0.2, sy + 4.8, 0.85],
+        ['templeBasin', sx, sy + 1.2, 0.55],
+        ['templeBrazier', sx - 5.8, sy + 4.2, 1.35, braz1],
+        ['templeBrazier', sx + 5.8, sy + 4.2, 1.35, braz2],
+        ['templeTorch', sx - 11.4, sy + 4.6, 1.0, torch],
+        ['templeSlab', sx - 8.6, sy + 5.8, 0.35],
+        ['templeSlab', sx + 8.6, sy + 5.8, 0.35],
+        ['templeRubble', sx - 12.4, sy - 4.4, 1.1],
+        ['templeRubble', sx + 12.6, sy - 4.4, 1.1],
+      ];
+      for (const [sprite, wx, wy, heightH, light] of m04Props) {
+        const heightPx = scalePx(heightH);
+        const rx = heightPx * (sprite === 'templeColumn' || sprite === 'templeBrokenColumn' || sprite === 'templeStatue' || sprite === 'templeArch' ? 0.46 : 0.55);
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
