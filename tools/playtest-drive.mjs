@@ -2925,7 +2925,13 @@ async function main() {
       if (bag.dist <= reach) {
         if (now - lastLootAt > 900) {
           lastLootAt = now;
+          // Release WASD before the click-pickup order: a held key issues a move order every
+          // tick and would cancel Ord.Pickup before the hero (already at 0.0t from the bag)
+          // can pick it up. Give the sim a beat to resolve the pickup before moving again.
+          await setKeys({});
+          await sleep(140);
           await action(page, 'pickupLoot', [bagIsObjective ? 5 : 4]);
+          await sleep(160);
           const key = bagKeyOf(bag);
           const tries = (bagTries.get(key) ?? 0) + 1;
           bagTries.set(key, tries);

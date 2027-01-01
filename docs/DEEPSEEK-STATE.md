@@ -1,5 +1,12 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 07:15 Sofia - BUG-HUNT-1: BUG-3 (драйвер: задържан WASD отменя pickup) поправен + zone sweep m02..m11 (10 зони, 16 пробега, 0 грешки)
+
+- **BUG-3:** когато героят е на 0.0t от торбата и драйверът вика pickupLoot, задържана WASD посока пуска move ордер всеки тик и презаписва Ord.Pickup → 10 мин стоене (m01-outskirts, 190.0,86.2 и 193.1,87.8). Поправка в tools/playtest-drive.mjs: setKeys({}) + 140 ms преди pickupLoot и 160 ms след. След поправката m03/m04 пробези: 0 stalls, Ford Ledger вдигнат.
+- **Zone sweep m02..m11:** всичките 10 node-а заредени в реален Chrome (production build, GPU) — 0 console/page грешки; популации 12–61, цели fetch/take/su/boss коректни; 6-мин пробези на всеки: 0 смърти, 0 stalls; m02, m04, m08, m10 целите взети веднага (m04 и m03 с Field Decision/интро), m06/m07/m09/m11 ангажирани. Таблица в docs/BUG-HUNT-1.md.
+- **Забележка:** директният URL campaign=<m02..m11> след ~0.3–0.5 мин пренасочва към town-thornwick → m01; дълбокото игране на m02..m11 иска отключен прогрес (Q8-5/Thornmaw).
+- **Следва:** CI+Deploy на поправката (tools/playtest-drive.mjs + docs) → live проверка; после Q8-5 чака решение за баланс; Q8-6..Q8-11 и Q8-край.
+
 ## 2026-01-01 03:40 Sofia - BUG-HUNT-1: BUG-1/BUG-2 live-потвърдени на Deploy 53063649099
 
 - **Deploy:** 511bf2b8 — CI 53063649069 green, Deploy 53063649099 green (e2e успешно). Жив пробег срещу https://ivaylozhivkov88.github.io/thornvael/ (официален драйвер, реален Chrome, Normal, 8 мин): 29 kills, 0 deaths, Lv 4; m01-outskirts взета за 3.6 мин (Ford Ledger падна където умря unit 36 и бе вдигнат), m01-willows взета за 2.4 мин, m01-ford започнат; преди поправката outskirts висеше 10 мин и се пропускаше.
