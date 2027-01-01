@@ -1,5 +1,13 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 02:45 Sofia - BUG-HUNT-1: BUG-1 (take предмет пада където е умрял елитът) + BUG-2 (драйвер deadlock на невзета торба) поправени
+
+- **Пробег:** официален драйвер, реален Chrome, preview :5341, Normal, 50 мин — 39 kills, 0 deaths, Lv 4; зони: town, m01-outskirts (stuck 10 мин → skip), m01-willows, m01-ford, m01-granary, m01-bluff. Пълен доклад: docs/BUG-HUNT-1.md.
+- **BUG-1:** stepZoneObjectives() в src/main.ts спаунваше take предмета на авторската позиция на юнита (191,85) вместо където е умрял (192.2,82.1). Поправка: takeUnitLastPos помни последната жива позиция на маркирания юнит по зона; фолбек към авторската позиция при зареден save.
+- **BUG-2:** tools/playtest-drive.mjs за :loot целта избираше най-близката торба до героя без да изключва skippedBags → 10 мин стоене на място и zone_skipped. Поправка: избира не-пропусната торба, най-близка до позицията на умрелия юнит.
+- **Проверка локално:** tsc 0, biome чисто, vitest 65/65 (hero/loot/zone-objectives), check-repo ok. Код commit: 4dfdf4eb.
+- **Следва:** CI+Deploy на поправката → кратък live пробег за потвърждение (outskaerts objective picked + zone clear); после продължаване на прохода към следващите зони.
+
 ## 2026-01-01 01:25 Sofia - BUG-HUNT-1 (claim IN PROGRESS)
 
 - **Claim:** BUG-HUNT-1 — пълен проход Акт 1 в реален браузър само за бъгове (без куест цели), списък с възпроизвеждане, поправка един по един с commit. Пускам официалния `tools/playtest-drive.mjs` (реален Chrome, production build, preview :5341) за дълъг пробег + преглед на предишни логове/доклади за потвърдени бъгове.
