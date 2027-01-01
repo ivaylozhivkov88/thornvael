@@ -1208,6 +1208,31 @@ export class IsoMainRenderer {
         this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
       }
     }
+    // ZONE-10: Lantern Passage - a chain of lantern posts winding through a tight rock passage, framed by peaks and ridges
+    const pass = this.zones.find((z) => z.id === 'm05');
+    if (pass) {
+      const cx = pass.x + pass.w / 2;
+      const cy = pass.y + pass.h / 2;
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8;
+        const wx = cx - 24 + t * 48;
+        const wy = cy + Math.sin(t * Math.PI * 2.2) * 5.2;
+        const lamp: PropDef['light'] = { xOffPx: 0, yOffPx: -46, radiusPx: 170, intensity: 0.36, phase: i * 1.1 };
+        const hp = scalePx(1.35);
+        const rx = hp * 0.42;
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite: 'swampLantern', heightPx: hp, shadowRx: rx, shadowRy: rx * 0.39, light: lamp });
+        if (i % 2 === 0) {
+          const side = i % 4 === 0 ? -1 : 1;
+          const rkWx = wx + 1.6;
+          const rkWy = wy + side * 4.2;
+          const rockSprite = i % 4 === 0 ? 'rockyPeak' : 'rockyRidge';
+          const rockH = rockSprite === 'rockyPeak' ? 2.5 : 1.35;
+          const rhp = scalePx(rockH);
+          const rrx = rhp * 0.46;
+          this.props.push({ mapIndex: -1, wx: rkWx, wy: rkWy, depth: (rkWx + rkWy) / CELL, sprite: rockSprite, heightPx: rhp, shadowRx: rrx, shadowRy: rrx * 0.39 });
+        }
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
