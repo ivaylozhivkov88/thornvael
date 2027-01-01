@@ -1265,6 +1265,43 @@ export class IsoMainRenderer {
         gi++;
       }
     }
+    // ZONE-12: Split Vanguard - forward camp: pavilions, tents, palisade, barricades, banners and fires
+    const van = this.zones.find((z) => z.id === 'm07');
+    if (van) {
+      const vx = van.x + van.w / 2;
+      const vy = van.y + van.h / 2;
+      const f1: PropDef['light'] = { xOffPx: 0, yOffPx: -44, radiusPx: 190, intensity: 0.4, phase: 0.8 };
+      const f2: PropDef['light'] = { xOffPx: 0, yOffPx: -44, radiusPx: 190, intensity: 0.4, phase: 2.7 };
+      const vProps: Array<[string, number, number, number, PropDef['light']?]> = [
+        ['campTentLarge', vx - 4.2, vy - 3.2, 2.2],
+        ['campTentLarge', vx + 4.6, vy - 2.6, 2.2],
+        ['campTentSmall', vx - 9.6, vy + 1.6, 1.5],
+        ['campTentSmall', vx + 9.8, vy + 2.0, 1.5],
+        ['campTentSmall', vx + 0.4, vy + 5.6, 1.5],
+        ['campPalisade', vx - 8.2, vy - 6.0, 1.15],
+        ['campPalisade', vx - 6.8, vy - 6.0, 1.15],
+        ['campPalisade', vx + 7.0, vy - 5.8, 1.15],
+        ['campPalisade', vx + 8.4, vy - 5.8, 1.15],
+        ['campBarricade', vx - 2.0, vy + 1.6, 0.8],
+        ['campBarricade', vx + 3.2, vy + 1.2, 0.8],
+        ['campBarricade', vx + 11.4, vy - 0.6, 0.8],
+        ['campBanner', vx - 5.4, vy + 2.4, 1.7],
+        ['campBanner', vx + 5.8, vy + 2.8, 1.7],
+        ['campFire', vx + 0.2, vy - 0.6, 0.75, f1],
+        ['campFire', vx - 8.6, vy + 4.4, 0.75, f2],
+        ['campWeaponRack', vx + 7.4, vy + 3.8, 1.15],
+        ['campBarrels', vx - 1.6, vy - 4.4, 0.35],
+        ['campCrates', vx + 2.0, vy - 4.6, 0.45],
+        ['campCrates', vx + 9.0, vy + 0.8, 0.45],
+      ];
+      for (const [sprite, wx, wy, heightH, light] of vProps) {
+        const heightPx = scalePx(heightH);
+        const tall = sprite === 'campBanner';
+        const big = sprite === 'campTentLarge';
+        const rx = heightPx * (tall ? 0.34 : big ? 0.58 : 0.46);
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
