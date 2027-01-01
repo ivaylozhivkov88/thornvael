@@ -1142,6 +1142,39 @@ export class IsoMainRenderer {
         fi++;
       }
     }
+    // ZONE-8: Nightfall at Ravenwatch - the watchtower (3H) with warm window lights, dead trees and dark pines around it
+    const rw = this.zones.find((z) => z.id === 'm03');
+    if (rw) {
+      const tx = rw.x + rw.w / 2;
+      const ty = rw.y + rw.h / 2;
+      const towerLight1: PropDef['light'] = { xOffPx: -44, yOffPx: -250, radiusPx: 180, intensity: 0.32, phase: 0.4 };
+      const towerLight2: PropDef['light'] = { xOffPx: 68, yOffPx: -160, radiusPx: 155, intensity: 0.28, phase: 1.9 };
+      const baseLamp: PropDef['light'] = { xOffPx: 0, yOffPx: -64, radiusPx: 165, intensity: 0.34, phase: 3.2 };
+      const rwProps: Array<[string, number, number, number, PropDef['light']?]> = [
+        ['watchtower', tx, ty - 1.5, 3.0, towerLight1],
+        ['ruinedHouse', tx + 5.2, ty + 2.4, 1.8],
+        ['lantern', tx - 2.8, ty + 2.2, 1.15, baseLamp],
+        ['deadTree', tx - 6.0, ty - 1.2, 3.8],
+        ['deadTree', tx + 6.6, ty - 2.2, 3.4],
+        ['deadTree', tx - 3.4, ty + 5.6, 3.6],
+        ['deadTree', tx + 3.8, ty + 5.2, 3.2],
+        ['rockyTwistedPine', tx - 7.2, ty + 3.4, 2.4],
+        ['rockyTwistedPine', tx + 7.4, ty + 3.6, 2.2],
+        ['rockyPine', tx - 8.4, ty - 3.8, 3.6],
+        ['rockyPine', tx + 8.8, ty - 4.2, 3.4],
+        ['rockyBoulderLarge', tx + 2.6, ty + 3.6, 0.5],
+        ['rockyBoulder', tx - 4.6, ty + 3.8, 0.4],
+        ['rockyRidge', tx - 8.2, ty + 0.6, 1.3],
+      ];
+      for (const [sprite, wx, wy, heightH, light] of rwProps) {
+        const heightPx = scalePx(heightH);
+        const tall = sprite === 'deadTree' || sprite === 'rockyPine' || sprite === 'rockyTwistedPine';
+        const bld = sprite === 'watchtower' || sprite === 'ruinedHouse';
+        const rx = heightPx * (tall ? 0.34 : bld ? 0.62 : 0.46);
+        const light2 = sprite === 'watchtower' ? towerLight2 : undefined;
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light, light2 });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -1982,6 +2015,7 @@ export class IsoMainRenderer {
       return { key: pick(['dirtRoad', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
     }
     if (z === 'm01-bluff' || z === 'm05') return { key: pick(['rockyTerrain', 'grassStones', 'rockyTerrain', 'grassDark']), water: false, rock: false, marsh: false };
+    if (z === 'm03') return { key: pick(['grassDark', 'grassDark', 'rockyTerrain', 'grassStones']), water: false, rock: false, marsh: false };
     if (z === 'm01-willows' || z === 'm02') return { key: pick(['grassDark', 'swampTerrain', 'grassDark', 'grassFlowers']), water: false, rock: false, marsh: false };
     return { key: pick(['grassDark', 'grassDark', 'grassFlowers', 'grassStones']), water: false, rock: false, marsh: false };
   }
