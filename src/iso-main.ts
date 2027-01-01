@@ -1334,6 +1334,42 @@ export class IsoMainRenderer {
         ai++;
       }
     }
+    // ZONE-14: Ironhide Hunt - hunting grounds: lodge, hunter tent, fire, weapon rack, blinds, tall grass and traps
+    const hunt = this.zones.find((z) => z.id === 'm09');
+    if (hunt) {
+      const hx = hunt.x + hunt.w / 2;
+      const hy = hunt.y + hunt.h / 2;
+      const fireLamp: PropDef['light'] = { xOffPx: 0, yOffPx: -44, radiusPx: 185, intensity: 0.38, phase: 1.2 };
+      const lamp2: PropDef['light'] = { xOffPx: 0, yOffPx: -64, radiusPx: 160, intensity: 0.32, phase: 3.4 };
+      const hProps: Array<[string, number, number, number, PropDef['light']?]> = [
+        ['timberHouse', hx - 4.8, hy - 2.8, 2.0],
+        ['campTentSmall', hx + 4.2, hy - 2.4, 1.5],
+        ['campFire', hx, hy + 1.2, 0.75, fireLamp],
+        ['lantern', hx + 2.2, hy - 1.4, 1.15, lamp2],
+        ['campWeaponRack', hx - 2.8, hy + 2.2, 1.15],
+        ['burntFence', hx + 6.4, hy + 1.8, 0.6],
+        ['burntFence', hx + 7.6, hy + 1.8, 0.6],
+        ['burntFence', hx - 8.2, hy + 1.4, 0.6],
+        ['swampReeds', hx + 8.6, hy - 0.8, 1.05],
+        ['swampReeds', hx - 7.4, hy - 1.4, 1.05],
+        ['swampReeds', hx + 1.6, hy + 4.4, 1.05],
+        ['swampReeds', hx + 5.4, hy + 4.8, 1.05],
+        ['swampLog', hx - 5.6, hy + 3.4, 0.5],
+        ['campBarricade', hx + 9.4, hy + 2.6, 0.8],
+        ['barrels', hx - 2.2, hy - 0.6, 0.35],
+        ['crates', hx + 1.6, hy + 3.2, 0.45],
+        ['rockyBoulderLarge', hx - 9.6, hy + 3.4, 0.5],
+        ['rockyTwistedPine', hx + 10.2, hy - 2.6, 2.2],
+        ['deadTree', hx - 11.2, hy - 1.2, 3.4],
+      ];
+      for (const [sprite, wx, wy, heightH, light] of hProps) {
+        const heightPx = scalePx(heightH);
+        const tall = sprite === 'deadTree' || sprite === 'rockyTwistedPine';
+        const bld = sprite === 'timberHouse';
+        const rx = heightPx * (tall ? 0.34 : bld ? 0.62 : 0.46);
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
