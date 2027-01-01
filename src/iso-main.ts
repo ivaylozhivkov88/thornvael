@@ -1079,6 +1079,34 @@ export class IsoMainRenderer {
         }
       }
     }
+    // ZONE-6: Warlord Grok'tar's War-Camp - palisade wings, banner, fire and weapon rack at every warband tent
+    const wc = this.zones.find((z) => z.id === 'm01-warcamp');
+    if (wc) {
+      const wb: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= wc.x && o.x < wc.x + wc.w && o.y >= wc.y && o.y < wc.y + wc.h) wb.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      let wi = 0;
+      for (const b of wb) {
+        const side = wi % 2 === 0 ? -1 : 1;
+        const fireLamp: PropDef['light'] = { xOffPx: 0, yOffPx: -44, radiusPx: 190, intensity: 0.4, phase: wi * 1.9 };
+        const extra: Array<[string, number, number, number, PropDef['light']?]> = [
+          ['campPalisade', b.x + side * 3.6, b.y - 2.6, 1.15],
+          ['campPalisade', b.x + side * 4.8, b.y - 2.6, 1.15],
+          ['campFire', b.x - side * 2.4, b.y + 2.8, 0.75, fireLamp],
+          ['campBanner', b.x + side * 1.8, b.y + 3.2, 1.7],
+          ['campWeaponRack', b.x - side * 4.0, b.y + 1.6, 1.15],
+          ['campCrates', b.x + side * 3.2, b.y + 1.0, 0.45],
+        ];
+        for (const [sprite, wx, wy, heightH, light] of extra) {
+          const heightPx = scalePx(heightH);
+          const rx = heightPx * (sprite === 'campBanner' ? 0.34 : 0.46);
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+        }
+        wi++;
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
