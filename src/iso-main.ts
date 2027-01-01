@@ -521,7 +521,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1020,13 +1020,14 @@ export class IsoMainRenderer {
     const treeH = Math.min(SCALE_STANDARD.treeMax, Math.max(SCALE_STANDARD.treeMin, SCALE_STANDARD.treeMin + h2 * 0.8));
     const fireLight = (phase: number, y: number, r: number, i: number): PropDef['light'] => ({ xOffPx: 0, yOffPx: y, radiusPx: r, intensity: i, phase });
     if (z === 'm01-willows' || z === 'm02') {
-      if (hash < 0.34) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
-      if (hash < 0.46) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
-      if (hash < 0.52) return { sprite: 'swampLilies', heightH: 0.2, isTree: false };
-      if (hash < 0.62) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
-      if (hash < 0.72) return { sprite: 'swampLantern', heightH: 1.35, isTree: false, light: fireLight(hash * 5, -44, 160, 0.34) };
-      if (hash < 0.86) return { sprite: 'deadTree', heightH: treeH, isTree: true };
-      if (hash < 0.94) return { sprite: 'birch', heightH: treeH, isTree: true };
+      if (hash < 0.36) return { sprite: 'swampWillow', heightH: 3.3 + h2 * 0.7, isTree: true };
+      if (hash < 0.48) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
+      if (hash < 0.55) return { sprite: 'swampDock', heightH: 0.5, isTree: false };
+      if (hash < 0.61) return { sprite: 'swampLilies', heightH: 0.2, isTree: false };
+      if (hash < 0.7) return { sprite: 'swampLog', heightH: 0.5, isTree: false };
+      if (hash < 0.79) return { sprite: 'swampLantern', heightH: 1.35, isTree: false, light: fireLight(hash * 5, -44, 160, 0.34) };
+      if (hash < 0.89) return { sprite: 'deadTree', heightH: treeH, isTree: true };
+      if (hash < 0.95) return { sprite: 'birch', heightH: treeH, isTree: true };
       return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
     }
     if (z === 'm01-ford' || z === 'm08') {
@@ -1200,6 +1201,7 @@ export class IsoMainRenderer {
       softEdges: this.edgeMasks.length > 0,
       town: { dressing: this.lastDrawn.townDressing, smoke: this.lastDrawn.smoke },
       outskirts: { fields: this.farmFields.length },
+      mist: this.lastDrawn.mist,
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1593,6 +1595,8 @@ export class IsoMainRenderer {
     }
 
     const drawnProps = items.filter((it) => it.type === 'prop');
+    const camZone = this.zoneAt(this.lastCamTileX, this.lastCamTileY);
+    const misty = camZone === 'm01-willows' || camZone === 'm02';
     const used0101 = new Set<string>();
     for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
     this.lastDrawn = {
@@ -1604,6 +1608,7 @@ export class IsoMainRenderer {
       art0101Props: drawnProps.filter((it) => it.prop && ART_0101.has(it.prop.sprite)).length,
       smoke: smokes.length,
       townDressing: drawnProps.filter((it) => it.prop && it.prop.mapIndex < 0).length,
+      mist: misty,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
     };
@@ -1638,6 +1643,27 @@ export class IsoMainRenderer {
       ctx.fill();
     }
     ctx.globalCompositeOperation = 'source-over';
+    if (misty) this.drawMist(tSec, W, Hh, z);
+  }
+
+  private drawMist(t: number, W: number, H: number, z: number): void {
+    const ctx = this.ctx;
+    ctx.save();
+    for (let i = 0; i < 16; i++) {
+      const sp = 6 + (i % 4) * 2.4;
+      const bx = ((i * 197.3 + t * sp) % (W + 520)) - 260;
+      const by = ((i * 131.7 + Math.sin(t * 0.2 + i) * 40 + H * 0.13) % (H + 200)) - 100;
+      const rad = (150 + (i % 5) * 46) * z;
+      const a = 0.06 + 0.04 * (0.5 + 0.5 * Math.sin(t * 0.35 + i * 1.7));
+      const g = ctx.createRadialGradient(bx, by, 0, bx, by, rad);
+      g.addColorStop(0, `rgba(198,214,200,${a.toFixed(3)})`);
+      g.addColorStop(1, 'rgba(198,214,200,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(bx, by, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   private enemyArtFor(family: string): string {

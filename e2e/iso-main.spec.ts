@@ -29,6 +29,7 @@ interface IsoMainState {
   softEdges: boolean;
   town: { dressing: number; smoke: number };
   outskirts: { fields: number };
+  mist: boolean;
   lighting: { vignette: boolean; heroLightRadiusPx: number; warmLights: number; heroRim: boolean };
   drawn: { tiles: number; props: number; enemies: number; npcs: number };
   art0101: { sprites: number; textures: number; props: number; used: string[] };
@@ -246,6 +247,7 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
       const st = await stateOf(page);
       expect(st.art0101.props, `${c.id} uses 01.01 props`).toBeGreaterThan(2);
       for (const name of c.expect) expect(st.art0101.used, `${c.id} should draw ${name}`).toContain(name);
+      if (c.id === 'm01-willows') expect(st.mist, 'Willows drift fog').toBe(true);
       for (const name of st.art0101.used) seen.add(name);
     }
     // across the five themed zones every 01.01 sheet family is represented
