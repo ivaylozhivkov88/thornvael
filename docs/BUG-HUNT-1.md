@@ -39,6 +39,7 @@
 - `npx tsc --noEmit` 0; `npx biome check tools/playtest-drive.mjs` чисто; `node tools/check-repo.mjs` минава.
 - **Жива проверка на BUG-1/BUG-2 (Deploy 53063649099 green, commit 511bf2b8, CI 53063649069 green):** официалният драйвер срещу live build, реален Chrome, Normal, 8 мин — 29 kills, 0 deaths, Lv 4; `m01-outskirts`: `objective item picked` → `objective done (take)` → `m01-outskirts taken after 13 kills` (3.6 мин); m01-willows взета за 2.4 мин; m01-ford започнат. Жива снимка: `docs/screenshots/2027-01-01-bughunt-outskirts-clear.png` + `assets.json`.
 - **BUG-3 проверка (локален production build, реален Chrome, GPU):** m03 (fix1): 21 kills, 0 deaths, **0 stalls**, m01-outskirts `done+picked`; m04 (fix1): 18 kills, 0 deaths, **0 stalls**, m04 `done+picked` + m01-outskirts `done+picked`.
+- **Deploy на BUG-3:** commit `068d852b` — CI **53093261463** green, Deploy **53093261549** green. Промяната е само в тестовия драйвер + документация (без промяна в играта), затова live-проверка на gameplay не е приложима; локалната проверка е върху същия production build (`npx vite build`).
 
 ## Zone sweep m02..m11 (реален Chrome, production build, 01.01.2027 06:05–07:14 Sofia)
 

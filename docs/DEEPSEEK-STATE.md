@@ -1,5 +1,10 @@
 # DEEPSEEK-STATE
 
+## 2026-01-01 07:52 Sofia - BUG-3 Deploy green (068d852b)
+
+- CI **53093261463** green, Deploy **53093261549** green. Промяната е само в tools/playtest-drive.mjs + docs (BUG-HUNT-1/BUG-3, zone sweep m02..m11); BUG-3 е проверен локално върху production build (m03/m04: 0 stalls, Ford Ledger вдигнат).
+- **Пик час 08:00–12:00 Sofia:** спирам тежките задачи; следващо продължение в 12:00 (Q8-5 чака решение за баланс; BUG-HUNT-1 дълбок проход; Q8-6..Q8-11; Q8-край).
+
 ## 2026-01-01 07:15 Sofia - BUG-HUNT-1: BUG-3 (драйвер: задържан WASD отменя pickup) поправен + zone sweep m02..m11 (10 зони, 16 пробега, 0 грешки)
 
 - **BUG-3:** когато героят е на 0.0t от торбата и драйверът вика pickupLoot, задържана WASD посока пуска move ордер всеки тик и презаписва Ord.Pickup → 10 мин стоене (m01-outskirts, 190.0,86.2 и 193.1,87.8). Поправка в tools/playtest-drive.mjs: setKeys({}) + 140 ms преди pickupLoot и 160 ms след. След поправката m03/m04 пробези: 0 stalls, Ford Ledger вдигнат.
