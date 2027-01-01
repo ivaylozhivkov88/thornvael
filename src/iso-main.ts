@@ -1370,6 +1370,38 @@ export class IsoMainRenderer {
         this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
       }
     }
+    // ZONE-15: Undervault Links - ruined vault entrance: great arch, torch pair, column rows, statues, sarcophagus, slabs and rubble
+    const vault = this.zones.find((z) => z.id === 'm10');
+    if (vault) {
+      const ux = vault.x + vault.w / 2;
+      const uy = vault.y + vault.h / 2;
+      const t1: PropDef['light'] = { xOffPx: 0, yOffPx: -50, radiusPx: 155, intensity: 0.35, phase: 0.5 };
+      const t2: PropDef['light'] = { xOffPx: 0, yOffPx: -50, radiusPx: 155, intensity: 0.35, phase: 2.2 };
+      const b1: PropDef['light'] = { xOffPx: 0, yOffPx: -58, radiusPx: 185, intensity: 0.4, phase: 3.7 };
+      const uProps: Array<[string, number, number, number, PropDef['light']?]> = [
+        ['templeArch', ux, uy - 5.2, 2.2],
+        ['templeTorch', ux - 2.8, uy - 4.2, 1.0, t1],
+        ['templeTorch', ux + 2.8, uy - 4.2, 1.0, t2],
+        ['templeColumn', ux - 5.4, uy - 1.4, 2.2],
+        ['templeColumn', ux + 5.4, uy - 1.4, 2.2],
+        ['templeColumn', ux - 8.0, uy + 2.6, 2.1],
+        ['templeColumn', ux + 8.0, uy + 2.6, 2.1],
+        ['templeBrokenColumn', ux - 3.2, uy + 3.2, 1.0],
+        ['templeStatue', ux + 3.4, uy + 2.8, 1.45],
+        ['templeSarcophagus', ux, uy + 5.2, 0.85],
+        ['templeBrazier', ux - 6.0, uy + 5.6, 1.35, b1],
+        ['templeSlab', ux - 1.6, uy + 2.4, 0.35],
+        ['templeSlab', ux + 1.8, uy + 1.8, 0.35],
+        ['templeRubble', ux - 10.2, uy - 2.6, 1.1],
+        ['templeRubble', ux + 10.4, uy - 2.2, 1.1],
+      ];
+      for (const [sprite, wx, wy, heightH, light] of uProps) {
+        const heightPx = scalePx(heightH);
+        const narrow = sprite === 'templeColumn' || sprite === 'templeBrokenColumn' || sprite === 'templeStatue' || sprite === 'templeArch';
+        const rx = heightPx * (narrow ? 0.46 : 0.55);
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39, light });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
