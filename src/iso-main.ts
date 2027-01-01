@@ -170,6 +170,7 @@ const TERRAIN_FILES: Record<string, string> = {
   swampTerrain: 'art/sprites/ground-tiles/swamp-terrain.webp',
   rockyTerrain: 'art/sprites/ground-tiles/rocky-terrain.webp',
   riverSand: 'art/sprites/ground-tiles/river-sand.webp',
+  strawFloor: 'art/sprites/ground-tiles/straw-floor.webp',
 };
 
 const PROP_FILES: Record<string, string> = {
@@ -490,6 +491,7 @@ export class IsoMainRenderer {
   private zones: readonly IsoZoneRect[] = [];
   private props: PropDef[] = [];
   private townSet = new Set<number>();
+  private farmFields: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
 
   private readonly imgs = new Map<string, Img>();
   private readonly variants = new Map<string, HTMLCanvasElement[]>();
@@ -964,6 +966,35 @@ export class IsoMainRenderer {
         });
       }
     }
+    // ZONE-1: Thornwick Outskirts farms (visual only, ready farm props; farm fields are painted by cellTerrain)
+    const out = this.zones.find((z) => z.id === 'm01-outskirts');
+    if (out) {
+      const bld: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= out.x && o.x < out.x + out.w && o.y >= out.y && o.y < out.y + out.h) bld.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      this.farmFields = [];
+      for (const b of bld) {
+        this.farmFields.push({ x0: b.x - 11, y0: b.y - 6, x1: b.x - 3, y1: b.y + 6 });
+        this.farmFields.push({ x0: b.x + 4, y0: b.y - 5, x1: b.x + 11, y1: b.y + 5 });
+      }
+      const farmProps: Array<[string, number, number, number]> = [
+        ['well', 126.2, 71.0, 0.95], ['hayCart', 132.6, 70.5, 0.9], ['grainSacks', 131.4, 69.0, 0.45], ['barrels', 126.6, 67.4, 0.35],
+        ['fence', 122.6, 66.4, 0.6], ['fence', 123.8, 66.4, 0.6], ['fence', 125.0, 66.4, 0.6], ['fence', 126.2, 66.4, 0.6], ['fence', 127.4, 66.4, 0.6],
+        ['fence', 133.6, 72.4, 0.6], ['fence', 134.8, 72.4, 0.6], ['fence', 136.0, 72.4, 0.6],
+        ['well', 126.3, 100.9, 0.95], ['hayCart', 132.7, 100.4, 0.9], ['grainSacks', 131.5, 98.9, 0.45], ['crates', 126.5, 97.4, 0.45],
+        ['fence', 122.6, 96.4, 0.6], ['fence', 123.8, 96.4, 0.6], ['fence', 125.0, 96.4, 0.6], ['fence', 126.2, 96.4, 0.6],
+        ['fence', 133.6, 102.5, 0.6], ['fence', 134.8, 102.5, 0.6], ['fence', 136.0, 102.5, 0.6],
+        ['well', 73.4, 24.2, 0.95], ['hayCart', 72.4, 20.6, 0.9], ['grainSacks', 70.4, 20.2, 0.45], ['barrels', 71.0, 23.4, 0.35],
+        ['fence', 70.2, 19.0, 0.6], ['fence', 71.4, 19.0, 0.6], ['fence', 72.6, 19.0, 0.6],
+      ];
+      for (const [sprite, wx, wy, heightH] of farmProps) {
+        const heightPx = scalePx(heightH);
+        const rx = heightPx * (sprite === 'well' ? 0.5 : 0.42);
+        this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39 });
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -974,6 +1005,7 @@ export class IsoMainRenderer {
     if (z === 'm01-bluff' || z === 'm05') return hash < 0.55 ? 'watchtower' : 'cottage';
     if (z === 'm01-ford' || z === 'm08') return hash < 0.5 ? 'timberHouse' : 'cottage';
     if (z === 'm04' || z === 'm10') return 'ruinedHouse';
+    if (z === 'm01-outskirts') return hash < 0.4 ? 'timberHouse' : hash < 0.75 ? 'cottage' : 'stable';
     if (z === 'm03') return hash < 0.5 ? 'watchtower' : hash < 0.8 ? 'cottage' : 'ruinedHouse';
     if (z === 'm06' || z === 'm09') return hash < 0.45 ? 'warehouse' : hash < 0.8 ? 'timberHouse' : 'cottage';
     return hash < 0.4 ? 'cottage' : hash < 0.7 ? 'timberHouse' : hash < 0.88 ? 'bakery' : 'ruinedHouse';
@@ -1070,6 +1102,17 @@ export class IsoMainRenderer {
       if (hash < 0.94) return { sprite: 'rockyRidge', heightH: 1.3, isTree: false };
       return { sprite: 'rockyBoulder', heightH: 0.4, isTree: false };
     }
+    if (z === 'm01-outskirts') {
+      if (hash < 0.03) return { sprite: 'fence', heightH: 0.6, isTree: false };
+      if (hash < 0.05) return { sprite: 'hayCart', heightH: 0.9, isTree: false };
+      if (hash < 0.075) return { sprite: 'grainSacks', heightH: 0.45, isTree: false };
+      if (hash < 0.105) return { sprite: 'swampReeds', heightH: 1.05, isTree: false };
+      if (hash < 0.4) return { sprite: 'oak', heightH: treeH, isTree: true };
+      if (hash < 0.62) return { sprite: 'pine', heightH: treeH, isTree: true };
+      if (hash < 0.78) return { sprite: 'birch', heightH: treeH, isTree: true };
+      if (hash < 0.88) return { sprite: 'deadTree', heightH: treeH, isTree: true };
+      return { sprite: 'bramble', heightH: 1.0 + h2 * 0.3, isTree: true };
+    }
     if (hash < 0.42) return { sprite: 'oak', heightH: treeH, isTree: true };
     if (hash < 0.74) return { sprite: 'pine', heightH: treeH, isTree: true };
     if (hash < 0.88) return { sprite: 'deadTree', heightH: treeH, isTree: true };
@@ -1156,6 +1199,7 @@ export class IsoMainRenderer {
       shadows: true,
       softEdges: this.edgeMasks.length > 0,
       town: { dressing: this.lastDrawn.townDressing, smoke: this.lastDrawn.smoke },
+      outskirts: { fields: this.farmFields.length },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1691,6 +1735,18 @@ export class IsoMainRenderer {
     if (mf >= 0.3) return { key: pick(['swampTerrain', 'swampTerrain', 'dirtMuddy', 'grassDark']), water: false, rock: false, marsh: true };
     if (z === 'm04' || z === 'm10') return { key: df >= 0.45 ? 'stoneSlabs' : pick(['stoneSlabs', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
     if (z === 'm01-granary' || z === 'm11') return { key: df >= 0.45 ? pick(['ashSeamless', 'dirtMuddy', 'ashSeamless']) : pick(['ashSeamless', 'ashSeamless', 'grassDark', 'grassStones']), water: false, rock: false, marsh: false };
+    if (z === 'm01-outskirts') {
+      if (df >= 0.45) return { key: pick(['dirtRoad', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
+      const cwx = (cx + 0.5) * CELL;
+      const cwy = (cy + 0.5) * CELL;
+      for (const f of this.farmFields) {
+        if (cwx >= f.x0 && cwx <= f.x1 && cwy >= f.y0 && cwy <= f.y1) {
+          return { key: hash < 0.48 ? 'strawFloor' : hash < 0.8 ? 'dirtMuddy' : 'gravel', water: false, rock: false, marsh: false };
+        }
+      }
+      if (df >= 0.2 && hash < 0.35) return { key: pick(['dirtMuddy', 'dirtMuddy', 'gravel', 'dirtRoad']), water: false, rock: false, marsh: false };
+      return { key: pick(['grassDark', 'grassDark', 'grassFlowers', 'grassStones', 'dirtMuddy']), water: false, rock: false, marsh: false };
+    }
     if (df >= 0.45) {
       if (z === 'm01-ford' || z === 'm08') return { key: pick(['riverSand', 'riverSand', 'dirtMuddy', 'gravel']), water: false, rock: false, marsh: false };
       if (z === 'm01-willows' || z === 'm02') return { key: pick(['dirtMuddy', 'swampTerrain']), water: false, rock: false, marsh: false };
