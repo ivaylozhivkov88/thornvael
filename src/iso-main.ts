@@ -522,7 +522,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1024,6 +1024,33 @@ export class IsoMainRenderer {
         fIdx++;
       }
     }
+    // ZONE-4: The Burned Granary - charred beams, ash piles, broken fences, burnt carts around the farmsteads (visual only)
+    const gr = this.zones.find((z) => z.id === 'm01-granary');
+    if (gr) {
+      const gb: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= gr.x && o.x < gr.x + gr.w && o.y >= gr.y && o.y < gr.y + gr.h) gb.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      for (const b of gb) {
+        const extra: Array<[string, number, number, number]> = [
+          ['burntBeams', b.x + 2.6, b.y + 2.1, 0.5],
+          ['burntAshLarge', b.x - 2.9, b.y + 2.5, 0.35],
+          ['burntAshSmall', b.x + 1.5, b.y - 2.3, 0.22],
+          ['burntFence', b.x - 3.7, b.y + 0.5, 0.6],
+          ['burntFence', b.x - 2.5, b.y + 0.5, 0.6],
+          ['burntCart', b.x + 3.7, b.y - 0.7, 1.0],
+          ['burntBarrels', b.x - 1.3, b.y + 2.9, 0.4],
+          ['burntTreeSmall', b.x - 4.4, b.y - 2.6, 2.4],
+        ];
+        for (const [sprite, wx, wy, heightH] of extra) {
+          const heightPx = scalePx(heightH);
+          const tree = sprite.startsWith('burntTree');
+          const rx = heightPx * (tree ? 0.34 : 0.46);
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39 });
+        }
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -1231,6 +1258,7 @@ export class IsoMainRenderer {
       town: { dressing: this.lastDrawn.townDressing, smoke: this.lastDrawn.smoke },
       outskirts: { fields: this.farmFields.length },
       mist: this.lastDrawn.mist,
+      ashWind: this.lastDrawn.ashWind,
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1626,6 +1654,7 @@ export class IsoMainRenderer {
     const drawnProps = items.filter((it) => it.type === 'prop');
     const camZone = this.zoneAt(this.lastCamTileX, this.lastCamTileY);
     const misty = camZone === 'm01-willows' || camZone === 'm02';
+    const ashy = camZone === 'm01-granary' || camZone === 'm11';
     const used0101 = new Set<string>();
     for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
     this.lastDrawn = {
@@ -1638,6 +1667,7 @@ export class IsoMainRenderer {
       smoke: smokes.length,
       townDressing: drawnProps.filter((it) => it.prop && it.prop.mapIndex < 0).length,
       mist: misty,
+      ashWind: ashy,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
     };
@@ -1673,6 +1703,24 @@ export class IsoMainRenderer {
     }
     ctx.globalCompositeOperation = 'source-over';
     if (misty) this.drawMist(tSec, W, Hh, z);
+    if (ashy) this.drawAshWind(tSec, W, Hh, z);
+  }
+
+  private drawAshWind(t: number, W: number, H: number, z: number): void {
+    const ctx = this.ctx;
+    ctx.save();
+    for (let i = 0; i < 26; i++) {
+      const sp = 12 + (i % 5) * 5;
+      const px = ((i * 173.7 - t * sp) % (W + 80) + W + 80) % (W + 80) - 40;
+      const py = ((i * 97.3 + t * (3 + (i % 3) * 2) + Math.sin(t * 0.8 + i) * 16) % (H + 60)) - 30;
+      const r = (1.4 + (i % 4) * 0.6) * z * 1.6;
+      const a = 0.18 + 0.16 * (0.5 + 0.5 * Math.sin(t * 1.3 + i * 2.1));
+      ctx.fillStyle = `rgba(205,200,190,${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(px, py, r, r * 0.55, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   private drawMist(t: number, W: number, H: number, z: number): void {
