@@ -1051,6 +1051,34 @@ export class IsoMainRenderer {
         }
       }
     }
+    // ZONE-5: Bluff Ridge - rock shelves, boulders, twisted pines and a stone arch around the ridge watchposts
+    const bluff = this.zones.find((z) => z.id === 'm01-bluff');
+    if (bluff) {
+      const bb: Array<{ x: number; y: number }> = [];
+      for (let i = 0; i < objs.length; i++) {
+        const o = objs[i]!;
+        if (o.kind === 1 && o.x >= bluff.x && o.x < bluff.x + bluff.w && o.y >= bluff.y && o.y < bluff.y + bluff.h) bb.push({ x: o.x + 0.5, y: o.y + 0.5 });
+      }
+      for (const b of bb) {
+        const extra: Array<[string, number, number, number]> = [
+          ['rockyArch', b.x - 5.2, b.y + 1.6, 2.0],
+          ['rockyPeak', b.x + 5.4, b.y - 1.8, 2.6],
+          ['rockyRidge', b.x + 4.2, b.y + 2.4, 1.3],
+          ['rockyBoulderLarge', b.x - 2.8, b.y + 3.2, 0.5],
+          ['rockyBoulder', b.x + 2.4, b.y + 3.4, 0.4],
+          ['rockyOutcrop', b.x - 4.6, b.y + 3.6, 0.5],
+          ['rockyPine', b.x - 3.2, b.y - 2.8, 3.6],
+          ['rockyTwistedPine', b.x + 2.8, b.y - 2.4, 2.3],
+          ['rockyPine', b.x + 6.2, b.y + 1.2, 3.4],
+        ];
+        for (const [sprite, wx, wy, heightH] of extra) {
+          const heightPx = scalePx(heightH);
+          const tree = sprite === 'rockyPine' || sprite === 'rockyTwistedPine';
+          const rx = heightPx * (tree ? 0.34 : 0.46);
+          this.props.push({ mapIndex: -1, wx, wy, depth: (wx + wy) / CELL, sprite, heightPx, shadowRx: rx, shadowRy: rx * 0.39 });
+        }
+      }
+    }
   }
 
   private buildingForZone(zoneId: string | undefined, hash: number): string {
@@ -1653,7 +1681,7 @@ export class IsoMainRenderer {
 
     const drawnProps = items.filter((it) => it.type === 'prop');
     const camZone = this.zoneAt(this.lastCamTileX, this.lastCamTileY);
-    const misty = camZone === 'm01-willows' || camZone === 'm02';
+    const misty = camZone === 'm01-willows' || camZone === 'm02' || camZone === 'm01-bluff' || camZone === 'm05';
     const ashy = camZone === 'm01-granary' || camZone === 'm11';
     const used0101 = new Set<string>();
     for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
@@ -1725,16 +1753,22 @@ export class IsoMainRenderer {
 
   private drawMist(t: number, W: number, H: number, z: number): void {
     const ctx = this.ctx;
+    const highland = this.zoneAt(this.lastCamTileX, this.lastCamTileY) === 'm01-bluff' || this.zoneAt(this.lastCamTileX, this.lastCamTileY) === 'm05';
+    const rgb = highland ? '196,212,228' : '198,214,200';
+    const count = highland ? 20 : 16;
+    const baseA = highland ? 0.05 : 0.06;
     ctx.save();
-    for (let i = 0; i < 16; i++) {
-      const sp = 6 + (i % 4) * 2.4;
+    for (let i = 0; i < count; i++) {
+      const sp = (highland ? 4 : 6) + (i % 4) * 2.4;
       const bx = ((i * 197.3 + t * sp) % (W + 520)) - 260;
-      const by = ((i * 131.7 + Math.sin(t * 0.2 + i) * 40 + H * 0.13) % (H + 200)) - 100;
-      const rad = (150 + (i % 5) * 46) * z;
-      const a = 0.06 + 0.04 * (0.5 + 0.5 * Math.sin(t * 0.35 + i * 1.7));
+      // two parallax bands: far slower band rides higher, near band drifts lower and faster
+      const layer = i % 2;
+      const by = ((i * 131.7 + Math.sin(t * 0.2 + i) * 40 + H * (layer ? 0.42 : 0.16)) % (H + 200)) - 100;
+      const rad = ((layer ? 170 : 130) + (i % 5) * 46) * z;
+      const a = baseA + 0.035 * (0.5 + 0.5 * Math.sin(t * 0.35 + i * 1.7));
       const g = ctx.createRadialGradient(bx, by, 0, bx, by, rad);
-      g.addColorStop(0, `rgba(198,214,200,${a.toFixed(3)})`);
-      g.addColorStop(1, 'rgba(198,214,200,0)');
+      g.addColorStop(0, `rgba(${rgb},${a.toFixed(3)})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(bx, by, rad, 0, Math.PI * 2);

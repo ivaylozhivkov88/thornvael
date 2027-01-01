@@ -249,7 +249,7 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
       const st = await stateOf(page);
       expect(st.art0101.props, `${c.id} uses 01.01 props`).toBeGreaterThan(2);
       for (const name of c.expect) expect(st.art0101.used, `${c.id} should draw ${name}`).toContain(name);
-      if (c.id === 'm01-willows') expect(st.mist, 'Willows drift fog').toBe(true);
+      if (c.id === 'm01-willows' || c.id === 'm01-bluff') expect(st.mist, `${c.id} drift fog`).toBe(true);
       if (c.id === 'm01-granary') expect(st.ashWind, 'Burned Granary ash wind').toBe(true);
       for (const name of st.art0101.used) seen.add(name);
     }
