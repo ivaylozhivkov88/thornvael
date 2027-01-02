@@ -31,6 +31,7 @@ interface IsoMainState {
   outskirts: { fields: number };
   mist: boolean;
   ashWind: boolean;
+  grass: { tufts: number; bent: number };
   lighting: { vignette: boolean; heroLightRadiusPx: number; warmLights: number; heroRim: boolean };
   drawn: { tiles: number; props: number; enemies: number; npcs: number };
   art0101: { sprites: number; textures: number; props: number; used: string[] };
@@ -220,6 +221,9 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
     expect(st.drawn.enemies).toBeGreaterThan(0);
     // ZONE-1: farm fields around the two outskirts farmsteads
     expect(st.outskirts.fields).toBeGreaterThanOrEqual(4);
+    // POLISH-GRASS: grass tufts drawn around the hero and bending away from the squad
+    expect(st.grass.tufts).toBeGreaterThan(5);
+    expect(st.grass.bent).toBeGreaterThan(0);
     await expect(page.locator('#iso-world')).toBeVisible();
     expect(errors).toEqual([]);
   });

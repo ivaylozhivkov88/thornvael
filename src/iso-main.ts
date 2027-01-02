@@ -493,6 +493,7 @@ export class IsoMainRenderer {
   private props: PropDef[] = [];
   private townSet = new Set<number>();
   private farmFields: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+  private grassCells: Array<{ cx: number; cy: number; key: string; marsh: boolean }> = [];
 
   private readonly imgs = new Map<string, Img>();
   private readonly variants = new Map<string, HTMLCanvasElement[]>();
@@ -521,7 +522,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, grassTufts: 0, grassBent: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1668,6 +1669,7 @@ export class IsoMainRenderer {
       outskirts: { fields: this.farmFields.length },
       mist: this.lastDrawn.mist,
       ashWind: this.lastDrawn.ashWind,
+      grass: { tufts: this.lastDrawn.grassTufts, bent: this.lastDrawn.grassBent },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1779,6 +1781,13 @@ export class IsoMainRenderer {
     this.drawTerrain(map, ctx);
 
     const tSec = performance.now() / 1000;
+    const squadG: Array<[number, number]> = [];
+    for (let i = 0; i < sim.count; i++) {
+      if (i !== 0 && (sim.team[i] ?? 1) !== 0) continue;
+      if (sim.cb.hp[i]! <= 0 || sim.hidden[i] === 1) continue;
+      squadG.push([sim.x[i]! / FP, sim.y[i]! / FP]);
+    }
+    const grassStats = this.drawGrass(tSec, squadG);
     const lights: LightDef[] = [];
     const items: DrawItem[] = [];
     let order = 0;
@@ -2074,6 +2083,8 @@ export class IsoMainRenderer {
       lights: lights.length,
       art0101Props: drawnProps.filter((it) => it.prop && ART_0101.has(it.prop.sprite)).length,
       smoke: smokes.length,
+      grassTufts: grassStats.tufts,
+      grassBent: grassStats.bent,
       townDressing: drawnProps.filter((it) => it.prop && it.prop.mapIndex < 0).length,
       mist: misty,
       ashWind: ashy,
@@ -2188,6 +2199,76 @@ export class IsoMainRenderer {
     for (const [re, sprite] of rules) if (re.test(s)) return sprite;
     const idx = Math.floor(strHash(id || name || 'npc') * TOWNSFOLK.length) % TOWNSFOLK.length;
     return TOWNSFOLK[idx]!;
+  }
+
+  // POLISH-GRASS: procedural grass tufts and marsh reeds that bend away from nearby squad members
+  private drawGrass(tSec: number, squad: Array<[number, number]>): { tufts: number; bent: number } {
+    const ctx = this.ctx;
+    const z = this.isoZoom;
+    let drawn = 0;
+    let bentCount = 0;
+    const MAX_TUFTS = 220;
+    for (const cell of this.grassCells) {
+      if (drawn >= MAX_TUFTS) break;
+      const perCell = cell.marsh ? 8 : 6;
+      for (let k = 0; k < perCell && drawn < MAX_TUFTS; k++) {
+        const h = hash2(cell.cx * 97 + k * 13 + 5, cell.cy * 89 + k * 7 + 11);
+        if (h > 0.72) continue; // sparse coverage keeps rows readable and FPS safe
+        const h2 = hash2(cell.cx * 53 + k * 29 + 3, cell.cy * 61 + k * 17 + 19);
+        const wx = cell.cx * CELL + h * CELL;
+        const wy = cell.cy * CELL + h2 * CELL;
+        const sc = this.toScreen(wx, wy);
+        if (sc.x < -40 || sc.x > this.lastViewW + 40 || sc.y < -60 || sc.y > this.lastViewH + 40) continue;
+        // bend away from nearest squad member (world distance < 2.4 tiles)
+        let bx = 0;
+        let by = 0;
+        let best = 2.4;
+        let bend = 0;
+        for (const [ux, uy] of squad) {
+          const d = Math.hypot(wx - ux, wy - uy);
+          if (d < best) {
+            best = d;
+            bend = 1 - d / 2.4;
+            const inv = d > 0.001 ? 1 / d : 0;
+            bx = (wx - ux) * inv;
+            by = (wy - uy) * inv;
+          }
+        }
+        if (bend > 0) bentCount++;
+        // world direction -> iso screen direction
+        const sdx = (bx - by) * (ISO_HALF_W / CELL);
+        const reed = cell.marsh;
+        const blades = reed ? 4 : 3;
+        const baseH = (reed ? 26 + h2 * 16 : 9 + h2 * 8) * z;
+        const sway = Math.sin(tSec * 1.6 + h * 9 + cell.cx * 0.7) * (reed ? 3.2 : 1.7) * z;
+        const lean = bend * (reed ? 22 : 11) * z;
+        for (let b = 0; b < blades; b++) {
+          const off = (b - (blades - 1) / 2) * (reed ? 2.6 : 2.0) * z;
+          const tipX = sc.x + off + sway + sdx * lean + (h - 0.5) * 6 * z;
+          const tipY = sc.y - baseH * (0.8 + 0.35 * h2 * (b % 2 === 0 ? 1 : 0.8)) + Math.abs(sdx) * lean * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(sc.x + off, sc.y);
+          ctx.quadraticCurveTo(sc.x + off + (tipX - sc.x - off) * 0.35, sc.y - baseH * 0.55, tipX, tipY);
+          if (reed) {
+            ctx.strokeStyle = b % 2 === 0 ? 'rgba(92,108,58,0.92)' : 'rgba(124,128,70,0.88)';
+            ctx.lineWidth = 1.9 * z;
+          } else {
+            ctx.strokeStyle = b % 2 === 0 ? 'rgba(68,96,46,0.85)' : 'rgba(96,120,58,0.8)';
+            ctx.lineWidth = 1.3 * z;
+          }
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          if (reed && b === 0) {
+            ctx.fillStyle = 'rgba(86,58,36,0.9)';
+            ctx.beginPath();
+            ctx.ellipse(tipX, tipY + 1.5 * z, 1.8 * z, 4.2 * z, sdx * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        drawn++;
+      }
+    }
+    return { tufts: drawn, bent: bentCount };
   }
 
   private drawSmoke(x: number, yTop: number, z: number, seed: number, t: number): void {
@@ -2337,6 +2418,7 @@ export class IsoMainRenderer {
     // each with a soft irregular alpha mask so transitions are organic (no hard tile borders).
     type CellDraw = { sc: ScreenPos; key: string; water: boolean; rock: boolean; marsh: boolean; vi: number; prio: number; cx: number; cy: number };
     const cells: CellDraw[] = [];
+    const grassCells: Array<{ cx: number; cy: number; key: string; marsh: boolean }> = [];
     for (let cy = cy0; cy < cy1; cy++) {
       for (let cx = cx0; cx < cx1; cx++) {
         const centerWx = (cx + 0.5) * CELL;
@@ -2353,9 +2435,15 @@ export class IsoMainRenderer {
         else if (t.key.startsWith('cobble')) prio = 3;
         else if (t.key === 'dirtRoad' || t.key === 'dirtMuddy' || t.key === 'gravel' || t.key === 'riverSand') prio = 2;
         else if (t.key === 'rockyTerrain' || t.key === 'ashSeamless' || t.key === 'ash' || t.key === 'swampTerrain' || t.key === 'stoneSlabs') prio = 1;
+        if (!t.water) {
+          if (t.key === 'grassDark' || t.key === 'grassFlowers' || t.key === 'grassStones' || t.key === 'swampTerrain') {
+            grassCells.push({ cx, cy, key: t.key, marsh: t.marsh || t.key === 'swampTerrain' });
+          }
+        }
         cells.push({ sc, key: t.key, water: t.water, rock: t.rock, marsh: t.marsh, vi, prio, cx, cy });
       }
     }
+    this.grassCells = grassCells;
     cells.sort((a, b) => a.prio - b.prio || a.cy - b.cy || a.cx - b.cx);
     const S = IsoMainRenderer.EDGE_STRETCH;
     const dw = ISO_TILE_W * z * S;
