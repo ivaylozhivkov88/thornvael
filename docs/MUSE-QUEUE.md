@@ -237,7 +237,7 @@ OpenCode Go е на 81% месечен лимит, подновяване 04.01.
 - [ ] TEST-10 Инвентар пълен, екипировка смяна, forge +0..+10 в игра
 - [ ] TEST-11 Всички врати, waypoints, преходи между зони, без засядане
 - [ ] TEST-12 Мобилна ширина: joystick, HUD, бой, куестове, fps
-- [ ] TEST-13 Клавиатура/мишка: движение, атака, pickup, без задържани клавиши
+- [x] TEST-13 Клавиатура/мишка: движение, атака, pickup, без задържани клавиши **DONE DeepSeek 02.01.2027 14:10 Sofia** — реален Chrome (production dist `1778aa36`): WASD KeyS движение + спиране веднага след отпускане (0.00 drift за 2 s, преди поправката 1.57+ плочки остатъчен ордер), поправка `1778aa36` (`sim.stop` при keyup на последния WASD клавиш); Mouse mode реален Shift+RMB move 3.62 плочки + drift 0.00; реален ляв клик бой в Outskirts (HP 120→111) и pickup 8 gold (Gold 300→308); 0 грешки; снимки `2027-01-02-test13-{mouse-move,attack-pickup}.png`; доклад `docs/KEYBOARD-MOUSE-CHECK.md`; `input+controls+camera` 19/19, `iso-main` e2e 4/4.
 - [x] TEST-14 Нула console грешки sweep всички зони след всички поправки **DONE DeepSeek 02.01.2027 09:15 Sofia** — `docs/BUG-HUNT-2.md`: 17/17 Акт 1 зони в реален Chrome (production dist `bf58b99b`), 0 console/page грешки; e2e 4/4 с 0 грешки; CI 53258263157 / Deploy 53258263142 зелени.
 - [ ] TEST-15 Нов играч първи 15 минути без помощ, къде се обърква доклад
 - [ ] TEST-16 Финал: Акт 1 passable доклад с доказателства, скрийншот Morvessa финал
