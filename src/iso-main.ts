@@ -1,5 +1,6 @@
 import { Terrain, TILE, type GameMap } from './map';
 import { FP, type Sim } from './sim/sim';
+import { partyMercIds } from './party';
 
 // Local copy of the approved Phase 0/1 projection + scale standard math (pure constants). Kept
 // inside this module on purpose: a shared chunk with the separate iso.html entries would be named
@@ -500,6 +501,17 @@ export class IsoMainRenderer {
   private waterCells: Array<{ x: number; y: number }> = [];
   private pathWaypoints = 0;
   private pathSignposts = 0;
+  // Q34: short combat speech bubbles above party units (hero + mercenaries), throttled and readable on phones
+  private bubbleState = {
+    active: [] as Array<{ unit: number; text: string; until: number; kind: string }>,
+    prevHp: new Map<number, number>(),
+    nextAt: new Map<number, number>(),
+    lastGlobal: -99,
+    shown: 0,
+    lastText: '',
+    inCombat: false,
+    armedVictory: false,
+  };
 
   private readonly imgs = new Map<string, Img>();
   private readonly variants = new Map<string, HTMLCanvasElement[]>();
@@ -1708,6 +1720,7 @@ export class IsoMainRenderer {
       weather: { active: this.lastDrawn.rainy, drops: this.lastDrawn.rainDrops, wind: this.lastDrawn.windGusts, ripples: this.lastDrawn.rainRipples },
       water: { cells: this.lastDrawn.waterCells, ripples: this.lastDrawn.waterRipples },
       paths: { waypoints: this.pathWaypoints, signposts: this.pathSignposts },
+      bubbles: { active: this.bubbleState.active.length, shown: this.bubbleState.shown, last: this.bubbleState.lastText },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1819,6 +1832,7 @@ export class IsoMainRenderer {
     this.drawTerrain(map, ctx);
 
     const tSec = performance.now() / 1000;
+    this.updateBubbles(sim, tSec);
     const squadG: Array<[number, number]> = [];
     for (let i = 0; i < sim.count; i++) {
       if (i !== 0 && (sim.team[i] ?? 1) !== 0) continue;
@@ -2136,6 +2150,9 @@ export class IsoMainRenderer {
       }
     }
 
+    // Q34: combat speech bubbles over party units
+    this.drawBubbles(ctx, sim, W, z, tSec);
+
     // ZONE-0: soft chimney smoke above Thornwick houses
     for (const sm of smokes) this.drawSmoke(sm.x, sm.yTop, z, sm.seed, tSec);
 
@@ -2212,6 +2229,145 @@ export class IsoMainRenderer {
     if (misty) this.drawMist(tSec, W, Hh, z);
     if (ashy) this.drawAshWind(tSec, W, Hh, z);
     this.lastDrawn.waterRipples = this.drawWaterLife(tSec, W, Hh, z).ripples;
+  }
+
+  // Q34: detect key combat moments for party units and queue short throttled speech bubbles
+  private updateBubbles(sim: Sim, tSec: number): void {
+    const bs = this.bubbleState;
+    bs.active = bs.active.filter((b) => b.until > tSec);
+    const hero = sim.hero;
+    if (!hero) return;
+    const hp = sim.cb.hp;
+    const hpMax = sim.cb.hpMax;
+    const k = FP;
+    const party: number[] = [hero.id];
+    for (const id of partyMercIds(sim)) if (id !== hero.id && hp[id]! > 0) party.push(id);
+    const near: number[] = party.map(() => 999);
+    for (let i = 0; i < sim.count; i++) {
+      if ((sim.team[i] ?? 1) === 0) continue;
+      if (hp[i]! <= 0 || sim.hidden[i] === 1) continue;
+      const ex = sim.x[i]! / k;
+      const ey = sim.y[i]! / k;
+      for (let u = 0; u < party.length; u++) {
+        const id = party[u]!;
+        if (hp[id]! <= 0) continue;
+        const d = Math.hypot(sim.x[id]! / k - ex, sim.y[id]! / k - ey);
+        if (d < near[u]!) near[u] = d;
+      }
+    }
+    const inCombat = near.some((d) => d < 6);
+    let deadAlly = false;
+    let heavyUnit = -1;
+    let heavyRatio = 0;
+    for (const id of party) {
+      const cur = hp[id]!;
+      const prev = bs.prevHp.get(id);
+      if (prev !== undefined && prev > 0 && cur <= 0) deadAlly = true;
+      if (prev !== undefined && prev > cur && cur > 0) {
+        const ratio = (prev - cur) / Math.max(1, hpMax[id] ?? 1);
+        if (ratio > heavyRatio) {
+          heavyRatio = ratio;
+          heavyUnit = id;
+        }
+      }
+    }
+    const combatStart = inCombat && !bs.inCombat;
+    if (inCombat) bs.armedVictory = true;
+    const victory = !inCombat && bs.armedVictory;
+    bs.inCombat = inCombat;
+
+    const speak = (unit: number, kind: string): void => {
+      if (tSec - bs.lastGlobal < 4.5) return;
+      if ((bs.nextAt.get(unit) ?? -99) > tSec) return;
+      if (bs.active.length >= 2) return;
+      const pools: Record<string, string[]> = {
+        combat: ['Steel to the front!', 'Hold the line!', "They're on us!", 'Crossbows up!', 'For Thornwick!'],
+        heavy: ["Gah! Armor's dented!", 'That one bit deep!', "I'm still standing!", 'Not today, brute!'],
+        ally: ['They got one of ours!', 'Rest now, friend.', "We'll avenge that!"],
+        victory: ["That's the last of them!", 'The field is ours.', 'Well fought!', 'Breathe. We won.'],
+      };
+      const pool = pools[kind] ?? pools.combat!;
+      const line = pool[(bs.shown + unit * 3 + kind.length) % pool.length]!;
+      bs.active.push({ unit, text: line, until: tSec + 3.2, kind });
+      bs.lastGlobal = tSec;
+      bs.nextAt.set(unit, tSec + 10);
+      bs.shown++;
+      bs.lastText = line;
+    };
+    const mercFirst = party.length > 1 ? party[1]! : party[0]!;
+    if (deadAlly) speak(mercFirst, 'ally');
+    else if (heavyUnit >= 0 && heavyRatio >= 0.18) speak(heavyUnit, 'heavy');
+    else if (combatStart) {
+      const idx = near.findIndex((d) => d < 6);
+      const speaker = party[idx] ?? party[0]!;
+      speak(party.length > 1 && speaker === party[0] ? mercFirst : speaker, 'combat');
+    } else if (victory) {
+      bs.armedVictory = false;
+      speak(party.length > 1 ? mercFirst : party[0]!, 'victory');
+    }
+    for (const id of party) bs.prevHp.set(id, hp[id]!);
+  }
+
+  private drawBubbles(ctx: CanvasRenderingContext2D, sim: Sim, W: number, z: number, tSec: number): void {
+    const bs = this.bubbleState;
+    if (bs.active.length === 0) return;
+    const fs = Math.max(11, Math.round(12 * Math.min(1.15, z)));
+    ctx.save();
+    ctx.font = `${fs}px "Segoe UI", Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const b of bs.active) {
+      if (b.unit >= sim.count) continue;
+      if (sim.cb.hp[b.unit]! <= 0) continue;
+      const s = this.toScreen(sim.x[b.unit]! / FP, sim.y[b.unit]! / FP);
+      const maxW = Math.min(210, Math.round(W * 0.46));
+      const words = b.text.split(' ');
+      const lines: string[] = [];
+      let cur = '';
+      for (const w of words) {
+        const t = cur ? `${cur} ${w}` : w;
+        if (cur && ctx.measureText(t).width > maxW) {
+          lines.push(cur);
+          cur = w;
+        } else cur = t;
+      }
+      if (cur) lines.push(cur);
+      const lh = Math.round(fs * 1.28);
+      const tw = Math.max(...lines.map((l) => ctx.measureText(l).width));
+      const bw = tw + 18;
+      const bh = lines.length * lh + 12;
+      const bx = Math.max(6, Math.min(W - bw - 6, s.x - bw / 2));
+      const hh = H * 1.05 * z;
+      const by = Math.max(24, s.y - hh - bh - 16 * z);
+      const alpha = Math.max(0, Math.min(1, (b.until - tSec) / 0.4));
+      ctx.globalAlpha = alpha;
+      // rounded bubble with a small tail pointing at the unit
+      const r = 7;
+      ctx.beginPath();
+      ctx.moveTo(bx + r, by);
+      ctx.lineTo(bx + bw - r, by);
+      ctx.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+      ctx.lineTo(bx + bw, by + bh - r);
+      ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+      ctx.lineTo(s.x + 7, by + bh);
+      ctx.lineTo(s.x, by + bh + 7);
+      ctx.lineTo(s.x - 7, by + bh);
+      ctx.lineTo(bx + r, by + bh);
+      ctx.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
+      ctx.lineTo(bx, by + r);
+      ctx.quadraticCurveTo(bx, by, bx + r, by);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(18,12,8,0.84)';
+      ctx.fill();
+      ctx.strokeStyle = b.kind === 'victory' ? 'rgba(242,210,122,0.75)' : 'rgba(236,220,184,0.5)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = b.kind === 'victory' ? '#ffe2a0' : '#f4ead2';
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i]!, bx + bw / 2, by + 8 + lh / 2 + i * lh);
+      }
+    }
+    ctx.restore();
   }
 
   // WATER LIFE: gentle ambient ripple rings on visible river/swamp water cells in every zone with water
