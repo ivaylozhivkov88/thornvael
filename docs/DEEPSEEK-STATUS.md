@@ -2,6 +2,24 @@
 
 Отчет за свършената работа от DeepSeek 2 по задачите. Времената са Europe/Sofia.
 
+## 2027-01-02 15:30 Sofia — партида TEST-8/10/11/12/13, NEW-2/3/5/6, дубли CAM-1/ZONE (sync)
+
+- Пълният дневен лог е в `docs/DEEPSEEK-STATE.md`, опашката с `[x]`/доказателства е в `docs/MUSE-QUEUE.md` (актуална след всяка партида).
+- **Q33 (наемнически връзки):** код `d62d6f02`, tavern compact fix `b3490e55`, docs `46267c9b`; 2 mercs, +5% friend / rival отказ, HUD 🤝; e2e `q149b` 9/9.
+- **Броня 004–007:** `docs/ARMOR-LAYERS-CHECK.md`, 4 снимки; **свързващо заклинание (Town Portal):** `docs/LINKING-SPELL-CHECK.md`, 3 снимки.
+- **TEST-13:** `1778aa36` WASD keyup fix; реален Chrome WASD/Mouse/attack/pickup, 0 грешки; `docs/KEYBOARD-MOUSE-CHECK.md`.
+- **TEST-9:** `docs/ECONOMY-REPORT.md`, `tests/town-economy.test.ts` 14/14.
+- **TEST-12:** реален Chrome 390x844 mobile, joystick touch drag 0.66 плочки, бой HP 97/100, 60.6 fps, 0 грешки; `docs/MOBILE-TEST.md`.
+- **TEST-4:** `docs/TEST-4-SIDEQUESTS.md` — 13/13 adapter/runtime PASS, 0 data-blocked, 1/13 real browser (sq50).
+- **TEST-10:** реален Chrome forge +0→+3/+3→+4, Ward, Inventory 720/720; 24 unit теста; `docs/TEST-10-INVENTORY-FORGE.md`.
+- **TEST-8:** реален Chrome всички 4 наемника + смърт/revive (36 g); 26 unit теста; `docs/TEST-8-MERCS.md`.
+- **TEST-11:** 84 unit теста, 3/3 врати Thornwick, пеш преход → Outskirts; `docs/TEST-11-DOORS-WAYPOINTS.md`.
+- **NEW-5:** 17/17 зони 60.2–60.5 fps, p95 16.8–17.0 ms, 0 грешки; `docs/FPS-ALL-ZONES.md`.
+- **NEW-6:** 17 зони × 2 кадъра (34 снимки), `docs/ZONE-SCREENSHOTS-PACK.md`.
+- **NEW-2 / NEW-3:** `docs/NPC-LINES-AUDIT.md` (21/21 NPC с реплики, 106 реакции, 0 липсващи) / `docs/AUDIO-EVENT-COVERAGE.md` (0 липсващи файла, 105 аудио теста; 17 невързани cue-та).
+- **Дубли CAM-1/ZONE-0..16:** маркирани `[x]` с доказателства.
+- **Локални unpushed commits към 15:30:** `c5d8ea22`, `2c3e1007`, `80af8b54`, `d472e369` (+ нови docs); чакат зелен Deploy на `b6a5f984` преди push.
+
 ## 2026-12-26 08:12 Sofia — Deploy 51897708046 (6afb0d7f) и 51901045804 (97a8bfa3) — повтарящи се boot timeout-и в e2e; минимална тестова поправка на бюджета (97a8bfa3) + re-run attempt 2 зелен
 
 - **Час:** 08:12 Sofia, 26.12.2026 (пик 08:00–12:00 — само лек docs запис; без тежка работа). Pill (08:12 Sofia, `127.0.0.1:45871/usage`): ден **5.8M** = **0.06%** от периода (днес макс ~1.0% по Ивайло); седмица **82.61%**; период pill **72.22%** + ~16.4% корекция ≈ реално **~88.6%**, остатък **~11.4%** до reset **04.01.2027** (~9 дни).
