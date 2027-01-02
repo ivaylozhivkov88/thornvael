@@ -208,7 +208,7 @@ OpenCode Go е на 81% месечен лимит, подновяване 04.01.
 - [ ] Свързващо заклинание тест една зона
 - [ ] Q33 отношения наемници, Q34 реплики балончета в бой
 - [x] Сенки на всички предмети и NPC, проверка y-sort навсякъде **DONE DeepSeek 02.01.2027 09:15 Sofia** — проверено в `src/iso-main.ts`: сенки се рисуват за всички prop/enemy/npc/hero/chest/loot; всички обекти се сортират по `depth` (gx+gy), e2e `ySort`/`shadows` = true; 17/17 зони 0 грешки (`docs/BUG-HUNT-2.md`).
-- [ ] Пътеки мрежа до всички куест точки, табели на кръстовища
+- [x] Пътеки мрежа до всички куест точки, табели на кръстовища **DONE DeepSeek 02.01.2027 11:45 Sofia** — 17 табели на всички waypoint кръстовища в Акт 1 (`state.paths { waypoints:17, signposts:17 }`), теренни пътеки + златен маркер на куест целта; e2e 4/4; снимка `2027-01-02-trail-town-signposts.png`; доклад `docs/TRAIL-SIGNPOSTS-CHECK.md`.
 - [x] Вода във всички зони с реки/блато: брегове, движение, мостчета **DONE DeepSeek 02.01.2027 11:35 Sofia** — `c00b23fc`: ambient водни вълнички по водата/блатото във всички водни зони (`state.water`), брегове от EDGE-1, мостчета/докове (`woodenPlanks`/`swampDock`/duckboards); e2e 4/4 (willows/sanctum cells>0 & ripples>0); снимки `2027-01-02-water-{sanctum,willows,fen}.png`; доклад `docs/WATER-ZONES-CHECK.md`.
 
 ### Системи и качество
