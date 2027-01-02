@@ -27,7 +27,8 @@ interface IsoMainState {
   ySort: boolean;
   shadows: boolean;
   softEdges: boolean;
-  town: { dressing: number; smoke: number };
+  town: { dressing: number; smoke: number; hubNpcs: number; teachers: number };
+  npcDirections: number;
   outskirts: { fields: number };
   mist: boolean;
   ashWind: boolean;
@@ -154,6 +155,10 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
     // ZONE-0: full town dressing (well, stalls, notice board, benches, lanterns, crates...) + chimney smoke
     expect(st.town.dressing).toBeGreaterThanOrEqual(18);
     expect(st.town.smoke).toBeGreaterThan(0);
+    // TEACHERS: hub NPCs (incl. skill teachers at the sanctum) stand in the iso town
+    expect(st.town.hubNpcs).toBeGreaterThanOrEqual(5);
+    expect(st.town.teachers).toBeGreaterThanOrEqual(2);
+    expect(st.npcDirections).toBeGreaterThanOrEqual(0);
     expect(st.lighting.vignette).toBe(true);
     expect(st.lighting.heroRim).toBe(true);
     expect(st.lighting.heroLightRadiusPx).toBe(298);

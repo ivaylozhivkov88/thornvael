@@ -109,8 +109,8 @@ export function hashUnit(seed: number, salt: number): number {
 /** True when an NPC is a quest giver, merchant, smith, leader, or fixed-station role. */
 export function isAnchoredTownNpc(npc: TownNpcDescriptor): boolean {
   if (npc.hasQuest) return true;
-  if (npc.pose === 'anvil' || npc.pose === 'counter' || npc.pose === 'altar') return true;
-  if (npc.role === 'smith' || npc.role === 'innkeeper' || npc.role === 'priest' || npc.role === 'mage') {
+  if (npc.pose === 'anvil' || npc.pose === 'counter' || npc.pose === 'altar' || npc.pose === 'instruct') return true;
+  if (npc.role === 'smith' || npc.role === 'innkeeper' || npc.role === 'priest' || npc.role === 'mage' || npc.role === 'teacher') {
     return true;
   }
   const id = npc.id?.trim() ?? '';

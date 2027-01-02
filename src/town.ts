@@ -35,6 +35,7 @@ export const TOWN_NPC_POSE_DESCRIPTIONS: Record<string, string> = {
   patron: 'Nursing a flagon of heather ale and discussing rumors of the road',
   altar: 'Engaged in deep celestial contemplation before the astral font',
   gate_vigil: 'Standing sentinel with halberd readied, scanning the tree-line',
+  instruct: 'Drilling stances and demonstrating the forms for the town recruits',
 };
 
 /** Human-readable display titles for town NPC roles. */
@@ -45,6 +46,7 @@ export const TOWN_NPC_ROLE_TITLES: Record<string, string> = {
   priest: 'Temple Priest',
   mage: 'Arcane Scholar',
   guard: 'Town Gate Guard',
+  teacher: 'Skill Teacher',
 };
 
 /** Get localized or formatted role label. */

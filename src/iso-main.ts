@@ -145,6 +145,8 @@ interface DrawItem {
   vy?: number;
   npcSprite?: string;
   label?: string;
+  teacher?: boolean;
+  guide?: boolean;
   hp?: number;
   hpMax?: number;
   heightPx?: number;
@@ -523,7 +525,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1666,12 +1668,13 @@ export class IsoMainRenderer {
       ySort: true,
       shadows: true,
       softEdges: this.edgeMasks.length > 0,
-      town: { dressing: this.lastDrawn.townDressing, smoke: this.lastDrawn.smoke },
+      town: { dressing: this.lastDrawn.townDressing, smoke: this.lastDrawn.smoke, hubNpcs: this.lastDrawn.hubNpcs, teachers: this.lastDrawn.teacherNpcs },
       outskirts: { fields: this.farmFields.length },
       mist: this.lastDrawn.mist,
       ashWind: this.lastDrawn.ashWind,
       night: { active: this.lastDrawn.night, lights: this.lastDrawn.nightLights },
       grass: { tufts: this.lastDrawn.grassTufts, bent: this.lastDrawn.grassBent },
+      npcDirections: this.lastDrawn.npcDirections,
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -1792,6 +1795,9 @@ export class IsoMainRenderer {
     const grassStats = this.drawGrass(tSec, squadG);
     const lights: LightDef[] = [];
     const items: DrawItem[] = [];
+    let npcDirections = 0;
+    let hubNpcCount = 0;
+    let teacherNpcCount = 0;
     let order = 0;
     const marginX = 460;
     const marginTop = 560;
@@ -1881,6 +1887,27 @@ export class IsoMainRenderer {
           label: npc.name,
           wx: npc.x + 0.5,
           wy: npc.y + 0.5,
+        });
+      }
+      // TEACHERS: hub NPCs stand in the settlements too (skill teachers at the sanctum, smith, keepers, guards)
+      for (const hub of town.hubNpcs ?? []) {
+        const hs = this.toScreen(hub.x + 0.5, hub.y + 0.5);
+        if (hs.x < -240 || hs.x > W + 240 || hs.y < -380 || hs.y > Hh + 280) continue;
+        const isTeacher = hub.role === 'teacher';
+        hubNpcCount++;
+        if (isTeacher) teacherNpcCount++;
+        items.push({
+          depth: isoDepth((hub.x + 0.5) / CELL, (hub.y + 0.5) / CELL),
+          order: order++,
+          type: 'npc',
+          sx: hs.x,
+          sy: hs.y,
+          npcSprite: this.hubNpcSprite(hub.role, hub.name),
+          label: hub.name,
+          wx: hub.x + 0.5,
+          wy: hub.y + 0.5,
+          teacher: isTeacher,
+          guide: isTeacher || hub.role === 'guard' || hub.role === 'priest',
         });
       }
     }
@@ -2020,13 +2047,42 @@ export class IsoMainRenderer {
           const w = cv.width * (hh / cv.height);
           ctx.drawImage(cv, it.sx - w / 2, it.sy - hh, w, hh);
         }
-        if (it.label && Number.isFinite(heroWx) && Math.hypot(heroWx - (it.wx ?? 0), heroWy - (it.wy ?? 0)) < 7) {
+        const near = Number.isFinite(heroWx) && Math.hypot(heroWx - (it.wx ?? 0), heroWy - (it.wy ?? 0)) < 7;
+        if (it.label && near) {
           ctx.font = `${Math.round(11 * Math.min(1.3, z))}px Georgia, serif`;
           ctx.textAlign = 'center';
           ctx.fillStyle = 'rgba(10,8,6,0.75)';
           ctx.fillText(it.label, it.sx + 1, it.sy - hh - 7);
-          ctx.fillStyle = '#ecdcb8';
+          ctx.fillStyle = it.teacher ? '#f2d27a' : '#ecdcb8';
           ctx.fillText(it.label, it.sx, it.sy - hh - 8);
+        }
+        // TEACHERS: only guide NPCs (teachers / watch / priest) point toward the selected quest's goal
+        if (near && it.guide && frame.goal) {
+          const gs = this.toScreen(frame.goal.x, frame.goal.y);
+          const dx = gs.x - it.sx;
+          const dy = gs.y - it.sy;
+          if (Math.hypot(dx, dy) > 30 * z) {
+            const ang = Math.atan2(dy, dx);
+            const ax = it.sx + Math.cos(ang) * 26 * z;
+            const ay = it.sy - hh - 22 * z + Math.sin(ang) * 10 * z;
+            ctx.save();
+            ctx.translate(ax, ay);
+            ctx.rotate(ang);
+            ctx.fillStyle = 'rgba(16,10,6,0.72)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 9 * z, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = it.teacher ? '#ffd978' : '#c9b98e';
+            ctx.beginPath();
+            ctx.moveTo(6 * z, 0);
+            ctx.lineTo(-4 * z, -4.5 * z);
+            ctx.lineTo(-1.5 * z, 0);
+            ctx.lineTo(-4 * z, 4.5 * z);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+            npcDirections++;
+          }
         }
       } else if (it.type === 'chest') {
         const cv = this.propSprite('chest', scalePx(0.35));
@@ -2092,6 +2148,9 @@ export class IsoMainRenderer {
       mist: misty,
       ashWind: ashy,
       night,
+      hubNpcs: hubNpcCount,
+      teacherNpcs: teacherNpcCount,
+      npcDirections,
       nightLights: lights.length,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
@@ -2251,6 +2310,25 @@ export class IsoMainRenderer {
     if (ENEMY_NAMES.includes(family as (typeof ENEMY_NAMES)[number])) return family;
     const idx = Math.floor(strHash(family) * ENEMY_NAMES.length) % ENEMY_NAMES.length;
     return ENEMY_NAMES[idx]!;
+  }
+
+  private hubNpcSprite(role: string, name: string): string {
+    switch (role) {
+      case 'smith':
+        return 'blacksmith';
+      case 'innkeeper':
+        return 'innkeeper';
+      case 'priest':
+        return 'priest';
+      case 'mage':
+        return 'scribe';
+      case 'guard':
+        return 'guard';
+      case 'teacher':
+        return /arms|weapon|war|master/i.test(name) ? 'blacksmith' : 'scribe';
+      default:
+        return this.npcSpriteFor('', name);
+    }
   }
 
   private npcSpriteFor(id: string, name: string): string {

@@ -87,8 +87,8 @@ export interface TownDef {
   npcs?: NpcDef[];
 }
 
-export type TownNpcRole = 'smith' | 'innkeeper' | 'mage' | 'priest' | 'guard' | 'villager';
-export type TownNpcPose = 'anvil' | 'counter' | 'patron' | 'altar' | 'gate_vigil';
+export type TownNpcRole = 'smith' | 'innkeeper' | 'mage' | 'priest' | 'guard' | 'villager' | 'teacher';
+export type TownNpcPose = 'anvil' | 'counter' | 'patron' | 'altar' | 'gate_vigil' | 'instruct';
 
 export interface TownHubNpc {
   id: string;
@@ -379,6 +379,8 @@ export function generateTownHubNpcs(
 ): TownHubNpc[] {
   const list: TownHubNpc[] = [];
   const occupied = new Set<string>();
+  // TEACHERS: never place a hub NPC (teacher, smith, guard...) on a tile already held by an authored NPC
+  for (const npc of def.npcs ?? []) occupied.add(`${npc.x},${npc.y}`);
   const mark = (pos: [number, number]): [number, number] => {
     occupied.add(`${pos[0]},${pos[1]}`);
     return pos;
@@ -456,6 +458,29 @@ export function generateTownHubNpcs(
       pose: 'altar',
       frameOffset: 3,
       ambientBark: 'The astral ward holds true as long as we keep vigil.',
+    });
+    // TEACHERS: skill teachers at the sanctum/school (visible in settlements; drill skills and teach spells)
+    const posArms = findFree(schoolPos[0] - 1, schoolPos[1] + 1, -1, 1);
+    list.push({
+      id: `town-${townIndex}-arms-master`,
+      name: `${def.name} Arms-Master`,
+      role: 'teacher',
+      x: posArms[0],
+      y: posArms[1],
+      pose: 'instruct',
+      frameOffset: 4,
+      ambientBark: 'Unspent skill points are dead weight. Step onto the sand and I will drill them into steel.',
+    });
+    const posLore = findFree(schoolPos[0] + 1, schoolPos[1] + 1, 1, 1);
+    list.push({
+      id: `town-${townIndex}-spell-scribe`,
+      name: `${def.name} Spell-Scribe`,
+      role: 'teacher',
+      x: posLore[0],
+      y: posLore[1],
+      pose: 'instruct',
+      frameOffset: 5,
+      ambientBark: 'Every spell starts as a written lesson. The sanctum keeps the ones you have not learned yet.',
     });
   }
 
