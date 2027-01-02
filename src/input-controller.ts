@@ -537,9 +537,15 @@ export function createInputController(ctx: InputControllerContext): InputControl
     }
     ctx.mods.ctrl = e.ctrlKey || e.metaKey;
     ctx.updateAltButtonStates(ctx.mods.alt || ctx.getAltMobileToggle());
-    heldMoveKeys.delete(e.code);
-    heldMoveKeys.delete(e.key.toLowerCase());
+    const removedCode = heldMoveKeys.delete(e.code);
+    const removedKey = heldMoveKeys.delete(e.key.toLowerCase());
     keys.delete(e.key.toLowerCase());
+    // WASD issues a short move order ahead on every tick; releasing the last held movement key must
+    // stop the hero immediately instead of letting that queued order walk on for up to 2.5 tiles.
+    if (controlMode === 'wasd' && (removedCode || removedKey) && heldMoveKeys.size === 0) {
+      const sim = ctx.getSim();
+      if (sim.hero && ctx.alive(sim.hero.id)) sim.stop(sim.hero.id);
+    }
   });
 
   return {
