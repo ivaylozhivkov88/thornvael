@@ -1,5 +1,17 @@
 # DEEPSEEK-STATE
 
+## 2027-01-02 09:00 Sofia - POLISH-GRASS + NIGHT-FIRE + TEACHERS + WEATHER/ripples DONE; BUG-HUNT-2 17/17 зони; презаснети зони с пълен арт
+
+- **POLISH-GRASS DONE:** `0fd6abcf` (CI 53246444123 / Deploy 53246444094 зелени) — 220 туфи/тръстики с огъване от отряда + вятър, `state.grass`; локално 60 fps, 0 грешки; жива снимка `docs/screenshots/2027-01-02-polish-grass-outskirts.png` (Deploy 53247812185, live state.grass 47/3) + `2027-01-02-grass-farm.png`; e2e 4/4.
+- **NIGHT-FIRE DONE:** `50677716` (CI 53247812243 / Deploy 53247812185 зелени) — в m03 Ravenwatch и m05 Lantern Passage сцената е студено обезцветена/затъмнена извън топлите басейни на огън/фенер и около героя; `state.night`; снимки `2027-01-02-night-ravenwatch.png`, `2027-01-02-night-passage.png`; e2e 4/4.
+- **TEACHERS DONE:** `c087af7e` (CI 53254888643 / Deploy 53254888635 зелени) — в `generateTownHubNpcs` добавени `Arms-Master` и `Spell-Scribe` (роля teacher, поза instruct) при училището; заетите от авторски NPC плочки се пазят; hub NPC се рисуват в изо слоя (`hubNpcSprite`); guide NPC (учители/жрец/стражи) в радиус 7 плочки рисуват стрелка към целта на избрания куест (`state.npcDirections`); `state.town.hubNpcs/teachers`; снимки `2027-01-02-teachers-town.png`, `2027-01-02-teachers-directions.png`; e2e 4/4 + 49 unit (hub/спав тестове).
+- **WEATHER + дъжд вълнички DONE:** `8570dfc0` + `bf58b99b` (CI 53258263157 / Deploy 53258263142 зелени) — m01-ford: 140 дъждовни капки, 5 порива вятър, речна мъгла, разширяващи се вълнички по водата и локвите; `state.weather = { active, drops, wind, ripples }`; снимка `2027-01-02-weather-ford.png` (drops 140, wind 5, ripples 18); e2e 4/4; локално 0 грешки.
+- **BUG-HUNT-2:** `docs/BUG-HUNT-2.md` — локален проход 17/17 зони (реален Chrome, production dist), 0 console/page грешки; нощ само в 8/10, мъгла в 2/5/7/10, пепел в 4/16, трева във всички тревни/блатни зони.
+- **Live Pages забавяне + презаснети снимки:** GitHub Pages от тази машина се зарежда 10+ мин и артът не смогва — старите „live“ CAM-1/ZONE-0..16/EDGE-1 after снимки (Deploy 53217294460) бяха без арт (fallback). Презаснех ги (22 файла) + новите NIGHT/TEACHERS/WEATHER/grass-farm снимки с пълен арт от production dist на `bf58b99b` (същият dist като Deploy 53258263142), сервиран локално :5355; провенансът в `assets.json` е обновен честно; локално `art 110/110`, 0 грешки.
+- **Проверки:** `npx tsc --noEmit` 0; pinned biome 0 errors; `node tools/check-repo.mjs` passed; локално `e2e/iso-main.spec.ts` 4/4 (вкл. нови weather/ripples/teachers/grass/night проверки); unit 49/49.
+- **Следващо:** PERF-2 (fps/download — локално 24.59 MB transfer, town 37.9 fps → има нужда от оптимизация), TEST-1..TEST-16, икономика/трудности доклади, Forge/Armor/Mobile/Keyboard/Save-load проверки, скрийншот пакет 20 кадъра, Q33/Q34, пътеки/табели/вода; Q8-6..Q8-11 чакат решение за баланса на Q8-5.
+- **Бюджет (09:00 Sofia):** pill month 77.42%, week 22.48% (таван 23% — близо), day 75.6M = 0.85% от месеца.
+
 ## 2027-01-02 06:01 Sofia - CI/Deploy bd539986 зелени; продължение след пик
 
 - CI **53227687768** green, Deploy **53227687752** green за `bd539986` (docs + enemy PNG fix `9041d856`); 0 грешки в e2e. Живият сайт вече е с decoded PNG врагове (без b64 404).
