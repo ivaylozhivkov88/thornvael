@@ -29,6 +29,7 @@ interface IsoMainState {
   softEdges: boolean;
   town: { dressing: number; smoke: number; hubNpcs: number; teachers: number };
   npcDirections: number;
+  weather: { active: boolean; drops: number; wind: number };
   outskirts: { fields: number };
   mist: boolean;
   ashWind: boolean;
@@ -267,6 +268,12 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
         expect(st.night.lights, 'warm light pools in the night zone').toBeGreaterThan(0);
       }
       if (c.id === 'm01-willows') expect(st.night.active, 'NIGHT-FIRE off in daytime Willows').toBe(false);
+      if (c.id === 'm01-ford') {
+        expect(st.weather.active, 'WEATHER active in River Crossing').toBe(true);
+        expect(st.weather.drops, 'rain streaks').toBeGreaterThan(0);
+        expect(st.weather.wind, 'wind gusts').toBeGreaterThan(0);
+      }
+      if (c.id === 'm01-willows') expect(st.weather.active, 'WEATHER off in Willows').toBe(false);
       for (const name of st.art0101.used) seen.add(name);
     }
     // across the five themed zones every 01.01 sheet family is represented

@@ -525,7 +525,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, rainy: false, rainDrops: 0, windGusts: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1675,6 +1675,7 @@ export class IsoMainRenderer {
       night: { active: this.lastDrawn.night, lights: this.lastDrawn.nightLights },
       grass: { tufts: this.lastDrawn.grassTufts, bent: this.lastDrawn.grassBent },
       npcDirections: this.lastDrawn.npcDirections,
+      weather: { active: this.lastDrawn.rainy, drops: this.lastDrawn.rainDrops, wind: this.lastDrawn.windGusts },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -2129,11 +2130,13 @@ export class IsoMainRenderer {
 
     const drawnProps = items.filter((it) => it.type === 'prop');
     const camZone = this.zoneAt(this.lastCamTileX, this.lastCamTileY);
-    const misty = camZone === 'm01-willows' || camZone === 'm02' || camZone === 'm01-bluff' || camZone === 'm05';
+    const misty = camZone === 'm01-willows' || camZone === 'm02' || camZone === 'm01-bluff' || camZone === 'm05' || camZone === 'm01-ford';
     const ashy = camZone === 'm01-granary' || camZone === 'm11';
     const night = camZone === 'm03' || camZone === 'm05';
+    const rainy = camZone === 'm01-ford';
     const used0101 = new Set<string>();
     for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
+    const weather = rainy ? this.drawWeather(tSec, W, Hh, z) : { drops: 0, gusts: 0 };
     this.lastDrawn = {
       tiles: this.lastTileCount,
       props: drawnProps.length,
@@ -2151,6 +2154,9 @@ export class IsoMainRenderer {
       hubNpcs: hubNpcCount,
       teacherNpcs: teacherNpcCount,
       npcDirections,
+      rainy,
+      rainDrops: weather.drops,
+      windGusts: weather.gusts,
       nightLights: lights.length,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
@@ -2170,6 +2176,48 @@ export class IsoMainRenderer {
     ctx.globalCompositeOperation = 'source-over';
     if (misty) this.drawMist(tSec, W, Hh, z);
     if (ashy) this.drawAshWind(tSec, W, Hh, z);
+  }
+
+  // WEATHER: rain + wind gusts (and river fog via drawMist) in one zone (m01-ford), visual only
+  private drawWeather(t: number, W: number, H: number, z: number): { drops: number; gusts: number } {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.lineCap = 'round';
+    let gusts = 0;
+    for (let i = 0; i < 5; i++) {
+      const ph = (t * (0.16 + i * 0.03) + i * 0.37) % 1;
+      const gx = -120 + ph * (W + 240);
+      const gy = 70 + i * 120 + Math.sin(t * 0.8 + i * 1.7) * 18;
+      const len = 120 + (i % 3) * 45;
+      ctx.strokeStyle = `rgba(206,222,236,${(0.1 + 0.06 * Math.sin(t * 1.3 + i)).toFixed(3)})`;
+      ctx.lineWidth = 1.6 * z;
+      ctx.beginPath();
+      ctx.moveTo(gx, gy);
+      ctx.quadraticCurveTo(gx + len * 0.5, gy - 18, gx + len, gy - 4);
+      ctx.stroke();
+      gusts++;
+    }
+    let drops = 0;
+    const N = 140;
+    const speed = 620;
+    const slant = 0.28;
+    ctx.strokeStyle = 'rgba(190,214,235,0.34)';
+    ctx.lineWidth = 1.25 * z;
+    ctx.beginPath();
+    for (let i = 0; i < N; i++) {
+      const h1 = hash2(i * 31 + 7, 113);
+      const h2 = hash2(i * 17 + 3, 71);
+      const life = (t * (0.85 + h1 * 0.4) + h2) % 1;
+      const x = ((h1 * (W + 260) + life * W * slant * 2.1) % (W + 260)) - 130;
+      const y = ((h2 * (H + 120) + life * speed) % (H + 140)) - 70;
+      const len = 16 + h1 * 14;
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - len * slant, y + len);
+      drops++;
+    }
+    ctx.stroke();
+    ctx.restore();
+    return { drops, gusts };
   }
 
   private heroScreenPos(sim: Sim): { x: number; y: number } | null {
