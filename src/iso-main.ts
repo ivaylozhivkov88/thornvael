@@ -496,6 +496,7 @@ export class IsoMainRenderer {
   private townSet = new Set<number>();
   private farmFields: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
   private grassCells: Array<{ cx: number; cy: number; key: string; marsh: boolean }> = [];
+  private waterCells: Array<{ x: number; y: number }> = [];
 
   private readonly imgs = new Map<string, Img>();
   private readonly variants = new Map<string, HTMLCanvasElement[]>();
@@ -525,7 +526,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, rainy: false, rainDrops: 0, windGusts: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, rainy: false, rainDrops: 0, windGusts: 0, rainRipples: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1675,7 +1676,7 @@ export class IsoMainRenderer {
       night: { active: this.lastDrawn.night, lights: this.lastDrawn.nightLights },
       grass: { tufts: this.lastDrawn.grassTufts, bent: this.lastDrawn.grassBent },
       npcDirections: this.lastDrawn.npcDirections,
-      weather: { active: this.lastDrawn.rainy, drops: this.lastDrawn.rainDrops, wind: this.lastDrawn.windGusts },
+      weather: { active: this.lastDrawn.rainy, drops: this.lastDrawn.rainDrops, wind: this.lastDrawn.windGusts, ripples: this.lastDrawn.rainRipples },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -2136,7 +2137,7 @@ export class IsoMainRenderer {
     const rainy = camZone === 'm01-ford';
     const used0101 = new Set<string>();
     for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
-    const weather = rainy ? this.drawWeather(tSec, W, Hh, z) : { drops: 0, gusts: 0 };
+    const weather = rainy ? this.drawWeather(tSec, W, Hh, z) : { drops: 0, gusts: 0, ripples: 0 };
     this.lastDrawn = {
       tiles: this.lastTileCount,
       props: drawnProps.length,
@@ -2157,6 +2158,7 @@ export class IsoMainRenderer {
       rainy,
       rainDrops: weather.drops,
       windGusts: weather.gusts,
+      rainRipples: weather.ripples,
       nightLights: lights.length,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
@@ -2179,7 +2181,7 @@ export class IsoMainRenderer {
   }
 
   // WEATHER: rain + wind gusts (and river fog via drawMist) in one zone (m01-ford), visual only
-  private drawWeather(t: number, W: number, H: number, z: number): { drops: number; gusts: number } {
+  private drawWeather(t: number, W: number, H: number, z: number): { drops: number; gusts: number; ripples: number } {
     const ctx = this.ctx;
     ctx.save();
     ctx.lineCap = 'round';
@@ -2216,8 +2218,34 @@ export class IsoMainRenderer {
       drops++;
     }
     ctx.stroke();
+    // rain ripples: expanding rings on river water cells and on puddles across the wet ground
+    let ripples = 0;
+    const drawRipple = (x: number, y: number, seed: number): void => {
+      const ph = (t * (1.1 + seed * 0.4) + seed) % 1;
+      const rx = (5 + ph * 15) * z;
+      const ry = rx * 0.46;
+      ctx.strokeStyle = `rgba(205,224,240,${((1 - ph) * 0.42).toFixed(3)})`;
+      ctx.lineWidth = 1.2 * z;
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    };
+    const wc = this.waterCells;
+    for (let i = 0; i < wc.length && i < 40; i++) {
+      const w = wc[i]!;
+      const h = hash2(i * 13 + 5, 29);
+      if (h > 0.55) continue;
+      drawRipple(w.x + (h - 0.4) * 80 * z, w.y + (hash2(i, 41) - 0.5) * 36 * z, hash2(i * 7 + 1, 53));
+      ripples++;
+    }
+    for (let i = 0; i < 18; i++) {
+      const h = hash2(i * 23 + 11, 97);
+      const h2 = hash2(i * 19 + 7, 61);
+      drawRipple(h * W, h2 * H, hash2(i * 5 + 3, 17));
+      ripples++;
+    }
     ctx.restore();
-    return { drops, gusts };
+    return { drops, gusts, ripples };
   }
 
   private heroScreenPos(sim: Sim): { x: number; y: number } | null {
@@ -2647,6 +2675,7 @@ export class IsoMainRenderer {
       }
     }
     this.grassCells = grassCells;
+    this.waterCells = cells.filter((c) => c.water).map((c) => ({ x: c.sc.x, y: c.sc.y }));
     cells.sort((a, b) => a.prio - b.prio || a.cy - b.cy || a.cx - b.cx);
     const S = IsoMainRenderer.EDGE_STRETCH;
     const dw = ISO_TILE_W * z * S;
