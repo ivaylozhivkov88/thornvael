@@ -95,6 +95,7 @@ import { mergeQuestFlags, setFlag } from "./campaign-flags";
 import { loadCampaign, readRecord, writeRecord } from "./campaignstore";
 import { applyCarryover, extractCarryover, waivePurse } from "./carryover";
 import { MERC_CAP, capMercs, partyMercIds } from "./party";
+import { bondsForMercIndex } from "./sim/mercenary-bonds";
 import { characterCarry, characterLevel, getCharacter, refreshCharacterLevel, saveCharacter } from "./characters";
 import { CLASS_KEYS, DIFFICULTY_KEYS, freshRecordAt, type CampaignRecord } from "./flow";
 import { activeWorldExits, nextZoneNavLeg } from "./connected-world";
@@ -5493,6 +5494,7 @@ function playtestTownOffers(hero: HeroState | null): Partial<RawSnapshot> {
       price: mercPrice(sim, m.price),
       name: DEFS[sim.cb.kind[m.unit]]?.name ?? "Mercenary",
       hired: sim.hidden[m.unit] === 0 && sim.cb.hp[m.unit] > 0,
+      bonds: bondsForMercIndex(index),
     })),
     inventory: (hero?.inv ?? []).map((stack, slot) => ({
       slot,

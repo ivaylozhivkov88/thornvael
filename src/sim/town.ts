@@ -1,5 +1,6 @@
 import { isBlockedAt } from '../map';
 import { MERC_CAP, partyMercIds } from '../party';
+import { rivalInParty } from './mercenary-bonds';
 import { UNIQUE_ARTIFACTS, rollMagicItem } from './affixes';
 import { Did, INV_MAX, SKILL_MAX, Why, addHeroXp, addItem, blocker, heroKnowsSpell, learnSpell, recalc, spellForHero, takeItem } from './hero';
 import { mercPrice } from './difficulty';
@@ -911,10 +912,14 @@ export function townCommand(sim: Sim, cmd: TownCommand): void {
       const m = rt.def.mercs?.[v];
       if (!m || sim.hidden[m.unit] === 0 || sim.cb.hp[m.unit] <= 0) return;
       const fee = mercPrice(sim, m.price);
-      // At most 1 hired mercenary at a time (Hero + 1 Mercenary). Count carried-over
-      // mercenaries too: they occupy the same party slot and are not tavern offers.
+      // Q33: up to MERC_CAP mercenaries (Hero + 2). Carried-over mercenaries occupy the same
+      // party slots; rivals refuse to serve together (src/sim/mercenary-bonds.ts).
       const partyMercs = partyMercIds(sim).filter((u) => u !== m.unit);
       if (partyMercs.length >= MERC_CAP) {
+        refuse(sim, Why.Busy);
+        return;
+      }
+      if (rivalInParty(sim, v, (rt.def.mercs ?? []).map((o) => o.unit)) !== null) {
         refuse(sim, Why.Busy);
         return;
       }

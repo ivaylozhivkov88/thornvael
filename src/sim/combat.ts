@@ -11,6 +11,7 @@ import {
   mitigateDamage,
   shouldTriggerFlinch,
 } from './mechanics';
+import { mercBondDamageMult } from './mercenary-bonds';
 import { getSalvationResistBonus, isUnitUnderConviction, isUnitUnderThorns } from './auras';
 import { FP, dir16, safeSlideTo } from './path';
 import { isBlockedAt } from '../map';
@@ -763,6 +764,14 @@ export function strike(sim: Sim, t: number, min: number, max: number, elem: numb
   const srcHeroDeriv = isHeroSrc ? derive(sim.hero!) : null;
   const isAllySrc = src >= 0 && !isHeroSrc && sim.team[src] === 0;
   const mercBonus = isAllySrc ? warlordMercBonuses(sim.hero) : null;
+  if (isAllySrc) {
+    // Q33: friends within 3 tiles deal +5% damage; forced rivals within 3 tiles deal -5%
+    const bondMult = mercBondDamageMult(sim, src);
+    if (bondMult !== 1) {
+      dmg = Math.max(1, Math.round(dmg * bondMult));
+      raw = dmg;
+    }
+  }
   const isHeroTgt = sim.hero !== null && t === sim.hero.id;
   const tgtHeroDeriv = isHeroTgt ? derive(sim.hero!) : null;
   if (elem === Elem.Physical) {

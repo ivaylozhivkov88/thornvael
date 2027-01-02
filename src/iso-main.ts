@@ -1,6 +1,7 @@
 import { Terrain, TILE, type GameMap } from './map';
 import { FP, type Sim } from './sim/sim';
 import { partyMercIds } from './party';
+import { activeMercBonds, mercRosterIndex, mercRosterName } from './sim/mercenary-bonds';
 
 // Local copy of the approved Phase 0/1 projection + scale standard math (pure constants). Kept
 // inside this module on purpose: a shared chunk with the separate iso.html entries would be named
@@ -541,7 +542,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, rainy: false, rainDrops: 0, windGusts: 0, rainRipples: 0, waterCells: 0, waterRipples: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, mercs: 0, rainy: false, rainDrops: 0, windGusts: 0, rainRipples: 0, waterCells: 0, waterRipples: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1722,7 +1723,8 @@ export class IsoMainRenderer {
       paths: { waypoints: this.pathWaypoints, signposts: this.pathSignposts },
       bubbles: { active: this.bubbleState.active.length, shown: this.bubbleState.shown, last: this.bubbleState.lastText },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
-      drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
+      drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs, mercs: this.lastDrawn.mercs },
+      mercs: { hired: sim ? partyMercIds(sim).length : 0, activeBonds: sim ? activeMercBonds(sim) : [] },
       art0101: {
         sprites: ART_0101.size,
         textures: ART_0101_TEXTURES.length,
@@ -1845,6 +1847,7 @@ export class IsoMainRenderer {
     let npcDirections = 0;
     let hubNpcCount = 0;
     let teacherNpcCount = 0;
+    let mercDrawn = 0;
     let order = 0;
     const marginX = 460;
     const marginTop = 560;
@@ -1998,6 +2001,32 @@ export class IsoMainRenderer {
         vx: ddx,
         vy: ddy,
       });
+    }
+
+    // Q33: party mercenaries (hero + up to 2, friends may serve together) are visible in the iso world
+    if (hero) {
+      const hid = hero.id;
+      for (const mid of partyMercIds(sim)) {
+        if (mid === hid || sim.cb.hp[mid]! <= 0) continue;
+        const px = posX(mid) / k;
+        const py = posY(mid) / k;
+        const s = this.toScreen(px, py);
+        if (s.x < -240 || s.x > W + 240 || s.y < -380 || s.y > Hh + 280) continue;
+        const idx = mercRosterIndex(sim, mid);
+        const sprite = idx === 0 ? 'guard' : idx === 1 ? 'blacksmith' : idx === 2 ? 'hunter' : idx === 3 ? 'scribe' : 'guard';
+        mercDrawn++;
+        items.push({
+          depth: isoDepth(px / CELL, py / CELL),
+          order: order++,
+          type: 'npc',
+          sx: s.x,
+          sy: s.y,
+          npcSprite: sprite,
+          label: idx >= 0 ? mercRosterName(idx) : '',
+          wx: px,
+          wy: py,
+        });
+      }
     }
 
     // --- ground shadows first
@@ -2203,6 +2232,7 @@ export class IsoMainRenderer {
       hubNpcs: hubNpcCount,
       teacherNpcs: teacherNpcCount,
       npcDirections,
+      mercs: mercDrawn,
       rainy,
       rainDrops: weather.drops,
       windGusts: weather.gusts,

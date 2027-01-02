@@ -1,5 +1,6 @@
 import { capMercs, partyMercIds } from '../party';
 import { DEFS, Kind } from '../sim/combat';
+import { bondStatusForUnit } from '../sim/mercenary-bonds';
 import type { Sim } from '../sim/sim';
 import { St } from '../sim/spelldata';
 import type { SquadStance } from '../sim/tactics';
@@ -39,6 +40,8 @@ export interface SquadMember {
   portraitUrl?: string;
   fallbackIcon: string;
   statusBadges: SquadStatusBadge[];
+  /** Q33: active mercenary friendship/rivalry bond badge with the exact damage percentage. */
+  bondBadge?: { kind: 'friend' | 'rival'; text: string; label: string };
   veteranRank?: 0 | 1 | 2 | 3;
   chevron?: 'bronze' | 'silver' | 'gold';
   perkName?: string;
@@ -92,6 +95,7 @@ interface CardRefs {
   chevronBadge: HTMLSpanElement;
   badges: HTMLDivElement;
   name: HTMLDivElement;
+  bond: HTMLSpanElement;
   hpTrack: HTMLDivElement;
   hpFill: HTMLDivElement;
   manaTrack: HTMLDivElement;
@@ -272,6 +276,20 @@ export function extractSquadMembers(
       portraitUrl: resolved.portraitUrl,
       fallbackIcon: resolved.fallbackIcon,
       statusBadges: buildStatusBadges(sim.cb.stMask[id] ?? 0, hp, hpMax),
+      bondBadge: (() => {
+        if (isHero || hp <= 0) return undefined;
+        const b = bondStatusForUnit(sim, id);
+        if (!b) return undefined;
+        const sign = b.pct >= 0 ? '+' : '';
+        return {
+          kind: b.kind,
+          text: `${b.kind === 'friend' ? '🤝' : '⚔'} ${sign}${b.pct}%`,
+          label:
+            b.kind === 'friend'
+              ? `Friend bond with ${b.otherName} nearby: +${b.pct}% damage`
+              : `Rival bond with ${b.otherName} nearby: ${b.pct}% damage`,
+        };
+      })(),
       veteranRank: vet?.rank,
       chevron: vet?.chevron,
       perkName: vet?.perkName,
@@ -553,8 +571,17 @@ export class SquadBar {
     const meta = document.createElement('div');
     meta.className = 'squad-member-meta';
 
+    const nameRow = document.createElement('div');
+    nameRow.className = 'squad-member-name-row';
+
     const name = document.createElement('div');
     name.className = 'squad-member-name';
+
+    const bond = document.createElement('span');
+    bond.className = 'squad-bond-badge';
+    bond.hidden = true;
+
+    nameRow.append(name, bond);
 
     const hpTrack = document.createElement('div');
     hpTrack.className = 'squad-bar-track squad-hp-track';
@@ -570,7 +597,7 @@ export class SquadBar {
     manaFill.className = 'squad-bar-fill squad-mana-fill';
     manaTrack.append(manaFill);
 
-    meta.append(name, hpTrack, manaTrack);
+    meta.append(nameRow, hpTrack, manaTrack);
     root.append(portraitWrap, meta);
 
     const refs: CardRefs = {
@@ -581,6 +608,7 @@ export class SquadBar {
       chevronBadge,
       badges,
       name,
+      bond,
       hpTrack,
       hpFill,
       manaTrack,
@@ -622,6 +650,19 @@ export class SquadBar {
       m.isHero && this.opts.onOpenHero ? 'Tap: equipment · Double-tap: centre camera' : '';
 
     card.name.textContent = m.name;
+    if (m.bondBadge) {
+      card.bond.hidden = false;
+      card.bond.className = `squad-bond-badge is-${m.bondBadge.kind}`;
+      card.bond.textContent = m.bondBadge.text;
+      card.bond.title = m.bondBadge.label;
+      card.bond.setAttribute('aria-label', m.bondBadge.label);
+    } else {
+      card.bond.hidden = true;
+      card.bond.className = 'squad-bond-badge';
+      card.bond.textContent = '';
+      card.bond.title = '';
+      card.bond.setAttribute('aria-label', '');
+    }
     card.lvl.textContent = `Lv ${m.level}`;
     card.fallback.textContent = m.fallbackIcon;
 

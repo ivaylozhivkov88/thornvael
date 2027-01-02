@@ -1,11 +1,12 @@
 import type { Sim } from './sim/sim';
 
 /**
- * Final design rule (2026-12-05): the party is the hero plus at most one hired mercenary.
- * The tavern cap is one mercenary, so the HUD, the army counter and the carryover must never
- * treat extra team-0 bodies as party members.
+ * Q33 (2026-01-02): the party is the hero plus at most two hired mercenaries (MERC_CAP = 2).
+ * Rivals refuse to serve together in the tavern (src/sim/mercenary-bonds.ts), while friends
+ * can be hired side by side and gain a small bond bonus near each other. The HUD, the army
+ * counter and the carryover must never treat extra team-0 bodies as party members.
  */
-export const MERC_CAP = 1;
+export const MERC_CAP = 2;
 
 /**
  * A team-0 unit counts as a party mercenary when the mission authored it as one:

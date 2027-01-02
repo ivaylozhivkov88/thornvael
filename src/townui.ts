@@ -9,6 +9,8 @@ import type { Sim } from './sim/sim';
 import { SPELLS } from './sim/spelldata';
 import { MAX_SHOP_REFRESHES, OFFERS, isUnlimited, QuestType, reviveFee, ROLE_COUNT, Role, SHELF, gambleCost, priceOf, sellPrice, spellPrice, trainPrice, type Quest, type TownCommand } from './sim/town';
 import { computeItemComparison, getCompatibleRunewordsForItem } from './town';
+import { MERC_CAP } from './party';
+import { MERC_FRIEND_DMG_PCT, MERC_RIVAL_DMG_PCT, MERC_BOND_RADIUS_TILES, bondsForMercIndex, mercRosterName, rivalInParty } from './sim/mercenary-bonds';
 import { VETERAN_RANKS, templeResurrectionCost } from './sim/mercs';
 import { S } from './strings';
 import { TAVERN_REST_LABEL, isShopOpen } from './sim/town-hours';
@@ -1247,21 +1249,47 @@ export class TownUi {
     const mercPanel = el('section', 'merc-panel');
     mercPanel.append(el('h3', '', S.town.mercs));
     const ml = el('div', 'items');
-    const activeMerc = (def.mercs ?? []).some((o) => sim.hidden[o.unit] === 0 && sim.cb.hp[o.unit] > 0);
+    const offerUnits = (def.mercs ?? []).map((o) => o.unit);
+    const hiredCount = (def.mercs ?? []).filter((o) => sim.hidden[o.unit] === 0 && sim.cb.hp[o.unit] > 0).length;
+    const capReached = hiredCount >= MERC_CAP;
     for (const [k, m] of (def.mercs ?? []).entries()) {
       const free = sim.hidden[m.unit] === 1 && sim.cb.hp[m.unit] > 0;
       const fallen = sim.hidden[m.unit] === 0 && sim.cb.hp[m.unit] <= 0;
       const offerData = DEFS[sim.cb.kind[m.unit]];
       const offerHint: 'warrior' | 'archer' | 'mage' = offerData.caster ? 'mage' : offerData.ranged ? 'archer' : 'warrior';
       const offerName = mercContent(m.unit, offerHint)?.name ?? offerData.name;
+      const rivalIdx = free ? rivalInParty(sim, k, offerUnits) : null;
+      const subText = free
+        ? rivalIdx !== null
+          ? `Rival of ${mercRosterName(rivalIdx)} — will not serve together`
+          : capReached
+            ? `${hiredCount}/${MERC_CAP} Max`
+            : `${S.town.hire}: ${mercPrice(sim, m.price)} ${S.town.gold.toLowerCase()}`
+        : fallen
+          ? `${S.town.revive}: ${reviveFee(mercPrice(sim, m.price))} ${S.town.gold.toLowerCase()}`
+          : S.town.hired;
       const b = button(offerName, () => {
         this.mercIndex = k;
         this.render();
-      }, free ? (activeMerc ? '1/1 Max' : `${S.town.hire}: ${mercPrice(sim, m.price)} ${S.town.gold.toLowerCase()}`) : fallen ? `${S.town.revive}: ${reviveFee(mercPrice(sim, m.price))} ${S.town.gold.toLowerCase()}` : S.town.hired);
+      }, subText);
       b.setAttribute('aria-pressed', String(k === this.mercIndex));
-      if (free && (activeMerc || mercPrice(sim, m.price) > sim.cb.gold[0])) b.classList.add('no');
+      if (free && (rivalIdx !== null || capReached || mercPrice(sim, m.price) > sim.cb.gold[0])) b.classList.add('no');
       ml.append(b);
+      // Q33: bond icon row under each mercenary card (friendship / rivalry, visible and explained)
+      const bondRow = el('div', 'note merc-bonds');
+      const rows = bondsForMercIndex(k);
+      const friendNames = rows.filter((r) => r.kind === 'friend').map((r) => r.other);
+      const rivalNames = rows.filter((r) => r.kind === 'rival').map((r) => r.other);
+      const parts: string[] = [];
+      if (friendNames.length) parts.push(`🤝 Friends: ${friendNames.join(', ')}`);
+      if (rivalNames.length) parts.push(`⚔ Rivals: ${rivalNames.join(', ')}`);
+      bondRow.textContent = parts.join(' · ');
+      bondRow.title = rows.map((r) => `${r.kind === 'friend' ? 'Friend' : 'Rival'} with ${r.other}: ${r.note}`).join(' | ');
+      bondRow.dataset.testid = `merc-bonds-${k}`;
+      ml.append(bondRow);
     }
+    const bondNote = el('p', 'note', `Mercenary bonds: friends fighting within ${MERC_BOND_RADIUS_TILES} tiles of each other deal ${MERC_FRIEND_DMG_PCT >= 0 ? '+' : ''}${MERC_FRIEND_DMG_PCT}% damage; rivals refuse to serve together in the tavern and, if ever forced within ${MERC_BOND_RADIUS_TILES} tiles, deal ${MERC_RIVAL_DMG_PCT}% damage. Up to ${MERC_CAP} mercenaries may be hired.`);
+    bondNote.dataset.testid = 'merc-bond-note';
     const controls = el('div', 'tavern-controls');
     const chosen = def.mercs?.[this.mercIndex];
     if (chosen) {
@@ -1286,16 +1314,17 @@ export class TownUi {
       mercPanel.append(el('h3', '', content?.className ? `${displayName} — ${content.className}` : displayName), stats);
       const free = sim.hidden[chosen.unit] === 1 && sim.cb.hp[chosen.unit] > 0;
       const fallen = sim.hidden[chosen.unit] === 0 && sim.cb.hp[chosen.unit] <= 0;
-      const blockedByCap = (free || fallen) && activeMerc;
+      const blockedByRival = free && rivalInParty(sim, this.mercIndex, (def.mercs ?? []).map((o) => o.unit)) !== null;
+      const blockedByCap = (free || fallen) && (hiredCount >= MERC_CAP || blockedByRival);
       const mercCost = fallen ? reviveFee(mercPrice(sim, chosen.price)) : mercPrice(sim, chosen.price);
-      const hire = button(blockedByCap ? 'Max 1 Mercenary' : free ? S.town.hire : fallen ? S.town.revive : S.town.hired, () => {
+      const hire = button(blockedByRival ? 'Rivals Refuse' : blockedByCap ? `Max ${MERC_CAP} Mercenaries` : free ? S.town.hire : fallen ? S.town.revive : S.town.hired, () => {
         this.cmd(fallen ? 'revive' : 'hire', this.mercIndex);
         const hired = sim.hidden[chosen.unit] === 0 && sim.cb.hp[chosen.unit] > 0;
         this.setMood(hired ? 1 : 2);
         if (hired) playTraderBark('guildmaster', 'buy');
         this.ctx.changed();
         this.render();
-      }, blockedByCap ? '1/1' : String(mercCost));
+      }, blockedByCap ? (blockedByRival ? 'Rival' : `${hiredCount}/${MERC_CAP}`) : String(mercCost));
       hire.disabled = (!free && !fallen) || blockedByCap;
       controls.append(hire);
     }
@@ -1314,6 +1343,7 @@ export class TownUi {
     }
     controls.append(button('📜 Rumors & Lore', () => this.openLoreDialogue('tavern')), button(S.town.leave, () => this.close()));
     mercPanel.append(def.mercs?.length ? ml : el('p', 'note', S.town.noMercs));
+    if (def.mercs?.length) mercPanel.append(bondNote);
     const quests = el('section', 'quest-panel');
     quests.append(el('h3', '', S.town.board));
     const offers = sim.town.offers[this.town];
