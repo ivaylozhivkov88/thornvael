@@ -504,7 +504,6 @@ export class IsoMainRenderer {
   private readonly heroFrameCache = new Map<string, HTMLCanvasElement>();
   private readonly heroTintCache = new Map<string, HTMLCanvasElement>();
   private readonly enemyImgs = new Map<string, Img>();
-  private readonly enemyFetching = new Set<string>();
   private readonly npcCache = new Map<string, HTMLCanvasElement>();
   private shadowCanvas!: HTMLCanvasElement;
   private vignetteCanvas: HTMLCanvasElement | null = null;
@@ -615,21 +614,20 @@ export class IsoMainRenderer {
 
   private enemyImg(name: string): Img | null {
     const file = ENEMY_NAMES.includes(name as (typeof ENEMY_NAMES)[number]) ? name : '';
-    if (!file || this.enemyFetching.has(name)) return this.enemyImgs.get(name) ?? null;
-    this.enemyFetching.add(name);
-    void fetch(`${BASE}art/sprites/enemies-act1/b64/${file}-trimmed.png.b64`)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`enemy art ${file}`))))
-      .then((b64) => {
-        const el = new Image();
-        el.onload = () => {
-          this.enemyImgs.set(name, { el, ready: true, w: el.naturalWidth, h: el.naturalHeight });
-        };
-        el.src = `data:image/png;base64,${b64.trim()}`;
-      })
-      .catch(() => {
-        /* fall back to a placeholder silhouette */
-      });
-    return this.enemyImgs.get(name) ?? null;
+    if (!file) return this.enemyImgs.get(name) ?? null;
+    const cached = this.enemyImgs.get(name);
+    if (cached) return cached;
+    const el = new Image();
+    const rec: Img = { el, ready: false, w: 0, h: 0 };
+    el.onload = () => {
+      rec.ready = true;
+      rec.w = el.naturalWidth;
+      rec.h = el.naturalHeight;
+    };
+    // decoded PNG (the deploy pipeline strips *.b64 files from dist, which broke live enemy art)
+    el.src = `${BASE}art/sprites/enemies-act1/png/${file}-trimmed.png`;
+    this.enemyImgs.set(name, rec);
+    return rec;
   }
 
   private makeCanvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
