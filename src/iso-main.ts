@@ -629,8 +629,8 @@ export class IsoMainRenderer {
       rec.w = el.naturalWidth;
       rec.h = el.naturalHeight;
     };
-    // decoded PNG (the deploy pipeline strips *.b64 files from dist, which broke live enemy art)
-    el.src = `${BASE}art/sprites/enemies-act1/png/${file}-trimmed.png`;
+    // WebP derived from the decoded PNGs (deploy pipeline strips *.b64; WebP cuts ~2 MB from the boot download)
+    el.src = `${BASE}art/sprites/enemies-act1/webp/${file}-trimmed.webp`;
     this.enemyImgs.set(name, rec);
     return rec;
   }
