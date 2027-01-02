@@ -19,6 +19,8 @@
 - **NEW-2 DONE (15:28):** `docs/NPC-LINES-AUDIT.md` — 21/21 поставени Act 1 NPC с реплики (8 градски + 13 field), 106 реакции, 6 рутинни фази, 0 липсващи; 16 полеви зони без NPC (само Thornwick); `voice-coverage` 4/4.
 - **NEW-3 DONE (15:28):** `docs/AUDIO-EVENT-COVERAGE.md` — 0 липсващи звукови файла (5256 файла, 813/816), 13 файла / 105 аудио теста зелени; 17 каталогизирани, но невързани cue-та (level_up, quest_fail, waypoint_activate, ui_error, menu open/close, inv_*, cmd_*, low_health, cooldown_ready, mana_empty) — докладвани; без промяна по код/аудио.
 - **NEW-7 DONE (15:30):** `docs/DEEPSEEK-STATUS.md` получи кратък sync раздел за 02.01.2027 15:30 (всички задачи от деня + чакащи комити); STATE/queue се обновяват след всяка партида.
+- **TEST-6 DONE (15:35):** реален Chrome: смърт в бой в Outskirts (Briar Hound, HP 1) → respawn в Thornwick [9.5,10.5] HP 120/120, модал „You Have Fallen / Revive in Town“, Gold/XP/Level/inv запазени, 0 грешки; снимка `2027-01-02-test6-respawn.png`; 8 файла / 54 unit теста; доклад `docs/TEST-6-DEATH-RESPAWN.md`.
+- **TEST-7 IN PROGRESS (15:35):** 8 файла / 54 unit теста зелени + локално `e2e/savebackup.spec.ts` 2/2 passed (реален browser save/restore + fresh-context export/import); буквалните 10 ръчни точки из Акт 1 остават; доклад `docs/TEST-7-SAVE-LOAD.md`.
 - **Test:** `npx tsc --noEmit` 0; `check-repo` pass; `@biomejs/biome@2.6.8 lint` 0 errors; push на `b3490e55`+`46267c9b` стартира CI 53295726048 / Deploy 53295726104 (in_progress); `1778aa36` + TEST-13 docs чакат зеления Deploy преди push.
 
 ## 2027-01-02 13:25 Sofia - Q33 (отношения между наемниците) DONE

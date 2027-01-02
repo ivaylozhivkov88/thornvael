@@ -74542,7 +74542,8 @@
     {"path":"docs/screenshots/2027-01-02-zone13-alder-bridge-b.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - NEW-6 zone screenshot pack second frame: Alder Bridge, 76 props, 6 warm lights, 0 errors"},
     {"path":"docs/screenshots/2027-01-02-zone14-ironhide-hunt-b.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - NEW-6 zone screenshot pack second frame: Ironhide Hunt, 79 props, 2 warm lights, 0 errors"},
     {"path":"docs/screenshots/2027-01-02-zone15-undervault-b.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - NEW-6 zone screenshot pack second frame: Undervault, 30 props, 5 warm lights, 0 errors"},
-    {"path":"docs/screenshots/2027-01-02-zone16-ashbrook-b.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - NEW-6 zone screenshot pack second frame: Ashbrook, 73 props, 4 warm lights, 0 errors"}
+    {"path":"docs/screenshots/2027-01-02-zone16-ashbrook-b.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - NEW-6 zone screenshot pack second frame: Ashbrook, 73 props, 4 warm lights, 0 errors"},
+    {"path":"docs/screenshots/2027-01-02-test6-respawn.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-6 death and respawn: dead in m01-outskirts by Briar Hound, respawned in Thornwick [9.5,10.5] full HP, You Have Fallen modal with Revive in Town and gold/equipment intact, 0 errors"}
   ],
   "townart/portrait-necromancer.png": {
     "license": "own",
