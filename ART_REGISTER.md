@@ -188,3 +188,9 @@ dungeon-door, cave-mouth, signpost одобрени от Ивайло 12.12, з�
 ## Codex — Q10, 19.12.2026
 
 Проверени са файловите препратки на куклата. Не са променяни или одобрявани нови художествени ресурси. Позиционните отклонения са описани в `docs/Q10-PAPERDOLL-REVIEW.md`.
+
+## DeepSeek — 02.01.2027 (сутринта)
+
+- Muse листовете от 01.01.2027 са вързани в изометричния слой: 42 спрайта в `public/art/sprites/iso-0101/` + 4 текстури в `public/art/sprites/ground-tiles/` (`ash-seamless`, `swamp-terrain`, `rocky-terrain`, `river-sand`), провенанс в `assets.json`. Не са генерирани нови арт файлове от DeepSeek.
+- Вражеските спрайтове (`enemies-act1`) са декодирани от b64 в `public/art/sprites/enemies-act1/png/*.png` (16 готови Muse файла), за да работят на Pages deploy (b64 се трият).
+- TEACHERS ползва готови townsfolk сирайтове (`scribe`, `blacksmith`, `guard`, `priest`, `innkeeper`).

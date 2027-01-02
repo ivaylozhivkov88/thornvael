@@ -448,3 +448,9 @@ DeepSeek довършва Kokoro и `docs/GENERATE-MYSELF.md` според по�
 ## Codex — след Q10 фаза 9, т.4
 
 Следва проверка на README по фаза 9, т.5. Отворените живи проверки са в съответните `docs/Q10-*.md` отчети.
+
+## DeepSeek — 02.01.2027 (сутринта)
+
+- Готови (DONE, виж `docs/MUSE-QUEUE.md` и `docs/DEEPSEEK-STATE.md`): EDGE-1, CAM-1, ZONE-0..16, Q8-5 доклад, POLISH-GRASS, NIGHT-FIRE, TEACHERS, WEATHER, дъжд вълнички, BUG-HUNT-2, скрийншот пакет за постове (`docs/screenshots/posts/`, `docs/SCREENSHOT-PACK-POSTS.md`).
+- Отворени: PERF-2 (fps/download — локално 24.59 MB/4.1 s старт, town 37.9 fps, willows/sanctum 60 fps), TEST-1..TEST-16, икономика/трудности доклади, Forge/Armor/Mobile/Keyboard/Save-load/Звук проверки, Q33/Q34, пътеки/табели, вода във всички зони; Q8-6..Q8-11 блокирани от решение за баланса на Q8-5.
+- Арт/модели не са пипани; баланс не е пипан.
