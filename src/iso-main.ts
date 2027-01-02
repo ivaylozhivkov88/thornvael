@@ -526,7 +526,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, rainy: false, rainDrops: 0, windGusts: 0, rainRipples: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, hubNpcs: 0, teacherNpcs: 0, npcDirections: 0, rainy: false, rainDrops: 0, windGusts: 0, rainRipples: 0, waterCells: 0, waterRipples: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1677,6 +1677,7 @@ export class IsoMainRenderer {
       grass: { tufts: this.lastDrawn.grassTufts, bent: this.lastDrawn.grassBent },
       npcDirections: this.lastDrawn.npcDirections,
       weather: { active: this.lastDrawn.rainy, drops: this.lastDrawn.rainDrops, wind: this.lastDrawn.windGusts, ripples: this.lastDrawn.rainRipples },
+      water: { cells: this.lastDrawn.waterCells, ripples: this.lastDrawn.waterRipples },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
@@ -2159,6 +2160,8 @@ export class IsoMainRenderer {
       rainDrops: weather.drops,
       windGusts: weather.gusts,
       rainRipples: weather.ripples,
+      waterCells: this.waterCells.length,
+      waterRipples: 0,
       nightLights: lights.length,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
@@ -2178,6 +2181,34 @@ export class IsoMainRenderer {
     ctx.globalCompositeOperation = 'source-over';
     if (misty) this.drawMist(tSec, W, Hh, z);
     if (ashy) this.drawAshWind(tSec, W, Hh, z);
+    this.lastDrawn.waterRipples = this.drawWaterLife(tSec, W, Hh, z).ripples;
+  }
+
+  // WATER LIFE: gentle ambient ripple rings on visible river/swamp water cells in every zone with water
+  private drawWaterLife(t: number, W: number, H: number, z: number): { ripples: number } {
+    const ctx = this.ctx;
+    const wc = this.waterCells;
+    if (wc.length === 0) return { ripples: 0 };
+    let ripples = 0;
+    ctx.save();
+    ctx.lineWidth = 1.1 * z;
+    for (let i = 0; i < wc.length && ripples < 18; i++) {
+      const w = wc[i]!;
+      const h = hash2(i * 19 + 3, 83);
+      if (h > 0.88) continue;
+      const cx = w.x + (h - 0.45) * 70 * z;
+      const cy = w.y + (hash2(i * 11 + 5, 47) - 0.5) * 32 * z;
+      if (cx < -30 || cx > W + 30 || cy < -20 || cy > H + 20) continue;
+      const ph = (t * (0.42 + h * 0.25) + hash2(i * 7 + 1, 59)) % 1;
+      const rx = (7 + ph * 17) * z;
+      ctx.strokeStyle = `rgba(176,214,228,${((1 - ph) * 0.3).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, rx * 0.46, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ripples++;
+    }
+    ctx.restore();
+    return { ripples };
   }
 
   // WEATHER: rain + wind gusts (and river fog via drawMist) in one zone (m01-ford), visual only
@@ -2675,7 +2706,7 @@ export class IsoMainRenderer {
       }
     }
     this.grassCells = grassCells;
-    this.waterCells = cells.filter((c) => c.water).map((c) => ({ x: c.sc.x, y: c.sc.y }));
+    this.waterCells = cells.filter((c) => c.water || c.marsh || c.key === 'swampTerrain').map((c) => ({ x: c.sc.x, y: c.sc.y }));
     cells.sort((a, b) => a.prio - b.prio || a.cy - b.cy || a.cx - b.cx);
     const S = IsoMainRenderer.EDGE_STRETCH;
     const dw = ISO_TILE_W * z * S;

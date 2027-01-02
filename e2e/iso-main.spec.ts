@@ -30,6 +30,7 @@ interface IsoMainState {
   town: { dressing: number; smoke: number; hubNpcs: number; teachers: number };
   npcDirections: number;
   weather: { active: boolean; drops: number; wind: number; ripples: number };
+  water: { cells: number; ripples: number };
   outskirts: { fields: number };
   mist: boolean;
   ashWind: boolean;
@@ -274,7 +275,16 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
         expect(st.weather.wind, 'wind gusts').toBeGreaterThan(0);
         expect(st.weather.ripples, 'rain ripples in puddles/water').toBeGreaterThan(0);
       }
-      if (c.id === 'm01-willows') expect(st.weather.active, 'WEATHER off in Willows').toBe(false);
+      if (c.id === 'm01-willows') {
+        expect(st.weather.active, 'WEATHER off in Willows').toBe(false);
+        // WATER LIFE: ambient ripples on visible swamp water cells
+        expect(st.water.cells, 'Willows has visible water cells').toBeGreaterThan(0);
+        expect(st.water.ripples, 'Willows water ripples').toBeGreaterThan(0);
+      }
+      if (c.id === 'm04') {
+        expect(st.water.cells, 'Sunken Sanctum has visible water cells').toBeGreaterThan(0);
+        expect(st.water.ripples, 'Sunken Sanctum water ripples').toBeGreaterThan(0);
+      }
       for (const name of st.art0101.used) seen.add(name);
     }
     // across the five themed zones every 01.01 sheet family is represented
