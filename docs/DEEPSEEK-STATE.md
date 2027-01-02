@@ -1,5 +1,11 @@
 # DEEPSEEK-STATE
 
+## 2027-01-02 13:40 Sofia - Armor слоеве 004-007 визуална проверка DONE
+
+- **Armor 004-007 DONE:** production dist на `8e0fac9d` (локален preview :5355; live Pages throttled), Act 2 classic Pixi renderer (`iso:false`), Warrior Male/Female с `Padded Jerkin` (slot 3 id 19): `unitArt` `paket20.clip = walk/run`, `sector` 0/2/3, `layers = ["armor","sword"]`; male walk/run S (`p24-006/007`) и female walk/run SE (`p24-004/005`), `running true` след `#btn-run`; 0 console/page грешки; 4 снимки `docs/screenshots/2027-01-02-p24-armor-{male-S,female-SE}-{walk,run}.png`; доклад `docs/ARMOR-LAYERS-CHECK.md` обновен; `paket21-23-guard` 13/13.
+- **Свързващо заклинание DONE (13:47):** Scroll of Town Portal в реален Chrome (production dist `8e0fac9d`): купен от магазина за 50g (Gold 300→250), произнесен в Outskirts [70.5,15] през `#btn-town-portal` → Thornwick [28.5,22.5] + тост „Blue Town Portal opened! Press [K] to return...“, върнат през същия бутон на [70.5,15.5], 0 грешки; 3 снимки `2027-01-02-linking-spell-{field-before,town,return}.png`; доклад `docs/LINKING-SPELL-CHECK.md`; `tp1-town-portal` 3/3.
+- **Test:** `npx tsc --noEmit` 0; `check-repo` pass; `@biomejs/biome@2.6.8 lint` 0 errors; docs commit предстои след зеления Deploy на `8e0fac9d` (да не се канселира).
+
 ## 2027-01-02 13:25 Sofia - Q33 (отношения между наемниците) DONE
 
 - **Q33 DONE:** `d62d6f02` `feat(q33): mercenary bonds...` — нов `src/sim/mercenary-bonds.ts`: 4 наемника (Henric Voss, Bram Tolliver, Odo Fenwick, Corvin Ash), 🤝 приятели (+5% щета в радиус 3 плочки), ⚔ врагове (кръчмата отказва да ги наеме заедно; при принуда в 3 плочки −5%); `MERC_CAP = 2` в `src/party.ts`; `town.ts` отказ за враг; `combat.ts` `strike()` умножава щетата по `mercBondDamageMult`; `townui.ts` редове `🤝 Friends / ⚔ Rivals`, `Rival of <name> — will not serve together`, бутон `Rivals Refuse`, английско пояснение с числата; `squad-bar.ts/.css` HUD бадж `🤝 +5%` / `⚔ -5%`; `iso-main.ts` рисува наетите наемници с имена и `state.mercs = { hired, activeBonds }`; `main.ts` snapshot `mercs[i].bonds`.
