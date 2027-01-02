@@ -4,7 +4,8 @@
 
 - **Armor 004-007 DONE:** production dist на `8e0fac9d` (локален preview :5355; live Pages throttled), Act 2 classic Pixi renderer (`iso:false`), Warrior Male/Female с `Padded Jerkin` (slot 3 id 19): `unitArt` `paket20.clip = walk/run`, `sector` 0/2/3, `layers = ["armor","sword"]`; male walk/run S (`p24-006/007`) и female walk/run SE (`p24-004/005`), `running true` след `#btn-run`; 0 console/page грешки; 4 снимки `docs/screenshots/2027-01-02-p24-armor-{male-S,female-SE}-{walk,run}.png`; доклад `docs/ARMOR-LAYERS-CHECK.md` обновен; `paket21-23-guard` 13/13.
 - **Свързващо заклинание DONE (13:47):** Scroll of Town Portal в реален Chrome (production dist `8e0fac9d`): купен от магазина за 50g (Gold 300→250), произнесен в Outskirts [70.5,15] през `#btn-town-portal` → Thornwick [28.5,22.5] + тост „Blue Town Portal opened! Press [K] to return...“, върнат през същия бутон на [70.5,15.5], 0 грешки; 3 снимки `2027-01-02-linking-spell-{field-before,town,return}.png`; доклад `docs/LINKING-SPELL-CHECK.md`; `tp1-town-portal` 3/3.
-- **Test:** `npx tsc --noEmit` 0; `check-repo` pass; `@biomejs/biome@2.6.8 lint` 0 errors; docs commit предстои след зеления Deploy на `8e0fac9d` (да не се канселира).
+- **Q33 Deploy fix:** `d62d6f02`/`8e0fac9d` Deploy 53290933068 **failure** — `e2e/q149b-no-scroll.spec.ts` (Tavern 1366x768): `.merc-panel` scrollHeight 612 > clientHeight 373 заради добавените 4 bond реда + дълга бележка. Поправено в `b3490e55`: bond иконите са inline в реда на всеки наемник (`Hire: 60 gold · 🤝 Fenwick · ⚔ Tolliver, Ash`), статистиката е 2 реда, бележката е 10px/2 реда (`scrollHeight = clientHeight`: 393/393 при 1366x768, 345/345 при 1280x720); `q149b-no-scroll` 9/9 локално; Q33 снимките в кръчмата са презаснети от `b3490e55`.
+- **Test:** `npx tsc --noEmit` 0; `check-repo` pass; `@biomejs/biome@2.6.8 lint` 0 errors; предстои push на `b3490e55` + docs и зелен CI/Deploy.
 
 ## 2027-01-02 13:25 Sofia - Q33 (отношения между наемниците) DONE
 
