@@ -31,6 +31,7 @@ interface IsoMainState {
   npcDirections: number;
   weather: { active: boolean; drops: number; wind: number; ripples: number };
   water: { cells: number; ripples: number };
+  paths: { waypoints: number; signposts: number };
   outskirts: { fields: number };
   mist: boolean;
   ashWind: boolean;
@@ -161,6 +162,9 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
     expect(st.town.hubNpcs).toBeGreaterThanOrEqual(5);
     expect(st.town.teachers).toBeGreaterThanOrEqual(2);
     expect(st.npcDirections).toBeGreaterThanOrEqual(0);
+    // TRAIL-1: signposts at every waypoint crossroads of the act world
+    expect(st.paths.waypoints).toBeGreaterThanOrEqual(10);
+    expect(st.paths.signposts).toBeGreaterThanOrEqual(10);
     expect(st.lighting.vignette).toBe(true);
     expect(st.lighting.heroRim).toBe(true);
     expect(st.lighting.heroLightRadiusPx).toBe(298);

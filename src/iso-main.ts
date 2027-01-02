@@ -70,6 +70,7 @@ export interface IsoDocLike {
   h: number;
   zones?: readonly IsoZoneRect[];
   objects?: ReadonlyArray<{ kind: number; x: number; y: number; frame?: string }>;
+  waypoints?: ReadonlyArray<{ id?: string; name?: string; x: number; y: number }>;
 }
 
 export interface IsoFrame {
@@ -497,6 +498,8 @@ export class IsoMainRenderer {
   private farmFields: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
   private grassCells: Array<{ cx: number; cy: number; key: string; marsh: boolean }> = [];
   private waterCells: Array<{ x: number; y: number }> = [];
+  private pathWaypoints = 0;
+  private pathSignposts = 0;
 
   private readonly imgs = new Map<string, Img>();
   private readonly variants = new Map<string, HTMLCanvasElement[]>();
@@ -580,6 +583,7 @@ export class IsoMainRenderer {
     this.doc = doc;
     this.zones = doc.zones ?? [];
     this.buildProps(doc);
+    this.addWaypointSignposts(doc);
   }
 
   private resize(): void {
@@ -1466,6 +1470,31 @@ export class IsoMainRenderer {
     }
   }
 
+  private addWaypointSignposts(doc: IsoDocLike): void {
+    // TRAIL-1: a signpost at every waypoint/travel crossroads of the act world (visual only; no map/sim changes)
+    this.pathWaypoints = 0;
+    this.pathSignposts = 0;
+    for (const wp of doc.waypoints ?? []) {
+      this.pathWaypoints++;
+      if (this.pathSignposts >= 24) continue;
+      const wx = wp.x + 1.5;
+      const wy = wp.y + 0.5;
+      const heightPx = scalePx(1.05);
+      const rx = heightPx * 0.3;
+      this.props.push({
+        mapIndex: -2,
+        wx,
+        wy,
+        depth: (wx + wy) / CELL,
+        sprite: 'signpost',
+        heightPx,
+        shadowRx: rx,
+        shadowRy: rx * 0.39,
+      });
+      this.pathSignposts++;
+    }
+  }
+
   private buildingForZone(zoneId: string | undefined, hash: number): string {
     const z = zoneId ?? '';
     if (z === 'm01-warcamp' || z === 'm07') return 'campTentLarge';
@@ -1678,6 +1707,7 @@ export class IsoMainRenderer {
       npcDirections: this.lastDrawn.npcDirections,
       weather: { active: this.lastDrawn.rainy, drops: this.lastDrawn.rainDrops, wind: this.lastDrawn.windGusts, ripples: this.lastDrawn.rainRipples },
       water: { cells: this.lastDrawn.waterCells, ripples: this.lastDrawn.waterRipples },
+      paths: { waypoints: this.pathWaypoints, signposts: this.pathSignposts },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
       art0101: {
