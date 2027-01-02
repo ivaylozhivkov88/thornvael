@@ -1,5 +1,14 @@
 # DEEPSEEK-STATE
 
+## 2027-01-02 11:35 Sofia - WATER LIFE (вълнички по водата във всички водни зони) + TRAIL-1 (17 табели на waypoint кръстовища) DONE
+
+- **WATER LIFE DONE:** `c00b23fc` — `drawWaterLife` в `src/iso-main.ts`: до 18 леки разширяващи се пръстена по видимите водни/блатни клетки (`waterCells` = water + marsh + swampTerrain) във всички водни зони, не само в дъждовната; `state.water = { cells, ripples }`; локално willows cells 2/ripples 1, sanctum 13/4, fen 3/1, ford 2 (+weather ripples 19); e2e 4/4 (willows/sanctum >0); 0 грешки; снимки `2027-01-02-water-{sanctum,willows,fen}.png`; доклад `docs/WATER-ZONES-CHECK.md`; docs `fadf0a5d`.
+- **TRAIL-1 DONE:** `af72e2b9` — `addWaypointSignposts` в `src/iso-main.ts`: `signpost` до всеки от 17-те waypoint-а в Акт 1 (до 24), `state.paths = { waypoints: 17, signposts: 17 }`; e2e 4/4; снимка `2027-01-02-trail-town-signposts.png`; доклад `docs/TRAIL-SIGNPOSTS-CHECK.md`; docs `04026ed6`.
+- **Правило на Ивайло (072746f9, 10:59):** в играта при тестове героят/ботът никога не стои на едно място >1 минута; при 60 s без движение/прогрес → запиши зона/координати/скрийншот, оправи или докладвай. (Вали за всички следващи playtest-и, вкл. TEST-1..TEST-16.)
+- **CI/Deploy:** fadf0a5d CI 53277958914 in_progress; 04026ed6 CI 53278718186 / Deploy 53278718189 pending (при push на state commit-а старите pending Deploy-и се заменят). Преди това: efcaad0a CI 53267312765 / Deploy 53267312764 зелени; 19d33310 CI 53269978030 success; abf628b7 CI 53272013050 success; 351d9482 CI 53273162767 success; 4fa4936d CI 53273482521 success; 072746f9 CI 53275436330 success.
+- **Бюджет (11:35 Sofia):** pill month 77.9%, week 24.4% (над 23% седмичен таван → без тежки агенти), day 115M токена = 1.29% от месеца (под дневния мек таван 3.3%).
+- **Остават:** Q33 отношения наемници, Q34 реплики балончета в бой (средни/големи фичa), TEST-1..TEST-13/15/16 (пълни playthrough-и; TEST-1/2/3 блокирани от Q8-5 баланса), Armor слоеве 004–007 live снимка (Pages мрежата), PERF-2 <10 MB план, Q8-6..Q8-11 след решение за баланса.
+
 ## 2027-01-02 10:40 Sofia - PERF-2 (WebP врагове), постове пакет 20 кадъра, мобилен/звук/икономика/трудности/Forge/Save/Клавиатура доклади
 
 - **PERF-2 (частично):** `efcaad0a` — вражеските спрайтове вече се зареждат като WebP (16 PNG 3721 KB → 510 KB, −3.2 MB в бойни зони), `docs/PERF-2-REPORT.md` с числа: 60 fps (Willows/Sanctum/Outskirts 60.1–60.2, град 60.2), старт 4.1–8.4 s, download 24.8 MB град / ~22 MB бойна зона — целта <10 MB НЕ е изпълнена, план в отчета (lazy-load на класическите Pixi атласи). CI 53267312765 / Deploy 53267312764 зелени. e2e 4/4.
