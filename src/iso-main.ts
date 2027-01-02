@@ -508,6 +508,7 @@ export class IsoMainRenderer {
   private readonly npcCache = new Map<string, HTMLCanvasElement>();
   private shadowCanvas!: HTMLCanvasElement;
   private vignetteCanvas: HTMLCanvasElement | null = null;
+  private nightCanvas: HTMLCanvasElement | null = null;
   private viewW = 1280;
   private viewH = 720;
   private dpr = 1;
@@ -522,7 +523,7 @@ export class IsoMainRenderer {
   private lastCamTileX = 0;
   private lastCamTileY = 0;
   private heroRow = 0;
-  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, grassTufts: 0, grassBent: 0, zoneId: '' as string | undefined };
+  private lastDrawn = { tiles: 0, props: 0, enemies: 0, npcs: 0, lights: 0, smoke: 0, townDressing: 0, art0101Props: 0, art0101Sprites: [] as string[], mist: false, ashWind: false, night: false, nightLights: 0, grassTufts: 0, grassBent: 0, zoneId: '' as string | undefined };
   private lastTileCount = 0;
 
   readonly adapter: IsoViewAdapter;
@@ -1669,6 +1670,7 @@ export class IsoMainRenderer {
       outskirts: { fields: this.farmFields.length },
       mist: this.lastDrawn.mist,
       ashWind: this.lastDrawn.ashWind,
+      night: { active: this.lastDrawn.night, lights: this.lastDrawn.nightLights },
       grass: { tufts: this.lastDrawn.grassTufts, bent: this.lastDrawn.grassBent },
       lighting: { vignette: Boolean(this.vignetteCanvas), heroLightRadiusPx: Math.round(HERO_LIGHT_RADIUS_PX), warmLights: this.lastDrawn.lights, heroRim: true },
       drawn: { tiles: this.lastDrawn.tiles, props: this.lastDrawn.props, enemies: this.lastDrawn.enemies, npcs: this.lastDrawn.npcs },
@@ -2073,6 +2075,7 @@ export class IsoMainRenderer {
     const camZone = this.zoneAt(this.lastCamTileX, this.lastCamTileY);
     const misty = camZone === 'm01-willows' || camZone === 'm02' || camZone === 'm01-bluff' || camZone === 'm05';
     const ashy = camZone === 'm01-granary' || camZone === 'm11';
+    const night = camZone === 'm03' || camZone === 'm05';
     const used0101 = new Set<string>();
     for (const it of drawnProps) if (it.prop && ART_0101.has(it.prop.sprite)) used0101.add(it.prop.sprite);
     this.lastDrawn = {
@@ -2088,6 +2091,8 @@ export class IsoMainRenderer {
       townDressing: drawnProps.filter((it) => it.prop && it.prop.mapIndex < 0).length,
       mist: misty,
       ashWind: ashy,
+      night,
+      nightLights: lights.length,
       art0101Sprites: [...used0101].sort(),
       zoneId: frame.zoneId,
     };
@@ -2097,6 +2102,81 @@ export class IsoMainRenderer {
       ctx.drawImage(this.vignetteCanvas, 0, 0, W, Hh);
       ctx.globalCompositeOperation = 'source-over';
     }
+    // NIGHT-FIRE: in night zones the scene is cold/desaturated and only fire/lantern pools stay warm
+    if (night) {
+      const hs = this.heroScreenPos(sim);
+      this.applyNightLayer(ctx, hs, lights, W, Hh, z);
+    }
+    this.drawWarmLights(ctx, lights, tSec, W, Hh);
+    ctx.globalCompositeOperation = 'source-over';
+    if (misty) this.drawMist(tSec, W, Hh, z);
+    if (ashy) this.drawAshWind(tSec, W, Hh, z);
+  }
+
+  private heroScreenPos(sim: Sim): { x: number; y: number } | null {
+    const hero = sim.hero;
+    if (!hero) return null;
+    const s = this.toScreen(sim.x[hero.id]! / FP, sim.y[hero.id]! / FP);
+    return s;
+  }
+
+  private applyNightLayer(
+    ctx: CanvasRenderingContext2D,
+    heroPos: { x: number; y: number } | null,
+    lights: LightDef[],
+    W: number,
+    H: number,
+    z: number,
+  ): void {
+    // cold desaturated base outside the warm pools
+    ctx.save();
+    ctx.globalCompositeOperation = 'saturation';
+    ctx.globalAlpha = 0.62;
+    ctx.fillStyle = 'rgb(128,128,128)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    if (!this.nightCanvas || this.nightCanvas.width !== Math.round(W * this.dpr) || this.nightCanvas.height !== Math.round(H * this.dpr)) {
+      this.nightCanvas = document.createElement('canvas');
+      this.nightCanvas.width = Math.round(W * this.dpr);
+      this.nightCanvas.height = Math.round(H * this.dpr);
+    }
+    const nc = this.nightCanvas.getContext('2d')!;
+    nc.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    nc.globalCompositeOperation = 'source-over';
+    nc.clearRect(0, 0, W, H);
+    nc.fillStyle = 'rgba(8,14,30,0.58)';
+    nc.fillRect(0, 0, W, H);
+    // punch warm holes around every light pool and around the hero lantern aura
+    nc.globalCompositeOperation = 'destination-out';
+    for (const L of lights) {
+      const s = this.toScreen(L.wx, L.wy);
+      const lx = s.x + L.xOffPx;
+      const ly = s.y + L.yOffPx;
+      const rad = Math.max(70 * z, L.radiusPx * z * 1.15);
+      const g = nc.createRadialGradient(lx, ly, 0, lx, ly, rad);
+      g.addColorStop(0, 'rgba(0,0,0,0.92)');
+      g.addColorStop(0.55, 'rgba(0,0,0,0.55)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      nc.fillStyle = g;
+      nc.beginPath();
+      nc.arc(lx, ly, rad, 0, Math.PI * 2);
+      nc.fill();
+    }
+    if (heroPos) {
+      const rad = HERO_LIGHT_RADIUS_PX * z * 0.82;
+      const g = nc.createRadialGradient(heroPos.x, heroPos.y - H * 0.3 * z, 0, heroPos.x, heroPos.y - H * 0.3 * z, rad);
+      g.addColorStop(0, 'rgba(0,0,0,0.75)');
+      g.addColorStop(0.6, 'rgba(0,0,0,0.35)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      nc.fillStyle = g;
+      nc.beginPath();
+      nc.arc(heroPos.x, heroPos.y - H * 0.3 * z, rad, 0, Math.PI * 2);
+      nc.fill();
+    }
+    ctx.drawImage(this.nightCanvas, 0, 0, W, H);
+  }
+
+  private drawWarmLights(ctx: CanvasRenderingContext2D, lights: LightDef[], tSec: number, W: number, Hh: number): void {
     ctx.globalCompositeOperation = 'lighter';
     for (const L of lights) {
       const s = this.toScreen(L.wx, L.wy);
@@ -2121,9 +2201,6 @@ export class IsoMainRenderer {
       ctx.arc(lx, ly - 8, 22 * pulse, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.globalCompositeOperation = 'source-over';
-    if (misty) this.drawMist(tSec, W, Hh, z);
-    if (ashy) this.drawAshWind(tSec, W, Hh, z);
   }
 
   private drawAshWind(t: number, W: number, H: number, z: number): void {

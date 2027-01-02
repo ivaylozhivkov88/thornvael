@@ -32,6 +32,7 @@ interface IsoMainState {
   mist: boolean;
   ashWind: boolean;
   grass: { tufts: number; bent: number };
+  night: { active: boolean; lights: number };
   lighting: { vignette: boolean; heroLightRadiusPx: number; warmLights: number; heroRim: boolean };
   drawn: { tiles: number; props: number; enemies: number; npcs: number };
   art0101: { sprites: number; textures: number; props: number; used: string[] };
@@ -241,6 +242,7 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
       { id: 'm07', x: 155, y: 570, expect: ['campPalisade'] },
       { id: 'm01-bluff', x: 593, y: 466, expect: ['rockyPine', 'rockyPeak'] },
       { id: 'm01-ford', x: 498, y: 193, expect: ['swampDock', 'swampReeds'] },
+      { id: 'm03', x: 224, y: 425, expect: ['rockyPine', 'rockyRidge'] },
     ];
     const seen = new Set<string>();
     for (const c of checks) {
@@ -255,6 +257,11 @@ test.describe('CAM-1 main game isometric camera (Act 1)', () => {
       for (const name of c.expect) expect(st.art0101.used, `${c.id} should draw ${name}`).toContain(name);
       if (c.id === 'm01-willows' || c.id === 'm01-bluff') expect(st.mist, `${c.id} drift fog`).toBe(true);
       if (c.id === 'm01-granary') expect(st.ashWind, 'Burned Granary ash wind').toBe(true);
+      if (c.id === 'm03') {
+        expect(st.night.active, 'NIGHT-FIRE active in Ravenwatch').toBe(true);
+        expect(st.night.lights, 'warm light pools in the night zone').toBeGreaterThan(0);
+      }
+      if (c.id === 'm01-willows') expect(st.night.active, 'NIGHT-FIRE off in daytime Willows').toBe(false);
       for (const name of st.art0101.used) seen.add(name);
     }
     // across the five themed zones every 01.01 sheet family is represented
