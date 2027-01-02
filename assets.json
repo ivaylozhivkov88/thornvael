@@ -74523,7 +74523,9 @@
     {"path":"docs/screenshots/2027-01-02-test8-pair-a-hired.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-8 tavern session A: Henric Voss and Odo Fenwick hired (Gold 160), bond icons and bonds note compact, 0 errors"},
     {"path":"docs/screenshots/2027-01-02-test8-fallen.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-8 tavern: fallen Henric card Raise the fallen 36 gold and button Raise the fallen 36, Gold 160, 0 errors"},
     {"path":"docs/screenshots/2027-01-02-test8-revived.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-8 tavern: revived Henric Voss HP 60/60, Gold 124 after 36 gold revive fee, button Hired, 0 errors"},
-    {"path":"docs/screenshots/2027-01-02-test8-pair-b-hired.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-8 tavern session B: Bram Tolliver and Corvin Ash hired (Gold 100), bond icons and note visible, 0 errors"}
+    {"path":"docs/screenshots/2027-01-02-test8-pair-b-hired.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-8 tavern session B: Bram Tolliver and Corvin Ash hired (Gold 100), bond icons and note visible, 0 errors"},
+    {"path":"docs/screenshots/2027-01-02-test11-gate-outskirts.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-11 real walk through Thornwick gate into m01-outskirts, hero at 67,21.5, HUD with quest tracker, 0 errors"},
+    {"path":"docs/screenshots/2027-01-02-test11-school-door.png","license":"own","source":"Production build of commit 1778aa36 served locally :5355 - Chrome 1280x720, 02.01.2027 - TEST-11 Thornwick Market School door: spells taught here, training, class skills, 1280x720 no overflow, 0 errors"}
   ],
   "townart/portrait-necromancer.png": {
     "license": "own",
