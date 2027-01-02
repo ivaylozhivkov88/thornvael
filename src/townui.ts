@@ -1259,7 +1259,7 @@ export class TownUi {
       const offerHint: 'warrior' | 'archer' | 'mage' = offerData.caster ? 'mage' : offerData.ranged ? 'archer' : 'warrior';
       const offerName = mercContent(m.unit, offerHint)?.name ?? offerData.name;
       const rivalIdx = free ? rivalInParty(sim, k, offerUnits) : null;
-      const subText = free
+      const baseSubText = free
         ? rivalIdx !== null
           ? `Rival of ${mercRosterName(rivalIdx)} — will not serve together`
           : capReached
@@ -1268,27 +1268,26 @@ export class TownUi {
         : fallen
           ? `${S.town.revive}: ${reviveFee(mercPrice(sim, m.price))} ${S.town.gold.toLowerCase()}`
           : S.town.hired;
+      // Q33: bond icons stay on each mercenary card's own line (compact, no extra rows) so the
+      // one-screen tavern never needs an inner scroll at 1366x768.
+      const rows = bondsForMercIndex(k);
+      const friendShort = rows.filter((r) => r.kind === 'friend').map((r) => r.other.split(' ').pop());
+      const rivalShort = rows.filter((r) => r.kind === 'rival').map((r) => r.other.split(' ').pop());
+      const bondInline = [
+        friendShort.length ? `🤝 ${friendShort.join(', ')}` : '',
+        rivalShort.length ? `⚔ ${rivalShort.join(', ')}` : '',
+      ].filter(Boolean).join(' · ');
       const b = button(offerName, () => {
         this.mercIndex = k;
         this.render();
-      }, subText);
+      }, bondInline ? `${baseSubText} · ${bondInline}` : baseSubText);
+      b.title = rows.map((r) => `${r.kind === 'friend' ? 'Friend' : 'Rival'} with ${r.other}: ${r.note}`).join(' | ');
+      b.dataset.testid = `merc-bonds-${k}`;
       b.setAttribute('aria-pressed', String(k === this.mercIndex));
       if (free && (rivalIdx !== null || capReached || mercPrice(sim, m.price) > sim.cb.gold[0])) b.classList.add('no');
       ml.append(b);
-      // Q33: bond icon row under each mercenary card (friendship / rivalry, visible and explained)
-      const bondRow = el('div', 'note merc-bonds');
-      const rows = bondsForMercIndex(k);
-      const friendNames = rows.filter((r) => r.kind === 'friend').map((r) => r.other);
-      const rivalNames = rows.filter((r) => r.kind === 'rival').map((r) => r.other);
-      const parts: string[] = [];
-      if (friendNames.length) parts.push(`🤝 Friends: ${friendNames.join(', ')}`);
-      if (rivalNames.length) parts.push(`⚔ Rivals: ${rivalNames.join(', ')}`);
-      bondRow.textContent = parts.join(' · ');
-      bondRow.title = rows.map((r) => `${r.kind === 'friend' ? 'Friend' : 'Rival'} with ${r.other}: ${r.note}`).join(' | ');
-      bondRow.dataset.testid = `merc-bonds-${k}`;
-      ml.append(bondRow);
     }
-    const bondNote = el('p', 'note', `Mercenary bonds: friends fighting within ${MERC_BOND_RADIUS_TILES} tiles of each other deal ${MERC_FRIEND_DMG_PCT >= 0 ? '+' : ''}${MERC_FRIEND_DMG_PCT}% damage; rivals refuse to serve together in the tavern and, if ever forced within ${MERC_BOND_RADIUS_TILES} tiles, deal ${MERC_RIVAL_DMG_PCT}% damage. Up to ${MERC_CAP} mercenaries may be hired.`);
+    const bondNote = el('p', 'note merc-bond-note', `Bonds: 🤝 within ${MERC_BOND_RADIUS_TILES} tiles ${MERC_FRIEND_DMG_PCT >= 0 ? '+' : ''}${MERC_FRIEND_DMG_PCT}% damage · ⚔ rivals refuse together (${MERC_RIVAL_DMG_PCT}% if forced within ${MERC_BOND_RADIUS_TILES}) · max ${MERC_CAP} mercs.`);
     bondNote.dataset.testid = 'merc-bond-note';
     const controls = el('div', 'tavern-controls');
     const chosen = def.mercs?.[this.mercIndex];
