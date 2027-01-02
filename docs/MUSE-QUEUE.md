@@ -214,12 +214,12 @@ OpenCode Go е на 81% месечен лимит, подновяване 04.01.
 ### Системи и качество
 - [ ] Forge +0..+10 проверка в игра, скрийншоти
 - [ ] Armor слоеве 004-007 проверка live
-- [ ] Икономика доклад: злато вход/изход Акт 1 с числа
-- [ ] Трудности Easy/Normal/Hell баланс доклад, без промяна
-- [ ] Мобилен тест: joystick, HUD, fps на телефонна ширина
+- [x] Икономика доклад: злато вход/изход Акт 1 с числа **DONE DeepSeek 02.01.2027 09:50 Sofia** — `docs/ECONOMY-REPORT.md`: гарантиран доход 1950 g (старт 300 + bounty 400 + 13 странични куеста 1250), максимум ~5622 g с 408 врага; цени отвари 25–95, T2 rare 420, unique T2 1020, тренировка 240–2160; без промяна по баланса.
+- [x] Трудности Easy/Normal/Hell баланс доклад, без промяна **DONE DeepSeek 02.01.2027 09:50 Sofia** — `docs/DIFFICULTY-REPORT.md`: таблица FOE_PCT 75/100/150/220, foeHitPct 80/100/100/220, friendly 0/0/25/35%, merc 100/100/125/140%, gold 150/100/100%, aggro 8/11/14/16, level cap 50/60/75/99; Thornmaw 591/788 HP; без промяна по баланса.
+- [x] Мобилен тест: joystick, HUD, fps на телефонна ширина **DONE DeepSeek 02.01.2027 09:50 Sofia** — `docs/MOBILE-TEST.md`: 390x844 (isMobile+hasTouch, dpr2), компактен HUD без overflow, virtual joystick видим, 60.2 fps, 0 грешки; снимка `2027-01-02-mobile-390.png`.
 - [ ] Клавиатура и мишка пълна проверка, без задържани клавиши бъгове
 - [ ] Save/load, смърт, respawn, town portal проверка
-- [ ] Звук проверка: всяка зона, бой, град, без липсващи файлове
+- [x] Звук проверка: всяка зона, бой, град, без липсващи файлове **DONE DeepSeek 02.01.2027 09:50 Sofia** — `docs/SOUND-CHECK.md`: 5256 файла в `public/audio/`, 816 каталожни id токена, 813 резолювнати, 0 реално липсващи (3 са шаблонни префикса); файлова проверка без пуснат звук.
 - [x] Документация: STATE, TASKS, ART_REGISTER актуални след всяка трета задача **DONE DeepSeek 02.01.2027 09:15 Sofia** — обновени `STATE.md`, `TASKS.md`, `ART_REGISTER.md` (секции DeepSeek 02.01.2027) + `docs/DEEPSEEK-STATE.md`.
 - [x] Скрийншот пакет за постове: най-добрите 20 кадъра от зоните в docs/screenshots/posts/ **DONE DeepSeek 02.01.2027 09:15 Sofia** — 20 кадъра в `docs/screenshots/posts/01..20-*.png` + списък `docs/SCREENSHOT-PACK-POSTS.md`, провенанс в `assets.json` (production build `bf58b99b`, 1280x720, 0 грешки).
 
