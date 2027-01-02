@@ -21,6 +21,7 @@
 - **NEW-7 DONE (15:30):** `docs/DEEPSEEK-STATUS.md` получи кратък sync раздел за 02.01.2027 15:30 (всички задачи от деня + чакащи комити); STATE/queue се обновяват след всяка партида.
 - **TEST-6 DONE (15:35):** реален Chrome: смърт в бой в Outskirts (Briar Hound, HP 1) → respawn в Thornwick [9.5,10.5] HP 120/120, модал „You Have Fallen / Revive in Town“, Gold/XP/Level/inv запазени, 0 грешки; снимка `2027-01-02-test6-respawn.png`; 8 файла / 54 unit теста; доклад `docs/TEST-6-DEATH-RESPAWN.md`.
 - **TEST-7 IN PROGRESS (15:35):** 8 файла / 54 unit теста зелени + локално `e2e/savebackup.spec.ts` 2/2 passed (реален browser save/restore + fresh-context export/import); буквалните 10 ръчни точки из Акт 1 остават; доклад `docs/TEST-7-SAVE-LOAD.md`.
+- **NEW-4 DONE (15:45):** реален Chrome 390x844 и 360x640 (isMobile+hasTouch dpr2, production dist `1778aa36`): HUD, `⋯` popover, Quest Journal, Inventory, Stats, Skills, Pause — без хоризонтален overflow, 44px тъч цели, вътрешен вертикален скрол където трябва, 0 грешки; 10 снимки `2027-01-02-mobile-hud-*`; доклад `docs/MOBILE-HUD-READABILITY.md`; без промяна по CSS.
 - **Test:** `npx tsc --noEmit` 0; `check-repo` pass; `@biomejs/biome@2.6.8 lint` 0 errors; push на `b3490e55`+`46267c9b` стартира CI 53295726048 / Deploy 53295726104 (in_progress); `1778aa36` + TEST-13 docs чакат зеления Deploy преди push.
 
 ## 2027-01-02 13:25 Sofia - Q33 (отношения между наемниците) DONE
