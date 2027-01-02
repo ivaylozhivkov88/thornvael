@@ -1,5 +1,14 @@
 # DEEPSEEK-STATE
 
+## 2027-01-02 02:50 Sofia - EDGE-1 + CAM-1 DONE, ZONE-0..16 DONE живи (Deploy 53217294460), enemy PNG fix, Q8-5 доклад
+
+- **EDGE-1 DONE:** код `d8c1d695` + `7f3a2873` + `2f7f3158` (CI 53201584174 / Deploy 53201584237 зелени); меки преходи между всички повърхности (8 шумови alpha маски, приоритетни слоеве, мека вода/камък/блато, градът с цивилни сергии). Живи преди/след от същата точка: `docs/screenshots/2027-01-02-edge1-town-before.png`/`-after.png`, `-outskirts-before.png`/`-after.png`; доклад `docs/EDGE-1-REPORT.md`.
+- **CAM-1 DONE:** код `0a094575`/`0e472228` (CI 53170119832 / Deploy 53170119896) + 01.01 Muse листове `a78ed15b` (CI 53197272838 / Deploy 53197272817); живи снимки `docs/screenshots/2027-01-02-cam1-town.png`, `2027-01-02-cam1-outskirts.png` + тематични зони (Deploy 53217294460, `d45518d3`); доклади `docs/CAM-1-REPORT.md`, `docs/ZONE-ART-0101.md`.
+- **ZONE-0..16 DONE живи:** 17 zone commit-а (`8d07ce7e`, `0b03ccb3`, `f547f08c`, `2a458dc9`, `721ede7f`, `5cb606ba`, `3e7a0b8b`, `778b3c53`, `294d00c3`, `967ac0f3`, `54abe17f`, `5136c094`, `5c5a7f58`, `4bc3c269`, `1f5195e8`, `f7acd61b`, `d45518d3`); CI 53217294391 / Deploy 53217294460 зелени; 17 живи снимки `docs/screenshots/2027-01-02-zone0..16-*.png`; локално `e2e/iso-main.spec.ts` 4/4, 0 console/page грешки; доклади `docs/ZONE-0-REPORT.md`, `ZONE-1-REPORT.md`, `ZONE-2-REPORT.md`, `ZONES-3-16-REPORT.md`.
+- **Live enemy 404 поправка (код, предстои push):** deploy pipeline трие `*.b64` от dist, затова всички врагове на live бяха 404/silhouette; 16-те Muse спрайта са декодирани в `public/art/sprites/enemies-act1/png/*.png` и `enemyImg` вече ги зарежда директно (без b64); `assets.json` +16 записа.
+- **Q8-5 доклад:** `docs/Q8-5-REPORT.md` — HP 591 Easy / 788 Normal, Lv 4 не го убива за 6–17 мин в 2 пробега, 3 варианта за одобрение; баланс НЕ е пипан.
+- **Опашка нататък:** Q8-6..Q8-11, BUG-HUNT-2, PERF-2, POLISH-GRASS/TEACHERS/NIGHT-FIRE, ЯКО ТЕСТОВЕ TEST-1..16, Още задачи 02.01 (ACT1-READY, NPC, магазини, босове и др.).
+
 ## 2027-01-01 23:14 Sofia - EDGE-1 claim IN PROGRESS (меки ръбове между повърхностите в изо слоя)
 
 - **Правило (Колосална серия 01.01 вечер):** една задача наведнъж по реда в `docs/MUSE-QUEUE.md`; claim IN PROGRESS + commit; DONE = зелен CI+Deploy + живи скрийншоти в docs/screenshots/; арт/модели не се пипат; баланс без одобрение не се пипа; никога git add -A; СТОП точки след ZONE-2, 5, 8, 11, 14, 16.
