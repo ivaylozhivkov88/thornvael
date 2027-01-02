@@ -1,5 +1,13 @@
 # DEEPSEEK-STATE
 
+## 2027-01-02 13:25 Sofia - Q33 (отношения между наемниците) DONE
+
+- **Q33 DONE:** `d62d6f02` `feat(q33): mercenary bonds...` — нов `src/sim/mercenary-bonds.ts`: 4 наемника (Henric Voss, Bram Tolliver, Odo Fenwick, Corvin Ash), 🤝 приятели (+5% щета в радиус 3 плочки), ⚔ врагове (кръчмата отказва да ги наеме заедно; при принуда в 3 плочки −5%); `MERC_CAP = 2` в `src/party.ts`; `town.ts` отказ за враг; `combat.ts` `strike()` умножава щетата по `mercBondDamageMult`; `townui.ts` редове `🤝 Friends / ⚔ Rivals`, `Rival of <name> — will not serve together`, бутон `Rivals Refuse`, английско пояснение с числата; `squad-bar.ts/.css` HUD бадж `🤝 +5%` / `⚔ -5%`; `iso-main.ts` рисува наетите наемници с имена и `state.mercs = { hired, activeBonds }`; `main.ts` snapshot `mercs[i].bonds`.
+- **Реален браузър (production dist на `d62d6f02`, локален preview :5355, Chrome 1280x720):** кръчма: Henric нает през UI (G 300→240), Bram `Rivals Refuse` disabled, `playtest.hireMerc(1)` refused; Odo нает през UI (G 240→160), двама наемници; Outskirts: `drawn.mercs = 2`, `activeBonds` Henric–Odo friend 0.6–2.7 плочки `damageMult 1.05`; бой с 4 врага, балон `"For Thornwick!"`, HUD `🤝 +5%`, 0 грешки; снимки `2027-01-02-q33-tavern-{rival-refused,two-mercs,bonds-note}.png`, `2027-01-02-q33-outskirts-combat.png`; доклад `docs/Q33-MERCENARY-BONDS-CHECK.md`.
+- **Зелено:** `npx tsc --noEmit` 0; biome 0 errors (23 pre-existing warnings/6 infos); check-repo pass; `vitest` 12 файла/99 теста (вкл. `tests/mercenary-bonds.test.ts` — `strike()` реална щета с приятел > без); `playwright e2e/iso-main.spec.ts` 4/4.
+- **CI/Deploy:** за `d62d6f02`/docs commit предстоят; предишни: `301d53d8` CI 53282336762 success, Deploy 53282336765 cancelled; `1e90bf06` CI 53282776236 / Deploy 53282776267.
+- **Опашка:** Q33 DONE; следващи приоритети по Ивайло: armor live скрийншот, свързващо заклинание тест, TEST-4..13 (без чакащите баланс), маркиране DONE на CAM-1/ZONE-0..16, нови задачи (втори проход зони, NPC реплики, звук, HUD телефон, fps, скрийншот пакет, STATE/TASKS). Q8-5/Thornmaw чака решение на Ивайло (блокира TEST-1/2/3).
+
 ## 2027-01-02 11:35 Sofia - WATER LIFE (вълнички по водата във всички водни зони) + TRAIL-1 (17 табели на waypoint кръстовища) DONE
 
 - **WATER LIFE DONE:** `c00b23fc` — `drawWaterLife` в `src/iso-main.ts`: до 18 леки разширяващи се пръстена по видимите водни/блатни клетки (`waterCells` = water + marsh + swampTerrain) във всички водни зони, не само в дъждовната; `state.water = { cells, ripples }`; локално willows cells 2/ripples 1, sanctum 13/4, fen 3/1, ford 2 (+weather ripples 19); e2e 4/4 (willows/sanctum >0); 0 грешки; снимки `2027-01-02-water-{sanctum,willows,fen}.png`; доклад `docs/WATER-ZONES-CHECK.md`; docs `fadf0a5d`.
