@@ -11,6 +11,7 @@
 - **TEST-12 DONE (14:36):** реален Chrome 390x844 mobile (production dist `1778aa36`): HUD без overflow, joystick (реален touch drag +0.66 плочки, спира след отпускане), бой в Outskirts HP 97/100 с балон „Hold the line!“, quest tracker видим, 60.6 fps, 0 грешки; снимка `2027-01-02-mobile-combat.png`; доклад `docs/MOBILE-TEST.md` обновен; забележка loading overlay >20 s в headless и пълният Quest Log не е отворен.
 - **TEST-4 IN PROGRESS (14:40):** `docs/TEST-4-SIDEQUESTS.md` — 13 Act 1 side quests (13/13 stepped, 0 legacy); adapter/runtime 13/13 PASS (`sidequests-runtime` + `sidequests-adapter` + `q11-adapter-pass`, 22 теста), 0 blocked by data; real browser 1/13 (sq50 RDY7); 12 остават browser playtest.
 - **Нови задачи в опашката (14:45):** добавени NEW-1..NEW-7 по списъка на Ивайло (втори проход зони детайли/предмети; NPC реплики всички зони; звук всички събития; HUD четимост телефон; FPS всяка зона; скрийншот пакет постове всяка зона; STATE/TASKS sync).
+- **NEW-5 FPS DONE (14:55):** реален Chrome production dist `1778aa36`, 1280x720 GPU d3d11: всичките 17 Акт 1 зони **60.2–60.5 fps**, p95 16.8–17.0 ms, 0 грешки; `docs/FPS-ALL-ZONES.md`; без промяна по арт/баланс.
 - **Test:** `npx tsc --noEmit` 0; `check-repo` pass; `@biomejs/biome@2.6.8 lint` 0 errors; push на `b3490e55`+`46267c9b` стартира CI 53295726048 / Deploy 53295726104 (in_progress); `1778aa36` + TEST-13 docs чакат зеления Deploy преди push.
 
 ## 2027-01-02 13:25 Sofia - Q33 (отношения между наемниците) DONE
